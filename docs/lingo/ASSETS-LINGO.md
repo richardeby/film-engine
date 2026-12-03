@@ -1,0 +1,159 @@
+# Lingo asset pack
+
+Eight reusable Canvas 2D pieces, built in this folder on 26 November 2026. All are implemented and registered; **visual review is pending for every piece**. No browser, network, install, narration, audio or video was used or created. `FACTS-LINGO.md` records the teaching content and its limits.
+
+## Files and entry points
+
+| File under `explain/pieces/lingo/` | Public entry point | Review frames | State / scope |
+|---|---|---|---|
+| `_helpers.js` | `EXPLAIN.lingo` | shared | Pack-only helpers using the existing FLAT kit |
+| `language-families.js` | `EXPLAIN.languageFamilies.draw(ctx, V, o)` | 0–1 | Family forest and Indo-European branches implemented; schematic, selected examples |
+| `writing-systems.js` | `EXPLAIN.writingSystems.draw(ctx, V, o)` | 2–3 | All five requested types implemented; native glyph rendering unverified |
+| `building-words.js` | `EXPLAIN.buildingWords.draw(ctx, V, o)` | 4–5 | Morphemes, compounding and inflection implemented |
+| `sounds.js` | `EXPLAIN.sounds.draw(ctx, V, o)` | 6–7 | 28 IPA vowel symbols and a selected consonant grid implemented; no pronunciation audio |
+| `word-order.js` | `EXPLAIN.wordOrder.draw(ctx, V, o)` | 8–9 | Six orders, no-dominant category, shares and movable roles implemented |
+| `memory.js` | `EXPLAIN.memory.draw(ctx, V, o)` | 10–11 | Illustrative forgetting curve and widening review intervals implemented |
+| `input-practice.js` | `EXPLAIN.inputPractice.draw(ctx, V, o)` | 12–13 | Input/output/feedback loop and explicitly marked input hypothesis implemented |
+| `cognates.js` | `EXPLAIN.cognates.draw(ctx, V, o)` | 14–15 | Four-language inherited cognates and three false-friend pairs implemented |
+
+`explain/_manifest.js` appends the helpers, then all eight pieces, after the existing entries. Each piece registers both `EXPLAIN.<name>` and `EXPLAIN.pieces.<name>`. No change to `flat.js`, `film.js`, or the six original pieces; their pre-edit SHA-256 hashes are checked by `scripts/check_lingo.cjs`. No kit changes were needed.
+
+`scenes/_assets-lingo.js` is an independent-still review page, like `_explain-pieces.js`; `assets/lingo/showcase.json` gives the matching frame labels. The scene uses `explain: true`, `fps: 24`, `duration: 16 / 24`. Each frame holds `p:1`, `labels:true`, and an explicit meaningful state at local `t:2.4`. Its short duration is a still catalogue convention, not a proposed video.
+
+## Shared drawing contract
+
+```js
+const V = { ox: 0, oy: 0, s: 1 }; // 1280 × 720 local coordinates
+FLAT.ground(ctx, 1280, 720, t, {});
+EXPLAIN.sounds.draw(ctx, V, {
+  p: FLAT.seg(t, 0, 1.6),
+  t,
+  highlight: ['i', 'u'],
+  labels: true,
+  alpha: 1
+});
+```
+
+- `V` maps local coordinates by `screen = origin + local * s`. Omit it or pass `null` for the identity view. `FLAT.view(640,360,1)` also produces that view. Nonpositive scales draw nothing. A reduced view reduces text too; use scale 1 for the specified label readability.
+- `p` defaults to 1, clamped to 0–1. Zero draws nothing. Groups build in a stagger with FLAT easing and a slight overshoot; lines draw on; labels use FLAT labels and callouts.
+- `t` is time in seconds, default 0. It drives annotation breathing, selected glows and the practice cue. It does not change classifications, data values or word meanings. All drawings are functions of their arguments; seeking backward does not carry animation state.
+- `highlight` is an ID string, an array of ID strings, or an object mapping IDs to strengths in 0–1. Unknown IDs do nothing. Explicit ID lists are available in the exported libraries below.
+- `labels:false` hides titles, detail/explanation callouts, note legends and notes; content names, card bodies, axes and real colour keys stay. Intrinsic word forms, writing-system glyphs and IPA symbols remain visible; the share chart retains bars. This lets another scene supply labels. Explanatory caveats must be supplied by that scene when teaching from a label-free piece.
+- `alpha` defaults to 1. Pieces preserve the caller's Canvas state, multiply its opacity, and draw no background. The host supplies ground and optional vignette.
+- Baseline text is 36 px or larger; titles and symbols are larger. No font downloads. The kit's Bahnschrift/Segoe UI stack and browser fallback handle the symbols if the needed local fonts exist.
+- Custom data must follow the documented schemas. Lists are capped/paged and invalid primary records are filtered, but this is not a general schema validator or automatic text-layout system. Keep replacements within the shown lengths, provide strings and finite numbers, and visually review dense/long replacements. No arbitrary tree layout or rich text engine is implied.
+
+## Options and reusable libraries
+
+### Language families
+
+`mode:'families'` (default) or `'indoEuropean'`; `page:0` (10 groups per page); `data` replaces the selected library.
+
+```js
+EXPLAIN.languageFamilies.draw(ctx, V, {
+  mode: 'families', page: 0, p, t,
+  data: [{id:'group', label:'Parent group', examples:['Example A','Example B']}]
+});
+```
+
+Exports `families` (14 selected families, with two examples each) and `indoEuropean` (10 major branches). Ten groups appear on the first forest page; page 1 adds Japonic, Koreanic, Uto-Aztecan and Pama-Nyungan. Two examples per group are shown. The Indo-European mode adds a common root for those branches; forest mode leaves families disconnected. `label:'Italic > Romance'` explicitly shows that the two examples belong to Romance within Italic. Highlight IDs include `indoEuropean`, `sinoTibetan`, `germanic`, `indoIranian`; all IDs are in the exported arrays.
+
+Can show shallow classifications and selectable branches. Cannot show all languages, borrowings, contact networks, date-calibrated descent, speaker counts, or a proven universal language ancestor. Internal levels are compressed; spatial order carries no ranking.
+
+### Writing systems
+
+`page:0` shows alphabet, abjad, abugida; `page:1` shows syllabary and logographic. Exports `systems`. IDs: `alphabet`, `abjad`, `abugida`, `syllabary`, `logographic`.
+
+Custom `data:[{id,label,script,glyph,reading,lines:[line1,line2],rtl?}]` uses three rows per page. Arabic uses a single intact RTL text run for contextual shaping; Devanagari is also an intact string. `ka → ki` is transliteration, not IPA. The Arabic reading is explicitly one example.
+
+Can compare representative sound/morpheme-to-sign mappings. Cannot cover a script's complete spelling rules, historical development, calligraphy or all mixed systems. Inspect native glyphs, shaping and diacritics in the actual browser before acceptance.
+
+### Building words
+
+`mode:'morphemes'` (default) or `'processes'`; `join:0..1` controls convergence and the result reveal independently of `p`. Exported `word` and `processes` are the default examples.
+
+- `word:{parts:[{id,text,role,gloss}],result,note}`: at most three parts. Default `un-`, `help`, `-ful`; result `unhelpful`; annotation shows `un- + [help + -ful]`.
+- `processes:[{id,label,left,right,result,note}]`: at most two rows. Defaults `compound` and `inflection`: snow + ball → snowball; cat + -s → cats.
+- Highlight IDs: `prefix`, `root`, `suffix`, `compound`, `inflection`.
+
+Can show concatenation, derivation and these inflection/compound examples. Cannot analyze arbitrary words or demonstrate nonconcatenative morphology, allomorphy, stress or irregular plurals. Hyphens on the affix tiles are notation, not characters in `unhelpful` or `cats`.
+
+### Sounds
+
+`mode:'vowels'` (default) or `'consonants'`. Exports `vowels`, `columns`, `rows`.
+
+- Vowel highlight IDs are the symbols themselves, e.g. `['i','u','a']`. Custom `vowels:[{id,symbol,x,y}]` uses explicit coordinates in the same diagram.
+- The vowel chart includes all 28 symbols on the standard standalone IPA vowel diagram, with conventional pairs and singletons. It is a reference diagram, not any one language's phoneme inventory or an anatomical image.
+- The consonant grid selects five places and three manners. Highlight `row:column`, e.g. `stop:alveolar`, `nasal:velar`. Custom `columns:[{id,lines:[line1,line2]}]` and `rows:[{id,label,cells:[...]}]` are capped at five columns and three rows. Place headers correspond to columns; manners to rows.
+- Blank consonant cells mean omitted from this selection, not articulatorily impossible. The drawn pairs are voiceless then voiced; single nasals are voiced, and the single glottal stop/fricative are voiceless.
+
+Cannot demonstrate tongue/lip movement, acoustic formants, dialect-specific targets, nonpulmonic consonants, all manners/places, diacritics or actual pronunciation. The consonant page is the deliberately simpler version of the requested broad inventory.
+
+### Word order
+
+`mode:'shares'` (default) or `'roles'`; exports `orders` (category ID, example language, sample count).
+
+- Shares: `data:[{id,language,count}]` (at most seven rows), `denominator`, `source` subtitle. Default denominator is sum of displayed counts; explicit denominator cannot be smaller than that sum. The defaults are WALS 81A's seven counts, summing to 1,377. Text reports one decimal; bar lengths use one linear scale relative to the maximum count. Default highlights use order IDs, including `No dominant`.
+- When supplying custom share data, supply a matching `source` to replace the WALS subtitle. Keep the seven-category semantics if retaining the built-in no-dominant callout.
+- Roles: `roles:['SVO','SOV','VSO']` (at most three of the six permutations), `tokens:{S:'Maya',V:'eats',O:'rice'}`, optional `from:'SVO'`, `move:0..1`. Tokens keep their S/V/O identity as positions interpolate. Without `from`, each row starts at its own target order. Set `move:1` for a settled comparison; during swaps the diagram is a transition, not a sentence.
+
+Can compare a fixed historical language sample and demonstrate role permutations. Cannot estimate speaker percentages, current world-language proportions, all word-order constructions, translation, or a language's full grammar. “No dominant” does not mean random order or absence of grammar.
+
+### Memory
+
+`mode:'forgetting'` (default) or `'spacing'`; exports `curve(age,scale)`, `schedule(times)`, `reviewTimes`, `strengths`.
+
+- Forgetting: `decayScale:1.6`; `endDay:8` by default, but x is **arbitrary units** in this mode, not measured days. `curve = exp(-max(0,age)/scale)`, with scale bounded positive. Highlight `curve`.
+- Spacing: `reviewTimes:[0,1,3,7,15]`, `strengths:[1,2,4,8,12]`, `endDay:16`, `day:7`. The initial study is day 0; subsequent reviews have gaps 1, 2, 4 and 8 days. `schedule` adds zero, removes invalid/negative/duplicate times, sorts, and caps at eight events. Strengths correspond to the sorted events, with positive fallback scales. Horizontal spacing is linear in days, not equally spaced event boxes.
+- `day` emphasizes an event within 0.3 day; `highlight:'review:3'` explicitly emphasizes the fourth event (day 7 in defaults). `t` adds a subtle pulse. No learner history or scheduling algorithm is maintained.
+
+The curves are mathematical illustrations: instant return to the top after review and slower subsequent decay are assumptions. Ebbinghaus measured relearning savings; no exact retention percentage or universal curve is asserted. Cannot predict a learner's recall or prescribe optimal intervals. Close custom review times can crowd labels and should be reviewed.
+
+### Input and practice
+
+Exports `nodes`. IDs: `input`, `output`, `feedback`. `phase:0..1` optionally holds a cue around the loop; otherwise `t` advances it over a nine-second decorative cycle. `nodes:[{id,label,lines:[...]}]` replaces at most three node contents; `theory:[line1,line2]` replaces the theory caption. Positions are fixed to a triangle.
+
+The default captions explicitly name **Krashen's input hypothesis** and `i + 1`. The surrounding loop also includes output and interaction research; it is not presented as Krashen's theory alone. Can illustrate practice relationships and clarification/revision. Cannot measure “+1,” guarantee acquisition, or model a complete learning process. Arrow speed has no pedagogical or neural time scale.
+
+### Cognates and false friends
+
+`mode:'cognates'` (default) or `'falseFriends'`; exports `family` and `pairs`.
+
+- `family:[{id,language,word}]` (at most four), `ancestor:'Shared inherited origin'`, `meaning:'mother'`. Default language IDs: `en`, `es`, `fr`, `de`. The common node represents an omitted ancestral form; branches have no arrowheads, so they do not suggest modern languages borrowing these words from one another.
+- `pairs:[{id,left,leftMeaning,right,rightMeaning,language}]` (at most three). Default IDs: `actual`, `library`, `gift`. The left column is English; `language` identifies the right column. Preserve case, especially German `Gift`.
+
+Can show inherited relationships and misleading similarities across these four languages. Cannot decide etymology from spelling, list every sense, or imply that false friends must be unrelated historically. The `≠` compares selected meanings, not ancestry or all possible uses.
+
+## Verification and review handoff
+
+Run the local, dependency-free check with `node scripts/check_lingo.cjs`. It loads the real manifest and FLAT APIs in Node, executes all 16 scene frames and partial-build/mode/label/opacity/custom-data cases against a strict Canvas double, checks finite geometry and save/restore balance, compares drawing commands after out-of-order seeking, checks the 28-symbol inventory and 1,377-language sum, and verifies the eight protected file hashes.
+
+This does **not** render pixels, verify a real font's text metrics, prove playback, or establish artistic acceptance. Its estimated text-bound/overlap checks are only an early layout screen. The result is recorded separately under `assets/lingo/`; visual review remains pending. In particular inspect Arabic shaping, Devanagari vowel-mark positioning, CJK/IPA glyph coverage, the dense family and vowel pages, and any custom content.
+
+For Claude's authorized rendering environment, the existing still command is below, supplied as a handoff and **not executed here**:
+
+```powershell
+python -I scripts/render.py stills _assets-lingo assets/lingo/review-r1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+```
+
+That script also synchronizes `explain/_films.js`; review its behavior before using it in another workspace. Keep review output and subsequent fixes separate. No rendered result has yet been shown or accepted.
+
+## Storage record
+
+Before writing: C: free **308,804,374,528 bytes**. Planned peak additional use: **8,388,608 bytes (8 MiB)** for source, records and small verification receipts; no bulk copy, staging tree, install, raster render or cache build. Projected free: **308,795,985,920 bytes**, above the required **53,687,091,200-byte** reserve.
+
+The current instruction restricts work to this folder. Workflow's external `space_guard.py` was therefore not accessed; an in-folder PowerShell/.NET free-space check enforced the same reserve and this explicit bound before writes. No backups or source deletions were performed. Post-work size/free-space measurements are recorded in `assets/lingo/storage-check.json`.
+
+
+<!-- parts-d -->
+## Parts
+
+All 8 APIs in this pack are covered by the group D retrofit. Language/family, word-role, phoneme and writing-system IDs follow the authored data. Consonant cells are children of their row. Memory reviews use review-day-<day>; whole word-order rows carry S/V/O children.
+
+Inspect the current piece and mode with `EXPLAIN.parts.list(name, V, options)` or `EXPLAIN.parts.capture(ctx => EXPLAIN[name].draw(ctx, V, options))`. Reports include screen-pixel boxes, closed selection outlines, kinds and parent IDs. Repeated text rows get deterministic suffixes; caller data IDs should be unique. Quantitative outlines remain selection envelopes, not geographic/data measurements.
+
+For example: `EXPLAIN.wordOrder.draw(ctx, V, {p:1, parts:{'SOV':{dx:90, dy:-25, scale:1.1, alpha:0.7, highlight:1}}})`. Use `only`, `except`, or `hide` for isolation. A child's `dx/dy` remain screen pixels under a scaled parent. A local `p` resolves inside its scope and can build a child while the piece is at zero.
+
+Review: [parts frame list](../../assets/lingo/parts.json) and [review scene](../../scenes/_parts-lingo.js), three pieces × outlined/exploded/pulled-out = nine stills. Selections: `wordOrder:SOV`, `sounds:i`, `buildingWords:prefix`.
+
+Offline receipts: [command parity](../../review/parts-trace-d-verified.json), [part/control checks](../../review/parts-check-d-final.json), [focused semantics](../../review/parts-semantics-d-final.json), [review-scene execution](../../review/parts-review-d-final.json), and [group survey](../../review/parts-survey-d.json). All default showcase commands remain unchanged. The original-lab comparison uses a retained local receipt because the supplied legacy script requires sibling folders. Browser rendering, pixel comparison, font/label readability, and artistic acceptance remain pending with Claude.

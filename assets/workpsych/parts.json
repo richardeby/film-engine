@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"workpsychJobDemands — outlined"},
+  {"frame":1,"label":"workpsychJobDemands — exploded"},
+  {"frame":2,"label":"workpsychJobDemands — pulled out: resources"},
+  {"frame":3,"label":"workpsychPsychologicalSafety — outlined"},
+  {"frame":4,"label":"workpsychPsychologicalSafety — exploded speech acts"},
+  {"frame":5,"label":"workpsychPsychologicalSafety — pulled out: team/admit"},
+  {"frame":6,"label":"workpsychSelection — outlined"},
+  {"frame":7,"label":"workpsychSelection — exploded methods"},
+  {"frame":8,"label":"workpsychSelection — pulled out: structured-interview"}
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "flow — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "flow — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "flow — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "graph — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "graph — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "graph — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "charts — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "charts — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "charts — pulled-out"
+  }
+]

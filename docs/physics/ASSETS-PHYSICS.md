@@ -1,0 +1,178 @@
+# Physics explainer assets
+
+Built 26 November 2026, entirely inside `physics-lab`. **17 reusable pieces cover all eight requested topics.**
+This is an asset pack and a 30-frame still-review scene, not a narrated film.
+Implementation and offline checks are complete. **Rendered appearance, real Canvas execution and visual acceptance remain pending Claude’s review.**
+
+## Files and loading
+
+- `explain/pieces/physics/`: 17 IIFE pieces plus `_helpers.js`.
+- `explain/_manifest.js`: physics helpers and pieces appended after the original entries.
+- `scenes/_assets-physics.js`: 30 independent review cards; `explain: true`, `fps: 24`, `duration: 30/24`.
+- `assets/physics/showcase.json`: frame numbers and descriptive labels, in matching order.
+- `FACTS-PHYSICS.md`: label/claim basis, formulas and deliberate simplifications.
+- `scripts/check_physics.cjs`: dependency-free offline checks, run with `node scripts/check_physics.cjs`.
+- `assets/physics/validation-001.json` through `validation-004.json`: retained, separate check receipts.
+
+Each piece registers both `EXPLAIN.<name>` and `EXPLAIN.pieces.<name>`. No asynchronous loading, external images,
+fonts, fetches, audio or installs. The kit, renderer, original pieces, original review scene and index were not changed.
+No kit changes are requested, so no `KIT-REQUESTS.md` is needed.
+
+For Claude’s existing renderer, the scene name is `_assets-physics`; review integer frames **0–29**.
+The existing page route is `index.html?scene=_assets-physics`. Do not interpret its 1.25-second duration as a film:
+each adjacent frame deliberately changes the subject. Its fixed simulation times are listed in the scene, not
+derived from the frame’s 1/24-second timestamp.
+
+## Shared call and states
+
+```js
+FLAT.ground(ctx, 1280, 720, t, {}); // the containing scene owns its background
+EXPLAIN.projectile.draw(ctx, { ox: 0, oy: 0, s: 1 }, {
+  p: FLAT.seg(t, 0, 1.5), // build, 0..1
+  t: Math.max(0, t - 1.5), // physical/illustration time
+  labels: true,
+  highlight: 'vertical',
+  alpha: 1,
+  speed: 20, angle: 45
+});
+```
+
+All pieces use `draw(ctx, V, o = {})`. `V` can be `undefined`; its default is `{ox:0,oy:0,s:1}`.
+Coordinates are local **1280×720 design pixels**, so scale 1 is the full review frame. `ox`, `oy` translate;
+positive `s` scales the whole piece, including text. This differs from the brain’s unit-sized geometry, but uses
+the same view transform convention. To use `FLAT.view`, `FLAT.view(640,360,1)` is the identity view.
+Keep scale 1 for the intended approximately 36-pixel readability; smaller insets require their own review.
+
+| Option | Meaning |
+|---|---|
+| `p` | Default 1; clamped 0–1. At 0 nothing draws. Staggered fade, draw-on and slight arrival overshoot. Build motion does not change the computed physics. |
+| `t` | Default 0 seconds, finite numbers only; independent of `p`. Drives the documented simulation, cursor or phase. Static diagrams use breathing callout rings; force arrows do not imply integrated motion. |
+| `labels` | Default true preserves the original drawing. False keeps depicted content, symbols/values, every table/grid/checklist cell, names and card/node/tile bodies, axes/ticks and real colour keys; it hides titles/subtitles, notes, qualifications, detached commentary/readouts and detail/explanation callouts. Callout-style names stay as plain text; annotation-only boxes disappear. See [Labels](../../PARTS.md#labels). A labels list behaves as true. |
+| `highlight` | Part-name string, array of names, or `{part:0..1}`. Mixes the indicated accent toward kit coral; never changes a physical quantity. |
+| `alpha` | Default 1, clamped 0–1; composed with caller opacity. |
+
+The helpers use the existing palette, `FLAT.label`, `FLAT.callout`, easing, spline/path helpers and energy glows.
+Titles are 44 px, main labels and notes 36 px. Spectrum/prism colours are explicitly symbolic kit colours.
+Build overshoot is an entrance effect, not measured motion. Physics has no hidden simulation state; sampling
+at the same time produces the same state regardless of prior frames. No real-time integration loop is needed.
+
+Inputs are finite numeric values, not unit strings. Numeric options are bounded for safety; invalid/nonfinite
+values use defaults. Call options must be objects; passing `null` instead is not supported. Models expose
+`solve`/`sample` functions where useful, so a scene can build its own composition from the same computed values.
+Rounded captions can differ in their last digit from the sum of independently rounded readings; internal values
+retain full precision. Custom extremes may require rearranging labels; the 30 supplied cards are the layout baseline.
+
+## Asset calls, capabilities and limits
+
+Every row’s state is **implemented; offline checks passed; rendered review pending**.
+
+| File / call | Options beyond shared states (defaults) | Can show / limits | Review frames |
+|---|---|---|---|
+| `forces.js` — `EXPLAIN.forces.draw(ctx,V,o)` | `mode:'body'` or `'pair'`; `mass:2` kg, `g:9.8`, `applied:12` N, `friction:4` N. Highlights `gravity`, `normal`, `friction`, `applied`, `net`. | Four-force horizontal snapshot; normal balances weight; net force and acceleration. `applied:4,friction:4` demonstrates constant velocity. Pair mode shows third-law forces on **different objects**, not a complete FBD of each. Rightward sliding is assumed; friction magnitude is supplied, not inferred from a coefficient. No incline/contact solver or moving block. | 0–1 |
+| `motion-graphs.js` — `EXPLAIN.motionGraphs.draw(ctx,V,o)` | `coefficients:[0,0,1]`, `duration:4` s. Coefficients are increasing powers of time, up to degree 5. Highlights `position`, `velocity`, `acceleration`. | Exact analytical derivatives of one position polynomial, full interval and shared cursor. Automatic **independent** vertical scales, labelled units, endpoint values. Any bounded polynomial trajectory; no discontinuities or noisy measured data. | 2–3 |
+| `projectile.js` — `EXPLAIN.projectile.draw(ctx,V,o)` | `speed:20` m/s, `angle:45` degrees above horizontal, `height:0` m, `g:9.8`. Highlights `horizontal`, `vertical`. | Same-scale x/y trajectory, equal-time dots, velocity components, constant gravity. Time clamps at impact. No drag, spin, bounce, terrain or negative launch angle. Velocity arrows have a separate scale. | 4–5 |
+| `pendulum.js` — `EXPLAIN.pendulum.draw(ctx,V,o)` | `mass:1` kg, `length:2` m, `angle:35` degrees from downward vertical, `g:9.8`, `damping:0` s⁻¹. Highlights `potential`, `kinetic`, `heat`. | Nonlinear pendulum released at rest; optional damping and heat accumulation. Point bob on massless rigid rod, no driving or initial angular speed option. Numerical RK4, maximum 1/240 s step, time clamped 0–60 s; very small numerical conservation error, not a symbolic exact solution. | 6–7 |
+| `coaster.js` — `EXPLAIN.coaster.draw(ctx,V,o)` | `mass:20` kg, `height:5` m, `length:30` m, `speed:2` m/s at start, `g:9.8`, `loss:0.2`. Optional `progress:0..1` selects position and overrides `t`. Energy highlights as above. | Valley and later hill on prescribed track; energy including friction heat. `loss` is the fraction of **initial energy** dissipated across the whole path, **not μ**. Constant tangential resisting force. One forward pass, clamped at end; no loops, rotation, arbitrary track or stall solver. Height is visually exaggerated. | 8–9 |
+| `waves.js` — `EXPLAIN.waves.draw(ctx,V,o)` | `mode:'transverse'` or `'longitudinal'`; `amplitude:0.35` m, `wavelength:2` m, `frequency:0.5` Hz. Highlights `amplitude`, `wavelength`, `particle`. | Right-travelling sinusoid, particle motion, λ/A/f/v readings and dimensions. Longitudinal A automatically capped to λ/(4π); caption reports the actual value. Finite schematic section of an infinite wave; no boundaries, attenuation, nonlinear shocks or molecular dynamics. | 10–11 |
+| `interference.js` — `EXPLAIN.interference.draw(ctx,V,o)` | `amplitude:1` relative unit, `phase:0` radians, `frequency:0.5` Hz, `wavelength:2` m. Highlight `sum` (also `a`, `b`). | Two equal-amplitude, equal-frequency, co-propagating waves and their exact sum on the **same vertical scale**. `phase:Math.PI` gives cancellation. No claims that cancellation destroys energy; no unequal-frequency beats. | 12–13 |
+| `standing-wave.js` — `EXPLAIN.standingWave.draw(ctx,V,o)` | `length:3` m, `speed:6` m/s, `harmonic:2` (integer 1–5), `amplitude:0.4` m at antinode. Highlights `nodes`, `antinodes`. | Fixed ends, exact nodes, antinode envelope, instantaneous phase and f/λ. Ideal sum of equal counter-propagating waves. No driven buildup, damping, free ends or pipes. | 14–15 |
+| `spectrum.js` — `EXPLAIN.spectrum.draw(ctx,V,o)` | `mode:'overview'` or `'visible'`; `selected:'Visible'` highlights a row. `highlight` uses exact band names, e.g. `'Radio'`. | Seven representative wavelength/frequency/use rows, plus the approximate visible window. `library` exposes the records; `at(wavelength)` calculates f. Examples are not exclusive band boundaries; no full log-axis classification or medical advice. Visible strip is linear in wavelength and colours are symbolic. | 16–17 |
+| `circuits.js` — `EXPLAIN.circuits.draw(ctx,V,o)` | `topology:'series'` or `'parallel'`; `voltage:12` V, `resistance:4` Ω, `bulbResistance:8` Ω, `closed:true`. Highlights `battery`, `resistor`, `bulb`, `current`. | Battery, labelled switch, resistor, fixed-resistance bulb, numerical V=IR, total/branch currents, bulb voltage, conventional-current and electron directions. `closed:false` stops carriers and gives zero steady current. Ideal steady DC, two loads only; no transient, capacitance, battery internal resistance or temperature-dependent filament. Dot speed and brightness are illustrative. | 18–19 |
+| `bar-magnet.js` — `EXPLAIN.barMagnet.draw(ctx,V,o)` | `reverse:false`; highlight `field`. | Exterior N→S curves and interior S→N arrow, reversed together. Static field, closed-loop topology indicated schematically. Not a calibrated field solution, force field, domain animation or magnetic monopoles. | 20 |
+| `wire-field.js` — `EXPLAIN.wireField.draw(ctx,V,o)` | `current:5` A signed, `radius:0.05` m. Highlight `field`. | End-on right-hand rule, circular field directions, B at chosen physical r. Positive I is out of page (dot); negative in (cross); zero I hides circles. Infinite thin wire in vacuum/air; drawn circle radii are schematic and not tied to numerical r. | 21 |
+| `induction.js` — `EXPLAIN.induction.draw(ctx,V,o)` | `period:4` s, `phase:0` radians, `turns:20`, `resistance:10` Ω, `flux:0.004` Wb peak model flux per turn; `northFacing:true`, `stationary:false`. Highlights `coil`, `current`. | Oscillating magnet, signed flux derivative, emf, meter current and explicit current sense viewed from magnet. Reversal and zero-current stationary state. A prescribed exponential flux profile and resistive-coil model; not a Maxwell solution or complete industrial generator; no self-inductance/load back-reaction. | 22–23 |
+| `reflection.js` — `EXPLAIN.reflection.draw(ctx,V,o)` | `angle:40` degrees from normal. Highlights `incident`, `reflected`, `normal`. | Plane-mirror rays, normal, equal-angle arcs/readings. No rough reflection, phase or polarisation. | 24 |
+| `refraction.js` — `EXPLAIN.refraction.draw(ctx,V,o)` | `n1:1`, `n2:1.5`, `angle:40` degrees from normal. Highlights `incident`, `transmitted`, `normal`. | Snell’s law, normal, angle arcs, partial reflected ray, critical angle and total internal reflection. Nonabsorbing homogeneous media; no Fresnel amplitudes, evanescent field or wavelength-dependent n here. Faint reflected ray is a qualitative cue, not intensity. | 25–26 |
+| `prism.js` — `EXPLAIN.prism.draw(ctx,V,o)` | Shared states; highlight `'450'`, `'550'`, `'650'`. `trace(index)` traces a ray through the fixed geometry; built-in `library` supplies indices. | True two-face Snell geometry through a 40° prism, three illustrative normal-dispersion indices. Rays have their computed separation; the separate colour key is explicitly not to scale. No arbitrary geometry, measured glass catalogue, continuous spectrum or reflected rays. Kit colours are symbolic. | 27 |
+| `lenses.js` — `EXPLAIN.lenses.draw(ctx,V,o)` | `focal:3` signed length units, `distance:8` positive object distance, `height:1.5`. Highlights `image`, `lens`. | Thin-lens equation, focal points, object/image arrows, parallel and central rays, virtual extensions. Positive f converges, negative diverges. Converging virtual images (`distance<focal`) and image-at-infinity state supported. No thick lens, aberrations, real glass surface tracing or off-axis perspective. | 28–29 |
+
+## Model/data calls
+
+```js
+EXPLAIN.forces.solve(o);                // mass, g, applied, friction, weight, normal, net, a
+EXPLAIN.motionGraphs.coefficients(o);   // sanitised polynomial
+EXPLAIN.motionGraphs.sample(o, t);      // x, v, a (analytic, not time-clamped)
+EXPLAIN.projectile.solve(o);            // g, height, vx, vy0, flight, range, peak
+EXPLAIN.projectile.sample(o, t);        // plus time, x, y, vy, ax, ay (clamped at ground)
+EXPLAIN.pendulum.sample(o, t);          // theta, omega, U, K, Q, total and parameters
+EXPLAIN.coaster.solve(o);               // 601-point arc/time/energy table and duration
+EXPLAIN.coaster.sample(o, t);           // selected u, x, h, arc, t, speed, U, K, Q, total
+EXPLAIN.waves.sample(o, x, t);          // displacement, velocity, amplitude, wavelength, frequency, speed
+EXPLAIN.interference.sample(o, x, t);   // a, b, sum, resultAmplitude, phase
+EXPLAIN.standingWave.sample(o, x, t);   // y, length, speed, n, amplitude, frequency, wavelength
+EXPLAIN.spectrum.at(wavelength);        // vacuum wavelength in m, frequency in Hz
+EXPLAIN.circuits.solve(o);              // voltage,R,B,parallel,closed,equivalent,I,IR,IB,VR,VB,power
+EXPLAIN.wireField.solve(o);             // current, radius, B in tesla
+EXPLAIN.induction.sample(o, t);         // x,dxdt,distance,flux,dFlux,emf,I,turns,resistance,polarity
+EXPLAIN.reflection.solve(o);            // incident, reflected in radians
+EXPLAIN.refraction.solve(o);            // n1,n2,thetaI,thetaT,tir,critical (angles in radians)
+EXPLAIN.prism.trace(index);             // entry,exit,end,inside,incidence,angle,tir,n
+EXPLAIN.lenses.solve(o);                // f,distance,height,di,m,hi,kind
+```
+
+`EXPLAIN.physics` exposes shared helpers, including `plot(ctx,box,data,domain,range,color,p)`, which takes an
+arbitrary array of finite `[x,y]` data and explicit strictly increasing axis domains. It draws grid/axes and clips
+the data path to its box, returning the coordinate mapping. It does not infer units, repair malformed data,
+smooth discontinuities, or add labels. All public asset calls use only valid bounded data with it.
+
+Important input bounds: forces mass .1–1000 kg, g 0–30, applied ±1000 N, friction 0–1000 N;
+polynomial coefficients ±10000, graph duration .1–60 s; projectile speed 0–100, angle 0–85°, height 0–100, g .1–30;
+pendulum mass .1–100, length .2–20, angle ±65°, damping 0–2; coaster height .5–30, length 5–200,
+initial speed .2–30, loss 0–.6; travelling-wave λ 1–4, f .1–3, A .02–.7 before longitudinal cap;
+interference A 0–1.5; standing-wave length 1–10, speed .1–100, A .01–1;
+circuits V 0–100, both R .1–1000; wire I ±100, r .001–10;
+induction period 1–20, turns 1–1000, R .1–1000, flux 10⁻⁶–1;
+reflection angle 5–75°, refraction angle 0–80°, n 1–3; prism trace n 1.01–1.7;
+lenses |f| .2–20, distance .5–30, height .1–4. Near-zero f is replaced by ±.2.
+
+## Verification and remaining review
+
+Latest receipt at writing: `assets/physics/validation-004.json`: **PASS, 2,913 assertions, 480 draw calls,
+zero estimated text-overlap/bounds warnings**. The prior `validation-001.json` also passed and is retained;
+later edits added amplitude dimensions, circuit labels, and bounded lens ray extents before the second run.
+The third run covers callout highlight composition, zero-velocity arrow thresholds and explicit protected-hash
+assertions, and stores source hashes for the pack. The fourth run confirms the delivered source after a prism
+comment clarification. All delivered code hashes match that receipt; the usage guide was then updated to name it.
+The new JavaScript files and showcase also passed Node syntax checks.
+
+Checks load the **real manifest**, kit and all pieces in Node’s VM. The mock Canvas only exposes methods actually
+used and rejects unknown calls, nonfinite coordinates, negative radii, invalid colour strings, unbalanced
+save/restore, leaked opacity, text when labels are hidden and drawing when p=0. Checks cover all showcase cards,
+build phases, scaled views, alternate modes, open switch, zero quantities, reversed magnet/wire polarity,
+stationary induction and virtual/infinite lens images. Numerical checks independently compare derivative,
+energy, circuit, wave and optical identities. Selected repeated frames produce identical **command streams**;
+that is not pixel determinism proof.
+
+Protected files’ SHA-256 hashes match the values read before editing. Every validation receipt stores these
+hashes. No full copy or backup tree was created, and no files were deleted. Planned peak extra disk usage was
+bounded at **32 MiB** for text/code/check records. Initial free C: was **309,604,663,296 bytes**; the next preflight
+was **309,451,755,520 bytes**, both far above the 53,687,091,200-byte reserve. The external Workflow guard was
+not read or run because this task explicitly restricts work to this folder; a local `shutil.disk_usage` check
+enforced the same floor and bounded-growth arithmetic. No task copies exceeded 1 GB; there were no task copies.
+Final space observation after checks: **309,405,110,272 bytes free**. The 27 pack/registration/record files at that
+point totalled **122,602 bytes** (including the existing manifest in that total); final prose adjustments remain
+well within the 32 MiB bound. Changes in volume free space also include unrelated activity outside this task.
+
+Still **UNVERIFIED**: actual browser execution, font glyph coverage/metrics, label-versus-geometry interference,
+small-scale readability, visual pacing and final artistic quality. The mock’s text metrics are estimates, so
+zero warnings are not proof of typography. No browser, computer/app control, network, rendering or narrated
+video generation was used. There is no known throw in the checked code paths; normal real-Canvas/renderer
+integration and custom parameter layouts remain for review. A missing kit or physics helper would fail load,
+as with the existing module convention; the registered manifest order provides those dependencies.
+
+
+<!-- PARTS_B -->
+## Parts
+
+All 17 pieces support the existing [parts API](../../PARTS.md). Circuit components have separate scopes. Battery signs and voltage are children of `battery`; resistor and bulb callouts follow their components. Motion-graph rows and energy bars keep their labels.
+
+```js
+const parts = EXPLAIN.parts.list('circuits', {ox:0, oy:0, s:1}, {p:1, t:1.75});
+EXPLAIN.circuits.draw(ctx, {ox:0, oy:0, s:1}, {
+  p:0, only:['battery'], parts:{'battery':{p:1, dx:160, highlight:1}}
+});
+```
+
+Use the IDs returned for the active mode/data. Labels are child parts; decorative strokes stay with their teaching object. No control options means the original command stream. The [review scene](../../scenes/_parts-physics.js) and [frame list](../../assets/physics/parts.json) provide nine stills: outlined, exploded and pulled out for three pieces.
+
+Node checks passed; browser pixels, fonts and visual layout remain pending Claude's review. See the [group B receipt](../../review/parts-final-b.json) and [scoped survey](../../review/parts-survey-b.json).

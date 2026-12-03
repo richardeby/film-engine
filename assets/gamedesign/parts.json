@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"Core loop — outlined"},
+  {"frame":1,"label":"Core loop — exploded"},
+  {"frame":2,"label":"Core loop — feedback pulled out"},
+  {"frame":3,"label":"Balance matrix — outlined"},
+  {"frame":4,"label":"Balance matrix — exploded"},
+  {"frame":5,"label":"Balance matrix — heavy cost cell pulled out"},
+  {"frame":6,"label":"Economy — outlined"},
+  {"frame":7,"label":"Economy — exploded"},
+  {"frame":8,"label":"Economy — currency pool pulled out"}
+]

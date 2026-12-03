@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"Literature search: outlined"},
+  {"frame":1,"label":"Literature search: exploded"},
+  {"frame":2,"label":"Literature search: query concept pulled out"},
+  {"frame":3,"label":"PRISMA: outlined"},
+  {"frame":4,"label":"PRISMA: exploded"},
+  {"frame":5,"label":"PRISMA: exclusions pulled out"},
+  {"frame":6,"label":"Forest plot: outlined"},
+  {"frame":7,"label":"Forest plot: exploded"},
+  {"frame":8,"label":"Forest plot: pooled result pulled out"}
+]

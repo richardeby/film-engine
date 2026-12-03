@@ -1,0 +1,275 @@
+# Chemistry: labels, claims and deliberate simplifications
+
+For the rendering/review pass. Covers `explain/pieces/chem/*.js` and
+`scenes/_assets-chem.js`. API details and review status: [ASSETS-CHEM.md](ASSETS-CHEM.md).
+Recorded 26 November 2026. No web/network research was performed, as required
+by the brief. The textbook bases below are identified from established subject
+knowledge; **the books, editions and exact pages were not inspected in this
+session**. These are topic-level bases, not fabricated quotations or page citations.
+Independent arithmetic/geometry checks are distinguished from reference review.
+
+Fix round 1 (same date): the supplied contact sheet and all 15 original frames
+were inspected before edits. Claude's original render succeeded, as did its
+checks of calcium shells, water/methane angles, pH placement, reaction
+bookkeeping and energy diagrams. That evidence belongs to the original
+candidate. The 17-frame revision changed presentation and staging; its table
+index was still absent at that checkpoint. Earlier receipts remain unchanged.
+
+Fix round 2 (same date): Claude's rendered review found the
+shading, reaction stages/counts and larger text readable. The refreshed contact
+sheet and table views were inspected. **The periodic table is now complete**,
+using Claude's supplied `explain/pieces/chem/elements.js` unchanged as its default
+data source. Newly populated table frames 2–3 still await their own render pass.
+
+## Basis key
+
+| Key | Textbook/reference basis | Scope used here |
+|---|---|---|
+| C2 | OpenStax, *Chemistry 2e* (2019) | Atoms/isotopes; electronic structure and periodicity; bonding/molecular geometry; composition/equations; thermochemistry/kinetics; liquids/solids/gases; acid–base equilibria |
+| CS | Brown and coauthors, *Chemistry: The Central Science* | Neutral atom configurations, covalent/ionic bonding, VSEPR, hydrogen bonding, reaction profiles, pH |
+| PC | Atkins and coauthors, *Physical Chemistry* | Hydrogenic 1s probability distribution, ideal-gas kinetic theory, reaction coordinate versus time, activation barriers |
+| OC | McMurry, *Organic Chemistry* | Ethanol connectivity, cyclic glucose connectivity, wedges/dashes, conformations and stereochemistry |
+| BIO | Campbell and coauthors, *Biology*, photosynthesis treatment | Overall photosynthesis, light input, multistep chemistry, evolved oxygen originating from water |
+| MODEL | Conventional CPK molecular-model colour scheme; the brief's specified colours | C dark grey, H white, O red, N blue, Cl green, Na purple; convention rather than natural atom colours |
+| ELEMENTS | `explain/pieces/chem/elements.js`, supplied by Claude, 26 November 2026 | Default 118 records: atomic number, symbol, US-spelled name and category key; read and used unchanged, with coverage/placement checks |
+
+## Whole-pack conventions
+
+- The dark navy ground, teal/blue structures and amber/coral emphasis use FLAT.
+  Colours have no universal chemical meaning. Nucleon colours are a separate
+  proton/neutron key; they are not CPK. The only non-kit structure colours are
+  the requested CPK atom colours.
+- Soft radial highlights, lower-edge shade, faint sphere rims and tube-bond
+  gradients are drawing cues only. The base CPK colours, molecular coordinates,
+  bond orders and counts are unchanged. Brightness is not charge, energy,
+  electron density or a measured surface property.
+- All diagrams are **not to scale** in absolute size or time. Nuclei, charges,
+  bonds and electron dots are dramatically enlarged. Illustrative molecular
+  radii do not yield measured distances or volumes.
+- Build progress `p` reveals a diagram; it does not claim matter appears from
+  nothing. Stagger, easing and overshoot are presentation effects. `t` controls
+  diagram animation/secondary motion, not calibrated physical time.
+- “Shared”, “transferred”, “breaking”, “forming”, “regrouping”, selected phases
+  and highlight outlines describe the selected teaching representation. These
+  animations are not quantum calculations or reaction trajectory simulations.
+- Titles such as “One molecule”, “two representations”, “projections and limits”
+  and frame numbers are organizational labels, not additional scientific claims.
+- `labels:false` removes simplification captions too. Any scene using that option
+  must provide its own appropriate context before using the result for teaching.
+
+## Atom
+
+| On screen / data | Claim and basis | Simplification or limitation |
+|---|---|---|
+| “Z”, “protons (+)”, “neutrons (0)”, “A” | Atomic number Z is proton count; nucleon count A=Z+N. Protons carry +e; neutrons have zero net electric charge. C2/CS atomic structure | The close-packed 2D nucleon disc is an illustration, not a model of nuclear structure or internal quarks |
+| “electrons (−)”, “Neutral atom” | A neutral atom has Z electrons of charge −e. C2/CS | Dots are enlarged and distinct for counting; not tiny classical balls with known positions |
+| “Shells”, shell counts | Neutral ground-state populations for integer Z≤20 are obtained by filling 2,8,8,2 in sequence. For the endpoint Z=20 the result is 2–8–8–2. C2/CS electronic configurations | This is **not** a general shell-capacity rule; the third shell can hold more than eight electrons. It describes ground states only through calcium, where 4s is occupied before 3d |
+| “Bohr-style simplification”, “circles are not real paths” | Circular-shell diagrams are bookkeeping devices; quantum electrons do not follow the depicted classical orbits. C2/PC | Electron dots do not orbit in this asset. Ring spacing is arbitrary and does not encode energy |
+| Showcase “Ca · Z=20 · A=40”, 20/20/20 counts | Calcium-40 has 20 protons, 20 neutrons and (if neutral) 20 electrons. C2 isotope notation | No abundance, nuclear radius, mass defect or stability calculation is implied |
+| “Selected isotope” / “Illustrative isotope” | A supplied A selects neutron arithmetic. Without A, the display explicitly labels its arbitrary mass choice | The API does not validate isotope existence or stability. Default A=2Z, except H:1, is not the common isotope of every element. Supply a verified isotope for a lesson |
+| “Hydrogen 1s”, “Probability density”, “One proton”, “One electron in this state”, “More accurate model” | For ground-state atomic hydrogen, the 1s spatial probability density is spherically symmetric and decays exponentially with radius. PC/C2 | This is specifically a hydrogen example, not the computed cloud of an arbitrary element. No spin or phase information is drawn |
+| “Dots sample probability, not many electrons” | Sampling a one-electron probability distribution can be shown as many repeated hypothetical detections | These are probability samples, not 1,600 simultaneous electrons or a trajectory. Point positions are seeded/fixed; the nucleus is hugely enlarged |
+
+Cloud construction: for hydrogen 1s, radial density is proportional to
+`r² exp(-2r/a₀)`. The code draws `r/a₀` from Gamma(shape=3, scale=1/2) via the
+product of three uniform variates, samples isotropic directions, then projects
+onto the screen. One Bohr radius is assigned 70 design px, purely for display.
+The projected window crops rare far-tail samples at |x|>250 or |y|>240; it is
+neither a hard edge to the atom nor a stated probability-containment surface.
+The plot is a projection, not a meridional cross-section of |ψ|².
+
+## Periodic table — complete supplied data
+
+| On screen / data | Claim and basis | Qualification |
+|---|---|---|
+| “All 118 elements”, symbols and atomic numbers 1–118 | Standard periodic-table atomic-number ordering; increasing Z. ELEMENTS data, C2/CS periodicity | All records are present. Small overview cells show numbers and symbols; names are readable in zoom/detail |
+| Columns 1–18; rows 1–7 | Groups and periods in a conventional long-form arrangement. C2/CS | Position algorithm only; no electron-configuration/oxidation-state inference |
+| Main-table placeholders “57–71”, “89–103”; separate “Lanthanides” / “Actinides” rows | La–Lu (Z=57–71) and Ac–Lr (Z=89–103) belong within periods 6/7. ELEMENTS, C2/CS | They are not periods 8/9. Internal display rows 8/9 are geometry only. The placeholder convention avoids choosing a disputed group-3 membership scheme |
+| Group/period highlight | Every numbered cell with the selected group or period is outlined | Both options give a union. Detached entries have no assigned group in this representation |
+| Element focus: “Atomic number”, “N protons”, category, period/group | Z is proton count; default name/category come from ELEMENTS, or from an explicit caller override | Record validation checks shape/range/duplicates, not correctness of arbitrary replacement data |
+| Zoom groups 16–18, periods 2–4; “Selected · Z = 17”, “Chlorine”, “Halogen” | Chlorine is Z=17, period 3, group 17; fluorine and bromine occupy adjacent periods in that group. ELEMENTS, C2/CS | Zoom changes display scale, not classification; the selected record also shows symbol Cl and category |
+| Category colours | Common textbook category vocabulary, assigned by the supplied ELEMENTS file | Categories are display conventions, not universal divisions. Z=113–118 use the file's conservative `unknown` key, displayed “Unspecified”; group position remains known |
+
+`elements.js` is loaded immediately before the table piece. The default dataset
+contains 118 unique atomic numbers with none missing. Explicit `elements` arrays
+still override it without changing the source array. Checks verify all overview
+symbols/numbers, the two detached 15-element sequences and their placement below
+the main table. The dataset uses US spellings and its stated classification
+convention (including its conservative superheavy `unknown` entries); these
+checks establish coverage and integration, not an independent literature audit
+of every category. Synthetic “Fixture” records exercise custom-data branches
+only and do not enter the review scene. No element data was rewritten or retyped.
+
+## Bonds
+
+| On screen | Claim and basis | Simplification |
+|---|---|---|
+| “Covalent bond”, “shared electron pair”, “two hydrogen nuclei”, H₂ | The H₂ single bond can be represented by a shared electron pair between two nuclei. C2/CS bonding | Overlap circles and electron travel into the centre are a Lewis-style illustration, not time evolution of a wavefunction. Nuclei are labelled H for identification |
+| “One electron transferred”; Na→Na⁺ and Cl→Cl⁻ | Formal transfer of one valence electron yields a +1 cation and −1 anion; 11→10 and 17→18 total electrons. C2/CS | Only the initially outer 1+7 electrons are shown. Inner electrons are omitted; the empty former outer Na ring does not mean Na⁺ has no electrons. Intermediate labels denote source atoms until transfer completes |
+| “Opposite ions attract throughout a crystal, not just in pairs” | An ionic solid is an extended electrostatic structure. C2/CS | The transfer illustration does not model lattice energy, energetics of isolated atoms, or crystal formation |
+| “Hydrogen bond”, O–H···O, dashed line | A hydrogen attached to O in one water molecule can hydrogen-bond to O of another. C2/CS intermolecular forces | Solid O–H lines are intramolecular covalent bonds; the dashed line is the intermolecular attraction. The donor O–H···O line is drawn straight for clarity; lengths/strengths are not calibrated |
+| “Partial charges”, δ+/δ− | Polar O–H bonding leaves H partially positive and O partially negative. C2/CS | δ charges are not integer ions. Only selected partial charges are labelled, not every atom/lone pair |
+
+Both water molecules in the hydrogen-bond panel use a 104.5° H–O–H angle; a rigid
+in-plane rotation positions the acceptor. Real liquid-water geometries fluctuate.
+
+## Molecule library
+
+All atom counts below are checked from the drawn library, including explicit
+hydrogens. Bond-order sums are checked against the simple valences shown, except
+for NaCl (neighbour lines) and isolated/charged reaction species.
+
+| ID / displayed formula and name | Atoms and bonding / geometry | Basis and limits |
+|---|---|---|
+| H2 / H₂, Hydrogen | 2 H, one single bond | C2/CS. Spin/orbitals omitted |
+| O2 / O₂, Oxygen | 2 O, one double-bond representation | C2/CS. Lewis order shown; the triplet ground state/unpaired electrons are not represented |
+| N2 / N₂, Nitrogen | 2 N, triple bond | C2/CS. Orbital overlap omitted |
+| H2O / H₂O, Water | 2 H, 1 O; two O–H bonds; “Bent”, H–O–H ≈104.5° | C2/CS molecular geometry. Isolated-molecule nominal angle, not every liquid-water configuration |
+| CO2 / CO₂, Carbon dioxide | 1 C, 2 O; two C=O bonds; linear O–C–O=180° | C2/CS VSEPR. Vibrations omitted |
+| CH4 / CH₄, Methane | 1 C, 4 H; tetrahedral, equal 3D angles arccos(−1/3) ≈109.5° | C2/CS. Orthographic projection; screen angles differ. Wedges/hashes indicate depth, not bond multiplicity |
+| NH3 / NH₃, Ammonia | 1 N, 3 H; trigonal pyramidal, H–N–H ≈107° | C2/CS. The lone pair accounts for the shape but is not drawn. No inversion motion |
+| NaCl, Sodium chloride | 4×4×2 alternating fragment; 16 Na⁺ and 16 Cl⁻ | C2/CS ionic solids. Bulk rock-salt structure has six nearest opposite neighbours per ion; finite boundaries have fewer displayed. Lines are adjacency, not molecular covalent bonds; no isolated “NaCl molecule” claim |
+| ethanol / C₂H₆O, Ethanol | CH₃–CH₂–OH; 2 C, 6 H, 1 O, all single bonds | OC/C2. Connectivity correct, arbitrary rough conformation and illustrative lengths |
+| glucose / C₆H₁₂O₆, Glucose ring | Six-membered ring containing 5 C + 1 O, exocyclic C6, five OH groups; total 6 C, 12 H, 6 O | OC. **Connectivity-only pyranose skeleton:** no stereocentre configuration, α/β anomer assignment or chair geometry. Do not use this drawing to distinguish glucose from stereoisomers |
+
+The glucose ring is O5–C1–C2–C3–C4–C5–O5, with C6 attached to C5. C1–C4
+each bear an OH; C6 bears the fifth OH. C1–C5 each have one H; C6 has two.
+Hydroxyl hydrogens contribute the other five, for twelve total. All carbon
+bond-order sums are four, oxygen two, and hydrogen one in this neutral model.
+
+“Ball-and-stick” separates shaded atom circles to show connectivity; sticks indicate
+single/double/triple bonds. “Space-filling” enlarges depth-sorted shaded circles to show
+overlap/occlusion. The sizes are illustrative, not a calibrated molecular
+surface: arbitrary rough conformers, a different ionic radius convention in
+NaCl, and projected 2D circles limit interpretation. Carbon is dark grey,
+hydrogen white, oxygen red, nitrogen blue, chlorine green, sodium purple (MODEL).
+These are conventional identifiers, not the physical colours of individual atoms.
+Highlight, shade and rim gradients make the circles read as spheres without
+changing the illustrative radii. A shaded stick remains a bond symbol, not a
+literal tube. Symbols too small to fit at 28 px are omitted; formula captions
+and the reaction count panels provide readable identification.
+
+Reaction-only species: HCl represents a hydrogen-chloride gas molecule; H⁺ is
+hydrated-proton shorthand in aqueous use; OH⁻ has one O and one H joined by a
+single bond and overall −1 charge; Na⁺/Cl⁻ have charges +1/−1. The OH⁻ charge
+marker sits near O as a formal-charge convention. Solvation shells are omitted.
+
+## Balanced reactions and motion
+
+| Displayed overall equation | Conserved counts on **each** side | Basis/qualification |
+|---|---|---|
+| CH₄ + 2 O₂ → CO₂ + 2 H₂O | C=1, H=4, O=4; 9 atoms; charge 0 | C2 combustion/stoichiometry. Complete combustion; ignition, radical chain intermediates and heat transport omitted |
+| 2 H₂ + O₂ → 2 H₂O | H=4, O=2; 6 atoms; charge 0 | C2 stoichiometry. Ignition/intermediates omitted; no safety or experimental procedure is supplied |
+| 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ | C=6, H=12, O=18; 36 atoms; charge 0 | BIO/C2. Net summary requiring light energy, not one elementary step or immediate direct production of a free glucose molecule |
+| HCl + NaOH → NaCl + H₂O | H=2, O=1, Na=1, Cl=1; 5 atoms; charge 0 | C2/CS strong-acid/strong-base neutralization. Aqueous ionic representation is used, not intact aqueous HCl/NaOH/NaCl molecules |
+
+For the last entry the **actual drawn graphs** are H⁺ + Cl⁻ + Na⁺ + OH⁻ on the
+left, and H₂O + Cl⁻ + Na⁺ on the right. The net ionic equation shown is
+H⁺ + OH⁻ → H₂O. Na⁺ and Cl⁻ stay unchanged in fixed positions; the original
+hydroxide O–H bond is retained. Hydrated H⁺/solvent waters are abbreviated, so
+this is not a resolved solvation/proton-transfer mechanism.
+
+The captions “Reactants”, “Bonds breaking”, “Atoms regrouping”, “Bonds forming”,
+“Products” describe phases of the diagram. Every fully built frame contains the
+same atom IDs and element counts. “1 · Break bonds”, “2 · Regroup atoms”, and
+“3 · Form bonds” are teaching stages, not experimentally resolved steps. Coral
+gaps/cross marks show changed bonds breaking; teal tubes grow as new bonds form.
+The “Reactant atoms” and “Product atoms” panels count each endpoint graph
+independently, using large numbers for each element; they are not typed claims
+disconnected from the drawn library. A small CPK key beside each element links
+the counts to the coloured atom balls.
+Counts and net charge are independently checked at 41 progress values per example.
+
+Diagram timing: reactants below u=.10; breaking .10–.35; regrouping .35–.65;
+forming .65–.90; products from .90. No changed bonds remain during regrouping;
+unchanged endpoint bonds remain. Frames 8 and 9 separately show breaking and
+forming in methane combustion. The count totals do not change between them.
+
+**Simplified motion:** pairing, paths and timing are diagrammatic. Free separated
+atoms in the middle do not imply that an actual reaction passes through that
+state. The drawing does not establish molecular collisions, reaction rates,
+energetics, excited states, transition-state geometry or isotope provenance.
+Preserving arithmetic does not validate a chemical mechanism.
+
+**Photosynthesis provenance warning:** evolved O₂ originates from water (BIO),
+not by simply splitting off oxygen from CO₂. A more explicit overall accounting
+uses 6 CO₂ + 12 H₂O → C₆H₁₂O₆ + 6 O₂ + 6 H₂O, then cancels six waters to get the
+displayed net equation. With that cancellation, the 36-atom net illustration
+cannot trace real oxygen origin. Its on-screen note explicitly reads “Net
+equation; light needed; no atom-origin tracing.” Use this asset for balance only,
+not an explanation of the photosynthetic pathway or labelled-oxygen experiments.
+
+## Energy diagram
+
+| Label / display | Claim and basis | Simplification |
+|---|---|---|
+| “Enthalpy”, “Reaction coordinate”, “not elapsed time” | A reaction profile can plot energy/enthalpy along a generalized reaction coordinate. C2/CS/PC | The horizontal coordinate is not distance or seconds. The travelling pointer is just a reading aid |
+| “Reactants”, “Transition state”, “Products” | A one-barrier profile places a transition state at a maximum between endpoints | A transition state is not a stable intermediate; no molecular transition structure is calculated |
+| “Activation energy”, Eₐ | The plotted forward barrier is the peak minus the reactant level | Textbook schematic convention. A true Arrhenius activation energy and activation enthalpy need not be numerically identical (PC); this is not an experimental determination |
+| “Exothermic”, “products lower in enthalpy”, ΔH<0 | Exothermic constant-pressure reaction enthalpy change is negative. C2/CS | Does not determine spontaneity, rate, or whether ignition is required |
+| “Endothermic”, “products higher in enthalpy”, ΔH>0 | Endothermic reaction enthalpy change is positive. C2/CS | Does not by itself determine equilibrium or spontaneity |
+| Default numbers Eₐ=90; ΔH=−55 or +45 | Arithmetic from endpoints 0 and −55/+45, peak 90 | **Invented schematic units**, explicitly labelled. Not measured methane/water/neutralization/photosynthesis values |
+
+Custom energies are accepted only if the transition lies above both endpoint
+levels. Units are caller text; the asset does not convert units, find catalysts,
+solve entropy/free energy, or infer a reaction's true multi-step energy landscape.
+
+## States of matter
+
+| Label / motion | Claim and basis | Simplification |
+|---|---|---|
+| “Solid”, “Vibrate in place”, lattice | Particles in a crystalline solid fluctuate around equilibrium sites. C2/CS | Generic lattice, not a specific crystal; no amorphous solids, phonons or defects |
+| “Liquid”, “Slide past neighbours” | Dense mobile particles can change relative neighbours. C2/CS | Two crowded counter-rotating circles prescribe motion without overlaps. Persistent ring paths are a drawing device, not a fluid-flow prediction |
+| “Gas”, “Fast and far apart” | Typical gas particles at comparable conditions have large separations and move freely between interactions. C2/CS kinetic theory | Faster displayed motion is an illustrative comparison, not a universal speed ordering across substances. The noninteracting model omits interparticle collisions; 2D projections may overlap |
+| Temperature bar, “180 K”, “600 K” | Temperature parameter changes motion; fixed-mass classical speed scale is proportional to sqrt(T). PC/C2 | No measured species, Maxwell distribution or thermometer simulation. Solid vibration amplitude uses a similar pedagogical temperature proxy |
+| “Temperature alone does not select the phase” | Phase depends on substance and pressure as well as temperature. C2/CS | All three selected schematic states are shown even at the same T; they do not claim coexistence of one substance at that T |
+| Eighteen particles in each panel | Constant population allows visual comparison | Density, pressure, box dimensions and number count are illustrative, not a thermodynamic dataset |
+
+Gas paths reflect at vessel walls. Solid/liquid particles remain in bounds and
+do not overlap at the tested times/temperatures. The 0 K classical freeze omits
+real quantum zero-point motion; the control does not simulate reaching absolute
+zero. No melting, boiling, diffusion constant, pressure control or phase diagram
+is implemented. The drawn bar is driven by a timeline parameter, not a mouse UI.
+
+## pH
+
+| Label / position | Claim and basis | Qualification |
+|---|---|---|
+| “pH”, 0–14 scale | pH is −log₁₀ of hydrogen-ion activity. C2/CS acid–base equilibria | Familiar aqueous teaching range, not a universal bound; negative pH and pH>14 are possible |
+| “Acidic”, “Neutral”, “Basic” | Near 25 °C, aqueous pH below/equal to/above ~7 indicates acidic/neutral/basic | Neutral means equal hydrogen/hydroxide activities, not no ions. Neutral pH depends on temperature |
+| “1 step = 10× H⁺ activity” | A decrease of one pH unit means tenfold higher hydrogen activity; an increase means one tenth | A logarithmic scale, not equal additions of acid or equal glyph-count differences |
+| H⁺ and OH⁻ glyphs, “more H⁺”, “more OH⁻”, “equal H⁺ and OH⁻” | Acids/bases have the indicated relative aqueous hydrogen/hydroxide activities under the stated assumptions | H⁺ is hydrated (often represented H₃O⁺); no bare free proton is implied. Activity is not identical to concentration in all solutions |
+| pH+pOH=14; activity product ≈10⁻¹⁴ | Approximate water ion-product relation at 25 °C. C2/CS | The numerical data API uses this idealized fixed-temperature relation. It does not compute ionic-strength corrections or activities from molarity |
+| “Lemon juice ≈2” | Typical strongly acidic fruit juice | Approximate example; depends on sample. Not a product measurement |
+| “Coffee ≈5” | Typical brewed coffee is mildly acidic | Approximate; bean/roast/brew/water change the result |
+| “Pure water ≈7” | Ideal pure water near 25 °C is neutral | Air-exposed water can absorb CO₂ and become more acidic; not a claim about every tap-water sample |
+| “Baking soda ≈8.3” | Typical aqueous sodium-bicarbonate solution is mildly basic | Approximate; concentration, CO₂ and other dissolved substances matter |
+| “Soapy water ≈10” | Traditional soap solutions are commonly basic | Approximate; formulations and concentration vary. Not all personal-care cleansers are alkaline |
+
+The examples and their variability follow introductory C2/CS pH-scale examples;
+**no actual household samples were measured**. Ion glyph counts (7/2, 2/7 or
+4/4) are explicitly qualitative and do not encode concentrations, charges of the
+whole solution, or a numerical pH ratio. Counterions and the water background are
+omitted. Both glyph species remain present at all selected pH values.
+
+## Verification boundary and review status
+
+`scripts/check_chem.cjs` checks data and records drawing operations through a
+strict mock Canvas context. It verifies composition, simple valence, water/
+methane/ammonia angles, atom and charge conservation, shell counts, table-cell
+positions, graph invariants, containment and numerical pH/energy relationships.
+It also checks labels-off, p=0, missing/invalid-data handling, state restoration,
+finite arguments, and repeatable drawing commands after other frames.
+
+These are **not** rendered pictures, font measurements, watched movement,
+scientific peer review or artistic approval. Text collision checks use estimated
+widths. Cloud sampling has the stated analytic construction, but no pixel-based
+probability-density validation was performed. The original and round-1 render
+reviews are recorded above; the newly populated table views need fresh renders.
+New checks cover zoom paths/region limits, separate reaction phases, minimum
+showcase text size and estimated 20 px edge margins. Only overview table cell
+numbers use the permitted microtype exception. Keep all receipts, including
+earlier warnings, as separate evidence. Round-2 checks also cover the supplied
+index hash/coverage, override semantics, every overview symbol/number and both
+detached row sequences. The table is complete; final table rendering and
+watched animation remain separate review gates.

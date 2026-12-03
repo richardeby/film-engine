@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Muscle → fascicle → fibre → myofibril → sarcomere: nested overview"},
+  {"frame":1,"label":"Sarcomere zoom endpoint: shortened spacing, fixed-length actin and myosin"},
+  {"frame":2,"label":"Type I, IIa and IIx: relative shortening speed and fatigue resistance"},
+  {"frame":3,"label":"Fibre types: relative metabolic traits with schematic mitochondria"},
+  {"frame":4,"label":"Low neural drive: the smaller example motor unit is recruited first"},
+  {"frame":5,"label":"Higher neural drive: larger units join while the smaller units remain active"},
+  {"frame":6,"label":"Junction sequence: acetylcholine released, muscle action potential entering T-tubule"},
+  {"frame":7,"label":"Junction sequence: SR calcium released, sarcomere shortened"},
+  {"frame":8,"label":"All energy systems overlap: early phosphocreatine emphasis at 10 seconds"},
+  {"frame":9,"label":"All energy systems overlap: oxidative emphasis at two minutes, no hard cutoff"},
+  {"frame":10,"label":"Mechanical tension and illustrative muscle protein synthesis versus breakdown across a day"},
+  {"frame":11,"label":"Satellite cell activation, division and possible fusion into an existing muscle fibre"},
+  {"frame":12,"label":"Protein-rich meal: illustrative MPS response and qualified 20–40 g study range"},
+  {"frame":13,"label":"Protein across meals contributes to the daily total; no prescribed meal schedule"},
+  {"frame":14,"label":"DOMS: typical onset, peak window and easing over several days"},
+  {"frame":15,"label":"Repeated-bout effect: two schematic responses aligned to each bout onset"}
+]

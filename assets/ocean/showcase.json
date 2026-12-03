@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Depth zones, expanded bands, and Challenger Deep"},
+  {"frame":1,"label":"Light loss and approximate total pressure with depth"},
+  {"frame":2,"label":"Composite seafloor: shelf, slope, rise, plain, ridge, trench"},
+  {"frame":3,"label":"Global overturning: sinking, deep flow, upper return and mixing"},
+  {"frame":4,"label":"Subtropical gyres: opposite rotation in the two hemispheres"},
+  {"frame":5,"label":"Spring tides: aligned full-Moon equilibrium model"},
+  {"frame":6,"label":"Neap tides: quarter-Moon equilibrium model"},
+  {"frame":7,"label":"Deep-water wave energy and closed particle orbits"},
+  {"frame":8,"label":"Shallow-water orbits and a schematic breaking crest"},
+  {"frame":9,"label":"Reversible carbonic-acid and carbonate-system chemistry"},
+  {"frame":10,"label":"Surface pH change, hydrogen ions and shell-building"},
+  {"frame":11,"label":"Hydrothermal vent chemistry, microbes and tubeworm symbiosis"},
+  {"frame":12,"label":"Selected marine food-web links from phytoplankton to tuna"},
+  {"frame":13,"label":"Reusable molecule library: CO2, water and carbonic acid"},
+  {"frame":14,"label":"Reusable dot chart: relative hydrogen ion concentration"}
+]

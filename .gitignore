@@ -1,0 +1,16 @@
+# Render output (the scripts write these; keep them out of git)
+stills/
+clips/
+review/
+catalog/
+out/
+
+# Python and Node
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+
+# Logs
+*.log

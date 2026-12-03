@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "intelCycle — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "intelCycle — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "intelCycle — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "intelCells — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "intelCells — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "intelCells — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "intelCaesar — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "intelCaesar — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "intelCaesar — pulled-out"
+  }
+]

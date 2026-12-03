@@ -1,0 +1,54 @@
+[
+  {
+    "frame": 0,
+    "label": "Equirectangular: Uniform degree spacing · shapes stretch toward the poles"
+  },
+  {
+    "frame": 1,
+    "label": "Mercator: Local angles preserved · polar areas enlarged; poles clipped"
+  },
+  {
+    "frame": 2,
+    "label": "A Pacific-centred world: Natural Earth I · the date line is now at the map centre"
+  },
+  {
+    "frame": 3,
+    "label": "Population by country · 2019: Natural Earth POP_EST · estimates; not current population"
+  },
+  {
+    "frame": 4,
+    "label": "A globe with a visible horizon: Orthographic · three African countries highlighted"
+  },
+  {
+    "frame": 5,
+    "label": "Day and night on a turning globe: 21 June 2026, 12:00 UTC · approximate solar model"
+  },
+  {
+    "frame": 6,
+    "label": "A great-circle route: New York to London · geometric shortest arc on a sphere"
+  },
+  {
+    "frame": 7,
+    "label": "Across the date line: Tokyo to Los Angeles · partial draw-on, moving dot"
+  },
+  {
+    "frame": 8,
+    "label": "Places on a world map: Approximate city centres · four of 40 reusable markers"
+  },
+  {
+    "frame": 9,
+    "label": "Dots and pins in a region: 50m data · approximate city centres, not city boundaries"
+  },
+  {
+    "frame": 10,
+    "label": "Japan · world context: A reusable country target before the camera moves"
+  },
+  {
+    "frame": 11,
+    "label": "Japan · zoom and pull-out: 50m detail · translated outline remains an editable part"
+  },
+  {
+    "frame": 12,
+    "label": "Europe with a globe locator: 50m regional map · the inset preserves world context"
+  }
+]

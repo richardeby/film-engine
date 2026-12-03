@@ -1,0 +1,22 @@
+[
+  {"frame":0,"label":"First principles - joined functions"},
+  {"frame":1,"label":"First principles - separated; check glare"},
+  {"frame":2,"label":"Inversion - reason backwards from failure"},
+  {"frame":3,"label":"Inversion - plan safeguards"},
+  {"frame":4,"label":"Second-order effects - first consequences"},
+  {"frame":5,"label":"Second-order effects - possible later branches"},
+  {"frame":6,"label":"Opportunity cost - choose reading, forgo walking"},
+  {"frame":7,"label":"Opportunity cost - choose walking, forgo reading"},
+  {"frame":8,"label":"Map and territory - missing closure"},
+  {"frame":9,"label":"Map and territory - revised route"},
+  {"frame":10,"label":"Competence - check the boundary"},
+  {"frame":11,"label":"Competence - confidence exceeds evidence"},
+  {"frame":12,"label":"Bayes - rare faults: 8 of 107 flags"},
+  {"frame":13,"label":"Bayes - common faults: 80 of 170 flags"},
+  {"frame":14,"label":"Margin of safety - buffer left: 10"},
+  {"frame":15,"label":"Margin of safety - over capacity by 10"},
+  {"frame":16,"label":"Incentives - ticket count"},
+  {"frame":17,"label":"Incentives - lasting fixes and outcome checks"},
+  {"frame":18,"label":"Occam and Hanlon - starting heuristics"},
+  {"frame":19,"label":"Occam and Hanlon - evidence overrides shortcuts"}
+]

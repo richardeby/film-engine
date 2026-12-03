@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "energyLevels — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "energyLevels — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "energyLevels — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "heatEngine — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "heatEngine — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "heatEngine — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "qubit — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "qubit — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "qubit — pulled-out"
+  }
+]

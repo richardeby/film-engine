@@ -1,0 +1,1259 @@
+{
+ "sample_rate": 22050,
+ "lines": [
+  {
+   "id": "n1",
+   "text": "I know people, I know AI, and I know tech.",
+   "tts_text": "I know people, I know AI, and I know tech.",
+   "duration_ms": 3862,
+   "words": [
+    {
+     "w": "I",
+     "start_ms": 80,
+     "end_ms": 240
+    },
+    {
+     "w": "know",
+     "start_ms": 240,
+     "end_ms": 400
+    },
+    {
+     "w": "people",
+     "start_ms": 400,
+     "end_ms": 840
+    },
+    {
+     "w": "I",
+     "start_ms": 1400,
+     "end_ms": 1440
+    },
+    {
+     "w": "know",
+     "start_ms": 1440,
+     "end_ms": 1660
+    },
+    {
+     "w": "AI",
+     "start_ms": 1660,
+     "end_ms": 2100
+    },
+    {
+     "w": "and",
+     "start_ms": 2840,
+     "end_ms": 2880
+    },
+    {
+     "w": "I",
+     "start_ms": 2880,
+     "end_ms": 3020
+    },
+    {
+     "w": "know",
+     "start_ms": 3020,
+     "end_ms": 3200
+    },
+    {
+     "w": "tech",
+     "start_ms": 3200,
+     "end_ms": 3600
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "text": "This film was made by an engine I built with AI.",
+   "tts_text": "This film was made by an engine I built with AI.",
+   "duration_ms": 3393,
+   "words": [
+    {
+     "w": "This",
+     "start_ms": 80,
+     "end_ms": 260
+    },
+    {
+     "w": "film",
+     "start_ms": 260,
+     "end_ms": 560
+    },
+    {
+     "w": "was",
+     "start_ms": 560,
+     "end_ms": 780
+    },
+    {
+     "w": "made",
+     "start_ms": 780,
+     "end_ms": 1020
+    },
+    {
+     "w": "by",
+     "start_ms": 1020,
+     "end_ms": 1240
+    },
+    {
+     "w": "an",
+     "start_ms": 1240,
+     "end_ms": 1420
+    },
+    {
+     "w": "engine",
+     "start_ms": 1420,
+     "end_ms": 1860
+    },
+    {
+     "w": "I",
+     "start_ms": 1860,
+     "end_ms": 2380
+    },
+    {
+     "w": "built",
+     "start_ms": 2380,
+     "end_ms": 2640
+    },
+    {
+     "w": "with",
+     "start_ms": 2640,
+     "end_ms": 2860
+    },
+    {
+     "w": "AI",
+     "start_ms": 2860,
+     "end_ms": 3140
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "text": "I give it a question and approve the script.",
+   "tts_text": "I give it a question and approve the script.",
+   "duration_ms": 3093,
+   "words": [
+    {
+     "w": "I",
+     "start_ms": 80,
+     "end_ms": 200
+    },
+    {
+     "w": "give",
+     "start_ms": 200,
+     "end_ms": 380
+    },
+    {
+     "w": "it",
+     "start_ms": 380,
+     "end_ms": 480
+    },
+    {
+     "w": "a",
+     "start_ms": 480,
+     "end_ms": 660
+    },
+    {
+     "w": "question",
+     "start_ms": 660,
+     "end_ms": 1120
+    },
+    {
+     "w": "and",
+     "start_ms": 1120,
+     "end_ms": 1580
+    },
+    {
+     "w": "approve",
+     "start_ms": 1580,
+     "end_ms": 2040
+    },
+    {
+     "w": "the",
+     "start_ms": 2040,
+     "end_ms": 2380
+    },
+    {
+     "w": "script",
+     "start_ms": 2380,
+     "end_ms": 2760
+    }
+   ]
+  },
+  {
+   "id": "n4",
+   "text": "It voices the narration and builds every scene from a library of 64 topic packs.",
+   "tts_text": "It voices the narration and builds every scene from a library of 64 topic packs.",
+   "duration_ms": 6755,
+   "words": [
+    {
+     "w": "It",
+     "start_ms": 80,
+     "end_ms": 220
+    },
+    {
+     "w": "voices",
+     "start_ms": 220,
+     "end_ms": 620
+    },
+    {
+     "w": "the",
+     "start_ms": 620,
+     "end_ms": 900
+    },
+    {
+     "w": "narration",
+     "start_ms": 900,
+     "end_ms": 1460
+    },
+    {
+     "w": "and",
+     "start_ms": 1460,
+     "end_ms": 2100
+    },
+    {
+     "w": "builds",
+     "start_ms": 2100,
+     "end_ms": 2440
+    },
+    {
+     "w": "every",
+     "start_ms": 2440,
+     "end_ms": 2860
+    },
+    {
+     "w": "scene",
+     "start_ms": 2860,
+     "end_ms": 3360
+    },
+    {
+     "w": "from",
+     "start_ms": 3360,
+     "end_ms": 3760
+    },
+    {
+     "w": "a",
+     "start_ms": 3760,
+     "end_ms": 3940
+    },
+    {
+     "w": "library",
+     "start_ms": 3940,
+     "end_ms": 4400
+    },
+    {
+     "w": "of",
+     "start_ms": 4400,
+     "end_ms": 4720
+    },
+    {
+     "w": "64",
+     "start_ms": 4720,
+     "end_ms": 5360
+    },
+    {
+     "w": "topic",
+     "start_ms": 5360,
+     "end_ms": 5960
+    },
+    {
+     "w": "packs",
+     "start_ms": 5960,
+     "end_ms": 6400
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "text": "I built it because I learn visually.",
+   "tts_text": "I built it because I learn visually.",
+   "duration_ms": 2734,
+   "words": [
+    {
+     "w": "I",
+     "start_ms": 80,
+     "end_ms": 220
+    },
+    {
+     "w": "built",
+     "start_ms": 220,
+     "end_ms": 480
+    },
+    {
+     "w": "it",
+     "start_ms": 480,
+     "end_ms": 680
+    },
+    {
+     "w": "because",
+     "start_ms": 680,
+     "end_ms": 1140
+    },
+    {
+     "w": "I",
+     "start_ms": 1140,
+     "end_ms": 1420
+    },
+    {
+     "w": "learn",
+     "start_ms": 1420,
+     "end_ms": 1700
+    },
+    {
+     "w": "visually",
+     "start_ms": 1700,
+     "end_ms": 2460
+    }
+   ]
+  },
+  {
+   "id": "n6",
+   "text": "Early in the design, I realized the first packs were being built as separate sets.",
+   "tts_text": "Early in the design, I realized the first packs were being built as separate sets.",
+   "duration_ms": 6047,
+   "words": [
+    {
+     "w": "Early",
+     "start_ms": 80,
+     "end_ms": 380
+    },
+    {
+     "w": "in",
+     "start_ms": 380,
+     "end_ms": 600
+    },
+    {
+     "w": "the",
+     "start_ms": 600,
+     "end_ms": 720
+    },
+    {
+     "w": "design",
+     "start_ms": 720,
+     "end_ms": 1200
+    },
+    {
+     "w": "I",
+     "start_ms": 1800,
+     "end_ms": 1840
+    },
+    {
+     "w": "realized",
+     "start_ms": 1840,
+     "end_ms": 2220
+    },
+    {
+     "w": "the",
+     "start_ms": 2220,
+     "end_ms": 2460
+    },
+    {
+     "w": "first",
+     "start_ms": 2460,
+     "end_ms": 2720
+    },
+    {
+     "w": "packs",
+     "start_ms": 2720,
+     "end_ms": 3200
+    },
+    {
+     "w": "were",
+     "start_ms": 3200,
+     "end_ms": 3420
+    },
+    {
+     "w": "being",
+     "start_ms": 3420,
+     "end_ms": 3640
+    },
+    {
+     "w": "built",
+     "start_ms": 3640,
+     "end_ms": 4160
+    },
+    {
+     "w": "as",
+     "start_ms": 4160,
+     "end_ms": 4840
+    },
+    {
+     "w": "separate",
+     "start_ms": 4840,
+     "end_ms": 5260
+    },
+    {
+     "w": "sets",
+     "start_ms": 5260,
+     "end_ms": 5780
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "text": "So I redirected the design to one library, built so every component is interchangeable: every piece breaks into parts that move, swap and make transitions possible.",
+   "tts_text": "So I redirected the design to one library, built so every component is interchangeable: every piece breaks into parts that move, swap and make transitions possible.",
+   "duration_ms": 10467,
+   "words": [
+    {
+     "w": "So",
+     "start_ms": 80,
+     "end_ms": 240
+    },
+    {
+     "w": "I",
+     "start_ms": 420,
+     "end_ms": 420
+    },
+    {
+     "w": "redirected",
+     "start_ms": 420,
+     "end_ms": 880
+    },
+    {
+     "w": "the",
+     "start_ms": 880,
+     "end_ms": 1180
+    },
+    {
+     "w": "design",
+     "start_ms": 1180,
+     "end_ms": 1480
+    },
+    {
+     "w": "to",
+     "start_ms": 1480,
+     "end_ms": 1680
+    },
+    {
+     "w": "one",
+     "start_ms": 1680,
+     "end_ms": 1860
+    },
+    {
+     "w": "library",
+     "start_ms": 1860,
+     "end_ms": 2420
+    },
+    {
+     "w": "built",
+     "start_ms": 2900,
+     "end_ms": 3100
+    },
+    {
+     "w": "so",
+     "start_ms": 3100,
+     "end_ms": 3380
+    },
+    {
+     "w": "every",
+     "start_ms": 3380,
+     "end_ms": 3700
+    },
+    {
+     "w": "component",
+     "start_ms": 3700,
+     "end_ms": 4220
+    },
+    {
+     "w": "is",
+     "start_ms": 4220,
+     "end_ms": 4580
+    },
+    {
+     "w": "interchangeable",
+     "start_ms": 4580,
+     "end_ms": 5280
+    },
+    {
+     "w": "every",
+     "start_ms": 5760,
+     "end_ms": 5940
+    },
+    {
+     "w": "piece",
+     "start_ms": 5940,
+     "end_ms": 6280
+    },
+    {
+     "w": "breaks",
+     "start_ms": 6280,
+     "end_ms": 6580
+    },
+    {
+     "w": "into",
+     "start_ms": 6580,
+     "end_ms": 6860
+    },
+    {
+     "w": "parts",
+     "start_ms": 6860,
+     "end_ms": 7220
+    },
+    {
+     "w": "that",
+     "start_ms": 7220,
+     "end_ms": 7480
+    },
+    {
+     "w": "move",
+     "start_ms": 7480,
+     "end_ms": 7760
+    },
+    {
+     "w": "swap",
+     "start_ms": 8300,
+     "end_ms": 8640
+    },
+    {
+     "w": "and",
+     "start_ms": 8640,
+     "end_ms": 8900
+    },
+    {
+     "w": "make",
+     "start_ms": 8900,
+     "end_ms": 9100
+    },
+    {
+     "w": "transitions",
+     "start_ms": 9100,
+     "end_ms": 9700
+    },
+    {
+     "w": "possible",
+     "start_ms": 9700,
+     "end_ms": 10280
+    }
+   ]
+  },
+  {
+   "id": "n8",
+   "text": "I run it as a team.",
+   "tts_text": "I run it as a team.",
+   "duration_ms": 2175,
+   "words": [
+    {
+     "w": "I",
+     "start_ms": 80,
+     "end_ms": 200
+    },
+    {
+     "w": "run",
+     "start_ms": 200,
+     "end_ms": 480
+    },
+    {
+     "w": "it",
+     "start_ms": 480,
+     "end_ms": 860
+    },
+    {
+     "w": "as",
+     "start_ms": 860,
+     "end_ms": 1460
+    },
+    {
+     "w": "a",
+     "start_ms": 1460,
+     "end_ms": 1660
+    },
+    {
+     "w": "team",
+     "start_ms": 1660,
+     "end_ms": 1900
+    }
+   ]
+  },
+  {
+   "id": "n9",
+   "text": "Codex writes the code, Claude reviews and renders, and a render farm built with Gemini handles the heavy lifting.",
+   "tts_text": "Codex writes the code, Claude reviews and renders, and a render farm built with Gemini handles the heavy lifting.",
+   "duration_ms": 6984,
+   "words": [
+    {
+     "w": "Codex",
+     "start_ms": 80,
+     "end_ms": 480
+    },
+    {
+     "w": "writes",
+     "start_ms": 480,
+     "end_ms": 760
+    },
+    {
+     "w": "the",
+     "start_ms": 760,
+     "end_ms": 980
+    },
+    {
+     "w": "code",
+     "start_ms": 980,
+     "end_ms": 1280
+    },
+    {
+     "w": "Claude",
+     "start_ms": 1280,
+     "end_ms": 1720
+    },
+    {
+     "w": "reviews",
+     "start_ms": 1720,
+     "end_ms": 2040
+    },
+    {
+     "w": "and",
+     "start_ms": 2040,
+     "end_ms": 2280
+    },
+    {
+     "w": "renders",
+     "start_ms": 2280,
+     "end_ms": 2760
+    },
+    {
+     "w": "and",
+     "start_ms": 3320,
+     "end_ms": 3640
+    },
+    {
+     "w": "a",
+     "start_ms": 3640,
+     "end_ms": 3780
+    },
+    {
+     "w": "render",
+     "start_ms": 3780,
+     "end_ms": 4020
+    },
+    {
+     "w": "farm",
+     "start_ms": 4020,
+     "end_ms": 4420
+    },
+    {
+     "w": "built",
+     "start_ms": 4420,
+     "end_ms": 4740
+    },
+    {
+     "w": "with",
+     "start_ms": 4740,
+     "end_ms": 4980
+    },
+    {
+     "w": "Gemini",
+     "start_ms": 4980,
+     "end_ms": 5440
+    },
+    {
+     "w": "handles",
+     "start_ms": 5440,
+     "end_ms": 5960
+    },
+    {
+     "w": "the",
+     "start_ms": 5960,
+     "end_ms": 6180
+    },
+    {
+     "w": "heavy",
+     "start_ms": 6180,
+     "end_ms": 6400
+    },
+    {
+     "w": "lifting",
+     "start_ms": 6400,
+     "end_ms": 6800
+    }
+   ]
+  },
+  {
+   "id": "n10",
+   "text": "I set the direction and make the calls.",
+   "tts_text": "I set the direction and make the calls.",
+   "duration_ms": 2974,
+   "words": [
+    {
+     "w": "I",
+     "start_ms": 80,
+     "end_ms": 200
+    },
+    {
+     "w": "set",
+     "start_ms": 200,
+     "end_ms": 520
+    },
+    {
+     "w": "the",
+     "start_ms": 520,
+     "end_ms": 740
+    },
+    {
+     "w": "direction",
+     "start_ms": 740,
+     "end_ms": 1220
+    },
+    {
+     "w": "and",
+     "start_ms": 1220,
+     "end_ms": 1840
+    },
+    {
+     "w": "make",
+     "start_ms": 1840,
+     "end_ms": 2020
+    },
+    {
+     "w": "the",
+     "start_ms": 2020,
+     "end_ms": 2220
+    },
+    {
+     "w": "calls",
+     "start_ms": 2220,
+     "end_ms": 2620
+    }
+   ]
+  },
+  {
+   "id": "n11",
+   "text": "When a shortcut would have let an AI work outside its sandbox, I took the safer path.",
+   "tts_text": "When a shortcut would have let an AI work outside its sandbox, I took the safer path.",
+   "duration_ms": 5528,
+   "words": [
+    {
+     "w": "When",
+     "start_ms": 80,
+     "end_ms": 160
+    },
+    {
+     "w": "a",
+     "start_ms": 160,
+     "end_ms": 320
+    },
+    {
+     "w": "shortcut",
+     "start_ms": 320,
+     "end_ms": 720
+    },
+    {
+     "w": "would",
+     "start_ms": 720,
+     "end_ms": 980
+    },
+    {
+     "w": "have",
+     "start_ms": 980,
+     "end_ms": 1080
+    },
+    {
+     "w": "let",
+     "start_ms": 1080,
+     "end_ms": 1300
+    },
+    {
+     "w": "an",
+     "start_ms": 1300,
+     "end_ms": 1480
+    },
+    {
+     "w": "AI",
+     "start_ms": 1480,
+     "end_ms": 1840
+    },
+    {
+     "w": "work",
+     "start_ms": 1840,
+     "end_ms": 2180
+    },
+    {
+     "w": "outside",
+     "start_ms": 2180,
+     "end_ms": 2580
+    },
+    {
+     "w": "its",
+     "start_ms": 2580,
+     "end_ms": 2840
+    },
+    {
+     "w": "sandbox",
+     "start_ms": 2840,
+     "end_ms": 3340
+    },
+    {
+     "w": "I",
+     "start_ms": 4140,
+     "end_ms": 4260
+    },
+    {
+     "w": "took",
+     "start_ms": 4260,
+     "end_ms": 4420
+    },
+    {
+     "w": "the",
+     "start_ms": 4420,
+     "end_ms": 4640
+    },
+    {
+     "w": "safer",
+     "start_ms": 4640,
+     "end_ms": 4960
+    },
+    {
+     "w": "path",
+     "start_ms": 4960,
+     "end_ms": 5300
+    }
+   ]
+  },
+  {
+   "id": "n12",
+   "text": "Every merge is checked frame by frame, and my first ten-minute film went from approved script to finished cut in about ninety minutes.",
+   "tts_text": "Every merge is checked frame by frame, and my first ten-minute film went from approved script to finished cut in about ninety minutes.",
+   "duration_ms": 9698,
+   "words": [
+    {
+     "w": "Every",
+     "start_ms": 80,
+     "end_ms": 340
+    },
+    {
+     "w": "merge",
+     "start_ms": 340,
+     "end_ms": 740
+    },
+    {
+     "w": "is",
+     "start_ms": 740,
+     "end_ms": 980
+    },
+    {
+     "w": "checked",
+     "start_ms": 980,
+     "end_ms": 1260
+    },
+    {
+     "w": "frame",
+     "start_ms": 1260,
+     "end_ms": 1580
+    },
+    {
+     "w": "by",
+     "start_ms": 1580,
+     "end_ms": 1780
+    },
+    {
+     "w": "frame",
+     "start_ms": 1780,
+     "end_ms": 2300
+    },
+    {
+     "w": "and",
+     "start_ms": 2360,
+     "end_ms": 3160
+    },
+    {
+     "w": "my",
+     "start_ms": 3160,
+     "end_ms": 3320
+    },
+    {
+     "w": "first",
+     "start_ms": 3320,
+     "end_ms": 3640
+    },
+    {
+     "w": "ten-minute",
+     "start_ms": 3640,
+     "end_ms": 4280
+    },
+    {
+     "w": "film",
+     "start_ms": 4280,
+     "end_ms": 4740
+    },
+    {
+     "w": "went",
+     "start_ms": 4740,
+     "end_ms": 5120
+    },
+    {
+     "w": "from",
+     "start_ms": 5120,
+     "end_ms": 5440
+    },
+    {
+     "w": "approved",
+     "start_ms": 5440,
+     "end_ms": 5940
+    },
+    {
+     "w": "script",
+     "start_ms": 5940,
+     "end_ms": 6500
+    },
+    {
+     "w": "to",
+     "start_ms": 6500,
+     "end_ms": 7160
+    },
+    {
+     "w": "finished",
+     "start_ms": 7160,
+     "end_ms": 7660
+    },
+    {
+     "w": "cut",
+     "start_ms": 7660,
+     "end_ms": 8120
+    },
+    {
+     "w": "in",
+     "start_ms": 8120,
+     "end_ms": 8340
+    },
+    {
+     "w": "about",
+     "start_ms": 8340,
+     "end_ms": 8600
+    },
+    {
+     "w": "ninety",
+     "start_ms": 8600,
+     "end_ms": 8980
+    },
+    {
+     "w": "minutes",
+     "start_ms": 8980,
+     "end_ms": 9420
+    }
+   ]
+  },
+  {
+   "id": "n13",
+   "text": "I'm looking for a role translating between AI, technology and the people who use them.",
+   "tts_text": "I’m looking for a role translating between AI, technology and the people who use them.",
+   "duration_ms": 5538,
+   "words": [
+    {
+     "w": "I'm",
+     "start_ms": 80,
+     "end_ms": 260
+    },
+    {
+     "w": "looking",
+     "start_ms": 260,
+     "end_ms": 480
+    },
+    {
+     "w": "for",
+     "start_ms": 480,
+     "end_ms": 740
+    },
+    {
+     "w": "a",
+     "start_ms": 740,
+     "end_ms": 900
+    },
+    {
+     "w": "role",
+     "start_ms": 900,
+     "end_ms": 1120
+    },
+    {
+     "w": "translating",
+     "start_ms": 1120,
+     "end_ms": 1780
+    },
+    {
+     "w": "between",
+     "start_ms": 1780,
+     "end_ms": 2220
+    },
+    {
+     "w": "AI",
+     "start_ms": 2220,
+     "end_ms": 2620
+    },
+    {
+     "w": "technology",
+     "start_ms": 2800,
+     "end_ms": 3520
+    },
+    {
+     "w": "and",
+     "start_ms": 3520,
+     "end_ms": 4320
+    },
+    {
+     "w": "the",
+     "start_ms": 4320,
+     "end_ms": 4440
+    },
+    {
+     "w": "people",
+     "start_ms": 4440,
+     "end_ms": 4680
+    },
+    {
+     "w": "who",
+     "start_ms": 4680,
+     "end_ms": 4900
+    },
+    {
+     "w": "use",
+     "start_ms": 4900,
+     "end_ms": 5160
+    },
+    {
+     "w": "them",
+     "start_ms": 5160,
+     "end_ms": 5360
+    }
+   ]
+  },
+  {
+   "id": "n14",
+   "text": "Here's what else I've built.",
+   "tts_text": "Here’s what else I've built.",
+   "duration_ms": 1916,
+   "words": [
+    {
+     "w": "Here's",
+     "start_ms": 80,
+     "end_ms": 560
+    },
+    {
+     "w": "what",
+     "start_ms": 560,
+     "end_ms": 780
+    },
+    {
+     "w": "else",
+     "start_ms": 780,
+     "end_ms": 1160
+    },
+    {
+     "w": "I've",
+     "start_ms": 1160,
+     "end_ms": 1420
+    },
+    {
+     "w": "built",
+     "start_ms": 1420,
+     "end_ms": 1620
+    }
+   ]
+  },
+  {
+   "id": "n15",
+   "text": "Offer to Day One: an agent-assisted onboarding demo.",
+   "tts_text": "Offer to Day One: an agent-assisted onboarding demo.",
+   "duration_ms": 3752,
+   "words": [
+    {
+     "w": "Offer",
+     "start_ms": 80,
+     "end_ms": 380
+    },
+    {
+     "w": "to",
+     "start_ms": 380,
+     "end_ms": 620
+    },
+    {
+     "w": "Day",
+     "start_ms": 620,
+     "end_ms": 840
+    },
+    {
+     "w": "One",
+     "start_ms": 840,
+     "end_ms": 1220
+    },
+    {
+     "w": "an",
+     "start_ms": 1580,
+     "end_ms": 1740
+    },
+    {
+     "w": "agent-assisted",
+     "start_ms": 1740,
+     "end_ms": 2620
+    },
+    {
+     "w": "onboarding",
+     "start_ms": 2620,
+     "end_ms": 3320
+    },
+    {
+     "w": "demo",
+     "start_ms": 3320,
+     "end_ms": 3540
+    }
+   ]
+  },
+  {
+   "id": "n16",
+   "text": "A goal-oriented agent harness, run from a kanban board.",
+   "tts_text": "A goal-oriented agent harness, run from a kanban board.",
+   "duration_ms": 4091,
+   "words": [
+    {
+     "w": "A",
+     "start_ms": 80,
+     "end_ms": 200
+    },
+    {
+     "w": "goal-oriented",
+     "start_ms": 200,
+     "end_ms": 940
+    },
+    {
+     "w": "agent",
+     "start_ms": 940,
+     "end_ms": 1380
+    },
+    {
+     "w": "harness",
+     "start_ms": 1380,
+     "end_ms": 1920
+    },
+    {
+     "w": "run",
+     "start_ms": 1920,
+     "end_ms": 2660
+    },
+    {
+     "w": "from",
+     "start_ms": 2660,
+     "end_ms": 2900
+    },
+    {
+     "w": "a",
+     "start_ms": 2900,
+     "end_ms": 3100
+    },
+    {
+     "w": "kanban",
+     "start_ms": 3100,
+     "end_ms": 3560
+    },
+    {
+     "w": "board",
+     "start_ms": 3560,
+     "end_ms": 3880
+    }
+   ]
+  },
+  {
+   "id": "n17",
+   "text": "ConLang Studio: invent a writing system, then type in it.",
+   "tts_text": "ConLang Studio: invent a writing system, then type in it.",
+   "duration_ms": 4690,
+   "words": [
+    {
+     "w": "ConLang",
+     "start_ms": 80,
+     "end_ms": 560
+    },
+    {
+     "w": "Studio",
+     "start_ms": 560,
+     "end_ms": 1080
+    },
+    {
+     "w": "invent",
+     "start_ms": 1080,
+     "end_ms": 1880
+    },
+    {
+     "w": "a",
+     "start_ms": 1880,
+     "end_ms": 2100
+    },
+    {
+     "w": "writing",
+     "start_ms": 2100,
+     "end_ms": 2400
+    },
+    {
+     "w": "system",
+     "start_ms": 2400,
+     "end_ms": 2940
+    },
+    {
+     "w": "then",
+     "start_ms": 3720,
+     "end_ms": 3780
+    },
+    {
+     "w": "type",
+     "start_ms": 3780,
+     "end_ms": 4120
+    },
+    {
+     "w": "in",
+     "start_ms": 4120,
+     "end_ms": 4320
+    },
+    {
+     "w": "it",
+     "start_ms": 4320,
+     "end_ms": 4580
+    }
+   ]
+  },
+  {
+   "id": "n18",
+   "text": "An intelligence-agency game, played by GPS at real gyms.",
+   "tts_text": "An intelligence-agency game, played by GPS at real gyms.",
+   "duration_ms": 4430,
+   "words": [
+    {
+     "w": "An",
+     "start_ms": 80,
+     "end_ms": 240
+    },
+    {
+     "w": "intelligence-agency",
+     "start_ms": 240,
+     "end_ms": 1540
+    },
+    {
+     "w": "game",
+     "start_ms": 1540,
+     "end_ms": 2000
+    },
+    {
+     "w": "played",
+     "start_ms": 2000,
+     "end_ms": 2500
+    },
+    {
+     "w": "by",
+     "start_ms": 2500,
+     "end_ms": 2720
+    },
+    {
+     "w": "GPS",
+     "start_ms": 2720,
+     "end_ms": 3260
+    },
+    {
+     "w": "at",
+     "start_ms": 3260,
+     "end_ms": 3600
+    },
+    {
+     "w": "real",
+     "start_ms": 3600,
+     "end_ms": 3780
+    },
+    {
+     "w": "gyms",
+     "start_ms": 3780,
+     "end_ms": 4220
+    }
+   ]
+  }
+ ]
+}

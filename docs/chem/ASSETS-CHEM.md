@@ -1,0 +1,360 @@
+# Chemistry assets: API and review status
+
+Built 26 November 2026 inside `chem-lab`, after reading `brief.md`,
+`EXPLAIN.md`, `FACTS.md`, `flat.js`, `film.js`, all six existing pieces, the
+manifest and `_explain-pieces.js`. This is an asset pack and a still review page,
+not a narrated film. Scientific qualifications are in [FACTS-CHEM.md](FACTS-CHEM.md).
+
+**All eight assets are implemented. The periodic table is complete:** its default
+data source is [elements.js](explain/pieces/chem/elements.js), supplied by Claude
+on 26 November 2026. It defines `EXPLAIN.chemElements` with all 118 atomic
+numbers, symbols, names and category keys. This file was used unchanged.
+The overview includes the La–Lu and Ac–Lr rows; the zoom shows readable names.
+
+**Fix round 1, 26 November 2026:** the supplied `review/chem-sheet.png` and all
+15 original frame views were opened before editing, including phone-width views.
+Claude's rendering and chemistry review of that earlier candidate passed.
+The flat shading and annotation collisions were visible in those
+images. Its 17-frame revision was subsequently rendered by Claude.
+
+**Fix round 2, 26 November 2026:** Claude's review found that the shaded molecules/bonds,
+reaction stages/counts and larger text read well. The refreshed contact sheet
+and both table frames were inspected before this update. Only table frames 2–3
+change in this round; **their newly populated pixels still await rendering**.
+No browser, computer-use tool, network, installation, audio or video generation
+was used here.
+
+| Asset | Entry point | Implementation state | Showcase frames |
+|---|---|---|---|
+| Atom | `EXPLAIN.atom` | Neutral Z=1–20, counted nucleus, shell model; hydrogen 1s probability projection | 0–1 |
+| Periodic table | `EXPLAIN.periodicTable` | Complete 118-element overview, group-region zoom and detail; supplied `elements.js` | 2–3 |
+| Bonds | `EXPLAIN.bonds` | Covalent sharing, ionic transfer, intermolecular hydrogen bond; shaded balls/bonds | 4–5 |
+| Molecules | `EXPLAIN.chemMolecule` | All ten library entries, both representations; radial shading and rims | 6–7 show selected examples |
+| Reactions | `EXPLAIN.reaction` | Four balanced examples; visible break/form stages and large independent side counts | 8–10 show selected examples |
+| Energy | `EXPLAIN.energyDiagram` | Same exothermic/endothermic profiles; captions moved off curves | 11–12 |
+| Matter | `EXPLAIN.matter` | Unchanged solid/liquid/gas comparison and temperature parameter | 13–14 |
+| pH | `EXPLAIN.ph` | Same values/examples; scale numbers above bar, guides below | 15–16 |
+
+## Files and integration
+
+- `explain/pieces/chem/_helpers.js`: shared drawing utilities, CPK display colours.
+- `explain/pieces/chem/atom.js`, `periodic-table.js`, `molecule.js`, `bonds.js`,
+  `reaction.js`, `energy.js`, `matter.js`, `ph.js`: the eight APIs.
+- `explain/pieces/chem/elements.js`: supplied 118-record data source, unchanged.
+- `explain/_manifest.js`: ten chemistry entries after the existing entries.
+  Helpers precede all pieces; `elements.js` immediately precedes the periodic
+  table; molecule precedes bonds and reaction. Claude's registration is retained.
+- `scenes/_assets-chem.js`: 17 independent frames, `explain:true`, `fps:24`,
+  `duration:17/24`. It is a contact sheet, not an animation to watch at 24 fps.
+  The extra reaction frame separates breaking from forming while retaining the
+  original photosynthesis review frame.
+- `assets/chem/showcase.json`: matching frame numbers and descriptions.
+- `FACTS-CHEM.md`: label/claim register, basis and simplifications.
+- `scripts/check_chem.cjs`, `assets/chem/verification-*.json`: offline checks and
+  separate retained receipts. Earlier checks are not receipts for later edits.
+- `assets/chem/fix-round-1/`: minimal pre-edit source snapshot and hash receipt,
+  separate fix-round verification and delivery receipts. Original renders and
+  earlier check results remain intact.
+- `assets/chem/fix-round-2/`: six explicit pre-edit targets, dependency hashes,
+  and fresh verification/delivery receipts for this round.
+
+`flat.js`, `film.js` and the six existing pieces are unchanged; initial SHA-256
+hashes are checked by the test script. `matter.js` and the manifest are also
+unchanged this round. `KIT-REQUESTS.md` records an optional routed-callout API;
+the chemistry helper implements it locally without changing FLAT.
+
+## Shared call contract
+
+```js
+const V = { ox: 0, oy: 0, s: 1 }; // same as FLAT.view(640, 360, 1)
+EXPLAIN.atom.draw(ctx, V, {
+  z: 20, mass: 40, symbol: 'Ca', p: 1, t: 2, labels: true, highlight: 3
+});
+```
+
+Each piece is an IIFE registered as both `EXPLAIN.<name>` and
+`EXPLAIN.pieces.<name>`. Except molecules, its local coordinate field is
+1280×720. A view translates/scales that field. Molecules are centred at local
+(0,0), with roughly 100 local pixels per bond unit.
+
+Common options: `p` build progress (default 1, clamped 0–1); `t` seconds (default
+0); `labels` (default true, false hides annotations and keeps chemical symbols and depicted content);
+`alpha` (default 1); and piece-specific `highlight`. No drawing occurs at `p=0`
+or `alpha=0`. Progress uses the existing stagger/easing kit, including a small
+overshoot. Build-on means revealing a diagram, never physical creation of atoms.
+Each draw saves/restores canvas state. There is no frame-history dependence.
+
+Fully built showcase text is at least 28 px, normally 36–44 px. Only overview
+table cell numbers/ranges use 10 px microtype; the zoom enlarges those numbers
+to 28 px. Supplied symbols use 28 px in the overview; supplied names appear in
+the zoom/detail, not the tiny cells. Molecule symbols are suppressed if their
+balls cannot hold readable type. Their minimum type compensates for `V.s`;
+other panels should retain the native 1280×720 field for this size guarantee.
+Long caller-supplied text or custom layouts still need review.
+
+Nested atom diagrams use colour-keyed captions instead of lines through shells.
+Remaining leaders have explicit empty-space routes. pH guides stop before their
+labels, with scale numbers above the bar. Energy captions sit outside curves;
+the water angle has an arc and a route clear of its atoms and formula.
+
+## Atom
+
+```js
+EXPLAIN.atom.draw(ctx, V, {z:8, mass:16, symbol:'O', p, t, labels:true});
+EXPLAIN.atom.draw(ctx, V, {view:'cloud', p, t});
+EXPLAIN.atom.data({z:20, mass:40}); // protons, neutrons, electrons, shells
+```
+
+- `z`: integer 1–20; default 6. `mass`: integer A≥Z, at most 60. Neutrons = A−Z.
+  Supply a known isotope explicitly. The API checks arithmetic, **not isotope
+  existence, stability or abundance**. Without `mass`, it chooses A=2Z (H:1)
+  and labels it “Illustrative isotope”; this is not an abundance default.
+- `symbol` is optional display text supplied by the caller, not a lookup. Keep
+  it consistent with Z. The atom API does not automatically look it up; the
+  separate `EXPLAIN.chemElements` array is available to callers.
+- `view:'shell'` (default): exact neutral ground-state shell populations through
+  Z=20. No ion charge/excited-state options. `highlight`: zero-based shell index,
+  `'nucleus'` or `'electron'`. Electron dots stay fixed; the electron highlight
+  can pulse without pretending electrons follow circular trajectories.
+- `view:'cloud'`: always the **hydrogen 1s** model, explicitly labelled. It does
+  not turn the selected multi-electron atom into a computed orbital. Dots are
+  a fixed seeded probability sample with an enlarged nucleus, not electrons.
+- Returns the data drawn; bad Z/A gives an explanatory caption and error object.
+
+## Periodic table — complete
+
+`draw(ctx,V,{elements,selected,highlight,group,period,focus,zoom,region,p,t,labels})`
+defaults to `EXPLAIN.chemElements` from `elements.js` when `elements` is omitted
+or `undefined`. An explicit array replaces the default, including `[]` for an
+empty custom view; `null` and other invalid inputs produce an error caption.
+Records have shape `{z,symbol,name,category}`. `validate(elements)` reports
+`valid`, `complete`, `count`, `errors`; a complete index requires 118 unique
+valid atomic numbers. This validation cannot verify scientific names/categories.
+
+`position(z)` returns `{period,group,row,col}`. Periods 6/7 use main-table group-3
+placeholders and detached 57–71 / 89–103 rows (display rows 8/9, columns 4–18).
+These contain La through Lu and Ac through Lr respectively, in increasing Z.
+Both rows sit below the seven main rows and are labelled Lanthanides/Actinides.
+Detached records return `group:null`; do not infer a group-3 membership claim.
+
+`selected` or `highlight` selects one atomic number. `group` and `period` are
+independent numeric highlights; when both are set their union is outlined.
+`focus:true` presents a selected supplied record at readable scale, with atomic
+number, proton count, category and period/group. A partial custom array leaves
+omitted cells without symbols; invalid records produce a caption, not a crash.
+
+`zoom:0..1` eases eligible cells into a three-group, three-period enlarged region;
+0 is the overview, 1 is the enlarged view. It defaults around `selected` (20
+when omitted) and the highlighted `group`. Optional
+`region:{groupStart:1..16,periodStart:1..5}` chooses the region origin.
+`regionFor(options)` returns the clamped origin. A right-hand card presents the
+selected record's number, symbol, name, category and period/group. Frame 3 shows
+groups 16–18, periods 2–4, group 17 outlined, chlorine (Z=17) selected. The region
+shows fluorine, chlorine and bromine alongside their neighbouring groups, with
+names at 28 px and the selected name at 32 px. Frame 2 shows the entire table,
+with all 118 symbols/numbers and category colours. The regional zoom covers
+main-table cells; detached-row records can use `focus:true`.
+
+`categories` exposes display tokens: `alkali`, `alkaline`, `transition`,
+`postTransition`, `metalloid`, `nonmetal`, `halogen`, `noble`, `lanthanide`,
+`actinide`, `unknown`. Colours are from FLAT and its mixes. These are display
+conventions. The supplied file uses US name spellings, La–Lu as lanthanides and
+Ac–Lr as actinides, and conservatively marks Z=113–118 as `unknown` (displayed
+“Unspecified”). Those records still have names, symbols and positions. Group
+highlighting follows position, independently of a record's category key.
+
+## Molecules
+
+```js
+EXPLAIN.chemMolecule.draw(ctx, {ox:640,oy:340,s:1.4}, {
+  id:'CH4', mode:'ball-and-stick', p, t, highlight:'C'
+});
+```
+
+`id`: `H2`, `O2`, `N2`, `H2O`, `CO2`, `CH4`, `NH3`, `NaCl`, `ethanol`, `glucose`.
+Additional reaction species: `HCl`, `Hplus`, `OHminus`, `NaPlus`, `ClMinus`.
+`mode:'space-filling'` hides sticks and enlarges the atom discs; default is
+`'ball-and-stick'`. `yaw`/`pitch` are radians. `spin` is optional yaw radians per
+second (default 0); no bond vibration or geometry deformation is imposed.
+`highlight` is a zero-based atom index or an element symbol. `labels:false`
+keeps atom symbols and hides the detached formula/name caption.
+
+`get(id)` returns the library record or null; `project(id,options)` returns
+projected coordinates; `count(id)` returns element counts. `library` records
+contain `atoms:{el,x,y,z,charge}[]`, `bonds:[i,j,order][]`, `formula`, `name`,
+`note`, `view`. `bond(ctx,a,b,order,p,style,color)` is reused internally.
+
+Water and methane/ammonia angles are constructed mathematically; perspective
+angles on the screen are not the 3D angles. Solid wedges point toward the viewer;
+hashed wedges point away. Depth-sorted circles now have a soft off-centre radial
+highlight, shaded lower edge, faint rim and small rim highlight. Tube bonds have
+a light-to-dark cross-section, including shaded wedges/hashes. CPK base colours
+and all library geometry remain unchanged. This shading supplies visual depth,
+not physical electron-density information. Space filling uses illustrative size
+ratios, not calibrated van der Waals surfaces.
+NaCl has a finite 4×4×2 fragment (16 of each ion); its lines indicate neighbours,
+not covalent bonds. Glucose has all 24 atoms and correct ring connectivity, but
+does not specify stereochemistry/anomer/chair form. Its crowded ball model uses
+smaller discs. Ethanol is a rough conformation. No measurement tool is implied.
+
+## Bonds
+
+`draw(ctx,V,{kind,u,p,t,labels,highlight})`:
+
+- `kind:'covalent'`: two hydrogen nuclei, two electrons moving into a shared-pair
+  depiction. Overlapping circles are a schematic, not solved orbital surfaces.
+- `kind:'ionic'`: one initially outer Na electron moves to the missing Cl position.
+  The final labels are Na⁺/Cl⁻ with 10/18 total electrons. Inner electrons are
+  explicitly omitted. The empty drawn Na outer ring is **not** its new valence
+  shell. Crystal-wide attraction is stated, not calculated.
+- `kind:'hydrogen'`: a dashed O–H···O connection between water molecules, partial
+  charges δ+/δ− and two solid O–H bonds in each molecule.
+
+`u` controls sharing/transfer/bond appearance independently of build progress.
+Default `u=clamp(t/3)`. It does not loop. `highlight:true` emphasizes the shared
+region, moving electron or dashed bond. Returns `{kind,u}`.
+
+## Reactions
+
+`draw(ctx,V,{id,u,duration,p,t,labels,highlight})` accepts `methane`, `water`,
+`photosynthesis`, `neutralization`. `u` is clamped; otherwise `t/duration` with
+default duration 8 seconds. It holds at products, rather than looping a reverse
+reaction. `highlight:'a:0'` tracks one stable source atom ID. Returns `sample`.
+
+Phases: reactants until u=.10; changed bonds open coral gaps during .10–.35;
+atoms move during .35–.65; teal product bonds grow during .65–.90; products hold
+after .90. A three-stage strip identifies break / regroup / form. Two separate
+panels tally reactant and product atoms directly from their respective graphs,
+using 48 px counts and 30 px element symbols with CPK colour keys. Small atom
+balls use colour rather than tiny internal letters. The rendered diagram is
+uniformly scaled, preserving angles while reserving the count area.
+Bonds shared by both endpoint graphs stay present. Existing hydroxide O–H and
+spectator ion positions are preserved in neutralization. The public `compile`,
+`sample`, `audit`, `library` APIs expose mapping and conservation evidence.
+
+The library is the supported equation source, not an arbitrary equation-string
+parser. Positive integer coefficients up to 12 per term are supported by the
+compiler; malformed/unbalanced definitions return errors. A scene builder can
+provide another library record using existing molecule IDs, but must separately
+verify its chemistry/layout. Atom-count balance alone does not establish a real
+reaction or a valid mechanism.
+
+**All movement is bookkeeping, not kinetics.** Bond breaking/forming costs and
+releases energy but is not quantitatively tied to the energy diagram. Arbitrary
+atom pairing must not be used for isotope/source tracing. In particular, the
+photosynthesis net equation cancels water on opposite sides; its atom mapping
+cannot teach the origin of evolved oxygen. This limitation is stated on screen.
+
+## Energy
+
+`draw(ctx,V,{kind,reactants,products,transition,units,u,p,t,labels,highlight})`:
+defaults are reactants 0, transition 90, products −55 (exothermic) or +45
+(`kind:'endothermic'`). These numbers are schematic, not measured reaction data.
+`data(options)` returns `activation=transition−reactants` and
+`deltaH=products−reactants`. Transition must exceed both endpoints.
+
+The display calls the vertical axis enthalpy, the horizontal axis reaction
+coordinate, marks the transition state and forward activation barrier, and
+shows ΔH with its sign. `highlight` accepts `'reactants'`, `'transition'`,
+`'products'`; otherwise a teaching pointer follows `u`, or cycles with `t/6`.
+That pointer is not a particle. `units` is a caption, not a unit converter.
+No multi-step/catalyst/free-energy/entropy calculations are included.
+
+## Matter
+
+`draw(ctx,V,{state,temperature,p,t,labels,highlight})`, with `state:'all'` default
+or one of `'solid'`, `'liquid'`, `'gas'`; `highlight` takes a state name.
+`temperature` is kelvin, default 300, clamped 0–1000; the drawn bar is an indicator
+driven by this parameter, **not a DOM slider**. Every box contains 18 particles.
+`particles(state,t,temperature)` returns their pure time-based coordinates.
+
+Solid particles vibrate about lattice sites. Liquid particles on two counter-
+rotating crowded rings slide past neighbours; these are prescribed teaching
+paths, not molecular dynamics. Gas particles move faster through a much larger
+area and reflect at walls; mutual collisions/interactions are not solved, so
+projected particles may overlap. Speed scales as sqrt(T/300) for a fixed-mass
+classical analogy. The 0 K limit freezes this classical animation; real quantum
+zero-point motion is omitted. Phase is selected independently of temperature;
+no boiling/melting point or substance is claimed.
+
+## pH
+
+`draw(ctx,V,{value,examples,p,t,labels,highlight})` clamps `value` to 0–14.
+`data(value)` returns pH, pOH, hydrogen/hydroxide activities using the ~25 °C
+aqueous relation. `examples` is an optional array of up to five `{label,ph}`
+records; custom examples use staggered baselines and vertical guides below the
+scale, and need short labels and a layout review if values/order change.
+`highlight:'acid'|'base'` underlines the corresponding ion row.
+
+Examples are approximate lemon juice 2, coffee 5, pure water 7, baking soda
+solution 8.3, soapy water 10. Actual samples vary. H⁺ means hydrated proton,
+not a free proton swimming through water. The ion counts are intentionally
+qualitative; both species remain present. Neutrality at 7 applies near 25 °C,
+not at every temperature. Concentrated solutions can lie outside this scale.
+
+## Verification and remaining review
+
+Run locally without dependencies:
+
+```text
+node scripts/check_chem.cjs assets/chem/fix-round-2/verification-NEW.json
+```
+
+Use a new receipt name; the script refuses to overwrite receipts. It loads the
+actual manifest and all its files in a Node VM, then loads the review scene.
+Its strict recording context checks called Canvas APIs, finite arguments,
+nonnegative radii, valid alpha, balanced save/restore, labels-off, and p=0.
+It checks composition/valence, 3D angles, shell/nucleon counts, 118 unique table
+positions, rejection of unbalanced data, reaction conservation at 41 samples,
+spectators, energy signs, matter containment, pH relationships, and repeatable
+draw-command signatures after out-of-order frames.
+
+Text bounds/overlap warnings use approximate font metrics. They are useful
+layout checks, **not proof of readable rendered text or pixel determinism**.
+The first check passed; the second exposed a methane symbol overlap warning.
+Its view was changed and checked again; both earlier receipts remain intact.
+The original final receipt was `assets/chem/verification-04.json`.
+It passed 865 draw-contract cases and 75,723 assertions, with zero estimated
+off-frame text or large-text overlap warnings. These assertion counts include
+low-level canvas argument/state checks, not 75,723 independent scientific facts.
+
+Fix-round checks additionally exercise intermediate/full table zooms, clamped
+regions, distinct breaking/forming phases, a 28 px text floor and 20 px estimated
+edge margins. The first fix-round receipt preserves two pH footer margin warnings;
+the footer was then moved up. That round's receipt and totals are recorded in
+`assets/chem/fix-round-1/delivery.json`.
+
+Round 2 additionally checks the supplied data hash and manifest order, all 118
+unique records, default versus explicit data, every overview symbol/number,
+La–Lu and Ac–Lr order/category/placement, readable halogen names and chlorine
+detail. It checks that drawing does not mutate the source data. Current results
+and file hashes are in `assets/chem/fix-round-2/delivery.json`.
+
+No known runtime exception remains in the tested calls. Approximate text checks
+do not prove final font appearance or all line/shape collisions. The preceding
+17-frame renders were reviewed; only the newly populated table overview and
+halogen zoom need a fresh rendering pass. Watched animation remains unverified.
+
+## Storage boundary
+
+For the initial delivery, no workspace copy, backup tree, installation or deletion was performed. Planned
+additional source/receipt space was bounded at 16 MiB, including temporary
+source-write overhead. The pre-write C: free check was 309,778,321,408 bytes;
+projected free after that bound was 309,761,544,192 bytes, above the required
+53,687,091,200-byte reserve. The external Workflow helper was not read or invoked
+because this task explicitly restricts work to this folder; a local Python
+`shutil.disk_usage('.')` assertion applied the same reserve. No external project
+state or approval was inferred from the supplied Director's Chair briefing.
+
+Fix round 1 preserved only the 15 explicitly listed chemistry sources/docs/checker
+in `assets/chem/fix-round-1/before/`: 111,674 bytes, reopened and hash checked.
+This is not a full-workspace copy. Before that operation C: had 310,367,936,512
+bytes free. A 16 MiB bound covered snapshots, edits, receipts and temporary
+source-write overhead while retaining the 50 GiB reserve. No files were deleted;
+the closing receipt records free space and hashes.
+
+Round 2 preserved six edit targets (79,491 bytes), referencing unchanged modules
+by hash, including the supplied data file and manifest. The pre-write C: check
+was 310,046,597,120 bytes free; an 8 MiB bound covered all source, receipt and
+temporary growth while preserving the same reserve. No full-workspace copy or
+deletion occurred. The pre-edit files were reopened and their hashes verified.

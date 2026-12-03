@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"CPU package: four example cores, private L1/L2 and shared L3"},
+  {"frame":1,"label":"Inside one core: control unit, ALU, registers and split L1 caches"},
+  {"frame":2,"label":"Fetch: ADD instruction has reached the instruction register"},
+  {"frame":3,"label":"Execute and writeback: 5 plus 3 is now 8 in R1"},
+  {"frame":4,"label":"Memory hierarchy: illustrative latencies on a true logarithmic ns axis"},
+  {"frame":5,"label":"Ideal nMOS OFF: gate below threshold, no inversion channel"},
+  {"frame":6,"label":"Ideal nMOS ON: channel formed, conventional drain-to-source current"},
+  {"frame":7,"label":"AND, OR, NOT, NAND and XOR symbols and complete truth tables"},
+  {"frame":8,"label":"NAND with A=1 and B=1: inversion gives Y=0"},
+  {"frame":9,"label":"Half adder: 1 plus 1 gives carry 1 and sum 0, binary 10"},
+  {"frame":10,"label":"Unsigned byte: decimal 42, binary 00101010, hexadecimal 2A"},
+  {"frame":11,"label":"Unsigned byte: decimal 175, binary 10101111, hexadecimal AF"},
+  {"frame":12,"label":"Motherboard: socket, RAM, PCIe, chipset, M.2, power and rear I/O"},
+  {"frame":13,"label":"CPU complex cores and GPU grouped arithmetic lanes: conceptual comparison"},
+  {"frame":14,"label":"Storage: NAND charge-storage concept and HDD magnetic platter and head"},
+  {"frame":15,"label":"Storage: less charge in the enlarged SLC example; HDD head at another track"},
+  {"frame":16,"label":"Typical UEFI boot: OS bootloader currently has control"},
+  {"frame":17,"label":"Legacy BIOS boot: kernel has control after bootloader handoff"}
+]

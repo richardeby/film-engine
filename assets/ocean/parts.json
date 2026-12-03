@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "seafloor — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "seafloor — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "seafloor — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "tides — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "tides — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "tides — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "oceanWaves — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "oceanWaves — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "oceanWaves — pulled-out"
+  }
+]

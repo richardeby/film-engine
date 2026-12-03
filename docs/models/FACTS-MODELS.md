@@ -1,0 +1,186 @@
+# Facts and limitations: mental models
+
+For review of `scenes/_assets-models.js` and `explain/pieces/models/`. No network
+access was used. These assets illustrate reasoning tools, not empirical findings
+about a person, business, city or product. All examples are authored hypotheticals.
+No quotation, historical attribution, date of invention or verified external page
+citation is claimed.
+
+## Basis and common visual language
+
+- **Definitions and logical reasoning:** decomposition, backwards enquiry,
+  indirect consequences, selective representation, evidence-calibrated competence,
+  spare capacity and the two named razors are explained in the tables below.
+  Their usefulness is context-dependent. We make no claim that using them always
+  improves decisions or that this ten-item list is a complete taxonomy.
+- **Opportunity cost:** the value of the next-best forgone alternative. This
+  agrees with the retained [economics facts](../econ/FACTS-ECON.md), “Opportunity
+  cost,” and [its calculation](../../explain/pieces/econ/opportunity-cost.js).
+  That record identifies Mankiw, *Principles of Economics*. The book itself was
+  not accessed in this task; edition/page verification remains unverified.
+- **Bayes:** the conditional-probability identity derived below. The count
+  calculations can be checked directly; no external data source is implied.
+- **Causal arrows:** the distinction between illustrative mechanisms and fitted
+  dynamics follows the [connect pack](../../explain/pieces/connect/causal.js).
+  These assets do not fit effects or simulate a causal system.
+
+The instructions to “ask,” “check,” “compare,” “test,” “learn” and “investigate”
+are prompts to the learner, not promises or descriptions of measured behaviour.
+The titles name the reasoning tool shown. “Heuristic” means a fallible shortcut
+or starting point. **Opportunity cost is a definition; Bayes is an identity.**
+Their application still depends on valid assumptions, and they should not be
+mislabelled as probabilistic folk wisdom.
+
+All diagrams are **simplified**. Card sizes, circle areas, spacing, connector
+lengths, colour and animation timings encode no amounts, probabilities, evidence
+strength or physical scale unless specifically stated below. The only quantity
+length scale is the margin-of-safety chart. Teal/blue are structures; amber is
+attention; coral is emphasis/closure/overload. Highlighting never changes counts.
+An amber moving dot guides reading; it is not a person, reward, causal signal or
+likelihood. Fades and label entrances are presentation only. Explicit `split`
+separates schematic functional modules, not physical components in motion.
+
+The [exact label ledger](../../assets/models/labels.json) lists every showcase
+label in frame order. The tables below supply the basis for the labels, shapes,
+states and claims. Parameterised numeric labels follow the stated formulas.
+Invalid-option messages describe API constraints, not subject-matter facts.
+
+## 1. First principles — frames 0–1
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “First principles”; “Break a problem into needs and constraints.” | A reasoning prompt to examine what the problem requires instead of copying a finished solution. | This asset uses **functional decomposition**, a deliberately simpler version of reasoning from fundamentals. It does not derive a physical law. |
+| “Light a desk”; “Light source”; “Power supply”; “Stable support” | The selected example seeks supported, powered illumination. These are three chosen functional requirements of the imagined powered lamp. | Not all ways to illuminate a desk need a separate power supply or support. Sunlight, battery-integrated lights and other designs differ. The text explicitly calls the decomposition incomplete. |
+| “Combine into a new design”; separated/joined blocks, downward arrows | Recombine requirements into a candidate solution; separation helps examine functions. | Block geometry is not a lamp drawing, electrical circuit or safe construction plan. The arrows organise reasoning. |
+| “Check glare!”; “Heuristic, not a law. This decomposition is incomplete.”; “A missed constraint, such as glare, can defeat the design.” | Meeting the three displayed functions alone does not establish usable lighting. Glare is a counterexample constraint. | Other omitted factors include intensity, direction, heat, cost and electrical safety. No performance values are prescribed. |
+
+## 2. Inversion — frames 2–3
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Inversion”; “Start with failure; ask what could lead there.”; “What could cause it?” | Backwards enquiry can identify possible ways a desired outcome might fail. | A thinking procedure, not evidence that the pictured causes occurred. |
+| “Deadline missed”; “Scope keeps growing”; “Work is lost” | Two plausible hypothetical contributors to missed completion. | Scope growth need not cause lateness; lost work may be recoverable; neither is a necessary or sufficient cause. No probabilities are assigned. |
+| “Then plan safeguards”; “Limit the first version”; “Keep a backup” | Example responses to the two imagined risks. | Scope limits and backups have costs and may not address the actual bottleneck. “Backup” here is a drawn planning symbol, not a filesystem instruction or action performed. |
+| “Heuristic: arrows trace reasoning backwards, not time.”; “Avoiding these failures does not guarantee success.” | The right-to-left arrows mean “what might explain/prevent this?” | Other failures remain possible; no reverse causation or exhaustive risk analysis is asserted. |
+
+## 3. Second-order effects — frames 4–5
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Second-order effects”; “Ask: what might happen after the first change?” | A prompt to examine consequences of consequences. | “Order” describes a place in this diagram, not a universal event timing. |
+| “Add a bus lane”; “Buses may move faster”; “Less space for cars” | In the chosen scenario an existing general-traffic lane is reassigned to buses; the first branch is a possible travel-time effect, the second is the assumed space reallocation. | Does not cover a newly built lane, shared lane, signal-only change or every bus policy. Faster buses depend on local design and operation. |
+| “More riders?”; “Less car use?” | Possible subsequent responses if bus service becomes more attractive. | Could fail because of frequency, destinations, capacity, cost or travel preferences. These are questions, not projected quantities. |
+| “Longer queues?”; “New routes?” | Possible responses to the reduction of general road space. | Traffic may adjust in other ways, including lower demand; no universal congestion outcome is claimed. |
+| “Heuristic: possible effects, not a forecast or full model.”; “Feedback, local conditions and other causes can change them.”; dashed later links | The branching chain is explicitly incomplete and uncertain. | It omits feedback, delays, confounders and interactions. Dashed links are possible connections, not measured confidence bands. |
+
+## 4. Opportunity cost — frames 6–7
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Opportunity cost”; “One free hour; choose one activity.”; clock “1 hour” | One fixed resource and mutually exclusive uses make an alternative forgone. | Exactly one hour is an authored constraint; the clock is a symbol, not a running countdown. |
+| “Example preference: Read > Walk > Film”; “Read”, “Walk”, “Watch a film”, “Chosen” | The fictional chooser ranks reading first, then walking, then a film. | “>” means preference ordering, not numerical utility. A non-top choice can be illustrated; it is not claimed to maximise this ranking. A film can mean watching for the hour, not necessarily completing a film. |
+| “Best forgone: Walk” when reading; “Best forgone: Read” when walking or watching a film; “Its value is the opportunity cost” | Search the available unchosen options for the highest rank. This is the definition recorded in the retained economics pack. | The figure names the alternative; it does not measure its value in money or utility units. |
+| “Compare the best available alternative, not all of them.”; “The example assumes fixed preferences and exclusive choices.” | Only one mutually exclusive alternative could replace the chosen activity, so summing all alternatives misstates cost. | Multiple resources, divisible time, uncertain outcomes or changing preferences require a richer comparison. The definition remains valid; the simple pictured ranking may cease to apply. |
+
+## 5. Map and territory — frames 8–9
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “The map is not the territory”; “A useful representation still leaves things out.” | A representation selects details and can differ from the represented situation. | A conceptual distinction, not a claim that useful abstraction is a mistake. |
+| “Map: selected details”; “Territory: check it”; A, B; stylised water and two crossing symbols | A and B name an invented start and destination; left is a simplified map, right is a schematic observed situation. | Both drawings are representations. The right panel stands for the territory within this comparison; it is not a photograph or exhaustive description of reality. |
+| “Closure missing”; “Bridge closed”; coral cross | The lower crossing is closed in the imagined current situation but absent from the outdated map. | No real closure, location or navigation instruction. The upper crossing is assumed open. |
+| “Closure added”; revised bent route; “Revise the map when evidence changes.” | New evidence changes the map and the shown route uses the other crossing. | No route optimality, distances, estimated times or turn-by-turn validity is claimed. The dot reads the proposed route; it does not traverse the closed bridge as an actual traveller. |
+| “Compare the route with current conditions.”; “Heuristic: the diagram is an invented place, not a real map.”; “A missing closure can make an otherwise useful route fail.” | An explicit stale-information failure and a prompt to update. | Not every omission is relevant; map usefulness depends on purpose. |
+
+## 6. Circle of competence — frames 10–11
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Circle of competence”; “Distinguish tested skill from confidence.” | Self-reported confidence and demonstrated capability are different kinds of evidence. | No person is assessed. “Calibrated” is the API's restrained-claim illustration, not a measured calibration score. |
+| “Tested skill”; teal region; “Confidence”; dashed outline | A symbolic evidence-supported region and a claimed scope. In the second state the latter substantially exceeds the former. | Circle size/area does not measure competence, IQ, expertise or confidence probability. Tested skill need not have a sharp boundary. |
+| “Evidence: practice + feedback”; “Check the boundary”; “Learn and retest”; “Unfamiliar tasks exist outside” | Practice assessed through feedback can help evaluate task-specific performance; new tasks may differ. | Mere repetition or favourable feedback alone does not prove transfer to another domain. |
+| “Claim exceeds evidence”; “Test or seek help”; “Heuristic: boundaries are uncertain and task-specific.”; “Confidence alone does not establish competence.” | The overconfidence state illustrates the failure of inferring capability from confidence. | Evidence can also be sparse, noisy or obsolete; a larger dashed circle does not show learning or actual growth. |
+
+## 7. Base rates and Bayes — frames 12–13
+
+“Base rates and Bayes” and “Flags 80% of faults and 10% of sound items.” state
+the conditional rates: P(flag|fault)=0.8 and P(flag|sound)=0.1. **The second
+percentage is among sound items, not among all flags.** “Sound” here means
+not faulty according to the synthetic ground truth; “not flagged” describes the
+test result. The dataset has only these two truth states and two flag states.
+
+| Quantity / displayed labels | Rare example | Common example |
+|---|---:|---:|
+| “1,000 items”; faulty base rate | 10 faulty (1%) | 100 faulty (10%) |
+| Faulty, flagged | 10 × 0.8 = **8** | 100 × 0.8 = **80** |
+| Faulty, not flagged | 10 − 8 = **2** | 100 − 80 = **20** |
+| Sound population | 1,000 − 10 = **990** | 1,000 − 100 = **900** |
+| Sound, flagged | 990 × 0.1 = **99** | 900 × 0.1 = **90** |
+| Sound, not flagged | 990 − 99 = **891** | 900 − 90 = **810** |
+| All flags; “[faulty] faulty + [sound] sound = [total] flags” | 8 + 99 = **107** | 80 + 90 = **170** |
+| “Faulty among flags”; ratio and rounded percent | 8/107 = **7.5% (rounded)** | 80/170 = **47.1% (rounded)** |
+
+Exact posterior identity:
+
+```text
+P(fault | flag) = P(fault and flag) / P(flag)
+               = P(flag | fault) P(fault)
+                 / [P(flag | fault) P(fault) + P(flag | sound) P(sound)]
+
+Rare:   (0.8 × 0.01) / (0.8 × 0.01 + 0.1 × 0.99) = 8/107
+Common: (0.8 × 0.10) / (0.8 × 0.10 + 0.1 × 0.90) = 80/170
+```
+
+The four cells total 1,000 in both cases. The two flag rates are identical across
+examples by construction; only prevalence changes. “Bayes is an identity; using a
+relevant base rate takes care.” and “Wrong rates mislead. Boxes are not
+proportional to counts.” identify the application failure and visual limitation.
+Counts are exact **constructed frequencies**, not sampled observations or a claim
+that a random batch always yields those counts. Rates are treated as known,
+stable and applicable to each population. No independence of repeated tests is
+assumed or illustrated. Boxes are deliberately equal for legibility. This is
+not a medical example, product specification, real-world accuracy claim or
+recommendation to act on a flag without further evidence.
+
+## 8. Margin of safety — frames 14–15
+
+| Labels / visual | Arithmetic / basis | Simplification / failure shown |
+|---|---|---|
+| “Margin of safety”; “Toy capacity: 100 units; plan to use 70.”; “Plan: 70 used + 30 buffer”; “Capacity 100” | Capacity C=100, plan L=70, buffer C−L=30. | Generic finite capacity; units deliberately unspecified. These are not a recommended reserve percentage or engineering design values. |
+| “Demand: 70 + 20 = 90”; “Buffer left: 10” | Demand D=L+extra; remaining max(0,C−D)=10. | A hypothetical extra demand of 20 fits within the reserve. |
+| “Demand: 70 + 40 = 110”; “Over capacity by 10” | Overrun max(0,D−C)=10; remaining=0. | Explicit failure case: a 30-unit reserve cannot absorb 40 additional units. |
+| Axis 0, 50, 100, 120; top/bottom bars; amber threshold and coral overflow | Shared mapping x=150+8×units. Bar width accurately represents units; capacity line is x=950. Top buffer spans 70..100, actual overflow spans 100..D. | Equal differences mean equal pixel distances. Opacity changes during build, not data length. Demand is bounded to 70..120 by integer `extra` 0..50. |
+| “Heuristic: allow room for error and variation.”; “A buffer can be exhausted; this is not a safety standard.” | Slack can absorb a bounded overrun; it cannot guarantee against every surprise. | A real system may have uncertain capacity, multiple failure modes, correlated stresses, nonlinear effects and regulatory safety requirements. This is no substitute for such analysis. |
+
+At extra=0, remaining=30; at extra=30, remaining=overrun=0; at extra=50,
+demand=120 and overrun=20. Fractional/out-of-range values are rejected explicitly.
+The figure uses **spare capacity**, not the technical engineering ratio sometimes
+also called a margin or factor of safety.
+
+## 9. Incentives — frames 16–17
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Incentives shape behaviour”; “A support-team example: what does the reward favour?” | Rewards can influence choices; the question asks which actions are encouraged. | “Shape” is not “fully determine.” No causal magnitude or universal response is asserted. |
+| “Reward tickets closed”; “May prioritise easy tickets”; “Hard cases may wait” | Under this imagined metric, quick closures can earn credit sooner than complex work. The proposed response and consequence are explicitly conditional. | Workers may instead prioritise need, professional norms or management instructions. No organisational example is reported as fact. |
+| “Reward lasting fixes”; “May spend time checking fixes”; “Repeat problems may fall” | A different target may reward more durable work and alter attention. | Lasting success may be hard to measure, delayed, or outside a worker's control; the benefit is not guaranteed. |
+| “Two example tasks”; “Quick reset”; “Recurring fault” | Two symbolic tasks help distinguish quick work from a persistent problem. | Not a count of a real queue, a productivity measure or a claim that resets are always easy. |
+| “Check what the metric leaves out”; “Check that the fix really lasts”; “Heuristic: rewards are one influence among many.”; “Either metric can be gamed; check the actual outcome.” | A proxy target can differ from the desired outcome. The second metric is also fallible. | Simplified incentive analysis; no implication of malice, universal gaming or a complete compensation design. |
+
+## 10. Occam and Hanlon — frames 18–19
+
+| Labels / visual | Claim and basis | Simplification / failure shown |
+|---|---|---|
+| “Occam's and Hanlon's razors”; “Starting points for enquiry, not verdicts.” | Conventional names for two interpretive heuristics used here. | No historical authorship, original wording or quotation is asserted. |
+| “Occam: fewer assumptions”; “If explanations fit equally, prefer fewer assumptions.”; “Two explanations fit the same evidence.”; “Simplicity breaks the tie.” | The parsimony preference applies when evidential adequacy is comparable. It avoids gratuitous assumptions in this stylised tie. | Simplicity has multiple definitions; assumption counting is a teaching shorthand, not a statistical model-selection procedure or proof. The shortest story is not automatically correct. |
+| “More complex explanation fits new evidence better.”; “Follow the evidence.” | Better evidence fit can override the simpler explanation. | An explicit counterexample to applying parsimony while ignoring adequacy; complexity alone is not rewarded either. |
+| “Hanlon: consider error”; “Before assuming malice, check error or oversight.”; “A missed email may reflect an ordinary oversight.”; “Check before judging.” | A missed email by itself can be consistent with an accidental omission, so hostile intent is not established from that fact alone. | A cautious paraphrase of the named heuristic, not a claim that error is always more likely or that harmful behaviour should be excused. |
+| “Evidence of deliberate harm? Do not dismiss it.”; “Investigate and respond.” | Evidence of intent or harm warrants investigation and a context-appropriate response. | No specific allegation is judged. Error and deliberate actions can coexist, and impact matters independently of intent. |
+| “Heuristics, not laws: simple can be wrong; harm can be real.”; “Neither shortcut replaces evidence or careful investigation.” | Both shortcuts have stated failure modes. | No guarantee, quantified prior, legal standard, diagnosis or rule to ignore repeated harm. |
+
+## Review status
+
+Arithmetic, source loading, Canvas2D command calls, parts hierarchy and estimated
+text fit are checked offline. Real fonts, overlaps after browser rasterisation,
+colour perception, animated readability and artistic acceptance remain for Claude.
+The still scenes are review contact sheets, not narrated or watched videos.

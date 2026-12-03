@@ -1,0 +1,62 @@
+[
+  {
+    "frame": 0,
+    "label": "Bit 0 and a coherent qubit: 75% / 25% Z readout"
+  },
+  {
+    "frame": 1,
+    "label": "Selected qubit outcome 1: prior chances and post-readout state"
+  },
+  {
+    "frame": 2,
+    "label": "X, H, Z and CNOT: first simple state examples"
+  },
+  {
+    "frame": 3,
+    "label": "X, H, Z and CNOT: reverse examples and inactive control"
+  },
+  {
+    "frame": 4,
+    "label": "After H: 00 and 10, no entanglement yet"
+  },
+  {
+    "frame": 5,
+    "label": "After CNOT: Bell state, 00 and 11 each 50%"
+  },
+  {
+    "frame": 6,
+    "label": "Second oracle: negative marked amplitude, chances unchanged"
+  },
+  {
+    "frame": 7,
+    "label": "Second diffusion: marked 101 has 94.53125% success"
+  },
+  {
+    "frame": 8,
+    "label": "Order four for 2 mod 15 leads to factors 3 and 5"
+  },
+  {
+    "frame": 9,
+    "label": "Why RSA factoring helps: n=3233, factors 61 and 53, d=2753"
+  },
+  {
+    "frame": 10,
+    "label": "Pure dephasing: unchanged Z chances, reduced X interference"
+  },
+  {
+    "frame": 11,
+    "label": "Three physical qubits: one X error and its two parity checks"
+  },
+  {
+    "frame": 12,
+    "label": "Superconducting, trapped-ion, photonic and neutral-atom families"
+  },
+  {
+    "frame": 13,
+    "label": "Proved algorithm and query claims, with their assumptions"
+  },
+  {
+    "frame": 14,
+    "label": "Suspected applications, parity limit and dated evidence boundary"
+  }
+]

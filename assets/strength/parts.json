@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "compoundLift — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "compoundLift — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "compoundLift — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "trainingSplits — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "trainingSplits — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "trainingSplits — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "dataChart — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "dataChart — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "dataChart — pulled-out"
+  }
+]

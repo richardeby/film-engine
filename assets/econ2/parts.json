@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "budget — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "budget — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "budget — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "savings — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "savings — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "savings — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "gameTheory — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "gameTheory — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "gameTheory — pulled-out"
+  }
+]

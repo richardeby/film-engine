@@ -1,0 +1,197 @@
+[
+ {
+  "t": 1.3,
+  "kind": "pop",
+  "sentence": "n1"
+ },
+ {
+  "t": 2.56,
+  "kind": "pop",
+  "sentence": "n1"
+ },
+ {
+  "t": 4.1,
+  "kind": "pop",
+  "sentence": "n1"
+ },
+ {
+  "t": 12.465,
+  "kind": "pop",
+  "sentence": "n3"
+ },
+ {
+  "t": 13.385,
+  "kind": "click",
+  "sentence": "n3"
+ },
+ {
+  "t": 15.368,
+  "kind": "pop",
+  "sentence": "n4"
+ },
+ {
+  "t": 17.248,
+  "kind": "pop",
+  "sentence": "n4"
+ },
+ {
+  "t": 19.748,
+  "kind": "whoosh",
+  "sentence": "n4"
+ },
+ {
+  "t": 24.803,
+  "kind": "pop",
+  "sentence": "n5"
+ },
+ {
+  "t": 28.747,
+  "kind": "pop",
+  "sentence": "n6"
+ },
+ {
+  "t": 33.004,
+  "kind": "whoosh",
+  "sentence": "n7"
+ },
+ {
+  "t": 40.884,
+  "kind": "click",
+  "sentence": "n7"
+ },
+ {
+  "t": 46.006,
+  "kind": "pop",
+  "sentence": "n9"
+ },
+ {
+  "t": 47.206,
+  "kind": "pop",
+  "sentence": "n9"
+ },
+ {
+  "t": 47.446,
+  "kind": "whoosh",
+  "sentence": "n9"
+ },
+ {
+  "t": 49.706,
+  "kind": "pop",
+  "sentence": "n9"
+ },
+ {
+  "t": 49.806,
+  "kind": "whoosh",
+  "sentence": "n9"
+ },
+ {
+  "t": 53.24,
+  "kind": "pop",
+  "sentence": "n10"
+ },
+ {
+  "t": 55.55,
+  "kind": "click",
+  "sentence": "n10"
+ },
+ {
+  "t": 55.67,
+  "kind": "click",
+  "sentence": "n10"
+ },
+ {
+  "t": 55.79,
+  "kind": "click",
+  "sentence": "n10"
+ },
+ {
+  "t": 56.904,
+  "kind": "whoosh",
+  "sentence": "n11"
+ },
+ {
+  "t": 59.424,
+  "kind": "click",
+  "sentence": "n11"
+ },
+ {
+  "t": 61.224,
+  "kind": "pop",
+  "sentence": "n11"
+ },
+ {
+  "t": 63.542,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 64.403,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 65.265,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 66.126,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 66.988,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 67.849,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 68.002,
+  "kind": "pop",
+  "sentence": "n12"
+ },
+ {
+  "t": 68.711,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 69.572,
+  "kind": "click",
+  "sentence": "n12"
+ },
+ {
+  "t": 69.722,
+  "kind": "pop",
+  "sentence": "n12"
+ },
+ {
+  "t": 71.162,
+  "kind": "pulse",
+  "sentence": "n12"
+ },
+ {
+  "t": 75.906,
+  "kind": "whoosh",
+  "sentence": ""
+ },
+ {
+  "t": 77.943,
+  "kind": "whoosh",
+  "sentence": ""
+ },
+ {
+  "t": 81.51,
+  "kind": "click",
+  "sentence": ""
+ },
+ {
+  "t": 87.58,
+  "kind": "pop",
+  "sentence": "n13"
+ }
+]

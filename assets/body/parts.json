@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"bodyLieCues — outlined accuracy components"},
+  {"frame":1,"label":"bodyLieCues — exploded accuracy components"},
+  {"frame":2,"label":"bodyLieCues — accuracy bar pulled out"},
+  {"frame":3,"label":"bodyPosture — outlined body components"},
+  {"frame":4,"label":"bodyPosture — exploded body components"},
+  {"frame":5,"label":"bodyPosture — arm and hand pulled out"},
+  {"frame":6,"label":"bodyProxemics — outlined zones"},
+  {"frame":7,"label":"bodyProxemics — exploded zones"},
+  {"frame":8,"label":"bodyProxemics — personal distance band pulled out"}
+]

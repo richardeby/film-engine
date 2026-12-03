@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "longTermPotentiation — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "longTermPotentiation — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "longTermPotentiation — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "signalChart — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "signalChart — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "signalChart — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "visionPathway — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "visionPathway — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "visionPathway — pulled-out"
+  }
+]

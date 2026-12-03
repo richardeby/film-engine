@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "dinosaur — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "dinosaur — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "dinosaur — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "fossil — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "fossil — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "fossil — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "dinoTree — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "dinoTree — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "dinoTree — pulled-out"
+  }
+]

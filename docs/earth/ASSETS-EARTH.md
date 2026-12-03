@@ -1,0 +1,134 @@
+# Earth science asset pack
+
+Eight reusable Canvas2D pieces, built for the existing flat explainer kit. This
+is an asset pack and a still-review page, **not a narrated film**. All work is
+inside `earth-lab`. No network, installs, browser, app control or raster renders
+were used. Facts and limitations are recorded in [FACTS-EARTH.md](FACTS-EARTH.md).
+
+## Loading and common call
+
+The nine new entries in `explain/_manifest.js` follow every existing entry:
+`explain/pieces/earth/_helpers.js` first, then the eight pieces below. Each piece
+registers both `EXPLAIN.<name>` and `EXPLAIN.pieces.<name>`.
+
+```js
+EXPLAIN.earthLayers.draw(ctx, {ox: 0, oy: 0, s: 1}, {
+  p: 1, t: 2.5, labels: true, highlight: 'mantle', mode: 'structure'
+});
+```
+
+`V` maps design pixels to screen: `screen = origin + design * s`. The design
+space is 1280 × 720; `V` may be omitted for identity. A compatible kit view is
+`FLAT.view(640, 360, 1)`. To compose a smaller asset, change `V`; labels scale
+with the piece, so keep a readable display size or provide your own full-size
+callouts with `labels:false`. Pieces draw no background and preserve the
+caller's Canvas state. The showcase supplies `FLAT.ground`.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `p` | `1` | Build progress, clamped 0–1. At 0 nothing draws; staggered opacity and a small eased overshoot build structures, routes and text. Build is presentation, not geological evolution. |
+| `t` | `0` | Seconds; controls deterministic material/energy markers, wave displacement and secondary motion. Scrubbing does not depend on earlier frames. |
+| `labels` | `true` | Default true preserves the original drawing. False keeps depicted content, symbols/values, every table/grid/checklist cell, names and card/node/tile bodies, axes/ticks and real colour keys; it hides titles/subtitles, notes, qualifications, detached commentary/readouts and detail/explanation callouts. Callout-style names stay as plain text; annotation-only boxes disappear. See [Labels](../../PARTS.md#labels). A labels list selects helper label IDs. |
+| `highlight` | none | One semantic ID, or an object such as `{mantle:0.7, crust:1}`. Values 0–1 blend the selected part/path toward coral. Highlights are emphasis, not physical changes. |
+| `alpha` | `1` | Whole-piece opacity, clamped 0–1. |
+| `mode` | first mode listed below | Selects a complete view. Unknown modes fall back to the default; invalid numeric common options use defaults. |
+
+At native size all labels and explanatory notes are 36 px; titles are 44 px.
+No narration, fonts, images, fetches, timers or other new dependencies are used.
+No modification of `flat.js`, `film.js` or pre-existing pieces is needed.
+
+## Pieces and states
+
+| File / call | Modes and showcase frames | States, scope and limits |
+|---|---|---|
+| `explain/pieces/earth/layers.js` — `EXPLAIN.earthLayers.draw(ctx,V,o)` | `structure` (0), `temperature` (1) | Four concentric layers with depth or temperature callouts. IDs: `crust`, `mantle`, `outerCore`, `innerCore`. `anchor(name,V)` returns the same leader anchor; unknown names return the centre. `depthsKm` exposes the three documented depth references. Core radii are proportional; crust is enlarged. No continuous temperature profile, chemistry or mechanical-layer model. |
+| `explain/pieces/earth/tectonics.js` — `EXPLAIN.plateTectonics.draw(ctx,V,o)` | `creation` = divergent/subduction (2); `collision` = mountains/transform (3). Also `divergent`, `subduction`, `mountains`, `transform` as single left-panel views. | IDs: the four boundary names, `convection`, `magma`, `melt`; label IDs also `newCrust`, `slab`, `thickening`, `fault`. Material arrows indicate direction; they do not accumulate displaced geometry. Single views leave the right panel clear for composition. Transform is explicitly map view; the others are vertical sections. No geodynamic solver, real plate rates or actual world plate map. |
+| `explain/pieces/earth/volcano.js` — `EXPLAIN.volcano.draw(ctx,V,o)` | `section` (4), `types` (5) | IDs: `chamber`, `conduit`, `vent`, `crater`, `layers`, `shield`, `stratovolcano`, `cinderCone`. Type-description labels append `Shape` to each type ID. `anchor(name,V)` exposes section anchors. Magma markers rise through a stationary conduit. Schematic storage and exaggerated profiles; no eruption or hazard simulation, actual chemistry, or scale comparison. |
+| `explain/pieces/earth/earthquake.js` — `EXPLAIN.earthquake.draw(ctx,V,o)` | `fault` (6), `shadow` (7) | Adds `waveAge:0..1`; default is `mod(t/4,1)`. Controls the local expanding wavefront snapshot independently of `t`. IDs: `fault`, `focus`, `epicentre`, `pWave`, `sWave`, `outerCore`, `shadow`, `source`; strip captions use `pWaveDirection`, `sWaveDirection`. P particles oscillate parallel to propagation, S particles transverse. Direct S rays stay outside the outer core. No ray tracing, travel times, P shadow zone, converted phases or quantitative wave speeds. |
+| `explain/pieces/earth/rock-cycle.js` — `EXPLAIN.rockCycle.draw(ctx,V,o)` | `cycle` (8), `pathways` (9) | IDs: `magma`, `igneous`, `sediments`, `sedimentary`, `metamorphic`, `cooling`, `weathering`, `burial`, `metamorphism`, `melting`. Alternate inputs: `exposure`, `anyRock`, `preExisting`. One example route plus three alternative-process lanes; no required sequence, rock classification catalogue or timescale. |
+| `explain/pieces/earth/water-cycle.js` — `EXPLAIN.waterCycle.draw(ctx,V,o)` | `surface` (10), `groundwater` (11) | IDs: `evaporation`, `transpiration`, `condensation`, `precipitation`, `runoff`, `infiltration`, `percolation`, `waterTable`, `groundwater`, `discharge`. Surface and pore-water cross-sections with moving directional markers. No catchment budget, numerical hydrology, real aquifer, glaciers or ocean currents. |
+| `explain/pieces/earth/carbon-cycle.js` — `EXPLAIN.carbonCycle.draw(ctx,V,o)` | `stocks` (12), `flows` (13) | Reservoir IDs: `atmosphere`, `land`, `soils`, `ocean`, `fossil`, `unit`; flows: `photosynthesis`, `respiration`, `exchange`, `combustion`, `burial`. Approximate preindustrial stocks and broad gross natural-flow ranges use explicit units. Fossil burning is an added human pathway, with no purported current rate. Not a balanced budget, a current inventory, proportional chart or future projection. |
+| `explain/pieces/earth/weather-climate.js` — `EXPLAIN.weatherClimate.draw(ctx,V,o)` | `weather` (14), `greenhouse` (15) | Weather IDs: `coldFront`, `warmFront`, `high`, `low`, `warmLift`; callout IDs append `Lift` to each front and `Air` to pressure. Energy IDs: `sunlight`, `surface`, `infrared`, `gases`, `downward`, `escape`. Weather panels use vertical sections without rotation. Greenhouse arrows distinguish incoming sunlight, surface infrared, absorption, upward/downward re-emission and direct escape. No forecast, climate time-series, scattering budget or radiative transfer calculation. |
+
+All pieces can be used in different scenes, cropped or transformed with `V`,
+highlighted part by part and driven from any timeline. Numerical facts are not
+arbitrary decoration: replacing them requires updating the facts record.
+
+## Shared helpers for composition
+
+`EXPLAIN.earthKit` belongs only to this pack. `part` supplies staged build-on;
+`label`/`call` delegate to FLAT; `flow` supplies arrows and traveling dots;
+`box`, `disk`, `ellipse`, `poly`, `line`, `tree` and `cloud` are simple shapes.
+`flow` uses ordinary dots for matter; only `energy:true` adds a soft glow.
+
+`earthKit.graph(ctx,o,nodes,edges)` is a domain-independent node/flow primitive
+used for rocks and carbon. A node is
+`{id,x,y,w,h,lines:[...],color}`. An edge is
+`{id,pts:[[x,y],...],color,text,lx,ly,align}`; with `at:[x,y]` it uses a FLAT
+callout, optionally `side` and `sub`. It also accepts flow options `smooth`,
+`count`, `speed` and `energy`. Coordinates and text are supplied by callers;
+automatic graph layout, text wrapping and quantitative flow-width scaling are
+not provided. `H.options(o)` normalizes the common option defaults before using
+these lower-level helpers.
+
+## Review handoff
+
+- Scene: `scenes/_assets-earth.js`. `explain:true`, 24 fps, duration `16/24`.
+- Frame list: `assets/earth/showcase.json`, exactly frames 0–15 in scene order.
+- Render these as **stills**, not as a 0.67-second movie. Each frame fixes its
+  own `t` and shows fully built geometry, labels and a useful animation phase.
+- Claude still needs to review all 16 rendered frames for appearance, text
+  spacing, leader routing, occlusion, color contrast and factual presentation.
+  Build animations and moving paths also need visual review outside this
+  deliberately static-frame scene.
+
+## Verification and preservation
+
+`scripts/check_earth_assets.js` loads the actual manifest, all registered pieces
+and the showcase in Node's VM, using a strict Canvas2D recording double. It
+checks supported calls, finite coordinates, nonnegative radii, state balance,
+all modes over build/time samples, option fallbacks, label-off and alpha-zero
+states, frame indexing and order-independent commands. This is execution
+coverage, not browser rendering or watched playback.
+
+`scripts/measure_earth_text.py` obtains numeric Bahnschrift widths via Windows
+GDI with no bitmap or UI. Measured widths plus estimated glyph heights support
+text-bounds/overlap checks. Browser shaping, anti-aliasing and leader/shape
+occlusion are outside this proof. Run with `python -B` to avoid bytecode caches.
+
+```powershell
+node scripts/check_earth_assets.js --report assets/earth/check-initial.json
+python -B scripts/measure_earth_text.py assets/earth/check-initial.json assets/earth/text-metrics.json
+node scripts/check_earth_assets.js --metrics assets/earth/text-metrics.json --report assets/earth/check-measured-r1.json
+```
+
+Use new report and metric names for subsequent reviews; both tools refuse to
+overwrite existing evidence. The example names above already exist. Initial
+runtime checks passed 488 cases. The heuristic text pass flagged two spacing
+risks; measured-width checks passed, and additional spacing was still added.
+Final check details are in `assets/earth/verification.json`.
+
+Storage was bounded at 10 MiB additional before writing (source, JSON reports
+and temporary overhead; no copies, installs or renders). C: had
+308,805,607,424 bytes free; projected free was 308,795,121,664 bytes, above the
+53,687,091,200-byte reserve. The external Workflow space helper was not read
+or invoked because the current task restricts work to this folder. The local
+bound was checked with Python's `shutil.disk_usage`. No source deletions,
+workspace copies or edits outside this folder occurred.
+
+
+<!-- PARTS_B -->
+## Parts
+
+All 8 pieces support the existing [parts API](../../PARTS.md). Graph nodes contain their text rows, and graph edges own their captions. Layer callouts follow the named shell; tectonic panels and volcano types contain their geometry and captions.
+
+```js
+const parts = EXPLAIN.parts.list('rockCycle', {ox:0, oy:0, s:1}, {p:1, t:1.75});
+EXPLAIN.rockCycle.draw(ctx, {ox:0, oy:0, s:1}, {
+  p:0, only:['graph/igneous'], parts:{'graph/igneous':{p:1, dx:160, highlight:1}}
+});
+```
+
+Use the IDs returned for the active mode/data. Labels are child parts; decorative strokes stay with their teaching object. No control options means the original command stream. The [review scene](../../scenes/_parts-earth.js) and [frame list](../../assets/earth/parts.json) provide nine stills: outlined, exploded and pulled out for three pieces.
+
+Node checks passed; browser pixels, fonts and visual layout remain pending Claude's review. See the [group B receipt](../../review/parts-final-b.json) and [scoped survey](../../review/parts-survey-b.json).

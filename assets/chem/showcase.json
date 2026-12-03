@@ -1,0 +1,19 @@
+[
+  {"frame":0,"label":"Atom: calcium-40, 20 protons, 20 neutrons; neutral shells 2-8-8-2"},
+  {"frame":1,"label":"Atom: hydrogen 1s probability projection, more accurate than fixed electron paths"},
+  {"frame":2,"label":"Complete periodic table: all 118 symbols and atomic numbers, category colours, La-Lu and Ac-Lr rows; group 17 highlighted"},
+  {"frame":3,"label":"Periodic table zoom: halogens highlighted in groups 16-18 / periods 2-4, readable names and chlorine (Z=17) selected"},
+  {"frame":4,"label":"Ionic bonding: electron transferred from Na to Cl; final Na+ and Cl-"},
+  {"frame":5,"label":"Hydrogen bonding: a dashed O-H...O attraction between water molecules"},
+  {"frame":6,"label":"Water: shaded ball-and-stick and space-filling spheres, 104.5-degree bond angle"},
+  {"frame":7,"label":"Shaded methane tetrahedron and simplified glucose ring connectivity"},
+  {"frame":8,"label":"Methane combustion: bonds breaking with visible gaps; large reactant/product C/H/O counts"},
+  {"frame":9,"label":"Methane combustion: product bonds forming; the same large counts on both sides"},
+  {"frame":10,"label":"Photosynthesis overall: product arrangement; 36 atoms conserved, light input"},
+  {"frame":11,"label":"Exothermic enthalpy profile: activation energy and negative delta H"},
+  {"frame":12,"label":"Endothermic enthalpy profile: activation energy and positive delta H"},
+  {"frame":13,"label":"Matter: solid, liquid and gas, relative motion at 180 K"},
+  {"frame":14,"label":"Matter: faster relative motion at 600 K, phases held separately"},
+  {"frame":15,"label":"pH 2: acidic, more hydrated hydrogen ions; approximate everyday examples"},
+  {"frame":16,"label":"pH 10: basic, more hydroxide ions; qualitative ion counts"}
+]

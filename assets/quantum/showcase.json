@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Wavefunction: Gaussian line state and probability area"},
+  {"frame":1,"label":"Wavefunction: n=2 infinite box, real and imaginary parts"},
+  {"frame":2,"label":"Superposition: equal Z-basis chances"},
+  {"frame":3,"label":"Same preparation: certain X-basis result"},
+  {"frame":4,"label":"Stern–Gerlach: unpolarized beam, two channels"},
+  {"frame":5,"label":"Stern–Gerlach: prepared +z, repeat z measurement"},
+  {"frame":6,"label":"Singlet: same axes, opposite results"},
+  {"frame":7,"label":"Singlet: perpendicular axes, unchanged local chances"},
+  {"frame":8,"label":"Tunnelling: thin barrier"},
+  {"frame":9,"label":"Tunnelling: thicker barrier, less transmission"},
+  {"frame":10,"label":"Box energy: ground state and linear energy ladder"},
+  {"frame":11,"label":"Box energy: n=3, energy nine times the ground state"},
+  {"frame":12,"label":"Photoelectric: bright below threshold, dim above"},
+  {"frame":13,"label":"Photoelectric: more above-threshold flux, same Kmax"},
+  {"frame":14,"label":"Interpretations: alternatives before measurement"},
+  {"frame":15,"label":"Interpretations: three accounts after measurement"}
+]

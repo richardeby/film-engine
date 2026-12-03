@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"fungiAnatomy / outlined"},
+  {"frame":1,"label":"fungiAnatomy / exploded"},
+  {"frame":2,"label":"fungiAnatomy / pulled-out"},
+  {"frame":3,"label":"fungiLichen / outlined"},
+  {"frame":4,"label":"fungiLichen / exploded"},
+  {"frame":5,"label":"fungiLichen / pulled-out"},
+  {"frame":6,"label":"fungiYeast / outlined"},
+  {"frame":7,"label":"fungiYeast / exploded"},
+  {"frame":8,"label":"fungiYeast / pulled-out"}
+]

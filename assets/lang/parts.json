@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "langHashMap — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "langHashMap — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "langHashMap — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "langMemory — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "langMemory — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "langMemory — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "langBubbleSort — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "langBubbleSort — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "langBubbleSort — pulled-out"
+  }
+]

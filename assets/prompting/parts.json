@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "promptingAnatomy - outlined"
+  },
+  {
+    "frame": 1,
+    "label": "promptingAnatomy - exploded"
+  },
+  {
+    "frame": 2,
+    "label": "promptingAnatomy - pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "promptingConsistency - outlined"
+  },
+  {
+    "frame": 4,
+    "label": "promptingConsistency - exploded"
+  },
+  {
+    "frame": 5,
+    "label": "promptingConsistency - pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "promptingCamera - outlined"
+  },
+  {
+    "frame": 7,
+    "label": "promptingCamera - exploded"
+  },
+  {
+    "frame": 8,
+    "label": "promptingCamera - pulled-out"
+  }
+]

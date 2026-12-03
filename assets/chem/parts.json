@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "periodicTable — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "periodicTable — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "periodicTable — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "chemMolecule — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "chemMolecule — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "chemMolecule — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "reaction — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "reaction — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "reaction — pulled-out"
+  }
+]

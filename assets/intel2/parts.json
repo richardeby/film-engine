@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "reconnaissance — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "reconnaissance — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "reconnaissance — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "sigint — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "sigint — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "sigint — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "killChain — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "killChain — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "killChain — pulled-out"
+  }
+]

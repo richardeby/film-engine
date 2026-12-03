@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Cast: Pip, Remy, Jo, Sol; front, three-quarter and side views"},
+  {"frame":1,"label":"Cast: Ari, Nia, Kit, Dev; front, three-quarter and side views"},
+  {"frame":2,"label":"Poses: standing, walking, pointing and presenting"},
+  {"frame":3,"label":"Poses: thinking, celebrating, worried, talking pair and sitting at a desk"},
+  {"frame":4,"label":"Expressions: neutral, happy, sad and surprised; close-up and small body"},
+  {"frame":5,"label":"Expressions: angry, confused and thinking; close-up and small body"},
+  {"frame":6,"label":"Roles: scientist, doctor, generic soldier, spy and teacher"},
+  {"frame":7,"label":"Roles: construction worker, astronaut, pilot and programmer"},
+  {"frame":8,"label":"Illustrative crowd: 40 figures, 12 highlighted; 1 figure = 1 million people"},
+  {"frame":9,"label":"Illustrative crowd: 12 selected indices of 40; 1 figure = 25 people"},
+  {"frame":10,"label":"Simplified period dress: ancient Mediterranean and medieval European"},
+  {"frame":11,"label":"Simplified period dress: 1800s European-inspired and 1940s civilian-inspired"},
+  {"frame":12,"label":"Second narrator: full body, articulated hands; envelope sample 0 = 0.0"},
+  {"frame":13,"label":"Second narrator: same guide; envelope sample 2 = 0.8"},
+  {"frame":14,"label":"Interactions: one parcel in joint contact during handover; a disagreement"},
+  {"frame":15,"label":"Interactions: working together at a laptop; teaching with a symbolic board"}
+]

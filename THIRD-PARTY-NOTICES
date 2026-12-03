@@ -1,0 +1,40 @@
+THIRD-PARTY NOTICES
+
+The engine's own code and docs are released under the Unlicense (see LICENSE).
+The items below are not. They are bundled unmodified (or, for the map data,
+converted from the original), and each keeps its own terms.
+
+
+1. Red Hat Display (font)
+-------------------------
+Files:     explain/blueprint/fonts/RedHatDisplay-Regular.woff2
+           explain/blueprint/fonts/RedHatDisplay-Medium.woff2
+           explain/blueprint/fonts/RedHatDisplay-Bold.woff2
+           explain/blueprint/fonts/RedHatDisplay-Black.woff2
+Copyright: Copyright 2019 The Red Hat Project Authors
+           (https://github.com/RedHatOfficial/RedHatFont)
+License:   SIL Open Font License, Version 1.1. The full license text ships
+           beside the fonts in explain/blueprint/fonts/OFL.txt and must stay
+           with them. The fonts are unmodified.
+Used by:   the Look B kit (explain/blueprint.js).
+
+
+2. Natural Earth (map data)
+---------------------------
+Files:     explain/pieces/maps/_data-110m.js
+           explain/pieces/maps/_data-50m.js
+Source:    Natural Earth, version 5: admin-0 countries and coastline at
+           1:110m and 1:50m (https://www.naturalearthdata.com,
+           https://github.com/nvkelso/natural-earth-vector).
+License:   Public domain (https://www.naturalearthdata.com/about/terms-of-use/).
+           Made with Natural Earth. Free vector and raster map data
+           @ naturalearthdata.com.
+Changes:   Converted to JavaScript by docs/maps/maps_build.py: coordinates
+           quantized to 0.001 degree and packed; every polygon, hole and
+           vertex is kept. The source GeoJSON files are not included.
+           The SHA-256 of each source file is recorded at the top of each
+           data file.
+
+
+No other third-party code, libraries, fonts or media are bundled. Pieces that
+draw text use the fonts installed on the machine that renders them.

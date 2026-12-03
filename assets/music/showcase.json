@@ -1,0 +1,19 @@
+[
+  {"frame":0,"label":"Pitch — A4 440 Hz and A5 880 Hz"},
+  {"frame":1,"label":"Keyboard — note names, black-key pairs, C major chord"},
+  {"frame":2,"label":"Scales — C major whole and half steps"},
+  {"frame":3,"label":"Scales — A natural minor whole and half steps"},
+  {"frame":4,"label":"Intervals — major third C to E, 4 semitones"},
+  {"frame":5,"label":"Intervals — diminished fifth C to G-flat, 6 semitones"},
+  {"frame":6,"label":"Triads — major, minor, diminished, augmented"},
+  {"frame":7,"label":"Circle — D major / B minor, F-sharp and C-sharp"},
+  {"frame":8,"label":"Circle — E-flat major / C minor, three flats"},
+  {"frame":9,"label":"Rhythm — whole through sixteenth note values"},
+  {"frame":10,"label":"Rhythm — 6/8 grouped as two dotted-quarter beats"},
+  {"frame":11,"label":"Cadences — authentic V to I in C major"},
+  {"frame":12,"label":"Cadences — deceptive V to vi in C major"},
+  {"frame":13,"label":"Equal temperament — first semitone above A4"},
+  {"frame":14,"label":"Equal temperament — twelve ratios reach A5, 880 Hz"},
+  {"frame":15,"label":"Harmonics — first eight integer multiples of 110 Hz"},
+  {"frame":16,"label":"Harmonics — first four fixed-string modes"}
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "longevityHealthspan — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "longevityHealthspan — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "longevityHealthspan — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "longevityHallmarks — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "longevityHallmarks — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "longevityHallmarks — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "longevityCandidates — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "longevityCandidates — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "longevityCandidates — pulled-out"
+  }
+]

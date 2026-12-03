@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "govPowers — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "govPowers — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "govPowers — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "govTypes — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "govTypes — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "govTypes — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "govBill — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "govBill — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "govBill — pulled-out"
+  }
+]

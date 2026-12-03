@@ -1,0 +1,122 @@
+[
+  {
+    "frame": 0,
+    "label": "Four cerebral lobes"
+  },
+  {
+    "frame": 1,
+    "label": "Motor and somatosensory strips"
+  },
+  {
+    "frame": 2,
+    "label": "Homunculus: an unrolled body map"
+  },
+  {
+    "frame": 3,
+    "label": "Cerebellum: location and folds"
+  },
+  {
+    "frame": 4,
+    "label": "The three brainstem divisions"
+  },
+  {
+    "frame": 5,
+    "label": "Deep regions and the corpus callosum"
+  },
+  {
+    "frame": 6,
+    "label": "Basal ganglia: the dorsal striatum"
+  },
+  {
+    "frame": 7,
+    "label": "Neurotransmitter library: selected roles"
+  },
+  {
+    "frame": 8,
+    "label": "Neurotransmitter library: selected roles"
+  },
+  {
+    "frame": 9,
+    "label": "Three dopamine pathways"
+  },
+  {
+    "frame": 10,
+    "label": "Serotonin and norepinephrine projections"
+  },
+  {
+    "frame": 11,
+    "label": "Reward circuitry: a connected network"
+  },
+  {
+    "frame": 12,
+    "label": "Reward prediction error"
+  },
+  {
+    "frame": 13,
+    "label": "Learning a predictive cue"
+  },
+  {
+    "frame": 14,
+    "label": "Systems consolidation: early cortical links"
+  },
+  {
+    "frame": 15,
+    "label": "Systems consolidation: stronger cortical links"
+  },
+  {
+    "frame": 16,
+    "label": "Working memory: holding and using information"
+  },
+  {
+    "frame": 17,
+    "label": "Three kinds of long-term memory"
+  },
+  {
+    "frame": 18,
+    "label": "Sleep EEG: N1 and N2"
+  },
+  {
+    "frame": 19,
+    "label": "Sleep EEG: N3 and REM"
+  },
+  {
+    "frame": 20,
+    "label": "A schematic night of sleep"
+  },
+  {
+    "frame": 21,
+    "label": "Two stress pathways"
+  },
+  {
+    "frame": 22,
+    "label": "Long-term potentiation: baseline synapse"
+  },
+  {
+    "frame": 23,
+    "label": "LTP: induction and greater AMPA contribution"
+  },
+  {
+    "frame": 24,
+    "label": "Structural plasticity: before outgrowth"
+  },
+  {
+    "frame": 25,
+    "label": "Structural plasticity: a candidate new contact"
+  },
+  {
+    "frame": 26,
+    "label": "Vision: retina to primary visual cortex"
+  },
+  {
+    "frame": 27,
+    "label": "Hearing: one ear, bilateral pathways"
+  },
+  {
+    "frame": 28,
+    "label": "Fine touch from the body to cortex"
+  },
+  {
+    "frame": 29,
+    "label": "Reusable chart: arbitrary numeric data"
+  }
+]

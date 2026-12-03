@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"Sense-think-act loop; sensor stage highlighted"},
+  {"frame":1,"label":"Feedback through the robot and world"},
+  {"frame":2,"label":"Camera, lidar and IMU measurements"},
+  {"frame":3,"label":"Wheel encoder, force and touch measurements"},
+  {"frame":4,"label":"DC motor and position servo"},
+  {"frame":5,"label":"Stepper sequence and hydraulic cylinder extension"},
+  {"frame":6,"label":"Two independent revolute joints; two DOF"},
+  {"frame":7,"label":"Annular endpoint workspace of an ideal planar arm"},
+  {"frame":8,"label":"Forward kinematics equations and relative joint angles"},
+  {"frame":9,"label":"Two inverse kinematics solutions for one reachable target"},
+  {"frame":10,"label":"Calculated step responses; gains, overshoot and settling"},
+  {"frame":11,"label":"Signed P, I and D contributions at 0.7 seconds"},
+  {"frame":12,"label":"A* open and closed sets after 12 expansions"},
+  {"frame":13,"label":"A* completed shortest path and cost"},
+  {"frame":14,"label":"SLAM schematic; pose, observations and map estimates"},
+  {"frame":15,"label":"SLAM schematic; loop match and illustrative correction"},
+  {"frame":16,"label":"Arm, wheeled and quadruped robot forms"},
+  {"frame":17,"label":"Multirotor drone and humanoid robot forms"}
+]

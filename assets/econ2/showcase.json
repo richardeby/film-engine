@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Budget: $3,000 take-home income split 50/30/20; one example rule"},
+  {"frame":1,"label":"Credit: 24% APR / 12 = 2% monthly; unpaid interest compounds"},
+  {"frame":2,"label":"Credit payoff: explicit minimum-payment rule versus fixed $100 monthly"},
+  {"frame":3,"label":"Saving: $3,000 yearly at 5%, starting at 25 versus 35; different contributions"},
+  {"frame":4,"label":"Saving: equal $30,000 contributions, ten early deposits versus ten late deposits"},
+  {"frame":5,"label":"Shares: ownership fraction and secondary-market share/cash exchange"},
+  {"frame":6,"label":"Index: fictional market-cap-weighted price basket, base 100 becomes 105"},
+  {"frame":7,"label":"Cooperation dilemma: both defect is the unique Nash equilibrium; best responses underlined"},
+  {"frame":8,"label":"Cooperation dilemma: mutual cooperation pays both more but is not Nash"},
+  {"frame":9,"label":"Supply chain: 4/hour factory bottleneck; queue grows 5/hour with 9/hour input"},
+  {"frame":10,"label":"Supply chain: faster factory moves constraint to warehouse; output rises to 8/hour"},
+  {"frame":11,"label":"Illustrative progressive tax: $11,500 on $55,000; 30% marginal, 20.91% effective"},
+  {"frame":12,"label":"Illustrative progressive tax: $1,000 more taxable income adds $300 tax"},
+  {"frame":13,"label":"Money creation: three rounds of a toy 10% reserve redeposit chain and its conditional limit"},
+  {"frame":14,"label":"Central bank purchase from a bank: bonds and reserve liabilities both rise $100"}
+]

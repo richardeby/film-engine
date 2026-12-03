@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "peopleCast — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "peopleCast — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "peopleCast — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "peopleInteractions — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "peopleInteractions — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "peopleInteractions — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "peopleCrowd — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "peopleCrowd — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "peopleCrowd — pulled-out"
+  }
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "atmosphere — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "atmosphere — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "atmosphere — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "temperature — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "temperature — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "temperature — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "ozone — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "ozone — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "ozone — pulled-out"
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"H–R diagram: schematic populations, logarithmic axes and Sun"},
+  {"frame":1,"label":"O B A F G K M: approximate temperatures and exaggerated colours"},
+  {"frame":2,"label":"Transit: planet at centre, synchronized 2.25% model light dip"},
+  {"frame":3,"label":"Transit: planet off the stellar disc, model light back at baseline"},
+  {"frame":4,"label":"Radial velocity: star moving toward observer, blueshift"},
+  {"frame":5,"label":"Radial velocity: star moving away, redshift"},
+  {"frame":6,"label":"Direct imaging: symbolic starlight suppression and faint planet"},
+  {"frame":7,"label":"Habitable zone: illustrative M, G and A stars on one AU scale"},
+  {"frame":8,"label":"Planet types: rocky, super-Earth and mini-Neptune example radii"},
+  {"frame":9,"label":"Planet types: gas giant, ice giant and hot Jupiter with Earth reference"},
+  {"frame":10,"label":"Drake equation: all values uncertain, L=1,000 years gives N=0.5"},
+  {"frame":11,"label":"Drake equation: only L changes to 100,000 years; N=50"},
+  {"frame":12,"label":"Radio telescope: parabolic cross-section, feed and receiver"},
+  {"frame":13,"label":"Water hole: approximately 1.42–1.72 GHz, H and OH lines"},
+  {"frame":14,"label":"Wow! signal: 1977 Big Ear record, 6EQUJ5, six 12-second bins"},
+  {"frame":15,"label":"Arecibo 1974: 1,679-bit, 23-column by 73-row layout; no original payload"},
+  {"frame":16,"label":"Voyager Golden Record and Pioneer plaques: symbolic carried artifacts"},
+  {"frame":17,"label":"Fermi paradox: six neutral, unranked proposed explanations"}
+]

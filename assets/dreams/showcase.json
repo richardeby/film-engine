@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Sleep cycles / more deep sleep early"},
+  {"frame":1,"label":"Sleep cycles / more REM late"},
+  {"frame":2,"label":"REM sleep and dreaming / eye movement"},
+  {"frame":3,"label":"REM sleep and dreaming / low muscle tone"},
+  {"frame":4,"label":"A dream / without recognizing it"},
+  {"frame":5,"label":"A lucid dream / awareness within the dream"},
+  {"frame":6,"label":"Lab evidence / pre-agreed eye signals"},
+  {"frame":7,"label":"Lab evidence / two-way communication"},
+  {"frame":8,"label":"How common? / at least once"},
+  {"frame":9,"label":"How common? / at least monthly"},
+  {"frame":10,"label":"Techniques / evidence status"},
+  {"frame":11,"label":"Techniques / MILD in context"},
+  {"frame":12,"label":"Sleep paralysis / awareness and REM atonia"},
+  {"frame":13,"label":"Sleep paralysis / movement returns"},
+  {"frame":14,"label":"Caution / protect sleep"}
+]

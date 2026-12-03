@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "veganPlate — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "veganPlate — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "veganPlate — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "strengthProtein — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "strengthProtein — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "strengthProtein — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "vitaminB12 — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "vitaminB12 — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "vitaminB12 — pulled-out"
+  }
+]

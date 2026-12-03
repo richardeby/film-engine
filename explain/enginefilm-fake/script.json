@@ -1,0 +1,62 @@
+{
+ "title": "Engine film (narration, settled)",
+ "note": "Copy of the narration in scenes/enginefilm/plan.js so explain_sync.py also syncs explain/<film>/timing.json into _films.js.",
+ "sentences": [
+  {
+   "id": "n1",
+   "text": "I know people, I know AI, and I know tech."
+  },
+  {
+   "id": "n2",
+   "text": "This film was made by an engine I built with AI."
+  },
+  {
+   "id": "n3",
+   "text": "I give it a question and approve the script."
+  },
+  {
+   "id": "n4",
+   "text": "It voices the narration and builds every scene from a library of 64 topic packs."
+  },
+  {
+   "id": "n5",
+   "text": "I built it because I learn visually."
+  },
+  {
+   "id": "n6",
+   "text": "Early in the design, I realized the first packs were being built as separate sets."
+  },
+  {
+   "id": "n7",
+   "text": "So I redirected the design to one library, built so every component is interchangeable: every piece breaks into parts that move, swap and make transitions possible."
+  },
+  {
+   "id": "n8",
+   "text": "I run it as a team."
+  },
+  {
+   "id": "n9",
+   "text": "Codex writes the code, Claude reviews and renders, and a render farm built with Gemini handles the heavy lifting."
+  },
+  {
+   "id": "n10",
+   "text": "I set the direction and make the calls."
+  },
+  {
+   "id": "n11",
+   "text": "When a shortcut would have let an AI work outside its sandbox, I took the safer path."
+  },
+  {
+   "id": "n12",
+   "text": "Every merge is checked frame by frame, and my first ten-minute film went from approved script to finished cut in about ninety minutes."
+  },
+  {
+   "id": "n13",
+   "text": "I'm looking for a role translating between AI, technology and the people who use them."
+  },
+  {
+   "id": "n14",
+   "text": "Here's what else I've built."
+  }
+ ]
+}

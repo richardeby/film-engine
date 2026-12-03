@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "algoDijkstra — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "algoDijkstra — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "algoDijkstra — pulled out"
+  },
+  {
+    "frame": 3,
+    "label": "algoKnapsack — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "algoKnapsack — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "algoKnapsack — pulled out"
+  },
+  {
+    "frame": 6,
+    "label": "algoHeap — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "algoHeap — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "algoHeap — pulled out"
+  }
+]

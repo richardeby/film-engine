@@ -1,0 +1,19 @@
+[
+  {"frame":0,"label":"Animal cell: membrane, cytoplasm and organelles"},
+  {"frame":1,"label":"Plant cell: cell wall, chloroplasts and central vacuole"},
+  {"frame":2,"label":"DNA: complementary base pairs and antiparallel backbones"},
+  {"frame":3,"label":"DNA: unzipping without breaking the backbones"},
+  {"frame":4,"label":"Transcription: polymerase makes mRNA from template DNA"},
+  {"frame":5,"label":"Translation: ribosome, codons, tRNA and a growing chain"},
+  {"frame":6,"label":"Mitosis metaphase: duplicated chromosomes and spindle"},
+  {"frame":7,"label":"Mitosis anaphase: sister chromatids separate"},
+  {"frame":8,"label":"Immune response: antibodies bind virus surface antigens"},
+  {"frame":9,"label":"Phagocytosis: coated virus enclosed in a phagosome"},
+  {"frame":10,"label":"Heart: four chambers and four named valves"},
+  {"frame":11,"label":"Circulation: pulmonary and systemic loops"},
+  {"frame":12,"label":"Lungs: trachea, bronchi, bronchioles and alveoli"},
+  {"frame":13,"label":"Alveolus: O2 enters blood and CO2 leaves blood"},
+  {"frame":14,"label":"Muscle: longer sarcomere with less filament overlap"},
+  {"frame":15,"label":"Muscle: shorter sarcomere with greater filament overlap"},
+  {"frame":16,"label":"Anatomical heart: four chambers, thicker left ventricular wall and great vessels"}
+]

@@ -1,0 +1,222 @@
+﻿# Shared motion kit — round 2
+
+`explain/motion.js` exports `EXPLAIN.motion`. The manifest loads film, parts, then motion before the pieces. Only the part adapters require `EXPLAIN.parts`; the original boxes, outlines, shots and timing helpers remain available.
+
+Round 2 replaces the brain crop with the native frontal lobe, adds the part adapters, feathers zoom reveals, redraws zooming geometry, keeps real detail through morphs, blends colours in OKLab, and makes unfold/fold meet a full-frame shot. Deliverables: **81 review stills, the existing 40-second silent reel, and a new 36-second silent proof**. Offline checks establish geometry and command determinism, not rendered appearance or watched playback. Claude's earlier approval applies to the round-one results described in the task; these changed results still need rendering.
+
+## Common conventions
+
+```js
+const M = EXPLAIN.motion;
+```
+
+Coordinates are screen/design pixels. A box is `{x,y,w,h}` with positive width and height. An outline is an array of at least three finite `[x,y]` points, implicitly closed; a repeated closing vertex is allowed. Use `FLAT.sample` for spline control points. Progress clamps to `[0,1]`. Times are seconds. Callbacks must be synchronous, deterministic, and balance their canvas saves/restores. They must not retain or resize a scratch canvas.
+
+`ease` accepts a `FLAT.ease` name, `'linear'`, or `p => number`; default `inOut`. Eased values clamp, and endpoints stay exact. Helpers do not mutate their inputs or retain frame history. Set a fixed piece `t` when comparing stills. Source randomness must be seeded.
+
+Shots draw an opaque full frame, including the background. Part calls draw the underlying piece only; use the adapter's optional `background(ctx,t)` for a background. `W`/`H` default to the canvas dimensions except on APIs that take explicit dimensions. Adapters expect an identity canvas transform and screen-space piece views. They preserve caller state; apply presentation transforms to a finished composition instead of combining an outer transform with native screen-space part overrides.
+
+## Shot transitions
+
+```js
+M.transition(ctx, W, H, p, {
+  kind: 'zoom-into', from: firstShot, to: nextShot,
+  box: {x: 260, y: 180, w: 200, h: 150}, t,
+  soft: 44, ease: 'inOut'
+});
+```
+
+At `p=0` only `from(ctx,fromTime)` runs; at `p=1` only `to(ctx,toTime)` runs. Both times default to `t`, then `0`. The transition clips to the frame. Shot opacity is applied outside its callback so a piece cannot reset it accidentally. `M.kinds` lists all eleven names.
+
+| Kind | Behaviour and options |
+| --- | --- |
+| `cut` | Switch at raw progress `at`, default `.5`. Only the selected shot runs. |
+| `crossfade` | Outgoing full frame with incoming full frame faded over it. |
+| `dip` | Fade through `ground`, default `FLAT.C.ink`, at `.5`. |
+| `wipe` | `direction` is the reveal direction: right (default), left, up, down. `soft` defaults to 64 px; zero gives a hard edge. |
+| `iris` | Circular reveal from `focus:[x,y]`, default centre, reaching all corners. |
+| `push` | Both shots move; `direction` defaults to left, also right/up/down. |
+| `slide` | Incoming shot slides over a stationary outgoing shot; same directions. |
+| `zoom-into` | Outgoing geometry is redrawn through a `FLAT.zoomView`; incoming shot stays full-frame and is revealed through a feathered lens. `focus` defaults to centre, `box` overrides focus with its centre and derives a fit zoom, `zoom` overrides it (default 4 without a box). Reveal starts at `.08`; `soft` defaults to 44 px. |
+| `zoom-out` | Exact reverse of zoom-into, swapping shots and using `1-p`. Focus/box belong to the destination piece. |
+| `lens` | The original circular lens transition: incoming shot starts magnified (`magnify`, default 1.65), settles to 1, with a fading `ring` (default teal-light). |
+| `focus-pull` | CPU downsample/upscale softening, outgoing dim (`dim`, default .5), incoming sharpening and fading in. `ground` defaults to ink. |
+
+Zoom no longer enlarges a pre-rendered outgoing bitmap or shrinks the destination into a dark rectangle. The source callback is rerun under the current zoom transform. For explicit piece-view composition supply `redraw(ctx,V,t)`; it runs at identity instead of the transformed `from` callback. `V` maps source screen coordinates with `{ox,oy,s}`. For example, compose a source piece view as `{ox:V.ox+old.ox*V.s, oy:V.oy+old.oy*V.s, s:old.s*V.s}`. The callback should also paint the background. Ordinary Canvas2D geometry remains crisp; source bitmap images still have their native resolution.
+
+Optional `path` supplies an outline for the lens. Without it the lens is circular. The soft mask uses bounded CPU fills; late coverage fades to a fully opaque mask so concave/off-centre outlines cannot leave an endpoint hole. `zoomIntoPart` additionally uses the actual selected part's painted alpha for its lens, avoiding rectangular capture envelopes. Softening is a downsample approximation, not an optical blur.
+
+## Camera and timing
+
+```js
+const V = M.camera([
+  {t:0, cx:0.5, cy:0.34, s:650, ease:'inOut'},
+  {t:2, V:closeView, mode:'pan'},
+  {t:4, V:wideView}
+], t);
+const q = M.build(t, {at:1, in:.8, hold:2, out:1, off:'fade-drop', drop:32});
+piece.draw(ctx, V, {p:q.p, alpha:q.alpha});
+```
+
+`camera(keys,t,{W=1280,H=720,mode,ease})` sorts copied keys, rejects duplicate times, clamps outside them, and returns a `FLAT` view. Keys accept `V`, `{cx,cy,s}`, or `{ox,oy,s}`. The departing key's `mode`/`ease` govern the segment. Mode defaults to `pan` for equal scales and `zoom` otherwise, using `FLAT.panView` and `FLAT.zoomView` respectively. Scales must be positive.
+
+`build(t,o)` returns `{p,alpha,y,phase,active}`. Options: `at=0`, `in=1`, `hold=Infinity`, `out=1`, `ease`, `off='reverse'` or `'fade-drop'`, `drop=32`. Reverse decreases build progress; fade/drop keeps the completed drawing and returns fading alpha and downward offset. Before onset alpha is zero; after a finite exit alpha is zero. Durations are nonnegative; zero is an immediate boundary.
+
+- `buildOn(t,at=0,dur=1,o)` builds and holds.
+- `buildOff(t,at=0,dur=1,o)` starts built, then exits.
+- `stagger(items,t,o)` returns each timing state plus `{item,index}`. Adds `step=.15` and `reverse=false`; remaining options are build options. Apply returned `y` yourself.
+- `beats([{at,dur,what,ease}],t)` returns `{what,at,dur,p,phase,active}` for every beat. Beat easing defaults to linear; durations default to 1. Intervals are `[at,at+dur)`; zero-duration beats are active only at their exact time. Overlaps remain independent.
+- `beatSheet(sheet)` copies the sheet and returns `t => beats(copy,t)`.
+
+## Morphs and colour
+
+```js
+M.morph(ctx, A, B, p, {
+  fillA: FLAT.C.teal, fillB: FLAT.C.amber, via: FLAT.C.amberCore,
+  strokeA: FLAT.C.tealLt, strokeB: FLAT.C.amberCore,
+  drawFrom: drawOriginal, drawTo: drawDestination,
+  samples:96, width:3, alpha:1
+});
+```
+
+`morphPoints(A,B,p,{samples=96,ease})` returns arc-length-resampled, winding/start-matched interpolated points. `resample(A,n=96)` exposes resampling. Sample count must be an integer from 3 to 512. Degenerate point-like contours remain finite. Matching minimises squared travel; it does not infer anatomical or semantic correspondence.
+
+`morph` returns the same points and paints the contour. Fill defaults to teal at both ends; `strokeA`/`strokeB` default to none, `width=3`, `alpha=1`. Each real drawing is redrawn, mapped from its original outline's box into the interpolated outline's box, clipped to the moving contour, and crossfaded over the entire duration. At both endpoints only the corresponding real callback draws. The old `edge` handoff is removed: there is no long silhouette-only middle. The box mapping may stretch artwork; use `morphParts` when inner part identity and uniform part scaling matter. Callbacks must paint the subject without an opaque background.
+
+`mixColor(a,b,p,{via})` returns an RGBA CSS colour. Fill and stroke interpolation use **OKLab**, with alpha-weighted components to avoid dark fringes from a transparent endpoint. `via` is the fill's exact colour at eased midpoint; `strokeVia` provides the stroke waypoint. Accepted formats: hex RGB/RGBA (short or long), numeric `rgb(...)`/`rgba(...)`, null, and `transparent`. Results clip to the sRGB gamut. OKLab alone cannot guarantee every chosen pair has a vivid midpoint; teal/amber demos explicitly route through `amberCore`.
+
+`morphMany(As,Bs,p,{samples,ease})` returns outlines, not painted pixels. Accepts 1–32 outlines per end. Position-based minimum-cost assignment pairs them; unequal counts partition a source/target into strips for splitting/merging, with deterministic ties. It preserves a bounded geometrical correspondence, not named children or physical mass for arbitrary concave shapes. Paint the returned polygons yourself; the reel uses `mixColor` here too.
+
+`M.shapes` exposes `circle(cx,cy,r,n=96)`, `ellipse(cx,cy,rx,ry,n=96)`, `box(x,y,w,h)`, `roundedBox(x,y,w,h,r=16,n=96)`, `polygon(cx,cy,r,sides=6,rotation=-PI/2)`, `star(cx,cy,outer,inner=outer*.45,tips=5,rotation=-PI/2)`, and `capsule(ax,ay,bx,by,r,n=96)`.
+
+## Native part adapters
+
+A descriptor is a deterministic piece call, its ordinary base options, and one captured ID:
+
+```js
+const nucleus = {
+  id: 'nucleus',
+  base: {p:1, t:2, labels:false},
+  draw: (ctx,o) => EXPLAIN.cell.draw(ctx, {ox:640,oy:350,s:1.03}, o)
+};
+M.pullOutPart(ctx,p,{
+  ...nucleus, background:drawGround,
+  to:{x:900,y:350,scale:2.1}, dim:.74,
+  shadow:{blur:24,y:16,alpha:.38}
+});
+```
+
+Adapters call `EXPLAIN.parts.capture` on the underlying piece, validate the ID and nonempty box, and follow the actual `parent` graph. Children with absolute IDs, such as `nucleolus`, follow their parent. Selection uses `only:[id]`; the remaining drawing uses `except:[id]`. Existing `except` exclusions remain effective. The selected draw replaces `base.only` with the selected subtree; the remaining/full source retains `base.only`. Source `parts` options are copied. Screen-space native transforms are composed with existing ancestor and descendant transforms, including child `dx/dy`; inputs stay unchanged. A collapsed base transform fails explicitly.
+
+| Function | Contract |
+| --- | --- |
+| `pullOutPart(ctx,p,{...descriptor,to,dim,shadow,background,...})` | Also accepts `{from:descriptor,...}`. `to.x/y` are the selected captured box's target centre; default current centre. `to.scale=1.8`, uniform, interpolated geometrically. `dim=.72` is the amount removed from the rest at full lift. At zero the complete source is drawn directly. Later, `except` leaves the real gap and `only` draws the moved part. Returns `{x,y,scale,restAlpha,part,options}`. |
+| `putBackPart(ctx,p,o)` | Exact pull-out in reverse. |
+| `unfoldPart(ctx,p,{from,to:shot,background,dim,ease,...})` | Starts at the complete source, with the selected real part as the growing container. An authored outline morphs to the full-frame rectangle. When capture supplies only a rectangular envelope, the initial mask comes from the real part's painted alpha, then blends into the expanding frame contour. Selected pixels move using native part transforms while the incoming full shot is revealed inside the mask. At one it directly invokes only the full-frame shot, with no old page, border or clipping window. Returns `{box,points,options?}`. |
+| `foldPart(ctx,p,o)` | Exact unfold in reverse. At zero it directly draws the full-frame shot. |
+| `zoomIntoPart(ctx,W,H,p,{from,to:shot,background,zoom,soft,ease,...})` | Derives the focus/zoom from the selected part. Redraws the outgoing piece with native part transforms at the zooming view. The lens uses the selected part's real painted alpha, softened on CPU, so a rectangular capture envelope does not create a box-shaped reveal. |
+| `zoomOutPart(ctx,W,H,p,o)` | Reverse of the same descriptor-to-shot zoom. It starts on `o.to`, ending on the descriptor's complete piece. |
+| `morphParts(ctx,p,{from,to,background,ease,samples,alpha,...})` | Morphs selected subtree to selected subtree. Root boxes follow the interpolated captured outline; each real side is uniformly fitted and crossfaded throughout. Children pair first by kind and relative ID, then by kind and final ID segment. Matched child centres travel together; unmatched details follow their parent and crossfade. Returns `{points,pairs,fromOptions,toOptions}` for inspection. |
+
+Part shadow options: `false` disables; otherwise `{color:'#000000',alpha:.32,blur:24,x:0,y:16}`. The shadow comes from the actual isolated part's painted alpha, recoloured and softened, never a box fill. Thus a frontal lobe casts a lobe-shaped shadow even if a different part reports only a bounding envelope. The `blur` value controls the approximate downsample softness, not a Gaussian radius.
+
+The proof's animal/plant comparison pairs `nucleus` and its child `nucleolus`. Neuron anatomy now exposes `soma/nucleus` and `soma/nucleus/nucleolus`, allowing real nuclear-child correspondence. `morphParts` keeps the existing centre/scale fitting and fades the outgoing ink to zero by eased progress .42, reducing doubled outlines between similar shapes. Both generic and native-part morphs fade outgoing text to zero by eased progress .4; incoming text begins at .6. These are detail-preserving drawing blends with moving parts, not topology-aware mesh warps.
+
+**Geometry limits:** cell cytoplasm, membrane, nucleus and nucleolus, the neuron soma/nuclear details, and brain lobes have authored curved outlines. Linked labels or displaced children can expand a parent to its aggregate bounds; use `labels:false` when an anatomical contour is required. Other pieces may still report conservative envelopes. Pull-outs, masks and shadows use actual isolated paint. Brain fissures and rims now belong to their lobes, so the review fixtures need no shared-decoration exclusions.
+
+A short shot chain, with an invisible cut at the unfold endpoint:
+
+```js
+const card = {
+  id:'review', base:{p:1,t:2,labels:true},
+  draw:(c,o)=>EXPLAIN.peerReview.draw(c,{ox:128,oy:72,s:.8},o)
+};
+const cellShot = c => {
+  drawGround(c);
+  EXPLAIN.cell.draw(c,{ox:640,oy:350,s:1.03},{p:1,t:2,labels:false});
+};
+if(t<3) M.unfoldPart(ctx,t/3,{from:card,to:cellShot,background:drawGround});
+else if(t<6) M.pullOutPart(ctx,(t-3)/3,{from:nucleus,to:{x:900,y:350,scale:2},background:drawGround});
+else M.putBackPart(ctx,(t-6)/3,{from:nucleus,to:{x:900,y:350,scale:2},background:drawGround});
+```
+
+At the boundary the selected card has become exactly `cellShot`, which is also the nucleus pull-out's source at zero.
+
+## Original box helpers
+
+`unfold(ctx,p,{fromBox,drawFrom,drawTo,ground,radius,ease,W,H})` now ends on the whole frame by default. `drawFrom(ctx)` draws the source at its original coordinates; `drawTo(ctx,build)` is a full-frame shot at build 1. The source fades early; the destination builds from raw progress `.16` to `.9`. The container interpolates from `fromBox` to the frame; radius defaults to 18 and ends at zero. At one, `drawTo(ctx,1)` is called directly. `fold` reverses it. Return: `{box,radius,p,fromAlpha}`. An intentional inset window requires **`window:true` plus `toBox`**; this opt-in retains the old window behaviour and radius endpoint (`radius` may be `[start,end]`). Supplying `toBox` alone no longer makes a window.
+
+`pullOut(ctx,p,{box,to,drawRest,drawPart,dim=.72,shadow,radius=16,clip=true,ease,W,H})` remains for genuinely rectangular assets or custom callbacks. `drawRest(ctx,alpha)` is responsible for its own gap and dimming; `drawPart(ctx)` draws at original screen coordinates. Destination centre and default scale 1.8 match the part adapter. The legacy shadow is an expanded box approximation. Return: `{x,y,scale,restAlpha}`. `putBack` reverses it. Use the native adapters for anatomy and other nonrectangular pieces; the review scenes now do so.
+
+## Review files and timing
+
+`scenes/_assets-motion.js` has 81 stills at 24 fps; `assets/motion/showcase.json` lists every frame/label. Original indices 0–64 remain stable, with affected drawings updated. Frames 65–78 add `.5` and `1` for pullOutPart, putBackPart, unfoldPart, foldPart, zoomIntoPart, zoomOutPart and morphParts. Frame 79 is fold's full-frame start; 80 is the OKLab-via midpoint. Captions are review overlays, not part of the endpoint shot equality contract.
+
+`scenes/_motion-reel.js` remains 40 seconds, 24 fps, 960 frames, silent. All prior beats remain, with the fixes applied:
+
+| Seconds | Beat |
+| --- | --- |
+| 0–2 | Brain camera out-and-back |
+| 2–4 | Zoom brain → cell |
+| 4–6 | Lens cell → chart |
+| 6–8 | Push chart → timeline |
+| 8–10 | Slide timeline → cards |
+| 10–12 | Focus-pull cards → brain |
+| 12–14 | Iris brain → cell |
+| 14–16 | Wipe cell → chart |
+| 16–18 | Dip chart → timeline |
+| 18–20 | Crossfade timeline → cards |
+| 20–21 | Cut cards → brain |
+| 21–23 | Zoom-out brain → cell |
+| 23–26 | Cell → soma, both real drawings carried through the morph |
+| 26–28 | Soma → star, retained detail and OKLab via colour |
+| 28–30 | Star splits into three; OKLab colour change |
+| 30–32 | Shapes → research cards |
+| 32–34 | Real review card unfolds to the full-frame cell |
+| 34–36 | Full-frame cell folds back to the card |
+| 36–38 | Review card pull-out |
+| 38–40 | Put-back, resting by 39.65 |
+
+`scenes/_motion-proof.js` is **36 seconds, 24 fps, 864 frames**, silent, using native parts across **connect, bio and research**:
+
+| Seconds | Beat / actual parts |
+| --- | --- |
+| 0–3 | Individual connect nodes `a`, `b`, `c` and edges build through their own `parts[id].p` |
+| 3–5 | Node `a` highlight rises and settles |
+| 5–9 | Node `a` unfolds to a full cell shot |
+| 9–11 | Cell `nucleus` highlight rises and settles |
+| 11–14 | Nucleus and its children pull out; matching gap remains |
+| 14–17 | Nucleus returns |
+| 17–20 | Zoom into nucleus, revealing a larger isolated nucleus |
+| 20–24 | Animal nucleus → plant nucleus; nucleoli paired and travelling with the shape |
+| 24–27 | Nucleus lens reveals research cards |
+| 27–30 | `review` card highlight rises and settles |
+| 30–33 | Review card and child row pull out |
+| 33–36 | Review card returns, resting by 35.65 |
+
+Captions are “Node”, “Cell”, “Nucleus”, “Card”, and “visual comparison”. The sequence claims no cortisol pathway, cell transformation or other causal biological story. Subject clocks are fixed and both scenes return no audio cues.
+
+## CPU resources, checks and limits
+
+Motion uses a reusable pool of at most eight cleared CPU Canvas2D layers, always requesting `{willReadFrequently:true,alpha:true}`. It uses no `ctx.filter` blur. Each surface is capped at 16,777,216 pixels; eight 1280×720 RGBA layers are about 28.1 MiB before browser overhead. Nested compositions may exhaust the bound and throw a descriptive error. Layer leases are released on errors; `layerStats()` reports `{count,busy,max,pixels}`. Excessively large dimensions, unsupported colours, missing part IDs, empty selected boxes and collapsed base transforms fail explicitly. Parts capture now reuses one 1x1 text-metrics context per kit instance and requests `{willReadFrequently:true}` on both OffscreenCanvas and DOM fallback.
+
+Run from this folder, using a fresh receipt tag each time:
+
+```text
+node scripts/motion_check.cjs <tag>
+node scripts/merge_trace.cjs <tag>
+```
+
+Motion checks exercise every still, reel and proof frame forward and backward, plus fresh contexts, endpoint callback selection, full-frame unfold/fold trace equality, OKLab reference values, zoom redraw transforms, real-detail continuity, native only/except selection, nested transform composition, child matching, invalid inputs, exception recovery and layer bounds. Canvas command mocks use approximate text metrics; they do not establish pixel equality, real font layout, rendered edge softness, playback or artistic acceptance. Render the changed stills and both silent clips before visual approval.
+
+Round-one source and receipts are preserved. `assets/motion/round1-source/receipt.json` records the six small source backups and protected input hashes. The check receipts in `review/` remain distinct from visual review. The trace script now discovers 769 frames in this folder: the requested original 756 and 13 additional maps frames. That statement describes the earlier motion-only round; this library close-out also changes the parts kit and selected pieces.
+
+## Earlier round-two evidence
+
+The prior document cited 27/27 checks and unchanged showcase traces under the tags `motion-check-round2-verified` and `merge-trace-motion-round2-verified`. Those two receipts are absent from this supplied folder, so those are historical reported results, not locally reverified receipts. The unedited document is retained in [closeout-before](review/closeout-before/MOTION.md).
+
+## Library close-out
+
+The four [kit requests](docs/motion/KIT-REQUESTS.md) are implemented in this folder. [Current focused checks](review/closeout-check-final.json) verify the CPU metrics cache, anatomical contours, lobe ownership, child transforms, shell fills and text timing. [Motion checks](review/motion-check-closeout-final.json) cover all 1,905 still/reel/proof frames forward and backward, with 34 fresh-context probes. The first close-out receipt is preserved: its sole failure was the obsolete assertion that soma nuclear children must be absent.
+
+The [still comparison](review/closeout-motion-frames-final.json) identifies these changed motion showcase frames: **34, 47, 48, 49, 65, 66, 67, 68, 69, 73, 75, 76, 77, 78**. There are no added/reordered motion showcase frames. The 40-second reel and 36-second proof keep their timing and beats; review their altered morphs and anatomical pull-outs in playback. [The close-out report](CLOSEOUT-REPORT.md) separates command checks from visual review. No pixels were rendered here; font layout, shading, edge softness, artistic quality and watched playback remain for Claude.

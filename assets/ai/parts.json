@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "aiNetwork — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "aiNetwork — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "aiNetwork — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "aiTraining — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "aiTraining — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "aiTraining — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "aiDiffusion — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "aiDiffusion — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "aiDiffusion — pulled-out"
+  }
+]

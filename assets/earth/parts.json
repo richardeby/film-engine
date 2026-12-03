@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "earthLayers — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "earthLayers — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "earthLayers — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "rockCycle — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "rockCycle — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "rockCycle — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "volcano — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "volcano — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "volcano — pulled-out"
+  }
+]

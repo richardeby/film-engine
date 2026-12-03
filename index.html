@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Engine v3 staging</title>
+<style>html,body{margin:0;padding:0;background:#000;overflow:hidden}canvas{display:block}</style>
+</head>
+<body>
+<canvas id="view" width="1280" height="720"></canvas>
+<script src="engine/style-engine.js"></script>
+<script src="engine/shaders.js"></script>
+<script src="engine/library.js"></script>
+<script src="engine/figure.js"></script>
+<script src="engine/face.js"></script><!-- [closeup-lab] the painted close-up face -->
+<script src="engine/hands.js"></script><!-- [closeup-lab] the painted close-up hands -->
+<script src="engine/crowd.js"></script>
+<script src="engine/film.js"></script>
+<script src="engine/fx.js"></script>
+<!-- the code libraries a scene calls while it is being defined: effects (FX.make), vehicles (VEH.<name>),
+     moves (MOVES.<move>, MOVES.seq). Each manifest writes one <script> per file, in order. -->
+<script src="effects/_manifest.js"></script>
+<script src="vehicles/_manifest.js"></script>
+<script src="moves/_manifest.js"></script>
+<script src="explain/_manifest.js"></script><!-- [explain-lab] the flat explainer module (kit, renderer, film data, pieces) -->
+<script>
+  // ?scene=<name> loads scenes/<name>.js, which sets window.SCENE (a film built with FILM.make).
+  // The loader then fetches the set, costumes, props and animals the scene names (sets/, costumes/, props/, animals/).
+  const q = new URLSearchParams(location.search);
+  const name = q.get('scene') || 't1-run-kneel';
+  if (window.MISSING_MODULES) console.warn('library files that failed to load: ' + window.MISSING_MODULES.join(', '));
+  const s = document.createElement('script');
+  s.src = 'scenes/' + name + '.js';
+  s.onload = async () => {
+    let R = null, err = null;
+    try {
+      const sc = window.SCENE;
+      if (!sc) throw new Error('scene ' + name + ' did not set window.SCENE');
+      if (sc.needs) await LIB.load(sc.needs);
+      if (sc.resolve) sc.resolve();
+      if (sc.prepare) await sc.prepare();   // [enginefilm-lab] async set-up before the first frame (BLUEPRINT.boot: extra scripts, kit fonts)
+      R = (sc.explain && window.EXPLAIN && EXPLAIN.Renderer) ? new EXPLAIN.Renderer({ canvas: document.getElementById('view'), scene: sc })   // [explain-lab] CPU-backed 2D, no WebGL
+        : new SE.Renderer({ canvas: document.getElementById('view'), scene: sc });   // [explain-lab] every other scene: as before
+    } catch (e) { err = String((e && e.stack) || e); }
+    window.ENGINE_ERROR = err; window.RENDERER = R;
+    window.FRAMES = R ? Math.round(R.scene.duration * R.scene.fps) : 0;
+    window.renderFrame = (n) => { const t0 = performance.now(); R.render(n); return performance.now() - t0; };
+    window.grabFrame = () => document.getElementById('view').toDataURL('image/png');
+    if (R && q.has('play')) { let f = 0; const loop = () => { R.render(f); f = (f + 1) % window.FRAMES; requestAnimationFrame(loop); }; loop(); }
+  };
+  s.onerror = () => { window.ENGINE_ERROR = 'could not load scene ' + name; window.renderFrame = () => 0; };
+  document.body.appendChild(s);
+</script>
+</body>
+</html>

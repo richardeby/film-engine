@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "blockchain — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "blockchain — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "blockchain — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "proofStake — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "proofStake — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "proofStake — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "wallet — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "wallet — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "wallet — pulled-out"
+  }
+]

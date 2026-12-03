@@ -1,0 +1,53 @@
+/* EXPLAIN.hydrothermalVents.draw(ctx,V,{p:1,t:0,labels:true,alpha:1,
+   highlight:'chimney'|'chemicals'|'microbes'|'worms'|'oxygen'}).
+   One sulfide-based deep-vent ecosystem: hot fluid, microbial production,
+   and tubeworm hosts with microbial symbionts. Not every vent uses this exact
+   chemistry or fauna. Particle counts/speeds are symbolic. anchor(name,V).
+   The plume is mineral particles in water, not smoke, fire or boiling water. */
+(function () {
+  'use strict';
+  const F=window.FLAT,EX=window.EXPLAIN,H=EX.oceanHelpers,C=F.C;
+  const ANCH={chimney:[350,435],chemicals:[375,280],microbes:[760,455],worms:[1060,465],oxygen:[890,340]};
+  function draw(ctx,V,options={}) {
+    const o=H.options(options);if(!H.begin(ctx,V,o))return;
+    H.title(ctx,o,'Hydrothermal vents · life from chemical energy');
+    window.EXPLAIN.parts.leaf(ctx,String("vent"),'region',()=> (H.item(ctx,o,0,4,640,565,()=> {
+      window.EXPLAIN.parts.fragment(ctx,'seabed','region',null,()=> (H.round(ctx,60,550,1160,95,C.tealDk,22)));
+      for(let i=0;i<35;i++)window.EXPLAIN.parts.fragment(ctx,'seabed','region',null,()=> (H.dot(ctx,85+i*32,580+Math.sin(i*2.4)*13,3,F.rgba(C.blueLt,0.3))));
+      window.EXPLAIN.parts.fragment(ctx,'chimney','region',null,()=> (H.path(ctx,[[280,550],[300,460],[315,442],[321,360],[361,350],[374,430],[397,452],[420,550]],H.color(o,'chimney',C.teal),1,true,true)));
+      window.EXPLAIN.parts.fragment(ctx,'chimney','region',null,()=>{H.ellipse(ctx,341,359,21,8,C.ink);
+      for(let i=0;i<7;i++)H.path(ctx,[[310+i*12,480],[316+i*10,530]],C.tealDk,4);
+      window.EXPLAIN.parts.leaf(ctx,String("glow"),'mark',()=> (F.glow(ctx,341,365,45,C.amber,0.22+0.05*Math.sin(o.t*2))));});
+    })));
+    window.EXPLAIN.parts.part(ctx,String("chemicals"),'region',()=> (H.item(ctx,o,1,4,370,300,()=> {
+      for(let i=0;i<46;i++) {
+        const u=F.mod(i/46+o.t*0.055,1), x=341+Math.sin(i*2.1+u*5)*(10+u*55), y=351-u*175;
+        H.dot(ctx,x,y,3+u*5,F.rgba(C.blueLt,0.45*(1-u)));
+      }
+      H.flow(ctx,[[378,371],[520,405],[670,432],[745,453]],window.EXPLAIN.parts.progress(H.progress(o,1,4)),o.t,H.color(o,'chemicals',C.amber),{energy:true,width:5});
+      H.flow(ctx,[[930,270],[905,330],[840,400],[795,445]],window.EXPLAIN.parts.progress(H.progress(o,1,4)),o.t,H.color(o,'oxygen',C.blueLt),{width:4});
+    })));
+    window.EXPLAIN.parts.part(ctx,String("microbes"),'region',()=> (H.item(ctx,o,2,4,760,465,()=> {
+      for(let i=0;i<16;i++) {
+        const a=i*2.4, r=18+Math.sqrt(i)*10, x=760+Math.cos(a)*r,y=465+Math.sin(a)*r*0.6;
+        H.ellipse(ctx,x,y+Math.sin(o.t*1.4+i)*2,12,6,H.color(o,'microbes',C.tealLt));
+        H.dot(ctx,x+3,y,2,C.tealDk);
+      }
+    })));
+    window.EXPLAIN.parts.part(ctx,String("worms"),'region',()=> (H.item(ctx,o,3,4,1060,500,()=> {
+      for(let i=0;i<7;i++) {
+        const x=982+i*22,top=465-Math.sin(i*2)*26, sway=Math.sin(o.t*1.1+i)*4;
+        H.path(ctx,[[x,550],[x+2,510],[x+sway,top]],C.blueLt,9);
+        H.ellipse(ctx,x+sway,top-9,13,22,H.color(o,'worms',C.coral));
+        H.path(ctx,[[x+sway,top+7],[x+sway,top-22]],C.tealDk,2);
+      }
+    })));
+    H.call(ctx,o,'chimney',ANCH.chimney,[60,230],'Vent chimney','Hot vent fluid');
+    H.call(ctx,o,'chemicals',ANCH.chemicals,[590,150],'Reduced chemicals','e.g. hydrogen sulfide');
+    H.content(ctx,o,'O₂',935,267,{color:C.blueLt});
+    H.call(ctx,o,'worms',ANCH.worms,[940,335],'Tubeworms','with symbionts');
+    H.call(ctx,o,'microbes',ANCH.microbes,[560,570],'Chemosynthesis','Microbes make food');
+    H.note(ctx,o,'Deep vents: primary production without sunlight.');ctx.restore();
+  }
+  H.register('hydrothermalVents',{draw,anchor:(name,V)=>H.anchor(ANCH,name,V)});
+})();

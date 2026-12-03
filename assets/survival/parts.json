@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "survivalShelterSnow • outlined"
+  },
+  {
+    "frame": 1,
+    "label": "survivalShelterSnow • exploded"
+  },
+  {
+    "frame": 2,
+    "label": "survivalShelterSnow • pulled out"
+  },
+  {
+    "frame": 3,
+    "label": "survivalWaterFilter • outlined"
+  },
+  {
+    "frame": 4,
+    "label": "survivalWaterFilter • exploded"
+  },
+  {
+    "frame": 5,
+    "label": "survivalWaterFilter • pulled out"
+  },
+  {
+    "frame": 6,
+    "label": "survivalClothing • outlined"
+  },
+  {
+    "frame": 7,
+    "label": "survivalClothing • exploded"
+  },
+  {
+    "frame": 8,
+    "label": "survivalClothing • pulled out"
+  }
+]

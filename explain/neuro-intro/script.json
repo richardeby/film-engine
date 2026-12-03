@@ -1,0 +1,15 @@
+{
+  "title": "How a thought travels",
+  "voice": "af_heart",
+  "speed": 0.95,
+  "note": "Written by Claude 2026-11-25 for the first explainer proof. Every claim is textbook-level; the visuals must match it. The audio lab writes timing.json next to this file (same ids); until then, scenes use default durations.",
+  "sentences": [
+    { "id": "s01", "text": "Every thought you have runs on tiny electrical signals." },
+    { "id": "s02", "text": "Your brain holds about eighty-six billion neurons, wired into networks that light up as you think, see and remember." },
+    { "id": "s03", "text": "Different regions do different jobs. Behind your forehead, the prefrontal cortex plans and decides, and just above your eyes, the orbitofrontal cortex weighs what feels rewarding." },
+    { "id": "s04", "text": "At the back, the occipital lobe turns signals from your eyes into sight. Deep inside, the hippocampus helps form new memories, and the amygdala flags danger." },
+    { "id": "s05", "text": "Now zoom in on one neuron. Its branching dendrites gather signals, and when enough arrive, it fires." },
+    { "id": "s06", "text": "The impulse races down the axon, leaping from gap to gap along its fatty myelin sheath." },
+    { "id": "s07", "text": "At the end it reaches a synapse, where chemical messengers cross a tiny gap, and the next neuron picks up the signal." }
+  ]
+}

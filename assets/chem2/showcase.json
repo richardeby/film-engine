@@ -1,0 +1,98 @@
+[
+  {
+    "frame": 0,
+    "label": "Carbon: methane has four single C–H bonds"
+  },
+  {
+    "frame": 1,
+    "label": "Hydroxyl, carbonyl and carboxyl with neutral examples"
+  },
+  {
+    "frame": 2,
+    "label": "Amine and ester with neutral examples"
+  },
+  {
+    "frame": 3,
+    "label": "Structural isomers: butane and 2-methylpropane"
+  },
+  {
+    "frame": 4,
+    "label": "Geometric isomers: cis- and trans-2-butene"
+  },
+  {
+    "frame": 5,
+    "label": "Addition: a polyethylene segment built from ethene"
+  },
+  {
+    "frame": 6,
+    "label": "Formal peptide condensation: two glycines form a dipeptide and water"
+  },
+  {
+    "frame": 7,
+    "label": "Lock-and-key model: substrate fits a fixed active site"
+  },
+  {
+    "frame": 8,
+    "label": "Induced fit: the active site adjusts during binding"
+  },
+  {
+    "frame": 9,
+    "label": "Catalyzed and uncatalyzed free-energy profiles share endpoints"
+  },
+  {
+    "frame": 10,
+    "label": "Reusable XY chart with arbitrary illustrative data"
+  },
+  {
+    "frame": 11,
+    "label": "ATP before hydrolysis: adenosine and three phosphate groups"
+  },
+  {
+    "frame": 12,
+    "label": "ATP hydrolysis products: ADP and inorganic phosphate"
+  },
+  {
+    "frame": 13,
+    "label": "Aerobic respiration overview: approximately 30–32 ATP per glucose"
+  },
+  {
+    "frame": 14,
+    "label": "Daniell cell: oxidation, reduction, electron and salt-bridge ion routes"
+  },
+  {
+    "frame": 15,
+    "label": "Lithium-ion discharge: Li+ and external electrons move to positive electrode"
+  },
+  {
+    "frame": 16,
+    "label": "Lithium-ion charge: both routes reverse under external power"
+  },
+  {
+    "frame": 17,
+    "label": "Reusable nucleus: carbon-14 contains six protons and eight neutrons"
+  },
+  {
+    "frame": 18,
+    "label": "Alpha and beta-minus: balanced examples and nuclear A/Z changes"
+  },
+  {
+    "frame": 19,
+    "label": "Gamma emission lowers nuclear energy without changing A or Z"
+  },
+  {
+    "frame": 20,
+    "label": "Half-life: expected parent population halves each interval"
+  },
+  {
+    "frame": 21,
+    "label": "Fission: one balanced U-235 channel emits three neutrons"
+  },
+  {
+    "frame": 22,
+    "label": "Chain reaction: two emitted neutrons cause further fissions"
+  },
+  {
+    "frame": 23,
+    "label": "Solar fusion: the net multi-step proton-proton process"
+  }
+]

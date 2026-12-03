@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "robotDof — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "robotDof — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "robotDof — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "robotPath — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "robotPath — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "robotPath — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "robotTypes — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "robotTypes — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "robotTypes — pulled-out"
+  }
+]

@@ -1,0 +1,147 @@
+# Occupational psychology: labels, claims and limits
+
+For review of `explain/pieces/workpsych/` and its 16 showcase stills. These are research summaries and historical/model illustrations, with **no clinical, personnel-selection or HR advice**. There are no real employee records, diagnoses or policy recommendations.
+
+**Fix round 1 — verification and acceptance:** Claude rendered all 16 showcase frames and nine parts frames, checked the facts and parts, and accepted the pack apart from the selection subtitle. Claude checked the four selection values against Sackett, Zhang, Berry and Lievens (2022), “Revisiting meta-analytic estimates of validity in personnel selection,” *Journal of Applied Psychology* 107(11): structured interviews **.42**, work samples **.33**, cognitive ability tests **.31**, and unstructured interviews **.19**. **All four match and are verified against that source.** The subtitle now reads “Sackett et al., 2022 · corrected validity estimates.” This records Claude's verification; it does not claim a new source retrieval or reanalysis by this agent.
+
+**Original authoring context, 26 November 2026:** the pack was authored offline, so source-table verification was initially pending. That earlier status is superseded by the fix-round-1 review above. The original files and receipts are retained; no new literature search or reproduction of a meta-analysis was performed for this text correction.
+
+## Source key
+
+| Key | Bibliographic basis | Evidence role |
+|---|---|---|
+| JD1 | Demerouti, Bakker, Nachreiner & Schaufeli (2001), *The job demands-resources model of burnout*, Journal of Applied Psychology 86, 499–512. DOI `10.1037/0021-9010.86.3.499`. | Original model and empirical investigation; not universal effect coefficients. |
+| JD2 | Bakker & Demerouti (2007), *The Job Demands-Resources model: state of the art*, Journal of Managerial Psychology 22, 309–328. DOI `10.1108/02683940710733115`. | Broader two-process model, engagement and buffering proposition. |
+| B1 | Maslach, Schaufeli & Leiter (2001), *Job burnout*, Annual Review of Psychology 52, 397–422. DOI `10.1146/annurev.psych.52.1.397`. | Research synthesis of the multidimensional construct and occupational context. |
+| SD1 | Deci & Ryan (2000), *The “What” and “Why” of Goal Pursuits: Human Needs and the Self-Determination of Behavior*, Psychological Inquiry 11, 227–268. DOI `10.1207/S15327965PLI1104_01`. | Theory of autonomy, competence, relatedness and motivation. |
+| SD2 | Gagné & Deci (2005), *Self-determination theory and work motivation*, Journal of Organizational Behavior 26, 331–362. DOI `10.1002/job.322`. | Application and research synthesis in the work domain. |
+| G1 | Locke & Latham (2002), *Building a practically useful theory of goal setting and task motivation: A 35-year odyssey*, American Psychologist 57, 705–717. DOI `10.1037/0003-066X.57.9.705`. | Research synthesis; mechanisms and moderators, not a universal recipe. |
+| G2 | Doran (1981), *There's a S.M.A.R.T. way to write management's goals and objectives*, Management Review 70(11), 35–36. | Historical management mnemonic; not evidence that the acronym itself causes better outcomes. |
+| F1 | Nakamura & Csikszentmihalyi (2002), *The concept of flow*, in Snyder & Lopez (eds.), Handbook of Positive Psychology. | Conceptual synthesis of flow, challenge/skill, goals and feedback. |
+| F2 | Fong, Zaleski & Leach (2015), *The challenge–skill balance and antecedents of flow: A meta-analytic investigation*, The Journal of Positive Psychology. | Empirical synthesis: challenge–skill balance is an antecedent/association, not sufficient proof that a person is in flow. |
+| PS1 | Edmondson (1999), *Psychological safety and learning behavior in work teams*, Administrative Science Quarterly 44, 350–383. DOI `10.2307/2666999`. | Team-level definition and field-study associations; not a causal guarantee. |
+| PS2 | Frazier, Fainshmidt, Klinger, Pezeshkan & Vracheva (2017), *Psychological safety: A meta-analytic review and extension*, Personnel Psychology 70, 113–165. DOI `10.1111/peps.12183`. | Broader synthesis; associations and heterogeneity do not validate every intervention. |
+| SEL1 | Sackett, Zhang, Berry and Lievens (2022), *Revisiting meta-analytic estimates of validity in personnel selection*, Journal of Applied Psychology 107(11). DOI `10.1037/apl0000994`. | Revised meta-analytic validity estimates. Claude verified all four displayed values against this source in fix round 1. |
+| H1 | Herzberg, Mausner & Snyderman (1959), *The Motivation to Work*, Wiley. | Historical two-factor proposal, based on critical-incident accounts of work experiences. |
+| H2 | House & Wigdor (1967), *Herzberg's dual-factor theory of job satisfaction and motivation: A review of the evidence and a criticism*, Personnel Psychology 20, 369–390. | Criticism of method dependence and the strict separation of factors. |
+
+## Shared visual and motion conventions
+
+| On screen / implementation | Claim and limitation |
+|---|---|
+| Deep navy ground; teal/blue structures; amber conceptual emphasis; coral highlight | Uses `FLAT.C`. Colors are authoring conventions, not diagnostic categories or evidence-quality ratings. |
+| Equal-sized cards; fixed icon sizes | Layout choices. They encode no population counts, prevalence, causal weights or relative importance. |
+| `p` fades components and draws arrows on | Presentation only. The order of appearance is not temporal progression in burnout, causal proof, development through a hierarchy or change in measured correlation. |
+| `t` pulses an accent or a marker ring | Presentation only; not learning rate, clinical fluctuation, energy transfer or a person changing over time. The flow marker's coordinates remain fixed unless the caller changes them. |
+| Arrowheads in JD-R and goal theory | Proposed/summarized theoretical processes. Direction and length are schematic; no effect size, elapsed time or causal estimate is encoded. |
+| Source names, model titles, dates, `2022`, `1981` | Attribution and publication years, not claims about the latest available evidence. This pack does not assert that its references are exhaustive or the most recent. |
+| “Parts,” “outlined,” “exploded,” “pulled out,” readable IDs | Diagnostic review labels, not psychology content. Explosions/pull-outs expose editability; they add no scientific claim. |
+| Labels hidden by the caller | All evidence caveats disappear with the other text. The accompanying explanation must preserve the model's limits; a bare diagram is not a self-contained research claim. |
+
+## 1. Job demands–resources
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Job demands–resources”; “JD-R model · two broad processes” | JD1–JD2. **Simplified:** selected health-impairment and motivation routes; not a complete contemporary JD-R model. Personal resources, reciprocal cycles, job crafting and other pathways are omitted. |
+| “Job demands”; “Workload · pace” | JD1–JD2. Demands require sustained effort and can entail costs. Workload and pace are illustrative demands, not the exhaustive set. A demand is not invariably harmful. |
+| “Exhaustion”; “Effort costs”; arrow from demands | JD1–JD2. Prolonged high demands can contribute to exhaustion through effort/energy costs. **Simplified:** the diagram omits recovery, time, individual differences and feedback. It does not imply inevitable burnout. |
+| “Job resources”; “Support · autonomy” | JD2. Resources can help achieve goals, reduce demands/costs or support development. Support and autonomy are examples. The card is not a measured resource score. |
+| “Work engagement”; “Energy · focus”; arrow from resources | JD2. Resources relate to motivation/engagement. Energy and focus are short teaching glosses; the familiar engagement dimensions include vigor, dedication and absorption. Engagement is not simply absence of burnout. |
+| “Resources may / buffer strain”; dashed branch ending near the demand route | JD2's moderation proposition. **Simplified:** resources can weaken some demand–strain relationships in some circumstances. The dashed terminal is a conceptual moderator cue, not literal subtraction or proof of full protection. |
+| “Simplified model; arrows show proposed processes.”; “Evidence varies by context; no fixed effects or scores.” | Scope of this asset and model-based evidence. No empirical coefficients or worker outcomes are encoded. |
+
+## 2. Burnout dimensions
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Burnout: three dimensions”; “Maslach framework · general occupational wording” | B1. Uses the general-work terminology associated with the MBI-General Survey; not a reproduction of copyrighted questionnaire items or a scored test. The original human-services wording includes emotional exhaustion, depersonalization and personal accomplishment. |
+| “Exhaustion”; “Feeling depleted / and overextended”; low-battery symbol | B1. Exhaustion is the energy/depletion dimension. **Simplified symbol:** battery fill is not a severity percentage, physiological energy store or measured value. |
+| “Cynicism”; “Mental distance / from the work”; person/document separated by a dashed line | B1. Distanced, negative or detached attitudes toward work. **Simplified:** not a diagnosis of personality or evidence that a person dislikes all people. |
+| “Reduced efficacy”; “Lower sense of / work effectiveness”; target symbol | B1. A diminished sense of professional effectiveness. The dimension is often measured as professional efficacy; reduced efficacy corresponds to its adverse direction. **Simplified:** perceived efficacy is not identical to objectively measured performance. |
+| “Related dimensions, not a sequence or diagnosis.”; “Symbols illustrate concepts; no severity is measured.” | B1 and the asset's limits. Parallel cards deliberately have no connecting arrows or stage numbers. No diagnostic thresholds, prevalence, clinical screening, treatment claims or unitary score are supplied. |
+
+## 3. Self-determination theory
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Self-determination theory”; “Three basic psychological needs · Deci & Ryan” | SD1–SD2. A theoretical framework with a substantial research literature, not a finding that every context has identical effects. |
+| “Autonomy”; “Acting with / a sense of choice”; branching symbol | SD1–SD2. Autonomy refers to volition and endorsement of one's action. **Simplified:** choice is a gloss, not the total number of options or complete absence of constraints. |
+| “Competence”; “Feeling capable / and effective”; steps symbol | SD1–SD2. Felt effectiveness/mastery. Steps are symbolic; no literal skill level, universal progression or equal learning increments are measured. |
+| “Relatedness”; “Feeling connected / and cared for”; three-person symbol | SD1–SD2. Connection, care and belonging. Three figures do not imply that three relationships are required or sufficient. |
+| “Need support can strengthen autonomous motivation.” | SD1–SD2. Conditional theoretical/research summary. Autonomous motivation includes intrinsic motivation and well-internalized extrinsic motivation; it is broader than simply enjoying a task. No causal coefficient or guaranteed productivity follows from the caption. |
+| “Autonomy means volition; people can choose to cooperate.” | SD1–SD2. Autonomy is compatible with interdependence and does not require working alone. |
+| “Equal cards are a layout choice, not equal effect sizes.” | Authoring limit: no hierarchy or arithmetic combination of needs is encoded. |
+
+## 4. Goal setting and SMART
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Goal-setting theory”; “Locke & Latham · effects depend on conditions” | G1, research synthesis. Results vary with commitment, feedback, task demands, ability and resources; a goal is not sufficient on its own. |
+| “Specific and / challenging”; “Compared with / ‘do your best’” | G1. Specific, difficult goals can outperform vague exhortations under appropriate conditions. **Simplified:** does not mean impossible goals, maximal difficulty, or that performance goals are always best for novel tasks. |
+| “Mechanisms”; “Attention”; “Effort”; “Persistence”; “Task strategies”; arrows toward “Task / performance” | G1. Summarized mediating processes. **Simplified:** diagram is a single forward route and omits feedback and other determinants. |
+| “Conditional / improvement”; “Conditions”; “Commitment · feedback · ability · task complexity” | G1. Selected boundary conditions/moderators. Resources and other contextual influences are omitted for space, not assumed irrelevant. No improvement magnitude is supplied. |
+| “Research summary; arrows omit feedback and other influences.”; “Complex or unfamiliar tasks may need learning goals.” | G1. Learning-focused goals can be appropriate when acquiring strategies/skills is necessary. This is a research qualification, not tailored professional advice. |
+| “SMART goals”; “Doran, 1981 · original mnemonic” | G2. A historical goal-writing aid, separate from G1's empirical theory. |
+| “S / Specific / Name the area for improvement” | G2, paraphrased explanation of the original S. Not a quoted questionnaire item. |
+| “M / Measurable / Use an indicator of progress” | G2. Indicator or quantification where possible; not a claim that only numerical goals are legitimate. |
+| “A / Assignable / State who will do it” | G2's original A. Later versions often use Achievable/Attainable, which this state intentionally does not substitute. |
+| “R / Realistic / Consider available resources” | G2's original R. Later versions may use Relevant. |
+| “T / Time-related / State when results are expected” | G2's original T. Later versions often use Time-bound. |
+| “Later versions use different words for A, R and T.”; “A writing aid; not Locke & Latham’s research theory.” | Historical/conceptual distinction. A five-row acronym is not a causal mechanism or a rigorously validated five-factor intervention. The explanatory imperatives describe the mnemonic, not a prescription for a real employee. |
+
+## 5. Flow: perceived challenge and skill
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Flow: challenge and skill”; “Conceptual map · Csikszentmihalyi” | F1–F2. Flow is an absorption/optimal-experience construct, not a coordinate formula. |
+| “Perceived skill →”; “Perceived challenge →”; “Low”; “High” | F1. Perceived demands and capabilities matter. **Simplified:** axes are illustrative relative levels, with no scale, measurement instrument, personal baseline or real observations. Normalized input coordinates are design controls only. |
+| “Anxiety / strain” at high challenge/low skill; “Boredom / relaxation” at lower challenge/higher skill | F1. Conventional experience labels in challenge/skill diagrams. **Simplified:** adjacent states are collapsed; these words are not clinical diagnoses or deterministic classifications. |
+| “Apathy” at low/low; “Flow” at high/high | F1. Reflects a later relative-level framing rather than placing all low/low balance in a flow channel. **Simplified four-region map:** an eight-channel model and continuous/individual differences are omitted. High/high is supportive, not sufficient. |
+| “High challenge / and high skill / can support flow.” | F1–F2. Conditional summary; the map does not calculate whether a particular person is in flow. |
+| “Amber dot: / illustrative case.”; ring; two showcased positions | Author-selected points (.72,.75) and (.80,.12). Neither is data, a population average, an experimental result or a temporal trajectory. The pulse marks attention only. |
+| Rectangular region divisions at the visual midpoint | **Simplification:** deliberate layout convenience. There is no empirically validated cutoff at .5. The figure is not intended to classify respondents. |
+| “Simplified regions; boundaries are not measured cutoffs.”; “Balance alone is insufficient; goals and feedback matter.” | F1–F2 and the construction limits above. Clear goals and feedback are additional relevant conditions; balancing challenges and skill does not guarantee flow. |
+
+## 6. Psychological safety
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Psychological safety in teams”; “Edmondson · a shared belief about interpersonal risk” | PS1. Team psychological safety concerns a shared belief that interpersonal risk-taking is safe. It is distinct from a physical safety assessment or guaranteed individual comfort. |
+| “Safe to speak up”; “Questions, mistakes and concerns can be discussed.” | PS1. Short paraphrase of what the belief can enable. It does not mean every team member speaks equally, or that harmful conduct is consequence-free. |
+| “Could you explain?”; “I made a mistake.”; “I see a problem.” | Authored illustrative speech, not quotes from research participants or wording from a validated scale. Asking, admitting error and raising a concern illustrate interpersonal risks. Bubbles have no measured frequency. |
+| “Speaking up can coexist with high standards.” | Conceptual distinction in the psychological-safety literature: interpersonal safety is compatible with accountability and task standards. No simplified four-quadrant intervention model is asserted. |
+| “Linked with team learning; context and study design matter.” | PS1 field evidence; PS2 broader synthesis. The caption deliberately describes a relationship rather than claiming these speech acts cause a fixed learning or performance benefit. |
+| “Illustrative speech; no guarantee of comfort or performance.” | Scope limitation. The asset does not evaluate a real team, prescribe HR action or quantify intervention effects. |
+
+## 7. Selection methods and job performance
+
+| Exact label, number or visual | Basis / evidence status / simplification |
+|---|---|
+| “Selection and job performance”; “Sackett et al., 2022 · corrected validity estimates” | SEL1. Four selected methods from the revised meta-analytic estimates of validity; all four displayed means verified by Claude against the source in fix round 1. These are not claimed to be the latest 2026 consensus. |
+| “Structured interview” — **0.42** | **Verified against SEL1 by Claude in fix round 1.** Revised mean operational validity for structured interviews; all four source matches were confirmed in that check. Standardization varies among included studies. |
+| “Work sample” — **0.33** | **Verified against SEL1 by Claude in fix round 1.** Revised mean operational validity for work samples. It is not an effect of giving people more work experience. |
+| “Cognitive ability” — **0.31** | **Verified against SEL1 by Claude in fix round 1.** Revised mean operational validity for cognitive ability tests. No causal effect of intelligence or claim about an individual's worth is encoded. |
+| “Unstructured interview” — **0.19** | **Verified against SEL1 by Claude in fix round 1.** Revised mean operational validity for unstructured interviews. A group average does not assign a probability to one interview. |
+| “Corrected correlation”; axis **0.0, 0.1, 0.2, 0.3, 0.4, 0.5** | Operational-validity estimates, correcting for criterion unreliability and the authors' revised handling of range restriction; not predictor-reliability-corrected construct correlations. SEL1 supplies the correction basis. The display covers the positive range relevant to these four values; it does not imply that correlations cannot be negative or exceed .5. |
+| Bar length `548 × value / .5`; fixed values during build and time | Exact authoring calculation. All bars share a zero baseline. The `.42` bar is 460.32 px; `.33` is 361.68; `.31` is 339.76; `.19` is 208.24. Pixels are not additional psychological quantities. No artificial count-up through intermediate correlations. |
+| “2022 revision: / many estimates / revised downward” | SEL1 reevaluated systematic overcorrection for range restriction; many widely used earlier estimates were lowered. Not every estimate or method changed by the same amount. No old/new bar pair is supplied because it would require exact comparator definitions. |
+| “Selected averages, not percentages or a universal ranking.” | Correct interpretation of correlation coefficients. `.42` is neither 42% correct nor 42% explained variance. Comparing selected means does not establish statistically significant pairwise differences or the best choice for a particular job. |
+| “Corrections and job context matter; uncertainty not shown.” | **Simplification:** uncertainty intervals, between-study variability, sample sizes, criterion heterogeneity, incremental validity, selection ratios, costs, fairness and practical utility are omitted. The graphic cannot decide which hiring method to use. |
+
+**Numerical review complete for the four displayed values:** Claude's source check in fix round 1 confirms **.42, .33, .31 and .19** against SEL1. The values and bar geometry are unchanged; only the subtitle and verification record are corrected. This records a source check, not a reproduction of the meta-analysis.
+
+## 8. Herzberg's two factors
+
+| Exact label or visual | Basis / evidence status / simplification |
+|---|---|
+| “Herzberg’s two-factor theory”; “Historical proposal · dated and debated” | H1 historical theory, H2 critique. The piece presents the proposal with its status, not as an established universal law. |
+| “Hygiene factors”; “Pay · policy / Working conditions” | H1's conventional examples of work-context factors, associated especially with dissatisfaction in the original account. **Simplified:** a selected list; “hygiene” is a theoretical label, not literal cleanliness. |
+| “Dissatisfaction” to “No / dissatisfaction” on the hygiene line | H1's proposed continuum. Absence of dissatisfaction is not automatically positive satisfaction under the theory. No numerical score or intervention magnitude is drawn. |
+| “Motivators”; “Achievement · recognition / Responsibility · the work” | H1's conventional content/intrinsic factor examples. **Simplified:** selected, not exhaustive, and categories can overlap in real contexts. |
+| “No / satisfaction” to “Satisfaction” on the motivator line | H1's proposed separate continuum. Equal line lengths and parallel cards do not imply equal empirical effects or statistical independence. |
+| “Proposed distinct dimensions; no numerical scale is implied.” | Model-status and visual-construction qualification. The two lines are not a single bad-to-good ladder. |
+| “Method-dependent findings; strict separation is contested.” | H2: critical-incident methodology, attribution and replication concerns challenge a rigid two-factor separation. The asset does **not** assert that pay never motivates, that motivators cannot cause dissatisfaction, or that these categories prescribe HR practice. |
+
+## Acceptance boundaries
+
+Code/part checks, source verification, rendered readability and artistic acceptance are separate. Mock command traces cannot establish any psychological claim. No source was accessed over the network, no participant data were analyzed, and no clinical or organizational conclusion about an actual person or workplace is drawn.

@@ -1,0 +1,33 @@
+/* Bare review: same frame list as assets/workpsych/showcase.json. */
+/* Work psychology asset review: 16 independent stills, not a narrated film.
+   Every asset is fully built and labelled. Fixed subject times; no frame history.
+   Frame catalogue: assets/workpsych/showcase.json. */
+(function(){
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN;
+  const frames=[
+    ['workpsychJobDemands',{}],
+    ['workpsychJobDemands',{highlight:['resources','buffer-link','buffer-label']}],
+    ['workpsychBurnout',{}],
+    ['workpsychBurnout',{highlight:'efficacy'}],
+    ['workpsychSelfDetermination',{}],
+    ['workpsychSelfDetermination',{highlight:'autonomy'}],
+    ['workpsychGoals',{mode:'theory',highlight:'conditions'}],
+    ['workpsychGoals',{mode:'smart',highlight:'assignable'}],
+    ['workpsychFlow',{skill:.72,challenge:.75}],
+    ['workpsychFlow',{skill:.8,challenge:.12}],
+    ['workpsychPsychologicalSafety',{}],
+    ['workpsychPsychologicalSafety',{parts:{'team/admit':{highlight:1}}}],
+    ['workpsychSelection',{}],
+    ['workpsychSelection',{highlight:'structured-interview'}],
+    ['workpsychHerzberg',{}],
+    ['workpsychHerzberg',{highlight:'motivators'}]
+  ];
+  window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
+    info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
+    draw(ctx,t,frame){
+      const k=Math.floor(F.clamp(Number.isFinite(frame)?frame:0,0,frames.length-1));
+      F.ground(ctx,1280,720,1.75,{motes:{n:16,seed:41},pool:.25});
+      EX[frames[k][0]].draw(ctx,{ox:0,oy:0,s:1},Object.assign({}, Object.assign({p:1,t:1.75,labels:true},frames[k][1]), { labels: false }));
+    }
+  };
+})();

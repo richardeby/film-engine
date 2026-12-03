@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Neural network: weighted links and a forward pass in flight"},
+  {"frame":1,"label":"Neural network: computed sigmoid activations at the output"},
+  {"frame":2,"label":"Training loop: prediction, target, squared loss, and one weight update"},
+  {"frame":3,"label":"Gradient descent: exact quadratic contours, discrete steps, and learning rate"},
+  {"frame":4,"label":"Underfit, about-right, and overfit models with actual validation MSE"},
+  {"frame":5,"label":"Illustrative training and validation loss curves with validation minimum"},
+  {"frame":6,"label":"Illustrative token split with a subword and visible spaces"},
+  {"frame":7,"label":"Embeddings: hand-placed semantic groups marked as a 2D projection"},
+  {"frame":8,"label":"Causal attention: it as query, strongest illustrative weight on animal"},
+  {"frame":9,"label":"Simplified decoder transformer block with two additive residual paths"},
+  {"frame":10,"label":"Next-token sampling: temperature 0.50 and quantile 0.73"},
+  {"frame":11,"label":"Next-token sampling: temperature 1.50 with the same logits and quantile"},
+  {"frame":12,"label":"Schematic diffusion: noise, illustrative step 4 of 20, and abstract endpoint"},
+  {"frame":13,"label":"Schematic diffusion: illustrative step 16 of 20, explicitly not a trained sampler"},
+  {"frame":14,"label":"Reinforcement learning: agent, environment, action, next state, and reward"},
+  {"frame":15,"label":"Seeded Q-learning: initial and episode-180 greedy paths, moves, and returns"}
+]

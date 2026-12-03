@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "peerReview — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "peerReview — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "peerReview — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "paperAnatomy — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "paperAnatomy — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "paperAnatomy — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "distribution — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "distribution — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "distribution — pulled-out"
+  }
+]

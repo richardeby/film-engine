@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "solarSystem — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "solarSystem — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "solarSystem — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "moonPhases — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "moonPhases — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "moonPhases — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "starLife — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "starLife — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "starLife — pulled-out"
+  }
+]

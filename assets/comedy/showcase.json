@@ -1,0 +1,15 @@
+[
+  {"frame":0,"label":"Four theories of humour"},
+  {"frame":1,"label":"Setup: an expected meaning"},
+  {"frame":2,"label":"Punchline: another meaning"},
+  {"frame":3,"label":"Three: a pattern is expected"},
+  {"frame":4,"label":"Three: a variation arrives"},
+  {"frame":5,"label":"Timing: a pause in an authored example"},
+  {"frame":6,"label":"Timing: the same example without a pause"},
+  {"frame":7,"label":"Misdirection: favour one reading"},
+  {"frame":8,"label":"Misdirection: reveal the alternative"},
+  {"frame":9,"label":"Callback: the earlier motif"},
+  {"frame":10,"label":"Callback: recognition in a new context"},
+  {"frame":11,"label":"Laughter in social settings"},
+  {"frame":12,"label":"Humour: selected brain findings"}
+]

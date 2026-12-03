@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "worldsContinent — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "worldsContinent — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "worldsContinent — pulled out"
+  },
+  {
+    "frame": 3,
+    "label": "worldsCultures — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "worldsCultures — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "worldsCultures — pulled out"
+  },
+  {
+    "frame": 6,
+    "label": "worldsConsistency — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "worldsConsistency — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "worldsConsistency — pulled out"
+  }
+]

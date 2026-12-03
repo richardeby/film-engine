@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"Core loop — act, feedback, learn, retry"},
+  {"frame":1,"label":"MDA — designer perspective"},
+  {"frame":2,"label":"MDA — player perspective"},
+  {"frame":3,"label":"Positive feedback — reinforcing"},
+  {"frame":4,"label":"Negative feedback — balancing"},
+  {"frame":5,"label":"Difficulty — illustrative pacing curve"},
+  {"frame":6,"label":"Flow — conceptual challenge and skill channel"},
+  {"frame":7,"label":"Motivations — Bartle's MUD model"},
+  {"frame":8,"label":"Level design — gate closed"},
+  {"frame":9,"label":"Level design — gate unlocked"},
+  {"frame":10,"label":"Rewards — fixed and variable ratio"},
+  {"frame":11,"label":"Rewards — fixed and variable interval"},
+  {"frame":12,"label":"Balance matrix — initial toy costs"},
+  {"frame":13,"label":"Balance matrix — heavy stamina cost changed"},
+  {"frame":14,"label":"Economy — faucet applied"},
+  {"frame":15,"label":"Economy — sink applied"},
+  {"frame":16,"label":"Onboarding — safe first action"},
+  {"frame":17,"label":"Onboarding — first choice"}
+]

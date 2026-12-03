@@ -1,0 +1,22 @@
+[
+  {"frame":0,"label":"Caesar substitution: ATTACK to DWWDFN"},
+  {"frame":1,"label":"Transposition: SECRET to CSEETR"},
+  {"frame":2,"label":"Vigenere: full tabula recta and L + A = L"},
+  {"frame":3,"label":"Vigenere: E + T = X; repeating key LEMON"},
+  {"frame":4,"label":"Playfair: MONARCHY rectangle HI to BF"},
+  {"frame":5,"label":"Playfair: same-row wrap RM to MO"},
+  {"frame":6,"label":"English reference letter frequencies; E about 12.7 percent"},
+  {"frame":7,"label":"Kasiski: positions 1, 13, 31; gaps 12 and 18; factors 2, 3, 6"},
+  {"frame":8,"label":"AES ordinary round: exact intermediate bytes; ShiftRows highlighted"},
+  {"frame":9,"label":"AES ordinary round: AddRoundKey highlighted"},
+  {"frame":10,"label":"ECB repeated blocks versus CBC chaining with a toy permutation"},
+  {"frame":11,"label":"SHA-256 avalanche: cat versus bat; full digests and changed bits"},
+  {"frame":12,"label":"SHA-256 one-way property; guesses remain testable"},
+  {"frame":13,"label":"Diffie-Hellman paint analogy and p=23 arithmetic; public exchange"},
+  {"frame":14,"label":"Diffie-Hellman: both parties compute shared value 2"},
+  {"frame":15,"label":"RSA encryption: 65^17 mod 3233 = 2790"},
+  {"frame":16,"label":"RSA decryption: 2790^2753 mod 3233 = 65"},
+  {"frame":17,"label":"Digital signature: unchanged message passes verification (schematic)"},
+  {"frame":18,"label":"Digital signature: altered PAY 90 message fails verification (schematic)"},
+  {"frame":19,"label":"ASCII A hidden in eight pixel red-channel least significant bits"}
+]

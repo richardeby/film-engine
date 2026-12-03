@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "qcompBell — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "qcompBell — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "qcompBell — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "qcompGrover — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "qcompGrover — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "qcompGrover — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "qcompHardware — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "qcompHardware — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "qcompHardware — pulled-out"
+  }
+]

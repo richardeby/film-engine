@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "drake — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "drake — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "drake — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "hrDiagram — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "hrDiagram — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "hrDiagram — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "planetTypes — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "planetTypes — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "planetTypes — pulled-out"
+  }
+]

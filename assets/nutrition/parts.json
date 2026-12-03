@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "nutritionLabel — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "nutritionLabel — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "nutritionLabel — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "digestion — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "digestion — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "digestion — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "macronutrients — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "macronutrients — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "macronutrients — pulled-out"
+  }
+]

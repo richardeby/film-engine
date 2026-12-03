@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"bodyLieCues — 54% pooled accuracy versus 50% chance"},
+  {"frame":1,"label":"bodyLieCues — gaze, fidgeting and posture give no reliable verdict"},
+  {"frame":2,"label":"bodyBaseline — compare the same person across situations"},
+  {"frame":3,"label":"bodyBaseline — clusters still need context"},
+  {"frame":4,"label":"bodyExpressions — six posed prototypes, universality debated"},
+  {"frame":5,"label":"bodyExpressions — basic-emotion and constructionist accounts"},
+  {"frame":6,"label":"bodyPosture — arms apart and folded, no inferred intent"},
+  {"frame":7,"label":"bodyPosture — intermediate pose and alternative explanations"},
+  {"frame":8,"label":"bodyProxemics — Hall's approximate US model on a linear scale"},
+  {"frame":9,"label":"bodyProxemics — personal distance highlighted"},
+  {"frame":10,"label":"bodyGaze — A speaking, gaze away"},
+  {"frame":11,"label":"bodyGaze — B speaking, gaze toward"},
+  {"frame":12,"label":"bodyGestures — ring handshape, selected US and Japanese uses"},
+  {"frame":13,"label":"bodyGestures — V handshape, palm orientation changes meaning"},
+  {"frame":14,"label":"bodyMirroring — similar gestures with illustrative lag"},
+  {"frame":15,"label":"bodyMirroring — different gestures do not establish poor rapport"},
+  {"frame":16,"label":"bodyReplication — power-pose hormone findings not replicated"},
+  {"frame":17,"label":"bodyReplication — feelings and hormone measures are distinct"}
+]

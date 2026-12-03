@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "cpu — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "cpu — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "cpu — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "motherboard — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "motherboard — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "motherboard — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "binary — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "binary — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "binary — pulled-out"
+  }
+]

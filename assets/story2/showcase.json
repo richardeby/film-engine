@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Genre map: six common reader promises"},
+  {"frame":1,"label":"Genre map: mystery and science fiction can combine"},
+  {"frame":2,"label":"Screenplay: scene heading, action and character"},
+  {"frame":3,"label":"Screenplay: parenthetical, dialogue and transition"},
+  {"frame":4,"label":"Prose dialogue: quotation marks, comma plus tag, question punctuation"},
+  {"frame":5,"label":"Prose dialogue: action beat as a separate sentence, new speaker paragraph"},
+  {"frame":6,"label":"Narrative distance: report toward close experience, past context held constant"},
+  {"frame":7,"label":"Narrative tense: opened versus opens, separate from distance"},
+  {"frame":8,"label":"Mystery: planted clues and a misleading lead before the reveal"},
+  {"frame":9,"label":"Mystery: reinterpret earlier clues and explain the red herring"},
+  {"frame":10,"label":"A/B/C plots: a B-thread pact contributes to an A-thread lead"},
+  {"frame":11,"label":"A/B/C plots: B and C contribute to the A-thread choice"},
+  {"frame":12,"label":"Pacing: summary compresses events while scene unfolds a moment"},
+  {"frame":13,"label":"Pacing: short and long scenes can each have lower or higher tension"},
+  {"frame":14,"label":"Revision: structure, scene, line and proofreading scopes"},
+  {"frame":15,"label":"Revision: inspect a scene and loop back to earlier passes"}
+]

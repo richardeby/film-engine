@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "nervesOverview — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "nervesOverview — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "nervesOverview — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "nervesSpinalCord — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "nervesSpinalCord — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "nervesSpinalCord — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "nervesEnteric — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "nervesEnteric — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "nervesEnteric — pulled-out"
+  }
+]

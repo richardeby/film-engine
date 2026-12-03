@@ -1,0 +1,18 @@
+[
+  {"frame": 0, "label": "Atmosphere: five layers, variable altitude boundaries and ozone-rich band"},
+  {"frame": 1, "label": "Atmosphere: qualitative temperature profile on compressed altitude bands"},
+  {"frame": 2, "label": "Keeling curve: schematic 1958–2022 rise, wiggle and preindustrial context"},
+  {"frame": 3, "label": "Keeling curve: illustrative seasonal CO2 departure from the trend"},
+  {"frame": 4, "label": "Ice ages: air bubbles and qualitative 800,000-year glacial-cycle context"},
+  {"frame": 5, "label": "Milankovitch cycles: eccentricity, obliquity and precession"},
+  {"frame": 6, "label": "Hurricane: Northern Hemisphere eye, eyewall and spiral rainbands"},
+  {"frame": 7, "label": "Hurricane: all five Saffir–Simpson wind categories and ocean heat supply"},
+  {"frame": 8, "label": "Supercell: rotating updraft, anvil, precipitation and downdraft without a tornado"},
+  {"frame": 9, "label": "Supercell: possible ground-contact tornado beneath the mesocyclone"},
+  {"frame": 10, "label": "Tsunami: earthquake-driven vertical seafloor and water-column displacement"},
+  {"frame": 11, "label": "Tsunami: exaggerated shoaling wave and calculated deep/shallow speeds"},
+  {"frame": 12, "label": "Ozone: CFC-11 photolysis and one balanced chlorine catalytic cycle"},
+  {"frame": 13, "label": "Ozone: 1987 Montreal Protocol and conditional 2022-assessment recovery years"},
+  {"frame": 14, "label": "Temperature: IPCC AR6 overlapping period means and very likely ranges"},
+  {"frame": 15, "label": "Temperature: dated decade mean versus WMO 2023 single-year estimate"}
+]

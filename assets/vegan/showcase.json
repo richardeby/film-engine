@@ -1,0 +1,14 @@
+[
+  {"frame":0,"label":"Plant protein: six foods with explicit servings and approximate protein grams"},
+  {"frame":1,"label":"Amino-acid complementarity: legumes and grains across the day, not necessarily one meal"},
+  {"frame":2,"label":"B12: fortified foods or supplements, with reliable regular intake"},
+  {"frame":3,"label":"Omega-3: limited ALA to EPA to DHA conversion, qualitative arrows"},
+  {"frame":4,"label":"Omega-3: algae oil supplies DHA directly; some products also supply EPA"},
+  {"frame":5,"label":"Non-heme iron: vitamin C increases absorption; tea or coffee with meals can reduce it"},
+  {"frame":6,"label":"Calcium and vitamin D: vegan sources and label checks"},
+  {"frame":7,"label":"Iodine and zinc: vegan sources, variable seaweed iodine, phytate caveat"},
+  {"frame":8,"label":"Flexible vegan plate: half vegetables and fruit, quarter grains, quarter legumes, nuts and seeds alongside"},
+  {"frame":9,"label":"Training-day protein anchors: portions and per-food estimates totaling about 107 grams"},
+  {"frame":10,"label":"Protein spread: 26, 26, 24 and 31 grams, about 1.53 g/kg for a 70 kg example"},
+  {"frame":11,"label":"Seven nutrients to plan for: unchecked checklist, not a deficiency or adequacy test"}
+]

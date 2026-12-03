@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "screenplayFormat — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "screenplayFormat — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "screenplayFormat — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "plotWeave — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "plotWeave — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "plotWeave — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "mysteryStructure — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "mysteryStructure — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "mysteryStructure — pulled-out"
+  }
+]

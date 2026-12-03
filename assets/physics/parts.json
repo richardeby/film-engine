@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "circuits — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "circuits — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "circuits — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "forces — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "forces — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "forces — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "motionGraphs — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "motionGraphs — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "motionGraphs — pulled-out"
+  }
+]

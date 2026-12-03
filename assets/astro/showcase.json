@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Solar system: Sun-lit planet details with direct names and AU values"},
+  {"frame":1,"label":"Solar system: true-scale orbital map and large mean-diameter table"},
+  {"frame":2,"label":"Moon phases: first quarter, overhead and Earth views"},
+  {"frame":3,"label":"Moon phases: waning crescent, overhead and Earth views"},
+  {"frame":4,"label":"Seasons: fixed axial direction at four orbital positions"},
+  {"frame":5,"label":"Seasons: June and December noon sunlight at 45 degrees north"},
+  {"frame":6,"label":"Solar eclipse: lunar umbra and penumbra reach Earth"},
+  {"frame":7,"label":"Lunar eclipse: the Moon inside Earth umbra and penumbra"},
+  {"frame":8,"label":"Sun-like star: nebula through red giant to white dwarf"},
+  {"frame":9,"label":"Massive star: supernova with alternative compact remnants"},
+  {"frame":10,"label":"Milky Way: barred spiral, Sun radius and disk diameter"},
+  {"frame":11,"label":"Milky Way: schematic edge view with disk and stellar halo"},
+  {"frame":12,"label":"Distance ladder: five distances on a logarithmic travel-time axis"},
+  {"frame":13,"label":"Distance ladder: a light signal travelling to Proxima Centauri"},
+  {"frame":14,"label":"Kepler: equal-time sectors with equal swept areas"},
+  {"frame":15,"label":"Gravity well: a sheet explicitly labelled as an analogy"}
+]

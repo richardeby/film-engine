@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "pythagoras — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "pythagoras — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "pythagoras — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "fractionModels — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "fractionModels — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "fractionModels — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "derivative — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "derivative — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "derivative — pulled-out"
+  }
+]

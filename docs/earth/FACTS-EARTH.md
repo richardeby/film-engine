@@ -1,0 +1,183 @@
+# FACTS: Earth science assets
+
+For Claude's factual and visual review. The calls and showcase mapping are in
+[ASSETS-EARTH.md](ASSETS-EARTH.md). Each table records the scientific labels,
+numbers, shapes and motion, following the convention in `FACTS.md`.
+
+**Source status:** the task forbids network access. No Earth-science reference
+texts are supplied in this lean copy, so these are established textbook bases
+identified from general knowledge, not claims of newly checked pages or online
+citations. Exact edition/page verification is **UNVERIFIED**. The temperature
+and carbon ranges especially need source-level review before publication. No
+current observational dataset is claimed. No direct quotations are used.
+
+## Basis key
+
+| Key | Textbook or reference basis and relevant topics |
+|---|---|
+| G | Tarbuck, Lutgens & Tasa, *Earth: An Introduction to Physical Geology*: Earth's interior, plate tectonics, volcanoes, earthquakes, rocks and groundwater. Marshak, *Earth: Portrait of a Planet*, covers the same physical-geology foundations. Edition/page not asserted. |
+| S | Shearer, *Introduction to Seismology*: elastic body waves, Earth's velocity structure, refraction, direct S-wave shadow and core phases. Edition/page not asserted. |
+| E | Kump, Kasting & Crane, *The Earth System*, 3rd ed. (2010): Earth-system reservoirs, hydrologic/carbon cycles and greenhouse energy exchange. |
+| C | IPCC, *Climate Change 2013: The Physical Science Basis*, Working Group I, Chapter 6, especially the global carbon-cycle synthesis (Figure 6.1): reservoir magnitudes, gross exchanges, human perturbations and uncertainty. Used as a basis to check, not a freshly retrieved dataset. Rounded values below do not reproduce that figure as an exact budget. |
+| W | Wallace & Hobbs, *Atmospheric Science: An Introductory Survey*, 2nd ed. (2006), and Ahrens & Henson, *Meteorology Today*: fronts, surface pressure, atmospheric circulation and radiative processes. |
+
+## Conventions across the whole pack
+
+- Navy is a diagram ground, not a literal vacuum or sky colour. Teal/blue
+  separate structures; amber/coral distinguish energy, wave type or emphasis.
+  Colour is symbolic, not a temperature scale or material identification.
+- Callout dots name the anchored part. Titles, `map view`, `vertical section`,
+  `radial cutaway`, `schematic`, `simplified` and the review descriptions identify
+  the diagram's scope, not extra scientific measurements.
+- All build-on, fade, overshoot, glow and emphasis are presentation effects.
+  Structures do not physically appear in this order. Moving dots on routes
+  represent direction, not count, velocity, residence time or conserved mass.
+  Loop resets are animation resets. Speeds are not mutually comparable.
+- Small background motes are decorative. Ground textures, repeated grains,
+  ticks and stylized continents are symbols, not survey observations.
+- Angles, slopes and distances are schematic except where a specific radial
+  relation is described below. Labels are correct at the stated level, not a
+  complete account of every exception. No scientific quantity is inferred from
+  line thickness, glow brightness, node area or the number of arrows.
+
+## 1. Earth layers — frames 0–1
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Crust**, **~5–70 km thick** | G. Thin oceanic crust is commonly roughly 5–10 km; continental crust is commonly tens of kilometres, locally around 70 km or more beneath major mountains. The range is a teaching approximation, not a universal minimum/maximum. |
+| **Mantle · mostly solid**, **Base at ~2,900 km** | G. Silicate mantle extends from the Moho to the core–mantle boundary, about 2,900 km below the surface. It deforms/convects over geologic time while predominantly solid; local partial melt is possible. |
+| **Outer core · liquid**, **Base at ~5,150 km** | G/S. Predominantly iron-rich liquid alloy between roughly 2,900 and 5,150 km depth. |
+| **Inner core · solid**, **Centre at ~6,371 km** | G/S. Solid inner core reaches Earth's centre, with a radius near 1,220 km. Earth's mean radius is about 6,371 km; the actual Earth is oblate. Pressure allows a solid inner core despite its high temperature. |
+| **Depths from surface; crust enlarged for visibility**; concentric cutaway | G. All listed depths are measured inward from the surface. Outer-core boundary radius is `(6371−2900)/6371`; inner-core boundary radius is `(6371−5150)/6371`. The crust is deliberately 12 design pixels thick on a 235-pixel globe, far thicker than physical scale. Mantle's visible outer radius is correspondingly reduced. This is a radial section, not a perspective 3D wedge or a photograph. |
+| Crust **Base: ~200–1,000 °C** | G. Broad order-of-magnitude teaching range across thin oceanic and thick continental crust and different thermal settings. This is the **base**, not surface temperature or the temperature throughout the crust; it is not a hard global bound. |
+| Mantle **~500–4,000 °C** | G. Broad shallow-to-deep interior range; actual geotherms depend on depth, thermal boundary layers and location. It is not a uniform mantle temperature or an exact mantle-base estimate. |
+| Outer core **~4,000–6,000 °C**; inner core **~5,000–6,000 °C** | G. Broad approximate estimates consistent with common introductory treatments. Core temperatures are inferred and uncertain, not directly thermometer-measured. Overlapping ranges do not mean outer material is necessarily hotter than the centre. |
+| **Estimates vary with depth and location; colours are symbolic**; warm inner-core glow | Temperatures are deliberately coarse and not a plotted geothermal profile. Glowing colour emphasizes heat; no literal emitted visible-light image is claimed. **Temperature ranges require reference review** before use as quantitative teaching data. |
+
+Compositional layers are shown. Lithosphere/asthenosphere are mechanical
+categories and do not coincide with crust/mantle; that additional division is
+not drawn here.
+
+## 2. Plate tectonics — frames 2–3
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Divergent**, arrows apart, **New crust** | G. Lithospheric plates separate; mantle rises and decompression melting can supply basaltic magma at an ocean ridge. Cooling magma forms new oceanic crust. Crust is the upper strip of the plate, not the whole rigid plate. |
+| Dashed circulation and rising magma; **Dashed mantle flow: simplified. Mantle is mostly solid.** | G. The mantle can flow slowly in the solid state; convection and plate motion interact. The paired open loops are a teaching symbol, not fixed closed conveyor cells, and the amber upflow represents magma only. Slab pull, ridge-related gravitational forces and mantle stresses all matter; convection is not asserted to be the single driver or always a neat whole-mantle loop. |
+| **Convergent · subduction**, arrows together, **Descending oceanic plate** | G. Oceanic lithosphere descends beneath an overriding plate. The slab bends into the mantle. Blue slab includes crust plus rigid uppermost mantle; it is not ocean water diving into an empty cavity. |
+| Small melt region above slab, upward arrow to volcano | G. Water/volatiles released from the slab facilitate melting in the **overlying mantle wedge**. The slab is not depicted simply melting wholesale into the volcano. Simplified: volatile release, wedge circulation and crustal processing are not individually drawn. |
+| **Convergent · collision**, **Crust thickens**, folds and deep root | G. Continental collision shortens and thickens crust, forming mountain belts and roots. The folded bands are schematic, not a particular mountain range or a claim that all mountain belts share one mechanism. |
+| **Transform · map view**, opposite arrows, **Slide past** | G. Plates slide laterally along a transform boundary. The offset bands symbolize relative displacement. Unlike the other panels, this is a plan/map view, not a dipping slab section. |
+| **Schematic geometry; arrows show direction, not speed** | Plate thickness, slab angle, mountains and time are exaggerated. No real plate is named and no displacement rate or force balance is modeled. |
+
+## 3. Volcanoes — frames 4–5
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Magma chamber**, subsurface reservoir | G. Magma can be stored in connected zones beneath a volcano. The single smooth pocket is simplified: real storage can be distributed, vertically extensive and crystal-rich rather than one open tank. On-screen note explicitly says storage can be a crystal-rich mush. |
+| **Conduit**, upward-moving hot markers | G. A passage transports magma toward the surface. Motion demonstrates possible transport; it does not predict continuous eruption or actual speed. |
+| **Vent / Surface opening** | G. An outlet through which volcanic material emerges; leader ends on the conduit opening in the crater floor. A vent is not synonymous with the entire crater. |
+| **Crater / Bowl at the summit** | G. A summit depression around an opening. Leader ends on the basin wall, separately from the vent. Not a large collapse caldera. |
+| **Layers / Lava + fragments** | G. Idealized stratovolcano cross-section, with deposits from successive lava and fragment-producing eruptions. Not every volcano has identical alternating layers or this exact plumbing. |
+| **Shield / Fluid lava flows** | G. Predominantly low-viscosity lava produces broad, relatively gentle profiles. Not a claim that shield volcanoes never erupt explosively. |
+| **Stratovolcano / Lava + fragments** | G. Composite volcanoes commonly combine lava flows and fragmental deposits, often with steeper upper flanks. Exact compositions and deposit sequences vary. |
+| **Cinder cone / Loose fragments** | G. Small, relatively steep cones dominated by loose pyroclastic fragments, commonly scoria/cinders, around a vent. A basal lava flow can accompany a cinder cone even though none is drawn here. |
+| **Idealized profiles; heights exaggerated and sizes not comparable** | The three silhouettes are qualitative, with explicit vertical exaggeration. Their pixel widths/heights are not natural slope angles, sizes, volume ratios or a taxonomy covering all volcanoes. Cross-section also has schematic geometry. |
+
+## 4. Earthquakes — frames 6–7
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Fault**, offset rock bands and a sloping fracture | G/S. A surface of relative displacement in rock. The single planar fault and band offset are schematic; rupture has a finite area and need not be a straight line. No named fault or magnitude is implied. |
+| **Focus (hypocentre) / Rupture starts here** | G/S. Location within Earth where an earthquake rupture initiates. Rupture spreads along the fault; a glowing point is not the entire earthquake source. |
+| **Epicentre / Above the focus**, vertical dashed line | G/S. Surface point directly above the hypocentre. Both share the same horizontal coordinate. It need not be the location of greatest damage. |
+| **P · compressional**, horizontal particle oscillations, **Wave travels →** | G/S. In a body P wave, particles oscillate parallel to propagation; compressions/rarefactions travel. Particles oscillate about a location rather than translating across the strip. P waves propagate in solids and liquids. |
+| **S · transverse**, vertical particle oscillations, **Wave travels →** | G/S. S-wave particle motion is perpendicular to propagation. One transverse polarization is shown. A fluid's lack of sustained shear rigidity prevents body S propagation through the liquid outer core. |
+| **Particle motion enlarged; P waves travel faster than S waves** | G/S. In the same ordinary elastic solid P speed exceeds S speed. The larger amber wavefront and smaller coral wavefront symbolize that ordering; the radius ratio and strip wave speeds are not measured velocities. The strips explain polarization, not relative speed. |
+| **Source**, rays from globe surface | S. A simplified shallow seismic source. The illustrative piecewise ray paths stay within the solid mantle. They are not a numerical refracted-ray solution or Snell-law construction. |
+| **Liquid outer core / No shear-wave propagation**, stopped downward S ray | G/S. A direct S wave cannot propagate across the liquid outer core. The stop/cross symbol indicates that constraint, not that real incident energy vanishes: reflection and mode conversion occur but are omitted. The solid inner core may support shear motion; that does not permit a direct S wave to cross the surrounding liquid. |
+| **Direct S-wave shadow / Beyond ~103° from source**, coral far-side surface arc | G/S. The approximate direct-S shadow spans the far side beyond about 103° epicentral angular distance from a shallow source. The 103° threshold varies with source depth and Earth model. The surface arc covers distances 103°–180° in each direction around the globe. It is not the P-wave shadow (roughly 103°–142°). |
+| **P waves cross liquids** | G/S. Compressional waves propagate in liquid, with altered speeds and refraction. The caption does not say P waves arrive at all surface angles or travel straight through the core. |
+| **Schematic rays; converted phases and 3D structure omitted** | S. Converted core phases can convey energy to the far side; “direct S” is essential. Source depth, layered velocity structure, anisotropy, attenuation and surface waves are not modeled. |
+
+## 5. Rock cycle — frames 8–9
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Magma → Cooling → Igneous rock** | G. Cooling and crystallization of melt produce igneous rock (rapid quenching can form glass). Lava is magma at the surface. No single crystal size or intrusive/extrusive setting is implied. |
+| **Igneous rock → Weathering + erosion → Sediments** | G. Weathering breaks down/chemically alters rock; erosion removes material. Transport and deposition occur but are grouped into the sediment route, not individually labelled. |
+| **Sediments → Burial, compaction + cementation → Sedimentary rock** | G. Common clastic lithification pathway. Not all sedimentary rock forms this way: chemical precipitation and biological accumulation are important routes omitted from this simple panel. |
+| **Sedimentary rock → Heat + pressure → Metamorphic rock** | G. Solid-state mineral/textural change. Fluids and differential stress can matter; the graphic groups those effects. Melting would produce magma, not metamorphic rock. |
+| **Metamorphic rock → Melting → Magma** | G. Sufficient heating or changed pressure/volatile conditions can cause melting. This is a possible route, not the destiny of every metamorphic rock. |
+| **Any exposed rock → Weathering + erosion → Sediments** | G. Rock type does not restrict weathering; accessibility and environmental conditions matter. This is a possibility, not an assertion that all exposed rock weathers at the same speed. |
+| **Any rock → Melting → Magma** | G. Suitable conditions can melt pre-existing rock; complete melting is not required and is not always reached. |
+| **Pre-existing rock → Heat + pressure → Metamorphic rock**; **Metamorphism changes solid rock without melting it** | G. Igneous, sedimentary and earlier metamorphic rocks can be metamorphosed. Sufficient intensity, time and conditions are implicit; any small temperature/pressure change does not automatically create a new rock type. |
+| **Processes repeat and branch; no fixed order or timescale** | G. The first diagram is one connected teaching route. Real cycles have many shortcuts, reversals and residence times; the arrows are not a universal chronological sequence. |
+
+## 6. Water cycle — frames 10–11
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Evaporation**, arrow from water to atmosphere | E/G. Liquid water becomes water vapour. Happens from many wet surfaces, not just the ocean shown. Vapour itself is invisible; route dots are symbols, not visible steam. |
+| **Transpiration**, arrow from trees upward | E/G. Plants transfer water to the atmosphere, chiefly through stomata. Plant and soil evaporation together contribute evapotranspiration; plant physiology is not modeled. |
+| **Condensation**, enlarged cloud droplets | E/W. Vapour condenses into droplets; clouds may also contain ice crystals. A cloud icon represents suspended condensed water, not a reservoir made of visible water vapour. |
+| **Precipitation**, downward water markers | E/W. Condensed atmospheric water falls as rain/snow/etc.; rain is the schematic example. Droplets are enlarged and do not follow a meteorological fall-speed model. |
+| **Runoff**, arrow down hills to sea | G/E. Water flows over the surface into streams and larger water bodies. The single path groups overland and channel flow; no watershed geography or flood prediction. |
+| **Infiltration**, arrow crossing soil surface | G. Water enters the ground from the surface. Rate/capacity vary; not all rain infiltrates. |
+| **Sunlight supplies energy; gravity drives rain and downhill flow** | E/G. Solar input supplies much of the energy for evaporation; gravity drives precipitation and downslope/down-gradient flow. The sun icon and arrows give mechanism, not an energy balance. |
+| **Percolation**, downward path inside ground | G. Water moves through pores/fractures, potentially recharging groundwater. The unsaturated-zone route shown is simplified. |
+| **Water table / Top of saturated zone** | G. Water table marks the top of the saturated zone in an unconfined aquifer (where pressure is atmospheric). Confined/perched aquifers and the capillary fringe are omitted. |
+| **Groundwater flow**, arrow through blue porous material | G. Groundwater moves through connected pores and fractures in response to hydraulic-head gradients. Blue fill symbolizes saturation rather than one underground lake. Grain pattern is symbolic, not a measured porosity. |
+| **Discharge**, arrow into surface water | G. Groundwater can discharge to rivers/lakes/the sea. Shown as a gaining water body, not all coasts or rivers. |
+| **Simplified water table and flow; groundwater is not a vast cave** | G. This is the common porous/fractured-material model. Actual caves and conduits occur in karst; the note cautions against treating *all* groundwater as a huge open cavern. |
+
+Snow/ice storage, sublimation, interception, groundwater pumping, atmospheric
+transport, deep circulation and most storage residence times are omitted.
+
+## 7. Carbon cycle — frames 12–13
+
+The numerical panel is explicitly a **rounded preindustrial reference (~1750)**,
+not the atmosphere today. Ranges in the flow panel are **gross natural** flux
+magnitudes. Human fossil burning is separately indicated without a rate. These
+panels deliberately do not claim a closed numerical budget.
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Atmosphere / ~600 Pg C** | E/C. Rough preindustrial atmospheric carbon stock, predominantly CO₂: about 280 ppm × roughly 2.12 Pg C/ppm ≈ 594 Pg C. Rounded to one significant figure. Atmospheric carbon has increased since then; no current concentration is asserted. |
+| **Land plants / ~500 Pg C** | E/C. Living vegetation carbon is of order several hundred Pg C; commonly cited broad estimates span roughly 450–650 Pg C depending on scope and reconstruction. The simplified preindustrial figure is not exact or a census of all land life. Animals and microbes are not separately quantified. |
+| **Soils / ~2,000 Pg C** | E/C. Soil organic-carbon stock is of order thousands of Pg C. Inclusion of depth, peat and permafrost strongly affects estimates; the round illustration does not resolve those pools or reconstruct soil carbon exactly in 1750. |
+| **Ocean / ~38,000 Pg C** | E/C. Dominantly dissolved inorganic carbon through the whole ocean, mostly bicarbonate/carbonate, not simply dissolved CO₂ gas. Surface and deep ocean are grouped. This approximate baseline is not a modern measured total. |
+| **Fossil carbon / Coal, oil, gas** | E/C. Long-lived geologic organic carbon stores. No stock number is given because reserve/resource definitions differ substantially. Carbonate rocks and other sedimentary carbon are additional huge reservoirs omitted from this selected-reservoir view. |
+| **1 Pg C / 1 billion tonnes C** | Metric definition: 1 petagram = 10¹⁵ grams = 10⁹ metric tonnes. These units count carbon mass, not CO₂ mass. Multiply C by 44/12 for the corresponding CO₂ mass. This conversion is not used to silently change the diagram's units. |
+| **Rounded reference (~1750); boxes are not proportional to stocks** | These round stocks combine conventional teaching magnitudes with an explicitly approximate epoch. Box size, globe size and placement are not quantitative. **Underlying scope/epoch estimates require source-level review**, especially plants and soils. |
+| **Photosynthesis / ~100–130 Pg C/yr**, atmosphere to land | E/C. Gross uptake by terrestrial photosynthesis is of order 10² Pg C/year. This deliberately broad teaching range accommodates differing gross productivity estimates. It is not net land uptake, marine productivity or one quoted year. |
+| **Respiration + decay / ~100–130 Pg C/yr**, land to atmosphere | E/C. Plant/animal/microbial respiration and decomposition return carbon, of a broadly similar magnitude to gross land photosynthesis. The range is an order-of-magnitude synthesis, not a paired equal-flow measurement and not necessarily a precise offset of current photosynthesis. Fire is omitted as a separate pathway. |
+| **Air–sea exchange / ~70–90 each way**, opposite ocean/air arrows | E/C. Large opposing gross gas-exchange fluxes are of order tens to around one hundred Pg C/year. This broad illustrative range is sensitive to definition/estimate. It is **not** net ocean uptake, which is much smaller. “Each way” means each arrow, not their sum. **Review this range against the chosen final source**; do not cite it as a precise observation. |
+| **Burial (geologic time)**, land/ocean to fossil carbon | E/C/G. A small fraction of organic matter can escape rapid recycling, be buried and transformed over geological time. The arrows summarize many processes and do not say all buried carbon becomes fossil fuels. Marine sources matter for many petroleum deposits. |
+| **Fossil burning / Adds atmospheric carbon**, fossil to atmosphere | E/C. Combustion transfers long-stored carbon to the atmosphere, mostly as CO₂. Carbon is transferred, not created. No present-day emission number is supplied. Land-use change, cement production, weathering and volcanism are omitted. |
+| **Fluxes in Pg C/yr; broad ranges, not a balanced or current budget** | All flow ranges are explicitly approximate. Arrow width/count/speed does not encode flux; natural gross exchanges are not evidence that human added emissions are negligible. Long-lived perturbations are possible even when gross natural exchanges are large. |
+
+This is the most numerically provisional piece. A sourced quantitative budget
+would need a chosen year, consistent reservoir definitions, uncertainty and
+all relevant net changes; the pack does not claim to provide one.
+
+## 8. Weather and climate — frames 14–15
+
+| On screen / claim | Basis and simplification |
+|---|---|
+| **Cold front / Cold air lifts warm air** | W. Advancing denser cold air undercuts warmer air, forcing ascent. Blue wedge behind/under the warm side, arrows indicating advance and lift. The drawn steep front slope and clouds are schematic; severe weather is not guaranteed. |
+| **Warm front / Warm air rises over cold** | W. Advancing warm air ascends over cooler air ahead along a more gently sloping boundary. Wedge slope is qualitatively gentler than the cold front but strongly exaggerated. One cloud icon groups a broader cloud region, not a universal cloud sequence. |
+| **High pressure / Air sinks and spreads out** | W. Typical large-scale near-surface anticyclonic pattern: descent and surface divergence. Relative pressure, not an absolute barometer reading. No assertion that every high is always clear/cold or that sinking occurs identically at every point. |
+| **Low pressure / Air converges, then rises** | W. Typical large-scale near-surface cyclonic pattern: convergence and ascent. Blue flow arrows in pressure panels show movement, not cold-air temperature. No pressure-to-weather forecast is calculated. |
+| **Front colours: blue = colder, coral = warmer. Schematic sections.** | All four weather panels are vertical cross-sections. Front colours refer to relative air masses. No clockwise/counterclockwise rotation or hemispheric convention is being silently applied. |
+| **Sunlight enters**; amber arrow from sun to surface | W/E. Some incoming shortwave solar radiation reaches and is absorbed by Earth's surface, supplying energy. Reflection by clouds/surface and atmospheric shortwave absorption are real but omitted. The single arrow is not a claim of 100% transmission. |
+| **Surface warms** | W/E. Absorbed energy affects surface temperature. Earth's surface also exchanges energy through latent/sensible heat; those are not drawn. |
+| **Surface emits infrared**; coral wavy upward path | W/E. A warm surface emits thermal infrared. It is new thermal emission, not the same visible photon reflected back. Waviness is an energy-path symbol, not a literal photon trajectory or measured wavelength. |
+| **Absorb + re-emit / Greenhouse gases**; outgoing infrared meets a gas symbol | W/E. Greenhouse gases absorb infrared in particular spectral bands and emit thermal infrared. Collisions exchange molecular energy; the schematic groups absorption, thermalization and emission. It is not a guarantee that a molecule immediately emits the same photon or retains its direction. |
+| **Some returns down**, gas-to-surface infrared arrow | W/E. Atmospheric thermal emission is in multiple directions, including downward, contributing to surface energy input. It is not mirror reflection, a solid lid or heat flowing only from cold to hot; net energy exchange and the global budget still obey thermodynamics. |
+| **To space**, upward re-emission; separate continuous surface-to-space route | W/E. Infrared can escape to space after atmospheric emission and, at some wavelengths/conditions, directly through the atmospheric window without absorption. The right-hand uninterrupted path is this latter possibility. |
+| **Simplified energy paths; some infrared escapes without absorption** | W/E. No energy balance, actual photon count, equal 50/50 split, fixed atmospheric layer or radiative transfer is encoded by arrow counts/widths. The translucent band indicates atmosphere; sparse gas icons are symbolic and hugely enlarged, not a molecular model of every greenhouse gas. |
+
+The greenhouse mechanism applies to climate, but these assets do not supply
+climate trends, attribution statistics, forecasts or a distinction based on a
+specific averaging period. Additional data would be needed for those topics.

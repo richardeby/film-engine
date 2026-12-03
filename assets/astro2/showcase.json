@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Black hole: horizon, Schwarzschild radius, photon sphere and accretion disk"},
+  {"frame":1,"label":"Tidal stretching: stronger pull on the near side; sideways compression"},
+  {"frame":2,"label":"Early universe: proposed inflation, hot plasma, neutral atoms and CMB release"},
+  {"frame":3,"label":"Later universe: first stars, early galaxies and today"},
+  {"frame":4,"label":"CMB: 2.725 K Planck spectrum, frequency peak near 160 GHz"},
+  {"frame":5,"label":"CMB: illustrative temperature fluctuations, synthetic sky and exaggerated contrast"},
+  {"frame":6,"label":"Hubble law: distance versus recession speed, illustrative H0 of 70"},
+  {"frame":7,"label":"Raisin-bread analogy and cosmological wavelength stretching by a factor of two"},
+  {"frame":8,"label":"Dark matter: schematic flat outer rotation curve versus visible-mass expectation"},
+  {"frame":9,"label":"Gravitational lensing: ideal point lens creates two images of one background source"},
+  {"frame":10,"label":"Today's rounded mass-energy inventory: 5 percent ordinary, 27 dark matter, 68 dark energy"},
+  {"frame":11,"label":"Rocket thrust: equal opposite forces on different bodies and the ideal rocket equation"},
+  {"frame":12,"label":"Rocket staging: discard dry mass, keep the fueled upper stage; logarithmic mass-ratio examples"},
+  {"frame":13,"label":"Earth-Mars Hohmann transfer: Kepler-timed spacecraft, moving planets and two prograde burns"},
+  {"frame":14,"label":"Earth-Mars launch window: Mars about 44 degrees ahead; similar alignment about every 26 months"}
+]

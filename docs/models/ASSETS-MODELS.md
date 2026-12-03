@@ -1,0 +1,136 @@
+# Mental-model assets
+
+Ten reusable pieces, built inside `models-lab`. These are assets and independent
+review stills, with no narration, audio, or film. All ten have authored movable
+parts, build progress, label toggles, highlights and deterministic time cues.
+They use the existing FLAT palette, font, paths, labels, arrows and ground.
+**Visual review is pending for every asset.** No browser or renderer was started.
+
+## Calls and common options
+
+The manifest appends `_helpers.js` then ten IIFEs in `explain/pieces/models/`.
+Each registers both `EXPLAIN.models<Name>` and `EXPLAIN.pieces.models<Name>`.
+Helpers live only at `EXPLAIN.modelsKit`. Dependencies: FLAT, film.js and parts.js.
+There are **no other-pack dependencies**, no external resources or packages.
+
+```js
+EXPLAIN.modelsInversion.draw(ctx, {ox:0, oy:0, s:1}, {
+  p: FLAT.seg(t, 0, 1.5), t,
+  mode: 'safeguards', labels: true,
+  highlight: 'safeguards/scope'
+});
+```
+
+| Option | Contract |
+|---|---|
+| `V` | Local 1280x720 design pixels mapped by `{ox,oy,s}`. Omitted/null means identity. Nonfinite offsets fall back to 0; nonpositive/nonfinite scale falls back to 1. |
+| `p=1` | Clamped build 0..1. Opacity, label entrance and arrow drawing; counts and bar lengths do not count through invented values. `p:0` paints nothing unless a specific part has its own `p`. |
+| `t=0` | Finite time in seconds. Four-second route/arrow reading markers; competence/capacity outline emphasis. Pure function of time, no accumulated animation. These are attention cues, not physical speeds or causal simulation. |
+| `labels=true` | Default true preserves the original drawing. False keeps depicted content, symbols/values, every table/grid/checklist cell, names and card/node/tile bodies, axes/ticks and real colour keys; it hides titles/subtitles, notes, qualifications, detached commentary/readouts and detail/explanation callouts. Callout-style names stay as plain text; annotation-only boxes disappear. See [Labels](../../PARTS.md#labels). A labels list behaves as true. |
+| `highlight` | Exact captured part ID, array of IDs, or map `{id:0..1}`; booleans also work as map values. A group highlights descendants. Implemented as native part highlight overrides; explicit `parts[id].highlight` takes priority. Unknown IDs do nothing. |
+| `alpha=1` | Whole-piece opacity, clamped 0..1. Multiplies ancestor/part alpha. |
+| `parts`, `only`, `except` | The unmodified [PARTS.md](../../PARTS.md) contract: screen-pixel dx/dy, scale, radians rotate, origin, alpha, p, hide and highlight; subtree filtering. |
+
+`draw` returns the resolved state/count model, or `{error}` for an unsupported
+semantic option. Error states paint a readable message unless labels are disabled.
+Invalid p/t/alpha values use their defaults. Semantic values such as unknown modes
+and invalid margin units produce errors rather than fabricated data.
+
+Labels are 36 local px; headings 44. Default showcase views are scale 1. Scaling
+an asset scales its text, as in the existing research pack. No automatic wrapping,
+font shrinking or clipping is applied. Approximate Node text metrics are checked;
+actual Bahnschrift/Segoe UI appearance still needs Claude's render review.
+
+## Pieces, states and teaching scope
+
+Files in the first column are under `explain/pieces/models/`. All calls below take
+`(ctx,V,o)` and support the common options above. Each has two showcase frames.
+
+| File / public call | Options and states | Can show / cannot establish |
+|---|---|---|
+| `first-principles.js` / `EXPLAIN.modelsFirstPrinciples.draw` | `split=1`, clamped 0..1; joined versus separated functional blocks. Frames 0–1. | A lamp problem decomposed into light, power and support, then recombined and checked for glare. **Simpler functional version:** not a derivation from physical first principles, exhaustive requirements analysis or buildable lamp design. |
+| `inversion.js` / `EXPLAIN.modelsInversion.draw` | `mode:'causes'` (default) or `'safeguards'`. Frames 2–3. | Trace a hypothetical missed deadline backwards to scope growth/lost work, then plan limits/backups. Arrows are enquiry direction; they do not reverse time or guarantee success. |
+| `second-order.js` / `EXPLAIN.modelsSecondOrder.draw` | `depth:2` (default) or `1`. Frames 4–5. | Branching possible consequences of a bus lane. Each later outcome is a question; no forecast, causal estimate, probabilities, feedback model or universal transit claim. |
+| `opportunity-cost.js` / `EXPLAIN.modelsOpportunityCost.draw` | `choice:'read'` (default), `'walk'`, `'film'`. `model(choice)` returns chosen/best forgone IDs and fixed ranking. Frames 6–7. | One exclusive hour, invented ordinal preference Read > Walk > Film. Cost is the value of the **best** forgone alternative. No sum, monetary valuation, preference inference or optimised schedule. |
+| `map-territory.js` / `EXPLAIN.modelsMapTerritory.draw` | `mode:'outdated'` (default) or `'updated'`. Frames 8–9. | An invented route map omits a bridge closure, then incorporates it and takes the open crossing. No real geography, live route, physical travel simulation or claim that all maps are inaccurate. |
+| `competence.js` / `EXPLAIN.modelsCompetence.draw` | `mode:'calibrated'` (default) or `'overconfident'`. Frames 10–11. | Tested skill versus claimed confidence, with practice/feedback and seek-help prompts. Circular regions are symbolic; no measured skill area, exact boundary, domain ranking or automatic competence growth. |
+| `bayes.js` / `EXPLAIN.modelsBayes.draw` | `population:'rare'` (default) or `'common'`. `counts(population)` exposes the full exact table. Frames 12–13. | 1,000 synthetic items, 1% versus 10% faults, same 80% sensitivity and 10% false-positive rate. Posterior among flags is 8/107 versus 80/170. Bayes is an identity, **not a heuristic**; no real product test, medical advice, measured rates or area-scaled populations. |
+| `margin-safety.js` / `EXPLAIN.modelsMarginSafety.draw` | `extra:20` default, integer 0..50. `measure(extra)` exposes capacity/planned/buffer/demand/remaining/overrun. Frames 14–15 show extra 20 and 40. | A toy 100-unit capacity, 70 planned, 30 buffer: demand 90 leaves 10; demand 110 exceeds capacity by 10. Both bars use a shared linear axis. No engineering safety factor, certified capacity, finance advice or guarantee against rare shocks. |
+| `incentives.js` / `EXPLAIN.modelsIncentives.draw` | `mode:'count'` (default) or `'quality'`. Frames 16–17. | Hypothetical support rewards, possible behaviour and unintended effects; quick reset/recurring-fault task symbols. No measured productivity, deterministic motives or guarantee that a new metric fixes gaming. |
+| `razors.js` / `EXPLAIN.modelsRazors.draw` | `evidence:false` default; `true` shows counterexamples. Frames 18–19. | Occam applies when evidence fit is equal; Hanlon invites checking error before assuming malice. New evidence can favour complexity or deliberate harm. Neither proves truth, innocence or intent. |
+
+## Parts and hierarchy
+
+Every piece has `title/line-0`, `subtitle/line-0` and
+`limitation/line-0`, `limitation/line-1`. Every card owns `surface` and
+`caption/line-N`; moving a card carries its caption. Text-only labels own
+`line-N` rows. Groups express containment, never drawing order. Semantic groups
+are traversed even at p=0, and each painted leaf resolves progress and highlight
+inside its own scope. A child can build while all siblings remain unbuilt.
+
+| Piece | Main movable parts (relative slash paths are literal IDs) |
+|---|---|
+| First principles | `problem`; `components/light`, `components/power`, `components/support`; `links/to-light`, `links/to-power`, `links/to-support`; `recombine`; `proposal`; `check`. |
+| Inversion | `failure`; `causes/scope`, `causes/loss`; `edge-scope`, `edge-loss`; `question`; `action-prompt` in causes mode. Safeguards mode adds `safeguards/scope`, `safeguards/loss`, `edge-limit`, `edge-backup`. |
+| Second order | `decision`; `first/speed`, `first/space`; `edge-speed`, `edge-space`. Depth 2 adds `later/riders`, `later/cars`, `later/queues`, `later/routes` and matching `edge-*` roots. |
+| Opportunity cost | `hour/clock`, `hour/caption`; `ranking`; `options/read`, `options/walk`, `options/film`; `edge-read`, `edge-walk`, `edge-film`; `cost`. |
+| Map/territory | Roots `map`, `territory`, `check`. Both panels own `panel`, `water`, `route`, `crossing`, `start`, `goal`, `caption`, `status`. `map/bridge` and `territory/closure` are separate. Start/goal own `disc` and `caption/line-0`. |
+| Competence | `domain/field`, `domain/tested`, `domain/claim`, `domain/tested-label`, `domain/claim-label`, `domain/caption`; `evidence`; `next-step`. `domain/tested` has an authored circular outline. |
+| Bayes | `population`; `link-faulty`, `link-sound`; `faulty/heading`, `faulty/flagged`, `faulty/clear`; equivalent children under `sound`; `posterior`. The grouped counts always sum to 1,000. |
+| Margin | `axis/line`, `axis/tick-0`, `tick-50`, `tick-100`, `tick-120` and matching `axis/label-*`; `planned/load`, `planned/buffer`, `planned/caption`; `actual/load`, `actual/overflow`, `actual/caption`; `capacity/line`, `capacity/caption`; `result`. Overflow is declared but empty when demand <=100. |
+| Incentives | `reward`, `response`, `outcome`, `edge-response`, `edge-outcome`; `queue/caption`, `queue/easy`, `queue/hard`; `review`. |
+| Razors | Roots `occam` and `hanlon`, each containing `panel`, `heading`, `rule`, `edge`, `case`, `decision`. |
+
+```js
+const V = {ox:0,oy:0,s:1};
+const options = {p:1,t:2.25,population:'rare'};
+const parts = EXPLAIN.parts.list('modelsBayes', V, options);
+
+// Build only a deeply nested count card, even though the piece is at zero.
+EXPLAIN.modelsBayes.draw(ctx, V, {
+  p:0, parts:{'faulty/flagged':{p:1,highlight:1,dx:70}}
+});
+
+// Use with the existing motion kit; no change to motion.js is needed.
+EXPLAIN.motion.pullOutPart(ctx, 0.6, {
+  id:'faulty/flagged', base:options,
+  draw:(c,o)=>EXPLAIN.modelsBayes.draw(c,V,o),
+  to:{x:980,y:350,scale:1.5}, shadow:false
+});
+```
+
+Captures describe the requested view/state, not raster masks. Most part outlines
+are conservative rectangles; the tested-skill disc has an authored circular path.
+Capture again after changing modes, labels or view. Semantic states can add/remove
+parts as documented. There is no `parts.clip` fallback.
+
+## Review and verification
+
+- [Showcase](../../scenes/_assets-models.js): 20 stills, one per frame, 24 fps,
+  duration `20/24`. [Frame list](../../assets/models/showcase.json).
+- [Parts scene](../../scenes/_parts-models.js): 9 stills, duration `9/24`, outlined,
+  exploded and pulled-out states for first principles, Bayes and map/territory.
+  [Frame list](../../assets/models/parts.json). `EXPLAIN.parts.debug` IDs and the
+  22 px review strip are diagnostic overlays, not teaching labels.
+- [Fact record](FACTS-MODELS.md) documents labels, assumptions and caveats.
+- `node scripts/models_check.cjs <unique-tag>` checks all states, arithmetic,
+  hierarchy, build isolation, text toggles, paint positions, highlight, transform
+  composition, view/time samples, input errors and deterministic replay.
+- `node --expose-internals scripts/merge_audit.cjs models-<unique-tag>` checks
+  parse/load errors, global bindings and name overwrites.
+- `node scripts/merge_trace.cjs models-<unique-tag>` compares all existing frames
+  to retained baselines and tests load-order changes, including models.
+- `node scripts/models_preserve.cjs <unique-tag>` compares the entire starting
+  file inventory by hash, excluding the externally written Codex session log.
+
+The trace script needed a small additive-pack fix: previously an appended pack
+threw for having no historical baseline. New frames are now reported as **added**,
+never historically equal, while every pre-existing frame also must match the
+latest retained closeout trace. Existing baseline receipts were not edited.
+The only edited pre-existing files are the manifest and that audit script.
+Their original sources are retained in `review/models-source-before/`.
+
+This guide and the [parts catalog](../../assets/models/parts-catalog.json) supplement the original LIBRARY/PARTS
+indexes without rewriting their historical records. No shared kit changes were
+needed; see [KIT-REQUESTS.md](KIT-REQUESTS.md). Rendering, real font fit and visual
+acceptance remain unverified. [Delivery report](REPORT.md) records final receipts.

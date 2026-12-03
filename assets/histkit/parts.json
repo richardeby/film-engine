@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "histIcons — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "histIcons — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "histIcons — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "histRiseFall — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "histRiseFall — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "histRiseFall — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "histRegions — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "histRegions — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "histRegions — pulled-out"
+  }
+]

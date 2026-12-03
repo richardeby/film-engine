@@ -1,0 +1,45 @@
+/* EXPLAIN.stringsModes.draw(ctx,V,{p,t,alpha,labels,highlight,
+   kind:'open'|'closed',phase:optional radians,parts,only,except}).
+   Three schematic vibration patterns, not an electron/photon mass spectrum.
+   Open curves use a free-end cosine analogy; closed curves are periodic loops.
+   phase overrides t*2. Parts: title, mode-a/b/c/{string,name,description},
+   idea, note, status. With labels:false, mode names/descriptions remain; title, idea, note and the entire status banner hide. No physical scale.
+   .points(kind,mode,phase,cx,cy) returns NEW polyline coordinates. */
+(function () {
+  'use strict';
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  function points(kind, mode, phase, cx = 0, cy = 0) {
+    mode = Math.round(F.clamp(K.num(mode, 1), 1, 3)); phase = K.num(phase);
+    cx = K.num(cx); cy = K.num(cy);
+    return Array.from({ length: 97 }, (_, i) => {
+      const u = i / 96;
+      if (kind === 'closed') {
+        const a = u * F.TAU, r = 92 + 19 * Math.cos(mode * 2 * a) * Math.cos(phase);
+        return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+      }
+      return [cx - 135 + 270 * u, cy + 56 * Math.cos(mode * Math.PI * u) * Math.cos(phase)];
+    });
+  }
+  function draw(ctx, V, o = {}) {
+    K.stage(ctx, V, o, s => {
+      const closed = o.kind === 'closed', phase = K.num(o.phase, s.t * 2);
+      K.title(ctx, s, 'The string idea: modes look like particles', closed ?
+        'Closed strings form loops; patterns here are schematic' : 'Open strings have two ends; patterns here are schematic');
+      ['a', 'b', 'c'].forEach((id, i) => K.part(ctx, s, 'mode-' + id, 'card', q => {
+        const x = 56 + i * 402, cx = x + 182;
+        K.box(ctx, q, x, 172, 364, 346, C.indigo);
+        K.content(ctx, q, 'name', 'Mode ' + id.toUpperCase(), cx, 222, { align: 'center', size: 40 });
+        K.part(ctx, q, 'string', 'region', r => {
+          const pts = points(closed ? 'closed' : 'open', i + 1, phase, cx, 354);
+          K.line(ctx, r, pts, [C.tealLt, C.blueLt, C.amber][i], 7);
+          if (!closed) for (const index of [0, pts.length - 1]) K.dot(ctx, r, ...pts[index], 6, C.text);
+        });
+        K.label(ctx, q, 'description', 'Schematic mode', cx, 502, { align: 'center', color: C.textDim });
+      }, i, 3));
+      K.label(ctx, s, 'idea', 'Different states can give different particle properties.', 56, 576);
+      K.note(ctx, s, 'Vibration analogy; no physical size or speed is shown.');
+      K.status(ctx, s);
+    });
+  }
+  K.register('stringsModes', { draw, points });
+})();

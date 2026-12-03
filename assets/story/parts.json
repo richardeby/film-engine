@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "threeAct — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "threeAct — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "threeAct — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "tensionCurve — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "tensionCurve — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "tensionCurve — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "worldWeb — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "worldWeb — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "worldWeb — pulled-out"
+  }
+]

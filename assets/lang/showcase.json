@@ -1,0 +1,150 @@
+[
+  {
+    "frame": 0,
+    "label": "Source, tokens, syntax tree and toy bytecode through a VM to the CPU"
+  },
+  {
+    "frame": 1,
+    "label": "Compiled, interpreted and JIT implementation strategies"
+  },
+  {
+    "frame": 2,
+    "label": "Early languages: selective influences and qualified historical milestones"
+  },
+  {
+    "frame": 3,
+    "label": "Modern languages: selected influences and public release dates"
+  },
+  {
+    "frame": 4,
+    "label": "The same sum in three styles, after one input"
+  },
+  {
+    "frame": 5,
+    "label": "The same sum in three styles, all produce ten"
+  },
+  {
+    "frame": 6,
+    "label": "Array: insertion nearly complete"
+  },
+  {
+    "frame": 7,
+    "label": "Array: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 8,
+    "label": "Linked list: insertion nearly complete"
+  },
+  {
+    "frame": 9,
+    "label": "Linked list: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 10,
+    "label": "Stack: insertion nearly complete"
+  },
+  {
+    "frame": 11,
+    "label": "Stack: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 12,
+    "label": "Queue: insertion nearly complete"
+  },
+  {
+    "frame": 13,
+    "label": "Queue: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 14,
+    "label": "Hash map: insertion nearly complete"
+  },
+  {
+    "frame": 15,
+    "label": "Hash map: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 16,
+    "label": "Binary search tree: insertion nearly complete"
+  },
+  {
+    "frame": 17,
+    "label": "Binary search tree: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 18,
+    "label": "Undirected graph: insertion nearly complete"
+  },
+  {
+    "frame": 19,
+    "label": "Undirected graph: completed lookup (peek for stack and queue)"
+  },
+  {
+    "frame": 20,
+    "label": "Bubble, merge and quicksort on identical bars at trace index five"
+  },
+  {
+    "frame": 21,
+    "label": "Bubble sort: a key comparison or move"
+  },
+  {
+    "frame": 22,
+    "label": "Bubble sort: sorted result"
+  },
+  {
+    "frame": 23,
+    "label": "Merge sort: completed output buffer before commit"
+  },
+  {
+    "frame": 24,
+    "label": "Merge sort: sorted result"
+  },
+  {
+    "frame": 25,
+    "label": "Quicksort: a key comparison or move"
+  },
+  {
+    "frame": 26,
+    "label": "Quicksort: sorted result"
+  },
+  {
+    "frame": 27,
+    "label": "Binary search: half discarded, next middle compared"
+  },
+  {
+    "frame": 28,
+    "label": "Binary search: target found at zero-based index four"
+  },
+  {
+    "frame": 29,
+    "label": "Six growth functions on shared linear axes"
+  },
+  {
+    "frame": 30,
+    "label": "Six growth functions on shared logarithmic vertical axes"
+  },
+  {
+    "frame": 31,
+    "label": "Stack frames root two cycles of heap objects"
+  },
+  {
+    "frame": 32,
+    "label": "After return and tracing, the unreachable cycle has been reclaimed"
+  },
+  {
+    "frame": 33,
+    "label": "Race: two reads of zero and two writes of one"
+  },
+  {
+    "frame": 34,
+    "label": "Lock: protected increments produce two"
+  },
+  {
+    "frame": 35,
+    "label": "I/O callback queued while the current task is still on the stack"
+  },
+  {
+    "frame": 36,
+    "label": "The event loop dispatches the callback after the stack empties"
+  }
+]

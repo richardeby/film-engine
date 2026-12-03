@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"audioADSR — outlined"},
+  {"frame":1,"label":"audioADSR — exploded"},
+  {"frame":2,"label":"audioADSR — pulled-out"},
+  {"frame":3,"label":"audioSynthesis — outlined"},
+  {"frame":4,"label":"audioSynthesis — exploded"},
+  {"frame":5,"label":"audioSynthesis — pulled-out"},
+  {"frame":6,"label":"audioMix — outlined"},
+  {"frame":7,"label":"audioMix — exploded"},
+  {"frame":8,"label":"audioMix — pulled-out"}
+]

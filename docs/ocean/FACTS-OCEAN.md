@@ -1,0 +1,154 @@
+# FACTS: ocean asset pack
+
+For Claude's scientific and rendered review. Applies to `explain/pieces/ocean/`, `scenes/_assets-ocean.js` and its 15-frame manifest. These are teaching assets, not a narrated film. **Simplified**, **not to scale**, and **UNVERIFIED** below are deliberate limits, not passed review gates.
+
+## Basis and verification limits
+
+The brief requires no network and work only in this folder. No external textbook, website, survey dataset or scientific paper was fetched or inspected. The textbook bases below identify established material underlying the explanations, from retained knowledge; they are **not claims of page-by-page source verification**. No page numbers or direct quotations are invented. The approximate depth and historical pH numbers specifically requested by `brief.md` are retained with their qualifications.
+
+Textbook bases used by topic:
+
+- **OCEAN**: Garrison & Ellis, *Oceanography: An Invitation to Marine Science*; Trujillo & Thurman, *Essentials of Oceanography*: ocean depth divisions, seafloor provinces, seawater properties, currents, waves, tides, marine productivity and food webs.
+- **PHYSICAL**: Talley, Pickard, Emery & Swift, *Descriptive Physical Oceanography*, 6th edition: water masses, density, overturning, wind-driven circulation and basin connections.
+- **WAVES**: standard linear surface-gravity-wave treatment, as in Kundu, Cohen & Dowling, *Fluid Mechanics*: dispersion, orbital velocities and their depth dependence. Introductory shoaling/breaking explanation also in OCEAN.
+- **CHEMISTRY**: Zeebe & Wolf-Gladrow, *CO2 in Seawater: Equilibrium, Kinetics, Isotopes*: the marine carbonate system and pH conventions; standard introductory general chemistry for molecular structures, equilibrium arrows, pH and resonance.
+- **BIOLOGY**: Miller & Wheeler, *Biological Oceanography*; Castro & Huber, *Marine Biology*: primary production, trophic connections, chemosynthesis and vent symbioses.
+
+The exact survey provenance and uncertainty of **10,935 m** are **UNVERIFIED here**. This is the approximate Challenger Deep depth supplied by the brief, not a new estimate or a claim to resolve differences among surveys. The historical **8.2 → 8.1** comparison is a rounded teaching comparison supplied by the brief, **not a measurement of the November 2026 global mean**.
+
+## Conventions across every asset
+
+| Visible convention or motion | Meaning / basis | Qualification |
+|---|---|---|
+| Navy background; teal/blue structures; amber energy/direction; coral highlights | The existing `FLAT.C` visual language, matching `EXPLAIN.md` | **Symbolic colours**, not true ocean, mineral, organism or atom colours. A highlighted object has not physically changed composition. |
+| Title, callout dot/leader, labels at least 36 px, entrance stagger/overshoot | Names a part or mechanism; kit style | **Presentation motion**. Build-on is not geological growth, an organism's development or a reaction rate. |
+| Moving current dots, glowing energy markers, drifting particulate details, breathing callout rings | Clarifies direction, connectivity, activity | **Not to scale** in number, speed, size or time. Current dots are nonluminous; glow denotes depicted energy/light/heat only. No flux is inferable from the dot count. |
+| Text notes saying schematic, ideal, expanded or not to scale | Explicit on-frame simplification notices | Full limits are here; standalone reuse must preserve relevant notes or equivalent explanation. |
+| Review titles “Reusable molecule library”, “Reusable chart · pH is logarithmic” | Reusable tools and a mathematical demonstration | The chart examples are calculated scenarios, not extra historical observations. |
+
+## Frames 0–1: ocean depth zones and conditions
+
+| On-screen label / shape / claim | Textbook basis | Qualification |
+|---|---|---|
+| **Ocean zones by depth**; **Sunlight · 0–200 m** | OCEAN: conventional epipelagic band, commonly associated with the euphotic/sunlit upper ocean | **Simplified:** the euphotic limit depends on clarity, season and location. An ecological light boundary is not a universal fixed isobath. |
+| **Twilight · 200–1,000 m** | OCEAN: mesopelagic band; diminishing sunlight, normally insufficient for net photosynthesis | **Simplified:** nominal boundaries. “Twilight” is ambient solar light, not all biological light. |
+| **Midnight · 1,000–4,000 m** | OCEAN: bathypelagic division; no sunlight | Deep bioluminescence is possible. “No sunlight” does not mean no possible light source. |
+| **Abyssal · 4,000–6,000 m** | OCEAN: abyssopelagic division | These are water-column depth bands, distinct from the seafloor term **abyssal plain**. |
+| **Hadal · 6,000–≈11,000 m**; a narrow depression within the deepest band | OCEAN: hadal depths largely restricted to deep trenches | **Simplified:** upper cutoff is conventional; about 11 km is a rounded maximum scale. This is not a global 6–11 km-deep flat layer. |
+| **Challenger Deep ≈10,935 m** | Location in the Mariana Trench is standard OCEAN background; numeric value is supplied by the brief | **Approximate; precise survey provenance UNVERIFIED.** The marker uses the same piecewise depth mapping as its band. |
+| **Depth bands expanded for legibility; boundaries vary.** Five display bands each 92 pixels tall | Deliberate layout choice to make shallow divisions readable | **Not a linear depth axis.** A 200 m interval and a 5,000 m interval do not have equal real thickness. |
+| **Depth changes light and pressure**; **Sunlight fades / with depth**; tapering amber rays | OCEAN: absorption/scattering attenuate sunlight | **Qualitative**, not a calibrated attenuation curve or spectral model. |
+| **Too dim for / photosynthesis** anchored in twilight; **No sunlight / below ≈1,000 m** | OCEAN: standard euphotic/dysphotic/aphotic teaching division | **Simplified:** true light levels and euphotic boundary vary. Does not preclude chemosynthesis. |
+| **0 m · ≈1 atm**, **1,000 m · ≈100 atm**, **4,000 m · ≈400 atm**, **10,935 m · ≈1,100 atm**; pressure bars | Hydrostatic pressure `Ptotal = Patmosphere + integral(rho*g dz)`; OCEAN | **Approximation:** code uses `1 + depth/10` atm, giving 1, 101, 401, 1,094.5 before display rounding. Constant conversion ignores compressibility, density/gravity variations and weather. Bars are linearly proportional to this **total pressure**, separate from the expanded depth bands. |
+| **Pressure: about +1 atm per 10 m; light is schematic.** | OCEAN hydrostatics | Includes roughly 1 atm at the surface. Not a pressure-vessel design or diving calculation. |
+
+## Frame 2: seafloor
+
+| On-screen label / shape | Textbook basis | Qualification |
+|---|---|---|
+| **The seafloor**, **Continental shelf**; a shallow, gently inclined ledge | OCEAN: submerged continental margin, shelf to shelf break | Widths/depths vary; no numeric shelf-break depth is claimed. |
+| **Continental slope**; steeper descent | OCEAN: transition from shelf edge toward deep basin | Stylized inclination, no bathymetric scale. |
+| **Continental rise**; gentler sediment apron at the slope foot | OCEAN: common at passive continental margins | Not every margin has a rise; trenches can replace it at active margins. Left side is a **passive-margin composite**. |
+| **Abyssal plain**; broad nearly flat deep floor, thin parallel layers and speckles | OCEAN: sediment-smoothed deep basin | Layers/speckles are a sediment/rock motif, not sampled strata or grains at scale. |
+| **Mid-ocean ridge**; elevated ridge with a small axial notch | OCEAN: divergent plate boundary and oceanic crust formation | **Simplified:** ridge cross sections vary, and a prominent axial valley is not universal. No ridge rate or mantle plume is implied. |
+| **Trench**; narrow steep-sided deep depression | OCEAN: deep trenches associated with subduction | Shape alone is shown; no subducting slab or mechanical model. |
+| **Composite transect; distances and heights not to scale.** | Layout is deliberately assembled from seafloor provinces | **Not a real surveyed traverse**, not the specific Mariana/Atlantic basin. Vertical exaggeration is not quantified. |
+
+## Frame 3: thermohaline circulation
+
+| On-screen label / motion | Textbook basis | Qualification |
+|---|---|---|
+| **Thermohaline circulation**; **Cooling + saltier water / Dense water can sink** | PHYSICAL: thermal expansion and salinity affect seawater density, which influences stratification and water-mass formation | Relative to surrounding waters, cooling and increased salinity generally increase density in ocean conditions. Temperature and salinity effects can oppose one another. Not all cold/salty water sinks at every location. |
+| **Atlantic**, **Southern Ocean**, **Indian + Pacific** | PHYSICAL: connected basins participating in global overturning | Boxes are **topological**, not geographical outlines or directions. Two basins share one right-hand box for legibility. |
+| **Warmer upper return**, **Colder deep flow**, arrows turning downward in Atlantic | PHYSICAL: conventional large-scale overturning schematic, including northern Atlantic deep-water formation | **Simplified:** many water masses/branches and varying temperatures are combined. It is not one uninterrupted pipe, and not all upper-ocean flow is warm. |
+| **Sinking also / near Antarctica**; branch joining deep flow | PHYSICAL: Antarctic bottom-water formation | Formation involves cooling and salinity processes, including brine rejection. No sea-ice mechanism or separate bottom/deep layers is drawn. |
+| **Mixing + upwelling / Return toward surface** | PHYSICAL: interior mixing and wind-driven upwelling help close the overturning circulation | **Simplified:** return is distributed, especially involving the Southern Ocean; the right-hand turn is symbolic, not a claim that all water rises at one Indo-Pacific location. |
+| **Schematic connections; winds and mixing also matter.** Moving dots travel along arrows | PHYSICAL: buoyancy forcing is part of a wind/mixing/buoyancy-coupled overturning system | **Not to scale** in speed, route, water volume, residence time or depth. The visible loop is not a complete mechanical explanation of global overturning. |
+
+## Frame 4: currents and gyres
+
+| On-screen label / motion | Textbook basis | Qualification |
+|---|---|---|
+| **Surface currents and subtropical gyres**; bounded basin panels | OCEAN, PHYSICAL: wind-driven basin-scale subtropical circulation | Specifically **subtropical**, not a universal statement about every gyre. No real coastlines. |
+| **Northern Hemisphere**, **Clockwise**; loop moves clockwise viewed from above | OCEAN, PHYSICAL: ideal northern subtropical gyre sense | The northern loop's top moves east/right and bottom west/left. Subpolar gyres have different senses. |
+| **Southern Hemisphere**, **Counterclockwise**; opposite loop | OCEAN, PHYSICAL: ideal southern subtropical gyre sense | North stays up in both diagrams. The southern top moves west/left and bottom east/right. |
+| **Coriolis: / turns motion right** and **Coriolis: / turns motion left** | Rotating-frame Coriolis acceleration: to the moving parcel's right in the north, left in the south | **Relative to the motion**, not always screen right/left. Coriolis does not create the wind's energy or act as an eastward/westward force everywhere. |
+| **Dashed: winds · Solid: currents · Basins constrain flow.** Opposed zonal wind arrows | OCEAN, PHYSICAL: trades on equatorward sides, westerlies on poleward sides; boundary/pressure-gradient effects close circulation | **Schematic:** wind-stress curl, Ekman transport and geostrophic balance are omitted. Neither western intensification nor an Ekman turning angle is quantified. Coriolis approaches zero at the equator; equatorial currents are outside scope. |
+
+## Frames 5–6: tides
+
+| On-screen label / shape / motion | Textbook basis | Qualification |
+|---|---|---|
+| **Tides · spring**; **Full or new Moon · larger range** | OCEAN: lunar/solar tidal forcing reinforces at alignment (syzygy) | Frame shows **full-Moon alignment** with Sun and Moon on opposite sides of Earth; a new Moon also gives spring tides. “Spring” is unrelated to season. |
+| **Tides · neap**; **Quarter Moon · smaller range** | OCEAN: lunar/solar forcing partly offsets at quadrature | Quarter Moon is drawn at a right angle. The Sun does not eliminate the Moon's tide. |
+| **Sun**, **Moon**, **Earth** with two opposed **High water** labels | OCEAN equilibrium-tide model: spatial variation of gravitational acceleration across Earth creates quadrupolar tidal forcing | **Strongly simplified:** global ocean, no continents, uniform response, no dynamics, resonance or friction. Two bulges are a conceptual model, not the actual instantaneous ocean surface. |
+| Amber arrows outward along the Earth–Moon axis; **Tidal-force arrows; bulges exaggerated; local tides vary.** | Differential lunar gravitational force relative to Earth's centre stretches the near/far directions; transverse components compress | Far-side arrow is **relative acceleration**, not a claim that lunar gravity itself points away from the Moon. Only lunar axial components are shown; solar and transverse vectors omitted. Forces are static at the displayed alignment. |
+| Spring ocean radius 107–183 display units; neap 131–159; solar amplitude 12, lunar amplitude 26 | Quadrupolar `cos(2θ)` contributions qualitatively represent addition/cancellation; solar tide-generating strength is roughly half lunar | **Arbitrary exaggerated units**, no metres or tidal-height prediction. The displayed solar/lunar ratio is illustrative. Sizes/distances and circular Earth grid are not to scale. |
+| Small amber marker goes around the Earth with `t` | Earth rotates beneath the ideal forcing pattern | **Not to scale** in speed. Fixed Moon/Sun positions do not model orbital evolution or moonrise. |
+| **Most coasts: two highs per lunar day (≈24 h 50 min).** | OCEAN: semidiurnal and mixed regimes commonly produce two highs/lows per lunar day; Earth's rotation relative to the orbiting Moon yields about 24 h 50 min | **Approximate and qualified:** some places are diurnal, mixed highs can be unequal, local timing varies; consecutive highs are roughly 12 h 25 min in the ideal lunar case, not universally. Real spring/neap response can lag alignment. |
+
+## Frames 7–8: waves
+
+| On-screen label / motion | Textbook basis | Qualification |
+|---|---|---|
+| **Waves carry energy; water moves in orbits**, **Wave energy travels**; rightward arrow and wave crests | WAVES: propagating surface gravity waves transport energy while parcels oscillate | **Simplified first-order model**: does not assert zero real mass transport in all waves. Arrow is a directional indicator, not calibrated phase/group velocity. |
+| **Water moves in orbits**; fixed orbit centres and moving dots | WAVES: ideal deep-water particle paths are circular to first order | Position model `x=q-a sin(kq-ωt)`, `y=280+depth-a cos(kq-ωt)`, `a=42 exp(-k depth)`, `k=2π/600`, `ω=1.2`. Crestward horizontal motion is in propagation direction. Arbitrary diagram units. |
+| **Orbits shrink with depth**; three progressively smaller rows | WAVES: exponential attenuation `exp(-k depth)` in deep water | Depth, orbit size and time are diagram units. Surface is a corresponding schematic parametric profile, not a numerically solved free boundary. |
+| **Ideal deep-water wave; small net drift is omitted.** | WAVES: finite-amplitude waves have Stokes drift and real conditions add currents | Closed-loop particles intentionally omit that drift. The loop closure is tested; it is a model choice, not proof real seawater exactly returns to its starting point. |
+| **Waves · shoaling and breaking**, **Waves slow; wavelength shortens.** | OCEAN/WAVES: increasing bottom influence reduces phase speed; frequency is approximately conserved for steady shoaling, so wavelength shortens | **Qualitative:** no depth-dependent dispersion solver, group-velocity curve or numerical shoaling coefficient. Wave height can initially decrease before increasing; no universal monotonic height law is claimed. |
+| **Flatter particle orbits**, **Shallower water**; ellipses near the seabed and rising bottom | WAVES: finite-depth particle paths become elliptical and are nearly horizontal near the bottom | Stylized ellipses illustrate the trend only; they are not calculated from the drawn bed. |
+| **Crest topples**; curling crest and foam | OCEAN: sufficiently steep/unstable shoaling waves break, transferring energy and causing turbulence/mixing | **Frozen schematic breaker**, with decorative moving foam. It does not show a fully evolving breaking cycle or depict a universal breaker type. |
+| **Schematic breaker snapshot; no scale or forecast.** | Deliberate scope | Beach, profile, foam counts and speeds are invented schematic geometry. |
+
+## Frames 9–10: acidification
+
+| On-screen label / equation / claim | Textbook basis | Qualification |
+|---|---|---|
+| **Ocean acidification · the chemistry**, **Dissolved CO₂**, **Carbonic acid**; `CO₂ + H₂O ⇌ H₂CO₃` | CHEMISTRY: hydration of aqueous CO₂ and formation of carbonic acid | Dissolution/gas exchange precedes this displayed **aqueous** reaction; atmosphere-to-water transport itself is not animated. Equilibrium arrow is reversible, not a one-way consumption process. |
+| **Only some dissolved CO₂ becomes carbonic acid.** | CHEMISTRY: most dissolved molecular CO₂ is not hydrated H₂CO₃; often combined as CO₂* in carbonate-system notation | No fraction or kinetic timescale is claimed. Does not imply all dissolved inorganic carbon is molecular CO₂. |
+| `H₂CO₃ ⇌ H⁺ + HCO₃⁻` | Carbonic-acid dissociation; CHEMISTRY | H⁺ is conventional aqueous-proton notation. It is hydrated in water, not a bare flying proton. Atom counts and total charge balance. |
+| `H⁺ + CO₃²⁻ ⇌ HCO₃⁻`; **More H⁺ shifts carbonate toward bicarbonate.** | Carbonate protonation / reverse of bicarbonate dissociation; CHEMISTRY | Equilibrium depends on the complete carbonate system, alkalinity, temperature, salinity and pressure. This row does not pretend to solve speciation or show the only reaction occurring. Atom counts and total charge balance. |
+| **Ocean acidification · pH and shells**, **Average surface pH**, **Pre-industrial 8.2**, **Recent 8.1** | Rounded historical teaching comparison explicitly requested by brief; CHEMISTRY supplies the logarithmic interpretation | **Not a current dataset.** Means vary by definition, location, time and pH scale. No point interpolation or time-axis spacing is implied by the two-category chart. |
+| Y ticks **8.0, 8.1, 8.2, 8.3**; **Rounded means; pH axis starts at 8.0.** | Numeric axis definition | Explicit **truncated axis**, a dot comparison, not bars whose lengths falsely encode whole pH values. Tick formatting can omit trailing `.0`. |
+| **≈30% more H⁺**; **8.2 → 8.1 gives ≈26% more H⁺, often rounded to 30%.** | `10^(8.2−8.1)=1.258925…`; increased hydrogen-ion activity/concentration on a consistent convention | The brief's “about 30%” is retained **with the exact rounded-endpoint calculation visible**. Strict thermodynamic pH is defined from activity; seawater uses specified pH scales. “More H⁺” is teaching shorthand, not 30% lower pH. |
+| **Still alkaline** | Both rounded pH values are above 7 on the usual introductory pH scale | “Acidification” means a shift toward lower pH, not that ocean water has become acidic. Neutrality also depends on temperature and chemical convention. |
+| **Less carbonate**, **Shell-building / can become harder**; intact shell with radial ribs | CHEMISTRY/BIOLOGY: reduced carbonate availability and lower CaCO₃ saturation can impair calcification and increase dissolution risk | **Qualified**, not all species respond identically and no instantaneous shell loss is shown. Calcium-carbonate shell icon is symbolic; no calcification rate, shell thickness or saturation threshold is encoded. |
+
+## Frame 11: hydrothermal vents
+
+| On-screen label / shape / motion | Textbook basis | Qualification |
+|---|---|---|
+| **Hydrothermal vents · life from chemical energy**, **Vent chimney / Hot vent fluid** | OCEAN/BIOLOGY: seawater circulates through heated crust, reacts with rock and emerges; mineral precipitation builds chimneys | Subsurface plumbing is omitted. Blue particulate plume is suspended mineral material in water, **not smoke**; vent is not depicted as an open flame or boiling at atmospheric pressure. No temperature value. |
+| **Reduced chemicals / e.g. hydrogen sulfide**; amber route toward microbes | BIOLOGY: reduced chemical species can fuel chemoautotrophic energy metabolism | One representative **sulfide-based** system; other microbes use other electron donors and acceptors. Glow at the mouth represents heat; the microbial energy path represents chemical reactions, not heat-driven photosynthesis. |
+| **O₂**; blue route from surrounding seawater | BIOLOGY: oxygen can serve as an electron acceptor for sulfide-oxidizing vent symbionts | Selected aerobic example, not all vent metabolism. Seawater oxygen ultimately links this system to wider ocean/atmospheric processes. |
+| **Chemosynthesis / Microbes make food**; enlarged microbial capsules | BIOLOGY: chemosynthetic microbes use chemical energy to fix inorganic carbon into organic matter | “Food” means synthesized organic matter. CO₂ uptake, complete reaction stoichiometry and metabolic pathways are omitted; particle counts are not stoichiometric. |
+| **Tubeworms / with symbionts**; tubes with plumes | BIOLOGY: well-known deep-vent tubeworms host chemoautotrophic bacterial symbionts | Generic schematic of this association, not a species inventory or claim that all tubeworms or all vents share it. Nearby enlarged microbes are explanatory symbols, not a map of symbiont position inside the worms. |
+| **Deep vents: primary production without sunlight.** | BIOLOGY: local primary production can be chemosynthetic rather than photosynthetic | Not “all life at vents is independent of the surface.” Oxygen supply and sinking organic matter can provide surface connections. |
+
+## Frame 12: marine food web
+
+| On-screen label / link | Textbook basis | Qualification |
+|---|---|---|
+| **Marine food web · from producers to predators**, **Sunlight**, **Phytoplankton / Photosynthesis** | BIOLOGY: photosynthetic primary producers use light and inorganic carbon to build organic matter | Five enlarged cell motifs are symbolic, not species anatomy, abundance or stoichiometry. Not all plankton are photosynthetic. |
+| **Zooplankton**; phytoplankton → zooplankton | BIOLOGY: many zooplankton graze phytoplankton | Generic copepod-like icon, not all zooplankton diets. |
+| **Small fish / e.g. anchovy**; zooplankton → fish and phytoplankton → fish | BIOLOGY: planktivorous fish include species/life stages consuming animal and plant plankton | Selected feeding links, not a claim that every small fish directly eats phytoplankton. Rates and diet composition vary. |
+| **Top predators / e.g. tuna**; small fish → tuna | BIOLOGY: tuna commonly consume fish, including small schooling prey | “Top” means the upper node in **this selected web**, not that all tuna are apex consumers with no predators. Species, age and regional diets differ. |
+| **Selected links; arrows run from food to consumer.** Moving amber markers | Conventional food-web arrows track transfer of organic matter/energy toward consumers | **Not an exhaustive web or a biomass pyramid.** Omits decomposers, detritus, nutrients, most taxa, respiration and transfer-efficiency losses; equal icon/arrow sizes do not imply equal energy. |
+| Branch from phytoplankton directly to fish as well as through zooplankton | More than one feeding path can connect trophic groups | Prevents a misleading universal single chain; still a deliberately small network. |
+
+## Frames 13–14 and reusable primitives
+
+| On-screen / library item | Basis | Qualification |
+|---|---|---|
+| **Carbon dioxide**, **Water**, **Carbonic acid**; **C: carbon · O: oxygen · H: hydrogen** | General chemistry formulae and element symbols | Colours and atom radii are kit conventions, not CPK colours, masses or real radii. Every atom symbol uses the kit's large type. |
+| CO₂ linear with two C=O bonds; H₂O bent; H₂CO₃ central carbon with one double-bonded O and two OH groups | General chemistry conventional structural diagrams | Water bond angle is approximately 104.5° in the drawn 2D arrangement; bond lengths/atom diameters are not to scale. Carbonic acid is one schematic conformation. No 3D stereochemistry or electron density. |
+| **Also: bicarbonate, carbonate, ions, O₂ and H₂S.** Library HCO₃⁻, CO₃²⁻, H⁺, Ca²⁺, O₂, H₂S | General chemistry formulae and charge conventions | Bicarbonate/carbonate show **one resonance contributor**; do not read the chosen C=O as a permanently localized unique double bond. Ionic charges appear on formula text. H⁺/Ca²⁺ omit hydration. O₂ is a conventional double-bond drawing, not a molecular-orbital/spin model. H₂S is schematically bent. |
+| **Conventional 2D structures; sizes and colours symbolic.** Rigid two-pixel molecular bob | Presentation convention | Bob is not a molecular vibration spectrum, Brownian dynamics simulation or temperature measurement. Bonds do not break or rewire. |
+| **Reusable chart · pH is logarithmic**, **H⁺ relative to pH 8.2**; categories **pH 8.2, pH 8.1, pH 8.0** and values **1, 1.259, 1.585** | CHEMISTRY: relative factors `10^0`, `10^0.1`, `10^0.2`, rounded to three decimal places | All are **computed scenarios on a consistent pH convention**. Neither 8.0 nor 8.1 has a forecast date in this chart. |
+| Numeric y-axis 0, 1, 2; no connecting line; **Illustrative pH scenarios, not a time series or forecast.** | Linear ratio axis; categorical x positions | Category spacing is not elapsed time. Point-ring motion is a highlight, not uncertainty or fluctuations in concentration. |
+
+## Checks and remaining review
+
+Offline executable checks verify zone mapping, the pressure approximation, pH ratio, spring/neap schematic extrema, hemisphere rotation signs, one-period particle closure and depth attenuation, library atom counts, and chart mapping. They also exercise every review frame and common build/label states against a strict Canvas API test double. Receipts are retained under `assets/ocean/validation-*.json`.
+
+These checks **do not verify textbook provenance, actual browser rendering, watched motion, aesthetics, ecological completeness or pedagogical effectiveness**. Claude's rendered review remains pending, particularly: leaders against silhouettes; Unicode subscripts/superscripts/equilibrium arrows in the local fonts; the frozen breaker reading clearly; distinction between tidal-force arrows and water motion; and the conveyor's nongeographic topology. No visual approval is claimed.

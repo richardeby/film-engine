@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Approximate energy factors: carbohydrate 4, protein 4, fat 9, alcohol 7 kcal/g"},
+  {"frame":1,"label":"Selected roles of macronutrients; alcohol supplies energy but is not essential"},
+  {"frame":2,"label":"Vitamin catalog examples: A, C, D and B12 with a role and food source"},
+  {"frame":3,"label":"Mineral catalog examples: calcium, iron, magnesium and iodine"},
+  {"frame":4,"label":"Digestive tract with liver and pancreas; small intestine highlighted"},
+  {"frame":5,"label":"Absorption close-up: sugars and amino acids to blood, most fats first to lymph"},
+  {"frame":6,"label":"Illustrative expenditure: BMR 1400 + thermic effect 200 + activity 600 = 2200 kcal/day"},
+  {"frame":7,"label":"Balanced example: 2200 kcal intake minus 2200 expenditure = zero change in energy stores"},
+  {"frame":8,"label":"Illustrative faster and slower glucose responses; no measured GI or clinical values"},
+  {"frame":9,"label":"Insulin signalling, muscle glucose uptake and liver glycogen storage"},
+  {"frame":10,"label":"Fibre comparison: some soluble fibres form gels; insoluble fibres can support stool bulk"},
+  {"frame":11,"label":"Water supports transport, temperature control and chemical reactions"},
+  {"frame":12,"label":"Sodium outside and potassium inside cells: main positive ions, symbolic counts"},
+  {"frame":13,"label":"Fictional US label excerpt: serving size, calories and two servings eaten"},
+  {"frame":14,"label":"US label % Daily Value guide and added sugars within total sugars"}
+]

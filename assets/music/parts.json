@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"musicKeyboard — outlined"},
+  {"frame":1,"label":"musicKeyboard — exploded"},
+  {"frame":2,"label":"musicKeyboard — pulled-out C-sharp/D-flat key"},
+  {"frame":3,"label":"musicTriads — outlined"},
+  {"frame":4,"label":"musicTriads — exploded"},
+  {"frame":5,"label":"musicTriads — pulled-out minor triad"},
+  {"frame":6,"label":"musicHarmonics — outlined"},
+  {"frame":7,"label":"musicHarmonics — exploded"},
+  {"frame":8,"label":"musicHarmonics — pulled-out third string mode"}
+]

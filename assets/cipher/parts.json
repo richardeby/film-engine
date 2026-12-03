@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "aesRound — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "aesRound — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "aesRound — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "steganography — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "steganography — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "steganography — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "substitution — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "substitution — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "substitution — pulled-out"
+  }
+]

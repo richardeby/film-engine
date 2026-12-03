@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "muscleHierarchy — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "muscleHierarchy — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "muscleHierarchy — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "neuromuscularJunction — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "neuromuscularJunction — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "neuromuscularJunction — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "energySystems — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "energySystems — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "energySystems — pulled-out"
+  }
+]

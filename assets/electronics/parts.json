@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"LED circuit: outlined native parts"},
+  {"frame":1,"label":"LED circuit: exploded components"},
+  {"frame":2,"label":"LED: pulled out with symbol and labels"},
+  {"frame":3,"label":"Breadboard: outlined strips, rails and contacts"},
+  {"frame":4,"label":"Breadboard: exploded strips and rails"},
+  {"frame":5,"label":"Breadboard: pulled-out connected a3-e3 strip"},
+  {"frame":6,"label":"Continuity meter: outlined; unpowered wire"},
+  {"frame":7,"label":"Continuity meter: exploded display, selector and jacks"},
+  {"frame":8,"label":"Continuity meter: pulled-out instrument"}
+]

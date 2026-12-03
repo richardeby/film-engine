@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "supplyDemand — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "supplyDemand — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "supplyDemand — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "inflation — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "inflation — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "inflation — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "businessCycle — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "businessCycle — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "businessCycle — pulled-out"
+  }
+]

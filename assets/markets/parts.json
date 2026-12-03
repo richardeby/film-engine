@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "marketsShare - outlined"
+  },
+  {
+    "frame": 1,
+    "label": "marketsShare - exploded"
+  },
+  {
+    "frame": 2,
+    "label": "marketsShare - pulled out"
+  },
+  {
+    "frame": 3,
+    "label": "marketsOrderBook - outlined"
+  },
+  {
+    "frame": 4,
+    "label": "marketsOrderBook - exploded"
+  },
+  {
+    "frame": 5,
+    "label": "marketsOrderBook - pulled out"
+  },
+  {
+    "frame": 6,
+    "label": "marketsCoveredCall - outlined"
+  },
+  {
+    "frame": 7,
+    "label": "marketsCoveredCall - exploded"
+  },
+  {
+    "frame": 8,
+    "label": "marketsCoveredCall - pulled out"
+  }
+]

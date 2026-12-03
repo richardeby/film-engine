@@ -1,0 +1,90 @@
+[
+  {
+    "frame": 0,
+    "label": "Share: 4 of 20 equal shares = 20% ownership"
+  },
+  {
+    "frame": 1,
+    "label": "Order book: best bid 49.90, best ask 50.10, spread 0.20"
+  },
+  {
+    "frame": 2,
+    "label": "Buy orders: market fills, limit waits, stop not triggered"
+  },
+  {
+    "frame": 3,
+    "label": "Gap: a buy stop at 52 can fill at 53"
+  },
+  {
+    "frame": 4,
+    "label": "IPO: underwriters, roadshow, offer pricing, listing, lock-up"
+  },
+  {
+    "frame": 5,
+    "label": "IPO: offer price 20 differs from example first trade 23"
+  },
+  {
+    "frame": 6,
+    "label": "Long call: K50, premium5, S60 => profit5 per share"
+  },
+  {
+    "frame": 7,
+    "label": "Long call: S40 => loss5; premium is max loss"
+  },
+  {
+    "frame": 8,
+    "label": "Long put: K50, premium5, S40 => profit5 per share"
+  },
+  {
+    "frame": 9,
+    "label": "Long put: S60 => loss5; break-even45"
+  },
+  {
+    "frame": 10,
+    "label": "Covered call: S60 => capped combined profit5 per share"
+  },
+  {
+    "frame": 11,
+    "label": "Covered call: S20 => combined loss25 per share"
+  },
+  {
+    "frame": 12,
+    "label": "Delta +0.6: stock +1 gives about +0.60 option change"
+  },
+  {
+    "frame": 13,
+    "label": "Delta -0.4: stock +1 gives about -0.40 option change"
+  },
+  {
+    "frame": 14,
+    "label": "Theta -0.05/day: one-day local estimate 5 to 4.95"
+  },
+  {
+    "frame": 15,
+    "label": "Theta: two-day local estimate 5 to 4.90, not a decay law"
+  },
+  {
+    "frame": 16,
+    "label": "2x exposure: assets -20%, equity -40%"
+  },
+  {
+    "frame": 17,
+    "label": "2x exposure: assets -60%, equity -120%, debt remains"
+  },
+  {
+    "frame": 18,
+    "label": "Mixed: equal weights return -5% versus company A -40%"
+  },
+  {
+    "frame": 19,
+    "label": "Shared decline: all four and portfolio lose 20%"
+  },
+  {
+    "frame": 20,
+    "label": "Illustrative bear decline: index150 to105 is -30%"
+  },
+  {
+    "frame": 21,
+    "label": "Possible recovery to144 stays below the earlier150 peak"
+  }
+]

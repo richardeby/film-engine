@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "chem2Molecule — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "chem2Molecule — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "chem2Molecule — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "respiration — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "respiration — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "respiration — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "decay — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "decay — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "decay — pulled-out"
+  }
+]

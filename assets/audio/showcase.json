@@ -1,0 +1,21 @@
+[
+  {"frame":0,"label":"Sound: amplitude, frequency and timbre"},
+  {"frame":1,"label":"Sound: changed amplitude, frequency and harmonic balance"},
+  {"frame":2,"label":"Sine, square, saw and triangle with harmonic magnitudes"},
+  {"frame":3,"label":"Square wave: ideal versus nine-slot Fourier sum"},
+  {"frame":4,"label":"ADSR: attack at 0.2 seconds"},
+  {"frame":5,"label":"ADSR: release after note-off"},
+  {"frame":6,"label":"Subtractive synthesis: oscillator, filter and amplifier"},
+  {"frame":7,"label":"Low-pass: Butterworth response at cutoff"},
+  {"frame":8,"label":"Low-pass: resonance at Q = 2"},
+  {"frame":9,"label":"Fundamental ranges: piano, bass, guitar and flute"},
+  {"frame":10,"label":"EQ: illustrative bell at 1 kHz"},
+  {"frame":11,"label":"Compression: threshold and 4:1 static ratio"},
+  {"frame":12,"label":"Compression: attack and release time constants"},
+  {"frame":13,"label":"Delay and reverb: discrete taps and a dense tail"},
+  {"frame":14,"label":"Delay and reverb: wider spacing and longer decay"},
+  {"frame":15,"label":"Decibels: logarithmic ratios at +20 dB"},
+  {"frame":16,"label":"Physical level versus perceived loudness"},
+  {"frame":17,"label":"Mix: levels and equal-power stereo placement"},
+  {"frame":18,"label":"Mix: changed levels and hard left/right panning"}
+]

@@ -1,0 +1,104 @@
+# Occupational psychology assets
+
+Eight reusable pieces, implemented in the existing flat explainer style. This is an asset pack with review stills, not a narrated video. Each piece is registered as both `EXPLAIN.workpsych…` and `EXPLAIN.pieces.workpsych…`. The helper is `EXPLAIN.workpsychKit`.
+
+**State:** implementation and offline command checks complete; browser appearance and artistic review remain pending. Primary-source details have not been retrieved in this offline task. In particular the selection chart visibly marks its source-table check as pending. See [FACTS-WORKPSYCH.md](FACTS-WORKPSYCH.md) for claim-level bases and simplifications.
+
+All work is within this folder. No network, installs, browser, computer control, rendering, audio or video was used. No other pack is a dependency. The `people` and `research` packs informed the conventions; their sources are unchanged.
+
+## Shared call and options
+
+```js
+EXPLAIN.workpsychJobDemands.draw(ctx, {ox:0, oy:0, s:1}, {
+  p: FLAT.seg(t, 0, 1.2), t,
+  labels: true, highlight: 'resources'
+});
+```
+
+| Option | Meaning |
+|---|---|
+| `V={ox:0,oy:0,s:1}` | Maps the 1280×720 design into the host scene. Positive finite `s`; missing/nonpositive/nonfinite scale falls back to 1. Nonfinite offsets fall back to zero. |
+| `p=1` | Clamped build progress. Cards, text, regions and data bars fade in; arrows draw on. Data values and full bar lengths do not count up through incorrect estimates. |
+| `t=0` | Explicit seconds. Highlighted card accent strips and selected-bar outlines pulse; the flow marker ring pulses. No wall clock, outcome simulation, probability change or accumulating state. Most unhighlighted assets remain still at full build. |
+| `alpha=1` | Whole-piece opacity, clamped 0–1. It remains a global multiplier even when a child has its own build. |
+| `labels=true` | Default true preserves the original drawing. False keeps depicted content, symbols/values, every table/grid/checklist cell, names and card/node/tile bodies, axes/ticks and real colour keys; it hides titles/subtitles, notes, qualifications, detached commentary/readouts and detail/explanation callouts. Callout-style names stay as plain text; annotation-only boxes disappear. See [Labels](../../PARTS.md#labels). A labels list behaves as true. |
+| `highlight` | Root-card ID or local component ID, array of such IDs, map `{id:0..1}`, or numeric amount for components. Root-card keys emphasize the card surface, not its descendants' text. For precise nested selections use `parts[fullId].highlight`. Highlight amounts select emphasis, not effect size or evidence strength. |
+| `parts`, `only`, `except` | The complete [shared parts contract](../../PARTS.md), including independent `p`, alpha, hide, screen-pixel offsets, scale, rotation and pivot. |
+
+Labels are 36–44 design pixels. The showcase uses scale 1. Smaller views scale the text too; the parts scene's faded overview is a diagnostic miniature. Default text fits were checked with the same approximate metrics as the existing offline kit, including text-to-text overlap and card containment. Real font layout still needs Claude's render.
+
+Invalid numeric values use documented defaults; ordinary object options are expected. Extremely large finite coordinates/scales, malformed `parts` data, arbitrary strings and custom palettes are outside this interface. The pieces neither mutate their input options nor draw a background; the host scene supplies `FLAT.ground`.
+
+## Pieces
+
+All calls below are `EXPLAIN.<name>.draw(ctx, V, o)`. All accept the shared options above and include root `title` and `evidence` parts.
+
+| File / API | Additional options and states | What it shows; limits | Showcase |
+|---|---|---|---|
+| `job-demands.js` / `workpsychJobDemands` | `buffer:true`; false omits the dashed moderation link and its caption. Highlight `demands`, `strain`, `resources`, `engagement`, `strain-path`, `motivation-path`, `buffer-link`. | Simplified health-impairment and motivation paths, plus possible buffering by resources. No fixed subtraction of demands from resources, individual prediction, or claim that resources cancel overload. | 0–1 |
+| `burnout.js` / `workpsychBurnout` | Highlight `exhaustion`, `cynicism`, `efficacy`. Frozen `.dimensions` exposes the three teaching descriptors. | Three parallel Maslach/MBI-General Survey dimensions. Symbols have no severity scale. No staging, screening, diagnosis or burnout score. | 2–3 |
+| `self-determination.js` / `workpsychSelfDetermination` | Highlight `autonomy`, `competence`, `relatedness`. Frozen `.needs` exposes descriptors. | Three psychological needs and an autonomous-motivation statement. No needs hierarchy, equal-effect assumption, personality typing or promise of productivity. | 4–5 |
+| `goals.js` / `workpsychGoals` | `mode:'theory'` (default) or `'smart'`. Unknown mode uses theory. Highlight theory: `goal`, `mechanisms`, `performance`, `conditions`; SMART: `specific`, `measurable`, `assignable`, `realistic`, `time-related`. Frozen `.smart` has the original mnemonic. | Theory separates mechanisms and conditions from outcomes. SMART uses Doran's original 1981 wording, not a later variant. Neither state is an individualized goal prescription or an assurance of improvement. | 6–7 |
+| `flow.js` / `workpsychFlow` | `skill:.72`, `challenge:.75`: illustrative coordinates clamped to 0–1. `marker:true`; false hides the marker. Use `parts['plot/flow-region'].highlight` for the region. | Simplified four-region challenge/skill map. No measured cutoff, diagnostic anxiety category or automatic flow calculation. Relative high/low is conceptual; no psychometric units. Arbitrary marker coordinates can overlap region text; place/review them or exclude the relevant text parts in a separately annotated host shot. Bare mode retains region names. | 8–9 |
+| `psychological-safety.js` / `workpsychPsychologicalSafety` | No extra options. Use `parts['team/admit'].highlight` or the other speech-card IDs. | A team belief and three illustrative speech acts, plus coexistence with high standards. No team safety measurement, HR policy or guaranteed comfort/performance. | 10–11 |
+| `selection.js` / `workpsychSelection` | Fixed estimates; no custom-data option. Highlight method IDs below. Frozen `.estimates` includes source, ID, name and correlation; `.source` is the citation. | Four selected revised mean operational validities from Sackett et al. (2022). Each bar uses `548 × r / .5` pixels on the displayed 0–.5 axis. Corrected correlations, not accuracy percentages, causal effects or individual success probabilities. No uncertainty intervals or complete ranking. Source-table verification pending. | 12–13 |
+| `herzberg.js` / `workpsychHerzberg` | Highlight `hygiene` or `motivators`. | Historical proposal: distinct satisfaction and dissatisfaction continuums, with named factor examples. Dated and debated is on screen. Endpoints are conceptual, not numerical. Does not say that pay cannot motivate or that hygiene cannot contribute to satisfaction. | 14–15 |
+
+Paths in this table are under `explain/pieces/workpsych/`. Every file has its own IIFE and documented header.
+
+## Part hierarchy
+
+Groups follow containment. A card owns its surface, symbol and labels; each multiline label owns `line-0`, `line-1`, etc. Title children are `title/name` and `title/basis`; evidence children are `evidence/scope` and `evidence/limit`. Labels vanish from capture when disabled; empty multiline containers may remain. No raster clipping fallback is used.
+
+| Piece | Teacher-addressable parts |
+|---|---|
+| JD-R | `demands`, `strain`, `resources`, `engagement`, each with `surface`, `name`, `examples/line-0`; independent `strain-path`, `motivation-path`, optional `buffer-link`, `buffer-label/line-0` and `/line-1`. `strain` intentionally names the broad process while its card says “Exhaustion.” |
+| Burnout | `exhaustion`, `cynicism`, `efficacy`, each with `surface`, `symbol`, `name`, `definition/line-0` and `/line-1`. |
+| SDT | `autonomy`, `competence`, `relatedness`, with the same children; root `support` caption. |
+| Goals / theory | `goal`, `mechanisms`, `performance`, `conditions`; surfaces and names belong to their cards. `mechanisms/mechanism-0..3` are attention, effort, persistence and task strategies. `goal-path` and `performance-path` are separate edges. Multiline `name` and `detail` parts own lines. |
+| Goals / SMART | `specific`, `measurable`, `assignable`, `realistic`, `time-related`, each with `surface`, `letter`, `name`, `meaning`. These are alternate-state identities, not renamed theory parts. |
+| Flow | `plot` owns `surface`, `challenge-heavy`, `flow-region`, `low-low`, `skill-heavy` (each owns `fill` and `name/line-*`), `skill-axis`, `challenge-axis`, `skill-name`, `skill-low`, `skill-high`, `challenge-name`, `challenge-low`, `challenge-high`. `marker` owns `ring` and `dot`. `explanation` owns its lines. |
+| Safety | `team` owns `surface`, `name`, `definition`, `ask`, `admit`, `challenge`. Each speech card owns `bubble` and `words`. `standards` is separate. |
+| Selection | `structured-interview`, `work-sample`, `cognitive-ability`, `unstructured-interview`, each with `bar`, `name`, `value`. `axis` owns `line`, `tick-0..5`, `value-0..5`, `name`. `revision/line-0..2` describes the downward revision. |
+| Herzberg | `hygiene`, `motivators`, each with `surface`, `name`, `examples/line-*`, `axis`, `low/line-*`, `high/line-*`. |
+
+Independent build and movement:
+
+```js
+const P = EXPLAIN.parts;
+const V = {ox:0, oy:0, s:1};
+const parts = P.capture(c => EXPLAIN.workpsychPsychologicalSafety.draw(c, V, {p:1}));
+
+EXPLAIN.workpsychPsychologicalSafety.draw(ctx, V, {
+  p: 0,
+  only: ['team/admit'],
+  parts: {'team/admit': {p:1, dx:30, dy:-20, highlight:1}}
+});
+```
+
+Groups do not install an enclosing zero-progress opacity that blocks an independently built child. Each painted child resolves `EXPLAIN.parts.progress` and `hot` locally. Parent part transforms/opacity still apply normally. `only:[]` paints nothing; hiding a parent hides descendants.
+
+The existing motion adapter can consume these native parts:
+
+```js
+EXPLAIN.motion.pullOutPart(ctx, lift, {
+  id:'resources', base:{p:1,t:1.75,labels:true},
+  draw:(c,o)=>EXPLAIN.workpsychJobDemands.draw(c,V,o),
+  to:{x:900,y:350,scale:1.15}, shadow:false
+});
+```
+
+That is a reusable API example, not a rendered or newly authored film. The parts review scene uses direct `only`/`except` transforms and needs no scratch raster surfaces.
+
+## Review files and verification
+
+- `scenes/_assets-workpsych.js`: 16 fully built, labelled stills; matching `assets/workpsych/showcase.json`.
+- `scenes/_parts-workpsych.js`: 9 stills: JD-R, safety and selection, each outlined, exploded and pulled out; matching `assets/workpsych/parts.json`.
+- Both scenes use `explain:true`, `fps:24`, `duration:frameCount/24`; durations are catalogue lengths, not explainer runtimes.
+- `scripts/workpsych_check.cjs <tag>`: unique receipts; syntax/load, finite commands, scope ownership, parent/path integrity, only/except, hide/alpha, independent parent and deep-child build, scaled-parent screen translation, negative child scale/rotation, labels, highlights, time determinism, layout estimates, numerical bar consistency and all 25 review frames in forward/reverse/fresh-context orders.
+- `node --expose-internals scripts/merge_audit.cjs workpsych-<tag>`: no overwrites or load errors in the combined manifest.
+- `scripts/workpsych_regression.cjs <tag>`: all original-file hashes, append-only manifest semantics, all 769 previous showcase frames against the retained closeout, and two reordered pack-load checks including the 16 additions.
+
+The exact legacy `merge_trace.cjs workpsych-first` call failed because its historical table has no `workpsych:0`. That is a tool limitation, not a render failure, and remains recorded in `review/workpsych-legacy-trace-failure.json`. See [KIT-REQUESTS.md](KIT-REQUESTS.md) for the isolated workaround and proposed tool improvement. The existing trace script was not edited. New frames are never claimed to match a nonexistent historical baseline.
+
+The first focused receipt preserves three default text overflow failures. The next receipt, `review/workpsych-check-layout-fixed.json`, passes 56/56 checks after shorter labels and tighter card checks. These checks establish command behavior, not actual pixel bounds, watched motion, scientific source verification or creative approval. The final delivery receipt/status is in [DELIVERY.md](DELIVERY.md).

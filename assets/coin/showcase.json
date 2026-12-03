@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Blockchain: intact hash pointers"},
+  {"frame":1,"label":"Blockchain: edit breaks the next pointer; descendants depend on it"},
+  {"frame":2,"label":"Proof of work: toy target 64, nonce 1 succeeds"},
+  {"frame":3,"label":"Proof of work: lower toy target 16, nonce 10 succeeds"},
+  {"frame":4,"label":"Proof of stake: weighted selection chooses B"},
+  {"frame":5,"label":"Proof of stake: another selection chooses D; other validators check"},
+  {"frame":6,"label":"Wallet: private key, public key, chain-specific address"},
+  {"frame":7,"label":"Wallet: sign locally; verify with public key and signature"},
+  {"frame":8,"label":"Bitcoin UTXOs: 10000 sat in, 6000 payment, 3000 change, 1000 fee"},
+  {"frame":9,"label":"Ethereum accounts: 3 ETH transfer plus 0.001 ETH fee; nonce increments"},
+  {"frame":10,"label":"Double-spend: two transactions spend the same UTXO"},
+  {"frame":11,"label":"Fork: most accumulated valid work selects A; B is stale"},
+  {"frame":12,"label":"Bitcoin subsidy: five eras from 50 to 3.125 BTC"},
+  {"frame":13,"label":"Bitcoin issuance: scheduled supply approaches the cap near 21 million"},
+  {"frame":14,"label":"Contract: invoked code updates state; 50000 gas at 20 gwei"},
+  {"frame":15,"label":"Contract: revert leaves app state unchanged; 30000 gas still charged"}
+]

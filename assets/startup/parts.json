@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"startupMVP — outlined"},
+  {"frame":1,"label":"startupMVP — exploded"},
+  {"frame":2,"label":"startupMVP — pulled-out"},
+  {"frame":3,"label":"startupCanvas — outlined"},
+  {"frame":4,"label":"startupCanvas — exploded"},
+  {"frame":5,"label":"startupCanvas — pulled-out"},
+  {"frame":6,"label":"startupFunding — outlined"},
+  {"frame":7,"label":"startupFunding — exploded"},
+  {"frame":8,"label":"startupFunding — pulled-out"}
+]

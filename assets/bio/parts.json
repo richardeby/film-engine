@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "cell — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "cell — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "cell — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "heart — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "heart — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "heart — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "muscle — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "muscle — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "muscle — pulled-out"
+  }
+]

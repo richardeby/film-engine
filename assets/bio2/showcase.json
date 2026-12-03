@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"Natural selection: heritable light/dark variation and differential survival"},
+  {"frame":1,"label":"Natural selection: inheritance and population colour shift over generations"},
+  {"frame":2,"label":"Primate cladogram: human-chimpanzee common ancestor about 6-7 million years ago"},
+  {"frame":3,"label":"Pruned archosaur cladogram: birds nested within theropod dinosaurs"},
+  {"frame":4,"label":"Aa × Aa: 1:2:1 genotypes and expected 3:1 phenotypes under complete dominance"},
+  {"frame":5,"label":"AaBb × AaBb: independent assortment and expected 9:3:3:1 phenotypes"},
+  {"frame":6,"label":"Mitosis versus meiosis: 2n=4 model, two diploid versus four haploid products"},
+  {"frame":7,"label":"Crossing over: reciprocal exchange in two non-sister chromatids of a four-chromatid pair"},
+  {"frame":8,"label":"Food web: selected grassland feeding paths, food-to-consumer arrows"},
+  {"frame":9,"label":"Energy pyramid: illustrative 10% transfer, production per area per year"},
+  {"frame":10,"label":"Bacterial cutaway: wall, membrane, cytoplasm, nucleoid, ribosomes, plasmid; 1 µm bar"},
+  {"frame":11,"label":"Generic enveloped RNA virion: capsid, genome, envelope, surface proteins; 50 nm bar"},
+  {"frame":12,"label":"Budding yeast: fungal eukaryote, nucleus, wall and vacuole; 2 µm bar"},
+  {"frame":13,"label":"Septate fungal hypha: nuclei, wall, septal pore; 5 µm bar"},
+  {"frame":14,"label":"Adaptive response: antigen presentation, helper T, B/plasma cells, antibodies, killer T"},
+  {"frame":15,"label":"Vaccination: antigen-specific priming and memory B and T cells"},
+  {"frame":16,"label":"Antibiotic resistance: pre-existing resistant minority survives illustrative exposure"},
+  {"frame":17,"label":"Antibiotic resistance: inherited resistance enriched in descendants"}
+]

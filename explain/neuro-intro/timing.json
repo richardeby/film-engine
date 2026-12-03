@@ -1,0 +1,46 @@
+{
+ "total": 52.805,
+ "sentences": [
+  {
+   "id": "s01",
+   "start": 0.6,
+   "end": 3.695
+  },
+  {
+   "id": "s02",
+   "start": 4.095,
+   "end": 11.09
+  },
+  {
+   "id": "s03",
+   "start": 11.49,
+   "end": 22.735
+  },
+  {
+   "id": "s04",
+   "start": 23.135,
+   "end": 33.01
+  },
+  {
+   "id": "s05",
+   "start": 33.41,
+   "end": 39.875
+  },
+  {
+   "id": "s06",
+   "start": 40.275,
+   "end": 45.63
+  },
+  {
+   "id": "s07",
+   "start": 46.03,
+   "end": 52.805
+  }
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "voice": "af_heart",
+ "speed": 0.95,
+ "audio": "narration.wav",
+ "made_by": "sound-lab/narrate.py"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "wordOrder — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "wordOrder — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "wordOrder — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "sounds — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "sounds — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "sounds — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "buildingWords — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "buildingWords — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "buildingWords — pulled-out"
+  }
+]

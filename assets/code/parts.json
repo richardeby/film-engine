@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "codeReview — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "codeReview — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "codeReview — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "testingPyramid — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "testingPyramid — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "testingPyramid — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "gitGraph — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "gitGraph — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "gitGraph — pulled-out"
+  }
+]

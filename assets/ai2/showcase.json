@@ -1,0 +1,18 @@
+[
+  {"frame":0,"label":"Dartmouth, expert systems and the AI winters"},
+  {"frame":1,"label":"AlexNet, the transformer and selected LLM scaling examples"},
+  {"frame":2,"label":"A 3 by 3 filter produces the center feature-map value"},
+  {"frame":3,"label":"Illustrative edges, shapes and object cues"},
+  {"frame":4,"label":"Recurrent dependencies versus parallel causal training positions"},
+  {"frame":5,"label":"Both models generate from a prefix; future tokens are unavailable"},
+  {"frame":6,"label":"Pre-training, supervised fine-tuning and RLHF"},
+  {"frame":7,"label":"Human preferences train a reward model; scores guide policy updates"},
+  {"frame":8,"label":"Query retrieves a fictional opening-hours passage"},
+  {"frame":9,"label":"Retrieved context supports a fictional answer marked with source A"},
+  {"frame":10,"label":"Illustrative token splits reconstruct Rainbows glow."},
+  {"frame":11,"label":"Six input and two output tokens fill an eight-token toy context"},
+  {"frame":12,"label":"Toy held-out score and a separate human-review rubric"},
+  {"frame":13,"label":"Test leakage puts a benchmark score at risk"},
+  {"frame":14,"label":"Alignment, robustness and interpretability as distinct lenses"},
+  {"frame":15,"label":"An illustrative changed-input failure, with supplied class labels"}
+]

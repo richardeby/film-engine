@@ -1,0 +1,82 @@
+[
+  {
+    "frame": 0,
+    "label": "BFS and DFS after three events"
+  },
+  {
+    "frame": 1,
+    "label": "BFS and DFS complete: different visit orders"
+  },
+  {
+    "frame": 2,
+    "label": "Dijkstra improves B through C"
+  },
+  {
+    "frame": 3,
+    "label": "Shortest route A–C–B–D–F costs 7"
+  },
+  {
+    "frame": 4,
+    "label": "Memoised Fibonacci reuses cached F(3)"
+  },
+  {
+    "frame": 5,
+    "label": "F(6) = 8 with cached subproblems"
+  },
+  {
+    "frame": 6,
+    "label": "Capacity 6: compare skipping C with taking C"
+  },
+  {
+    "frame": 7,
+    "label": "Choose A and C: weight 6, value 8"
+  },
+  {
+    "frame": 8,
+    "label": "Greedy succeeds here: 5 + 1"
+  },
+  {
+    "frame": 9,
+    "label": "Greedy fails: 4 + 1 + 1 versus 3 + 3"
+  },
+  {
+    "frame": 10,
+    "label": "Recursive calls and returned child values"
+  },
+  {
+    "frame": 11,
+    "label": "F(4) call tree: repeated arguments are distinct calls"
+  },
+  {
+    "frame": 12,
+    "label": "Merge sorted child runs into the root buffer"
+  },
+  {
+    "frame": 13,
+    "label": "Split and merge tree with sorted root"
+  },
+  {
+    "frame": 14,
+    "label": "Insert priority 1 and sift to the root"
+  },
+  {
+    "frame": 15,
+    "label": "Extract minimum and restore heap order"
+  },
+  {
+    "frame": 16,
+    "label": "Insert 6: compare the two search paths"
+  },
+  {
+    "frame": 17,
+    "label": "Insertion finished: 2 comparisons versus 5"
+  },
+  {
+    "frame": 18,
+    "label": "A valid topological task order"
+  },
+  {
+    "frame": 19,
+    "label": "Cycle E → A blocks a complete order"
+  }
+]

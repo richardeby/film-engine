@@ -1,0 +1,11 @@
+[
+  {"frame":0,"label":"blackholesSpin — outlined"},
+  {"frame":1,"label":"blackholesSpin — exploded"},
+  {"frame":2,"label":"blackholesSpin — pulled-out ergosphere"},
+  {"frame":3,"label":"blackholesAccretion — outlined"},
+  {"frame":4,"label":"blackholesAccretion — exploded"},
+  {"frame":5,"label":"blackholesAccretion — pulled-out jets"},
+  {"frame":6,"label":"blackholesTime — outlined"},
+  {"frame":7,"label":"blackholesTime — exploded"},
+  {"frame":8,"label":"blackholesTime — pulled-out near clock"}
+]

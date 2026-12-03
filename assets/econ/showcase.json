@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"Supply and demand: outward demand shift; equilibrium P 6 to 7, Q 60 to 70"},
+  {"frame":1,"label":"Supply and demand: shortage 40 at P 4; surplus 40 at P 8"},
+  {"frame":2,"label":"Elasticity: same 20% price rise, different quantity responses on matching axes"},
+  {"frame":3,"label":"Illustrative CPI: fixed basket cost 10 to 11, index 110, period inflation 10%"},
+  {"frame":4,"label":"Inflation: fixed-money purchasing power and nominal versus real value after 10 years"},
+  {"frame":5,"label":"Monetary tightening: expected borrowing, spending and inflation-pressure effects with lags"},
+  {"frame":6,"label":"Monetary easing: reversed expected transmission; outcomes remain uncertain"},
+  {"frame":7,"label":"GDP expenditure identity: 600 + 200 + 250 + 100 - 150 = 1000"},
+  {"frame":8,"label":"Circular flow: factors, income, goods and consumption spending between households and firms"},
+  {"frame":9,"label":"Compound interest at year 5: 1276.28 versus simple interest balance 1250"},
+  {"frame":10,"label":"Compound interest at year 10: 1628.89 versus simple interest balance 1500"},
+  {"frame":11,"label":"Opportunity cost: choose A, forgo next-best B worth 80 units"},
+  {"frame":12,"label":"Opportunity cost: choose B, forgo next-best A worth 100 units"},
+  {"frame":13,"label":"Comparative advantage: A has lower wheat opportunity cost, B lower cloth opportunity cost"},
+  {"frame":14,"label":"Trade 12 wheat for 12 cloth: both countries consume more of both goods than before"},
+  {"frame":15,"label":"Market structures: perfect and monopolistic competition, oligopoly and monopoly"},
+  {"frame":16,"label":"Business cycle: expansion, peak, recession and trough; marker in contraction"},
+  {"frame":17,"label":"Business cycle: activity rises after the trough; timing and amplitudes are schematic"}
+]

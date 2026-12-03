@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "convolution — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "convolution — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "convolution — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "rag — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "rag — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "rag — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "sequenceModels — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "sequenceModels — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "sequenceModels — pulled-out"
+  }
+]

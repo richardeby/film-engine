@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "blackHole — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "blackHole — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "blackHole — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "cosmicInventory — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "cosmicInventory — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "cosmicInventory — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "orbitalTransfer — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "orbitalTransfer — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "orbitalTransfer — pulled-out"
+  }
+]

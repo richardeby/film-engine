@@ -1,0 +1,62 @@
+[
+  {
+    "frame": 0,
+    "label": "CNS and PNS: a body map"
+  },
+  {
+    "frame": 1,
+    "label": "Somatic and autonomic motor output"
+  },
+  {
+    "frame": 2,
+    "label": "Autonomic effects: pupil, heart, airways, gut"
+  },
+  {
+    "frame": 3,
+    "label": "Autonomic effects: selected glands and organs"
+  },
+  {
+    "frame": 4,
+    "label": "Spinal cord: matter, roots and a mixed nerve"
+  },
+  {
+    "frame": 5,
+    "label": "Knee reflex: stretch and sensory input"
+  },
+  {
+    "frame": 6,
+    "label": "Knee reflex: extension and reciprocal inhibition"
+  },
+  {
+    "frame": 7,
+    "label": "Cranial nerves I–VI"
+  },
+  {
+    "frame": 8,
+    "label": "Cranial nerves VII–XII"
+  },
+  {
+    "frame": 9,
+    "label": "Dermatomes: upper-body landmarks"
+  },
+  {
+    "frame": 10,
+    "label": "Dermatomes: lower-limb landmarks"
+  },
+  {
+    "frame": 11,
+    "label": "Enteric nervous system: gut-wall plexuses"
+  },
+  {
+    "frame": 12,
+    "label": "Enteric nervous system: local circuits"
+  },
+  {
+    "frame": 13,
+    "label": "Nerve fibres: A-alpha, A-beta, A-gamma"
+  },
+  {
+    "frame": 14,
+    "label": "Nerve fibres: A-delta, B and C"
+  }
+]

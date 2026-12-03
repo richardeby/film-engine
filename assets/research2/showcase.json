@@ -1,0 +1,20 @@
+[
+  {"frame":0,"label":"Literature search: add synonyms with OR"},
+  {"frame":1,"label":"Literature search: AND, grouped terms and search log"},
+  {"frame":2,"label":"Reading pass 1: orient"},
+  {"frame":3,"label":"Reading pass 3: interrogate the whole paper"},
+  {"frame":4,"label":"Linked notes: source, interpretation and question"},
+  {"frame":5,"label":"Citations: author-date family"},
+  {"frame":6,"label":"Citations: numeric family"},
+  {"frame":7,"label":"Preregistration: inspectable original plan"},
+  {"frame":8,"label":"Preregistration: disclosed amendment"},
+  {"frame":9,"label":"Reproducibility: versioned bundle"},
+  {"frame":10,"label":"Reproducibility: rerun and compare"},
+  {"frame":11,"label":"OSC 2015: about 36% replication significance"},
+  {"frame":12,"label":"OSC 2015: 97% original significance"},
+  {"frame":13,"label":"Forking paths: selectively report p=.03"},
+  {"frame":14,"label":"Forking paths: disclose exploratory choices"},
+  {"frame":15,"label":"PRISMA: reconciled fictional counts"},
+  {"frame":16,"label":"Forest plot: calculated pooled estimate and CI"},
+  {"frame":17,"label":"Forest plot: individual study and weight"}
+]

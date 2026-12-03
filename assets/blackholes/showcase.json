@@ -1,0 +1,16 @@
+[
+  {"frame":0,"label":"Formation — massive core collapse (schematic)"},
+  {"frame":1,"label":"Formation — stellar/supermassive mass and radius examples"},
+  {"frame":2,"label":"Spin — Schwarzschild and Kerr ergosphere (coordinate model)"},
+  {"frame":3,"label":"Accretion — quasar engine with optional relativistic jets"},
+  {"frame":4,"label":"Lensing — two paths in an aligned thin-lens model"},
+  {"frame":5,"label":"Lensing — Einstein ring in observer sky view"},
+  {"frame":6,"label":"EHT — M87*, 2019 publication; original schematic"},
+  {"frame":7,"label":"EHT — Sgr A*, 2022 publication; original schematic"},
+  {"frame":8,"label":"GW150914 — inspiral and synthetic chirp"},
+  {"frame":9,"label":"GW150914 — ringdown and energy carried by waves"},
+  {"frame":10,"label":"Hawking prediction — chosen 10-solar-mass example"},
+  {"frame":11,"label":"Hawking prediction — a million solar masses is colder"},
+  {"frame":12,"label":"Time dilation — supported clock at 4/3 Rs, half rate"},
+  {"frame":13,"label":"Time dilation — supported clock at 1.05 Rs, stronger redshift"}
+]

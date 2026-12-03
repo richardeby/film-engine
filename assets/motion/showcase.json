@@ -1,0 +1,326 @@
+[
+  {
+    "frame": 0,
+    "label": "cut / p=0.3"
+  },
+  {
+    "frame": 1,
+    "label": "cut / p=0.65"
+  },
+  {
+    "frame": 2,
+    "label": "crossfade / p=0.3"
+  },
+  {
+    "frame": 3,
+    "label": "crossfade / p=0.65"
+  },
+  {
+    "frame": 4,
+    "label": "dip / p=0.3"
+  },
+  {
+    "frame": 5,
+    "label": "dip / p=0.65"
+  },
+  {
+    "frame": 6,
+    "label": "wipe / p=0.3"
+  },
+  {
+    "frame": 7,
+    "label": "wipe / p=0.65"
+  },
+  {
+    "frame": 8,
+    "label": "iris / p=0.3"
+  },
+  {
+    "frame": 9,
+    "label": "iris / p=0.65"
+  },
+  {
+    "frame": 10,
+    "label": "push / p=0.3"
+  },
+  {
+    "frame": 11,
+    "label": "push / p=0.65"
+  },
+  {
+    "frame": 12,
+    "label": "slide / p=0.3"
+  },
+  {
+    "frame": 13,
+    "label": "slide / p=0.65"
+  },
+  {
+    "frame": 14,
+    "label": "zoom-into / p=0.3"
+  },
+  {
+    "frame": 15,
+    "label": "zoom-into / p=0.65"
+  },
+  {
+    "frame": 16,
+    "label": "zoom-out / p=0.3"
+  },
+  {
+    "frame": 17,
+    "label": "zoom-out / p=0.65"
+  },
+  {
+    "frame": 18,
+    "label": "lens / p=0.3"
+  },
+  {
+    "frame": 19,
+    "label": "lens / p=0.65"
+  },
+  {
+    "frame": 20,
+    "label": "focus-pull / p=0.3"
+  },
+  {
+    "frame": 21,
+    "label": "focus-pull / p=0.65"
+  },
+  {
+    "frame": 22,
+    "label": "camera / t=0"
+  },
+  {
+    "frame": 23,
+    "label": "camera / t=1"
+  },
+  {
+    "frame": 24,
+    "label": "camera / t=2.8"
+  },
+  {
+    "frame": 25,
+    "label": "camera / t=4.5"
+  },
+  {
+    "frame": 26,
+    "label": "camera / t=6"
+  },
+  {
+    "frame": 27,
+    "label": "morph circle-star / p=0"
+  },
+  {
+    "frame": 28,
+    "label": "morph circle-star / p=0.5"
+  },
+  {
+    "frame": 29,
+    "label": "morph circle-star / p=1"
+  },
+  {
+    "frame": 30,
+    "label": "morph soma-cell / p=0"
+  },
+  {
+    "frame": 31,
+    "label": "morph soma-cell / p=0.5"
+  },
+  {
+    "frame": 32,
+    "label": "morph soma-cell / p=1"
+  },
+  {
+    "frame": 33,
+    "label": "morph box-country / p=0"
+  },
+  {
+    "frame": 34,
+    "label": "morph box-country / p=0.5"
+  },
+  {
+    "frame": 35,
+    "label": "morph box-country / p=1"
+  },
+  {
+    "frame": 36,
+    "label": "morph split / p=0"
+  },
+  {
+    "frame": 37,
+    "label": "morph split / p=0.5"
+  },
+  {
+    "frame": 38,
+    "label": "morph split / p=1"
+  },
+  {
+    "frame": 39,
+    "label": "morph merge / p=0.5"
+  },
+  {
+    "frame": 40,
+    "label": "unfold / p=0"
+  },
+  {
+    "frame": 41,
+    "label": "unfold / p=0.5"
+  },
+  {
+    "frame": 42,
+    "label": "unfold / p=1"
+  },
+  {
+    "frame": 43,
+    "label": "fold / p=0.5"
+  },
+  {
+    "frame": 44,
+    "label": "pull-out research card / p=0"
+  },
+  {
+    "frame": 45,
+    "label": "pull-out research card / p=0.5"
+  },
+  {
+    "frame": 46,
+    "label": "pull-out research card / p=1"
+  },
+  {
+    "frame": 47,
+    "label": "pull-out brain region / p=0"
+  },
+  {
+    "frame": 48,
+    "label": "pull-out brain region / p=0.5"
+  },
+  {
+    "frame": 49,
+    "label": "pull-out brain region / p=1"
+  },
+  {
+    "frame": 50,
+    "label": "put-back / p=0.5"
+  },
+  {
+    "frame": 51,
+    "label": "stagger + build / t=0.45"
+  },
+  {
+    "frame": 52,
+    "label": "stagger + build / t=1.6"
+  },
+  {
+    "frame": 53,
+    "label": "stagger + build / t=3.4"
+  },
+  {
+    "frame": 54,
+    "label": "wipe endpoint / p=0"
+  },
+  {
+    "frame": 55,
+    "label": "wipe endpoint / p=1"
+  },
+  {
+    "frame": 56,
+    "label": "zoom-into endpoint / p=0"
+  },
+  {
+    "frame": 57,
+    "label": "zoom-into endpoint / p=1"
+  },
+  {
+    "frame": 58,
+    "label": "lens endpoint / p=0"
+  },
+  {
+    "frame": 59,
+    "label": "lens endpoint / p=1"
+  },
+  {
+    "frame": 60,
+    "label": "focus-pull endpoint / p=0"
+  },
+  {
+    "frame": 61,
+    "label": "focus-pull endpoint / p=1"
+  },
+  {
+    "frame": 62,
+    "label": "wipe left / p=0.5"
+  },
+  {
+    "frame": 63,
+    "label": "wipe up / p=0.5"
+  },
+  {
+    "frame": 64,
+    "label": "wipe down / p=0.5"
+  },
+  {
+    "frame": 65,
+    "label": "pullOutPart / p=0.5"
+  },
+  {
+    "frame": 66,
+    "label": "pullOutPart / p=1"
+  },
+  {
+    "frame": 67,
+    "label": "putBackPart / p=0.5"
+  },
+  {
+    "frame": 68,
+    "label": "putBackPart / p=1"
+  },
+  {
+    "frame": 69,
+    "label": "unfoldPart / p=0.5"
+  },
+  {
+    "frame": 70,
+    "label": "unfoldPart / p=1"
+  },
+  {
+    "frame": 71,
+    "label": "foldPart / p=0.5"
+  },
+  {
+    "frame": 72,
+    "label": "foldPart / p=1"
+  },
+  {
+    "frame": 73,
+    "label": "zoomIntoPart / p=0.5"
+  },
+  {
+    "frame": 74,
+    "label": "zoomIntoPart / p=1"
+  },
+  {
+    "frame": 75,
+    "label": "zoomOutPart / p=0.5"
+  },
+  {
+    "frame": 76,
+    "label": "zoomOutPart / p=1"
+  },
+  {
+    "frame": 77,
+    "label": "morphParts / p=0.5"
+  },
+  {
+    "frame": 78,
+    "label": "morphParts / p=1"
+  },
+  {
+    "frame": 79,
+    "label": "fold full-frame start / p=0"
+  },
+  {
+    "frame": 80,
+    "label": "OKLab via / p=0.5"
+  }
+]

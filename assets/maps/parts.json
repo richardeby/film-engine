@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "mapWorld — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "mapWorld — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "mapWorld — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "mapRoutes — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "mapRoutes — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "mapRoutes — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "mapPlaces — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "mapPlaces — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "mapPlaces — pulled-out"
+  }
+]

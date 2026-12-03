@@ -1,0 +1,74 @@
+[
+  {
+    "frame": 0,
+    "label": "brain — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "brain — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "brain — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "neuron — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "neuron — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "neuron — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "synapse — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "synapse — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "synapse — pulled-out"
+  },
+  {
+    "frame": 9,
+    "label": "network — outlined"
+  },
+  {
+    "frame": 10,
+    "label": "network — exploded"
+  },
+  {
+    "frame": 11,
+    "label": "network — pulled-out"
+  },
+  {
+    "frame": 12,
+    "label": "narrator — outlined"
+  },
+  {
+    "frame": 13,
+    "label": "narrator — exploded"
+  },
+  {
+    "frame": 14,
+    "label": "narrator — pulled-out"
+  },
+  {
+    "frame": 15,
+    "label": "zoom — outlined"
+  },
+  {
+    "frame": 16,
+    "label": "zoom — exploded"
+  },
+  {
+    "frame": 17,
+    "label": "zoom — pulled-out"
+  }
+]

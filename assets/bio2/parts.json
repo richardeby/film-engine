@@ -1,0 +1,38 @@
+[
+  {
+    "frame": 0,
+    "label": "bacterium — outlined"
+  },
+  {
+    "frame": 1,
+    "label": "bacterium — exploded"
+  },
+  {
+    "frame": 2,
+    "label": "bacterium — pulled-out"
+  },
+  {
+    "frame": 3,
+    "label": "cellDivision — outlined"
+  },
+  {
+    "frame": 4,
+    "label": "cellDivision — exploded"
+  },
+  {
+    "frame": 5,
+    "label": "cellDivision — pulled-out"
+  },
+  {
+    "frame": 6,
+    "label": "foodWeb — outlined"
+  },
+  {
+    "frame": 7,
+    "label": "foodWeb — exploded"
+  },
+  {
+    "frame": 8,
+    "label": "foodWeb — pulled-out"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {"frame":0,"label":"Research process — question to decision"},
+  {"frame":1,"label":"Primary and secondary research"},
+  {"frame":2,"label":"Survey design — leading question"},
+  {"frame":3,"label":"Survey design — double-barrelled question"},
+  {"frame":4,"label":"Sampling — nonresponse in an illustrative sample"},
+  {"frame":5,"label":"Sampling — all invited members respond"},
+  {"frame":6,"label":"Interviews and focus groups"},
+  {"frame":7,"label":"Segmentation — fictional needs groups"},
+  {"frame":8,"label":"Persona — fictional composite to test"},
+  {"frame":9,"label":"TAM, SAM and SOM — worked annual revenue example"},
+  {"frame":10,"label":"Competitor feature matrix — unknown is not absent"},
+  {"frame":11,"label":"A/B test — observed difference and uncertainty"},
+  {"frame":12,"label":"A/B test — approximate sample-size plan"},
+  {"frame":13,"label":"NPS — illustrative calculation and limits"},
+  {"frame":14,"label":"NPS — all passive responses give zero"}
+]

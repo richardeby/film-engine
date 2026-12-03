@@ -1,0 +1,74 @@
+[
+  {
+    "frame": 0,
+    "label": "Six ingredients of an image prompt"
+  },
+  {
+    "frame": 1,
+    "label": "Composition and lens wording"
+  },
+  {
+    "frame": 2,
+    "label": "Target and optional exclusions"
+  },
+  {
+    "frame": 3,
+    "label": "Desired exclusion, schematic only"
+  },
+  {
+    "frame": 4,
+    "label": "Exact 16:9, 1:1 and 9:16 frames"
+  },
+  {
+    "frame": 5,
+    "label": "Assess space against the intended composition"
+  },
+  {
+    "frame": 6,
+    "label": "Refine and compare another candidate"
+  },
+  {
+    "frame": 7,
+    "label": "Seed controls randomness, not identity"
+  },
+  {
+    "frame": 8,
+    "label": "Compare cap, coat and scarf across poses"
+  },
+  {
+    "frame": 9,
+    "label": "Pan and tilt rotate at a fixed position"
+  },
+  {
+    "frame": 10,
+    "label": "Dolly and crane translate the camera"
+  },
+  {
+    "frame": 11,
+    "label": "Wide, medium and close-up framing"
+  },
+  {
+    "frame": 12,
+    "label": "Hold at the start of the six-second example"
+  },
+  {
+    "frame": 13,
+    "label": "Halfway through the four-second move"
+  },
+  {
+    "frame": 14,
+    "label": "Inspect a hand and recheck the repair"
+  },
+  {
+    "frame": 15,
+    "label": "Replace uncertain lettering with editable type"
+  },
+  {
+    "frame": 16,
+    "label": "Consent, input rights and disclosure review"
+  },
+  {
+    "frame": 17,
+    "label": "Disclosure depends on context"
+  }
+]
