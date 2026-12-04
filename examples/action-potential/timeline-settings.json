@@ -1,0 +1,11 @@
+{
+ "drums": [15.5, -20],
+ "mirror_lines": {"47": 25},
+ "section_overrides": {},
+ "spot_check_lines": [0, 5, 8, 14, 25, 33, 59, 63, 80, 83],
+ "notes": {
+  "drums": "The drums come in at the hook-1 drop (15.12 s) and stop for the outro, so the beat grid and the bar phase are fitted between 15.5 s and 20 s before the end.",
+  "mirror_lines": "Pre-hook 2's first line (47) is sung the same way as pre-hook 1's (25), but its heard words came back garbled, so its words are timed like line 25's.",
+  "spot_check_lines": "The lines whose first heard word the tool prints as a check."
+ }
+}

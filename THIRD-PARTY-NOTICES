@@ -1,8 +1,9 @@
 THIRD-PARTY NOTICES
 
 The engine's own code and docs are released under the Unlicense (see LICENSE).
-The items below are not. They are bundled unmodified (or, for the map data,
-converted from the original), and each keeps its own terms.
+The items below are not. They are bundled unmodified (the map data is converted
+from the original, and the song's files hold its lyrics and data taken from it),
+and each keeps its own terms.
 
 
 1. Red Hat Display (font)
@@ -34,6 +35,22 @@ Changes:   Converted to JavaScript by docs/maps/maps_build.py: coordinates
            vertex is kept. The source GeoJSON files are not included.
            The SHA-256 of each source file is recorded at the top of each
            data file.
+
+
+3. "Action Potential" (song data for the music-video example)
+--------------------------------------------------------------
+Files:     examples/action-potential/lyrics-and-facts.txt
+           examples/action-potential/timeline.json
+           examples/action-potential/timeline.js
+           examples/action-potential/song_map.json
+Rights:    The song "Action Potential" (its lyrics and recording) is not
+           covered by the Unlicense. All rights are reserved by the author.
+           These files hold the song's lyrics and the timing data that come
+           from it. They are included only so the example can be read and
+           run. The recording is not included.
+           The example's code (plan.js and the scene files) is under the
+           Unlicense, but the song's lyrics quoted in it keep the song's terms.
+Used by:   the music-video example (examples/action-potential/).
 
 
 No other third-party code, libraries, fonts or media are bundled. Pieces that

@@ -1,0 +1,150 @@
+"Action Potential": an educational rap about neuroscience. Its lyrics, then the fact check behind them.
+The song (its lyrics and recording) is not covered by the Unlicense: see README.md in this folder.
+
+LYRICS:
+[Intro: slow heartbeat, crackling static, spoken]
+You ever wonder what a thought is?
+It's electric.
+It's chemical.
+And it's practice.
+Lights off. Watch it fire.
+[Electric zap]
+
+[Hook: chanted, gang vocals]
+Action potential! (Fire!) All or nothin', no in-between,
+Action potential! (Fire!) Cross the line, then it's gone downstream,
+Fire together, wire together, every rep cuts the path,
+What you practice gets faster, that's the brain's own math! (Fire!)
+
+[Verse 1]
+Eighty-six billion neurons wired in the dark,
+every thought you ever had started out as a spark,
+dendrites catch the message, branches reachin' like hands,
+cell body counts the votes and decides where it stands,
+sittin' at minus seventy, loaded, on hold,
+push it up to minus fifty-five, that's the threshold,
+sodium gates swing open, voltage flips in a blink,
+potassium rushes out, it resets 'fore you think,
+all or nothin', every spike is the same size,
+turn the volume up, it don't grow, it fires more times,
+down the axon in a sleeve of fat, that's myelin,
+node to node it's jumpin', that's the speed you been feelin',
+two-seventy miles an hour on the fastest track,
+strip the sleeve and it's crawlin' with the weight on its back,
+then the end of the line, twenty nanometers wide,
+lightning turns to chemistry to make it to the other side.
+
+[Pre-Hook]
+Glutamate says go (go!), GABA says whoa (whoa!),
+balance on the line, that's the way the signals flow (fire!)
+
+[Hook: chanted, gang vocals]
+Action potential! (Fire!) All or nothin', no in-between,
+Action potential! (Fire!) Cross the line, then it's gone downstream,
+Fire together, wire together, every rep cuts the path,
+What you practice gets faster, that's the brain's own math! (Fire!)
+
+[Verse 2]
+Now here's the part that'll change how you look at your days,
+every rep you put in leaves a print in the maze,
+nineteen forty-nine, Donald Hebb wrote it plain,
+cells that keep firin' together keep strengthenin' the chain,
+long-term potentiation, the synapse gets strong,
+same signal, bigger answer, 'cause it practiced that song,
+new spines sproutin' on the branches where the messages land,
+more myelin wrappin' when you practice, now it's faster on command,
+and the paths you never use, the brain prunes 'em away,
+use it or you lose it, that's the rent that you pay,
+dopamine ain't pleasure, that's a myth on the street,
+it's the "better than expected," it's the guess that you beat,
+get exactly what you figured and it barely moves at all,
+come up short and it dips, so you learn from the fall,
+so surprise is the teacher and the error's the lesson,
+every miss is the data, every rep is progression.
+
+[Pre-Hook]
+Glutamate says go (go!), GABA says whoa (whoa!),
+balance on the line, that's the way the signals flow (fire!)
+
+[Hook]
+Action potential! (Fire!) All or nothin', no in-between,
+Action potential! (Fire!) Cross the line, then it's gone downstream,
+Fire together, wire together, every rep cuts the path,
+What you practice gets faster, that's the brain's own math! (Fire!)
+
+[Breakdown: sub-bass and heartbeat, half-spoken]
+Deep in your brain, almond-sized. The amygdala.
+It spots the threat before you even know it's there.
+Fast road. No permission.
+The front of your brain? That's the brakes.
+Stress hits hard enough, the brakes go soft.
+So name it. Say what you feel, out loud.
+Name it, and the alarm turns down.
+Name it to tame it.
+Breathe.
+Then run it back.
+
+[Beat switch: faster, harder, double-time]
+Seahorse in the middle, hippocampus, that's the writer,
+writes the whole day fast, then the night makes it tighter,
+go to sleep, it hits rewind and plays your day back,
+deep sleep ships it to the cortex, files it in the stack,
+skip the sleep, skip the save, that's a day you can lose,
+cram it all night long, then you blank when it's due,
+London cab drivers learned twenty-five thousand streets,
+and the back of the hippocampus grew to fit what it keeps,
+so it ain't too late, at forty, fifty, any age,
+brain's a draft, not a statue, keep on writin' the page,
+two percent of your weight, but it burns twenty percent,
+and that ten percent myth? Every region gets spent,
+workin' memory holds about four at a time,
+so you chunk it into pieces like the bars in a rhyme,
+whatever you run on repeat is the you that you grow,
+all or nothin', cross the line, now go!
+
+[Final Hook: full volume, gang vocals]
+Action potential! (Fire!) All or nothin', no in-between,
+Action potential! (Fire!) Cross the line, then it's gone downstream,
+Fire together, wire together, every rep cuts the path,
+What you practice gets faster, that's the brain's own math! (Fire!)
+
+[Outro: heartbeat, static fading, spoken]
+Restin' potential: that's the charge you're holdin'.
+Everybody's got that.
+Action potential: that's when you cross the line.
+That's the one that moves.
+[Last spark, silence]
+
+FACTS (the fact check behind the lyrics; "Visual" names the explain/pieces/ piece that shows it)
+- 86 billion neurons: Azevedo et al., 2009 (J Comp Neurol). Visual: brain.js.
+- Dendrites take in signals, the cell body adds them up, the axon sends: textbook. Visual: neuron.js.
+- Resting about -70 mV, threshold about -55 mV (typical values; they vary by cell). Sodium in flips the voltage, potassium
+  out resets it, in about a millisecond or two. Visual: neuro2/signalChart.
+- All or none: every spike is the same size, and a stronger input means more spikes, not bigger ones (rate coding).
+- Myelin is a fatty sleeve; the signal jumps node to node (saltatory conduction). The fastest fibres reach about
+  120 m/s, about 270 mph. Bare (unmyelinated) fibres run at about 0.5 to 2 m/s. Visual: nerves/fibres.
+- The synaptic gap is about 20 nm (20 to 40). Electrical becomes chemical there. Visuals: synapse.js, neuro2/transmitter.
+- Glutamate is the main "go" (excitatory) signal and GABA the main "stop" (inhibitory) one.
+- Donald Hebb, The Organization of Behavior (1949). "Fire together, wire together" is Carla Shatz's 1992 paraphrase.
+- Long-term potentiation: the same input gets a bigger response after repeated firing (Bliss and Lomo, 1973). Visual:
+  neuro2/longTermPotentiation.
+- New dendritic spines form with learning (Xu et al., 2009; Yang et al., 2009, in mice). Visual: neuro2/spineGrowth.
+- Practice adds myelin (Gibson et al., 2014; McKenzie et al., 2014, mice; Scholz et al., 2009, people learning to juggle).
+- Pruning: unused connections are removed ("use it or lose it").
+- Dopamine is the reward prediction error: it bursts when things are better than expected, barely moves when they're as
+  expected, and dips when they're worse (Schultz, Dayan and Montague, 1997). It's about wanting and learning, not the
+  pleasure itself (Berridge). Visual: neuro2/rewardPrediction.
+- The amygdala is almond-shaped and deep in the temporal lobe. It reacts to threats before awareness, by a fast route
+  (LeDoux). Visuals: neuro2/deepRegions, neuro2/stressPaths.
+- The prefrontal cortex is the top-down brake, and strong stress weakens it (Arnsten, 2009). Visual: neuro2/lobes.
+- Naming a feeling turns the amygdala's response down (affect labeling: Lieberman et al., 2007). "Name it to tame it"
+  is Dan Siegel's phrase.
+- The hippocampus (Greek for seahorse) writes new memories; sleep replays them, and deep sleep moves them to the cortex
+  (Diekelmann and Born, 2010). Losing sleep hurts learning (Yoo et al., 2007). Visuals: neuro2/memoryConsolidation,
+  neuro2/sleepStages.
+- London cab drivers learn about 25,000 streets ("The Knowledge"). Their rear hippocampus is larger (Maguire et al.,
+  2000), and it grew in trainees who qualified (Woollett and Maguire, 2011, adults).
+- The brain is about 2% of body weight and uses about 20% of the body's energy at rest. The "10% of your brain" idea is a
+  myth.
+- Working memory holds about four chunks (Cowan, 2001). Visual: neuro2/workingMemory.
+- Resting potential is the stored charge; the action potential is the charge released once the threshold is crossed.

@@ -14,6 +14,7 @@ Two looks share one page, `index.html`.
 - **The flat explainer look** draws diagrams that move, for teaching films: 676 pieces, 670 of them in 64 topic packs, from neurons and black holes to markets and code.
 - **The Look B kit** ("Blueprint to color") redraws those pieces as line art that draws itself in ink, then floods with flat color, on tinted drafting paper. It also makes full-bleed title cards in poster type.
 - **The engine film** is a film about this engine, made with it: about two minutes, drawn in the Look B kit. Its scene is `scenes/enginefilm.js`, with its plan and its beats in `scenes/enginefilm/`, and `FILM-RECIPE.md` is the recipe it was built from.
+- **Music videos:** a skeleton that times a video to a song, and one complete video. See "Music videos" below.
 
 Where things live:
 
@@ -23,6 +24,7 @@ Where things live:
 - `explain/`: the explainer kit, its pieces, the Look B kit and the narration data.
 - `scenes/`: every scene, from the proofs to each pack's showcase and the engine film.
 - `scripts/`: rendering, clips, checks and contact sheets.
+- `examples/`: a complete music video, "Action Potential".
 - `assets/`, `docs/`: the showcase frame lists, the pack guides and their fact ledgers.
 
 ## How scenes work
@@ -127,6 +129,24 @@ What it gives a scene:
 
 Every kit call is a pure function of its inputs, so frames can render in any order and in parallel. `scenes/_bp-proof.js` shows each part of the kit, one still per frame from 0 to 10, and `scenes/_bp-fonttest.js` checks that the font loads. `scenes/_bp-timing-test.js` and `scenes/_bp-beat-test.js` check the engine film's cue-word timing against a fake timing file in `explain/enginefilm-fake/`.
 
+## Music videos
+
+"Action Potential", a music video made with the engine: https://thecodingrecruiter.com/work/film-engine
+
+An educational rap about how the brain fires, learns and remembers. I wrote it with AI and made the track in Suno; the engine we created drew every frame, timed to the beat and the words.
+
+- `scenes/musicvideo.js` is the skeleton. It cuts on the bar lines, moves the camera, pulses the light on the drums and sets the lyrics as they are sung; the scenes draw everything else.
+- `examples/action-potential/` is the whole video: its plan, its 27 scenes and its timeline.
+- `scripts/musicvideo/` maps a song, builds its timeline, and renders stills, checks and the MP4.
+- `MUSIC-VIDEO.md` is the guide: map the song, build the timeline, write scenes against the contract, render.
+
+The song's lyrics and recording are not under the Unlicense, and the recording isn't in the repo: see `examples/action-potential/README.md`.
+
+```bash
+python -I scripts/musicvideo/stills_at.py 52.3 178                  # two stills of the music video, in out/
+python -I scripts/musicvideo/render_film.py --from 49.8 --to 57     # a part of it, picture only (--song adds the audio)
+```
+
 ## How I built it
 
 I run it as a team. Codex writes the code, Claude reviews and renders, and a render farm built with Gemini handles the heavy lifting. I set the direction and make the calls.
@@ -139,4 +159,4 @@ The render farm, the voice tools and the film's soundtrack aren't part of this r
 
 ## License
 
-The engine's code and docs are in the public domain under the Unlicense: see `LICENSE`. The bundled font (Red Hat Display, SIL Open Font License 1.1) and the map data (Natural Earth, public domain) keep their own terms, listed in `THIRD-PARTY-NOTICES`.
+The engine's code and docs are in the public domain under the Unlicense: see `LICENSE`. The bundled font (Red Hat Display, SIL Open Font License 1.1), the map data (Natural Earth, public domain) and the song data in `examples/action-potential/` ("Action Potential": all rights reserved) keep their own terms, listed in `THIRD-PARTY-NOTICES`.

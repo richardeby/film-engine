@@ -1,0 +1,10690 @@
+{
+ "song": "Action Potential.mp3",
+ "duration": 256.4,
+ "fps": 24,
+ "frames": 6154,
+ "tempo": 138.19,
+ "beat_period": 0.43419,
+ "bar_period": 1.73678,
+ "downbeat_phase": 2,
+ "beats": [
+  0.285,
+  0.723,
+  1.161,
+  1.598,
+  2.036,
+  2.474,
+  2.912,
+  3.35,
+  3.787,
+  4.225,
+  4.674,
+  5.121,
+  5.566,
+  6.01,
+  6.452,
+  6.893,
+  7.333,
+  7.771,
+  8.208,
+  8.644,
+  9.08,
+  9.514,
+  9.948,
+  10.381,
+  10.814,
+  11.246,
+  11.677,
+  12.108,
+  12.539,
+  12.97,
+  13.401,
+  13.831,
+  14.262,
+  14.693,
+  15.124,
+  15.555,
+  15.987,
+  16.419,
+  16.851,
+  17.284,
+  17.717,
+  18.15,
+  18.583,
+  19.017,
+  19.451,
+  19.885,
+  20.32,
+  20.754,
+  21.189,
+  21.623,
+  22.058,
+  22.492,
+  22.927,
+  23.362,
+  23.796,
+  24.231,
+  24.665,
+  25.1,
+  25.534,
+  25.968,
+  26.403,
+  26.837,
+  27.272,
+  27.707,
+  28.142,
+  28.577,
+  29.013,
+  29.449,
+  29.885,
+  30.321,
+  30.757,
+  31.193,
+  31.629,
+  32.064,
+  32.499,
+  32.934,
+  33.369,
+  33.803,
+  34.237,
+  34.671,
+  35.105,
+  35.539,
+  35.972,
+  36.406,
+  36.841,
+  37.275,
+  37.709,
+  38.144,
+  38.579,
+  39.013,
+  39.448,
+  39.883,
+  40.317,
+  40.752,
+  41.186,
+  41.62,
+  42.055,
+  42.489,
+  42.923,
+  43.357,
+  43.791,
+  44.225,
+  44.659,
+  45.093,
+  45.528,
+  45.962,
+  46.397,
+  46.831,
+  47.266,
+  47.701,
+  48.135,
+  48.57,
+  49.005,
+  49.439,
+  49.874,
+  50.309,
+  50.744,
+  51.178,
+  51.613,
+  52.048,
+  52.482,
+  52.917,
+  53.352,
+  53.786,
+  54.221,
+  54.656,
+  55.09,
+  55.525,
+  55.959,
+  56.394,
+  56.828,
+  57.263,
+  57.698,
+  58.132,
+  58.567,
+  59.002,
+  59.436,
+  59.871,
+  60.306,
+  60.741,
+  61.176,
+  61.611,
+  62.046,
+  62.48,
+  62.915,
+  63.35,
+  63.785,
+  64.22,
+  64.655,
+  65.089,
+  65.524,
+  65.959,
+  66.393,
+  66.828,
+  67.262,
+  67.697,
+  68.131,
+  68.566,
+  69.0,
+  69.435,
+  69.87,
+  70.305,
+  70.739,
+  71.174,
+  71.609,
+  72.045,
+  72.48,
+  72.915,
+  73.35,
+  73.785,
+  74.22,
+  74.654,
+  75.089,
+  75.524,
+  75.958,
+  76.392,
+  76.827,
+  77.261,
+  77.695,
+  78.129,
+  78.563,
+  78.997,
+  79.432,
+  79.866,
+  80.301,
+  80.735,
+  81.17,
+  81.605,
+  82.04,
+  82.475,
+  82.91,
+  83.344,
+  83.779,
+  84.214,
+  84.648,
+  85.083,
+  85.517,
+  85.952,
+  86.386,
+  86.82,
+  87.255,
+  87.689,
+  88.123,
+  88.558,
+  88.993,
+  89.427,
+  89.862,
+  90.297,
+  90.732,
+  91.167,
+  91.603,
+  92.038,
+  92.473,
+  92.908,
+  93.344,
+  93.779,
+  94.214,
+  94.649,
+  95.083,
+  95.518,
+  95.953,
+  96.387,
+  96.821,
+  97.255,
+  97.69,
+  98.124,
+  98.558,
+  98.992,
+  99.426,
+  99.86,
+  100.294,
+  100.728,
+  101.162,
+  101.596,
+  102.03,
+  102.464,
+  102.898,
+  103.332,
+  103.767,
+  104.201,
+  104.636,
+  105.07,
+  105.505,
+  105.94,
+  106.375,
+  106.81,
+  107.245,
+  107.68,
+  108.115,
+  108.549,
+  108.984,
+  109.419,
+  109.854,
+  110.288,
+  110.722,
+  111.157,
+  111.591,
+  112.025,
+  112.459,
+  112.893,
+  113.327,
+  113.761,
+  114.195,
+  114.629,
+  115.063,
+  115.497,
+  115.931,
+  116.365,
+  116.799,
+  117.233,
+  117.667,
+  118.101,
+  118.535,
+  118.969,
+  119.403,
+  119.837,
+  120.271,
+  120.705,
+  121.139,
+  121.573,
+  122.007,
+  122.44,
+  122.874,
+  123.308,
+  123.742,
+  124.176,
+  124.609,
+  125.043,
+  125.477,
+  125.912,
+  126.346,
+  126.781,
+  127.216,
+  127.651,
+  128.086,
+  128.521,
+  128.957,
+  129.393,
+  129.828,
+  130.264,
+  130.699,
+  131.135,
+  131.57,
+  132.005,
+  132.439,
+  132.874,
+  133.308,
+  133.742,
+  134.176,
+  134.61,
+  135.043,
+  135.477,
+  135.911,
+  136.344,
+  136.778,
+  137.212,
+  137.646,
+  138.08,
+  138.514,
+  138.949,
+  139.383,
+  139.817,
+  140.252,
+  140.686,
+  141.121,
+  141.555,
+  141.99,
+  142.424,
+  142.859,
+  143.293,
+  143.727,
+  144.162,
+  144.596,
+  145.03,
+  145.464,
+  145.899,
+  146.333,
+  146.767,
+  147.202,
+  147.637,
+  148.071,
+  148.506,
+  148.941,
+  149.376,
+  149.811,
+  150.245,
+  150.68,
+  151.115,
+  151.549,
+  151.984,
+  152.418,
+  152.852,
+  153.286,
+  153.72,
+  154.154,
+  154.588,
+  155.022,
+  155.456,
+  155.89,
+  156.324,
+  156.758,
+  157.192,
+  157.626,
+  158.06,
+  158.495,
+  158.929,
+  159.363,
+  159.798,
+  160.232,
+  160.667,
+  161.101,
+  161.536,
+  161.97,
+  162.405,
+  162.839,
+  163.273,
+  163.708,
+  164.142,
+  164.576,
+  165.01,
+  165.444,
+  165.878,
+  166.313,
+  166.747,
+  167.181,
+  167.615,
+  168.049,
+  168.483,
+  168.917,
+  169.351,
+  169.785,
+  170.219,
+  170.653,
+  171.086,
+  171.52,
+  171.954,
+  172.388,
+  172.823,
+  173.257,
+  173.691,
+  174.126,
+  174.56,
+  174.995,
+  175.429,
+  175.863,
+  176.298,
+  176.732,
+  177.166,
+  177.6,
+  178.034,
+  178.468,
+  178.901,
+  179.335,
+  179.769,
+  180.202,
+  180.636,
+  181.07,
+  181.504,
+  181.938,
+  182.371,
+  182.805,
+  183.239,
+  183.673,
+  184.107,
+  184.541,
+  184.974,
+  185.408,
+  185.842,
+  186.276,
+  186.71,
+  187.144,
+  187.578,
+  188.012,
+  188.446,
+  188.88,
+  189.314,
+  189.748,
+  190.181,
+  190.615,
+  191.049,
+  191.482,
+  191.916,
+  192.35,
+  192.783,
+  193.217,
+  193.65,
+  194.084,
+  194.518,
+  194.951,
+  195.385,
+  195.819,
+  196.253,
+  196.687,
+  197.121,
+  197.555,
+  197.989,
+  198.423,
+  198.857,
+  199.291,
+  199.725,
+  200.158,
+  200.592,
+  201.026,
+  201.46,
+  201.894,
+  202.328,
+  202.762,
+  203.196,
+  203.63,
+  204.064,
+  204.497,
+  204.931,
+  205.364,
+  205.798,
+  206.231,
+  206.665,
+  207.098,
+  207.531,
+  207.965,
+  208.399,
+  208.832,
+  209.266,
+  209.7,
+  210.134,
+  210.568,
+  211.001,
+  211.435,
+  211.869,
+  212.303,
+  212.737,
+  213.171,
+  213.604,
+  214.038,
+  214.472,
+  214.906,
+  215.34,
+  215.774,
+  216.208,
+  216.642,
+  217.076,
+  217.51,
+  217.944,
+  218.378,
+  218.811,
+  219.245,
+  219.679,
+  220.113,
+  220.547,
+  220.98,
+  221.414,
+  221.848,
+  222.282,
+  222.715,
+  223.149,
+  223.583,
+  224.016,
+  224.45,
+  224.883,
+  225.317,
+  225.751,
+  226.185,
+  226.618,
+  227.052,
+  227.486,
+  227.921,
+  228.355,
+  228.789,
+  229.223,
+  229.657,
+  230.091,
+  230.525,
+  230.959,
+  231.393,
+  231.827,
+  232.261,
+  232.694,
+  233.128,
+  233.561,
+  233.995,
+  234.429,
+  234.862,
+  235.296,
+  235.73,
+  236.164,
+  236.598,
+  237.032,
+  237.466,
+  237.901,
+  238.335,
+  238.769,
+  239.203,
+  239.637,
+  240.071,
+  240.504,
+  240.938,
+  241.372,
+  241.805,
+  242.239,
+  242.673,
+  243.106,
+  243.54,
+  243.974,
+  244.408,
+  244.841,
+  245.275,
+  245.709,
+  246.142,
+  246.576,
+  247.009,
+  247.443,
+  247.877,
+  248.311,
+  248.746,
+  249.181,
+  249.617,
+  250.055,
+  250.493,
+  250.933,
+  251.375,
+  251.817,
+  252.262,
+  252.708,
+  253.155,
+  253.604,
+  254.055,
+  254.508,
+  254.949,
+  255.389,
+  255.83,
+  256.27
+ ],
+ "bars": [
+  1.161,
+  2.912,
+  4.674,
+  6.452,
+  8.208,
+  9.948,
+  11.677,
+  13.401,
+  15.124,
+  16.851,
+  18.583,
+  20.32,
+  22.058,
+  23.796,
+  25.534,
+  27.272,
+  29.013,
+  30.757,
+  32.499,
+  34.237,
+  35.972,
+  37.709,
+  39.448,
+  41.186,
+  42.923,
+  44.659,
+  46.397,
+  48.135,
+  49.874,
+  51.613,
+  53.352,
+  55.09,
+  56.828,
+  58.567,
+  60.306,
+  62.046,
+  63.785,
+  65.524,
+  67.262,
+  69.0,
+  70.739,
+  72.48,
+  74.22,
+  75.958,
+  77.695,
+  79.432,
+  81.17,
+  82.91,
+  84.648,
+  86.386,
+  88.123,
+  89.862,
+  91.603,
+  93.344,
+  95.083,
+  96.821,
+  98.558,
+  100.294,
+  102.03,
+  103.767,
+  105.505,
+  107.245,
+  108.984,
+  110.722,
+  112.459,
+  114.195,
+  115.931,
+  117.667,
+  119.403,
+  121.139,
+  122.874,
+  124.609,
+  126.346,
+  128.086,
+  129.828,
+  131.57,
+  133.308,
+  135.043,
+  136.778,
+  138.514,
+  140.252,
+  141.99,
+  143.727,
+  145.464,
+  147.202,
+  148.941,
+  150.68,
+  152.418,
+  154.154,
+  155.89,
+  157.626,
+  159.363,
+  161.101,
+  162.839,
+  164.576,
+  166.313,
+  168.049,
+  169.785,
+  171.52,
+  173.257,
+  174.995,
+  176.732,
+  178.468,
+  180.202,
+  181.938,
+  183.673,
+  185.408,
+  187.144,
+  188.88,
+  190.615,
+  192.35,
+  194.084,
+  195.819,
+  197.555,
+  199.291,
+  201.026,
+  202.762,
+  204.497,
+  206.231,
+  207.965,
+  209.7,
+  211.435,
+  213.171,
+  214.906,
+  216.642,
+  218.378,
+  220.113,
+  221.848,
+  223.583,
+  225.317,
+  227.052,
+  228.789,
+  230.525,
+  232.261,
+  233.995,
+  235.73,
+  237.466,
+  239.203,
+  240.938,
+  242.673,
+  244.408,
+  246.142,
+  247.877,
+  249.617,
+  251.375,
+  253.155,
+  254.949
+ ],
+ "sections": [
+  {
+   "id": "intro",
+   "kind": "intro",
+   "n": 1,
+   "start": 0.0,
+   "end": 15.124,
+   "bars": 8.71,
+   "anchor": 3.02,
+   "how": "film start",
+   "lines": [
+    0,
+    4
+   ]
+  },
+  {
+   "id": "hook1",
+   "kind": "hook",
+   "n": 1,
+   "start": 15.124,
+   "end": 42.923,
+   "bars": 16.01,
+   "anchor": 15.06,
+   "how": "TEN of potential",
+   "lines": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "verse1",
+   "kind": "verse",
+   "n": 1,
+   "start": 42.923,
+   "end": 70.739,
+   "bars": 16.02,
+   "anchor": 42.14,
+   "how": "first word",
+   "lines": [
+    9,
+    24
+   ]
+  },
+  {
+   "id": "prehook1",
+   "kind": "prehook",
+   "n": 1,
+   "start": 70.739,
+   "end": 77.695,
+   "bars": 4.01,
+   "anchor": 70.5,
+   "how": "first word",
+   "lines": [
+    25,
+    26
+   ]
+  },
+  {
+   "id": "hook2",
+   "kind": "hook",
+   "n": 2,
+   "start": 77.695,
+   "end": 98.558,
+   "bars": 12.01,
+   "anchor": 77.62,
+   "how": "TEN of potential",
+   "lines": [
+    27,
+    30
+   ]
+  },
+  {
+   "id": "verse2",
+   "kind": "verse",
+   "n": 2,
+   "start": 98.558,
+   "end": 128.086,
+   "bars": 17.0,
+   "anchor": 98.84,
+   "how": "first word",
+   "lines": [
+    31,
+    46
+   ]
+  },
+  {
+   "id": "prehook2",
+   "kind": "prehook",
+   "n": 2,
+   "start": 128.086,
+   "end": 135.043,
+   "bars": 4.01,
+   "anchor": 127.82,
+   "how": "first word",
+   "lines": [
+    47,
+    48
+   ]
+  },
+  {
+   "id": "hook3",
+   "kind": "hook",
+   "n": 3,
+   "start": 135.043,
+   "end": 155.89,
+   "bars": 12.0,
+   "anchor": 134.96,
+   "how": "TEN of potential",
+   "lines": [
+    49,
+    52
+   ]
+  },
+  {
+   "id": "breakdown",
+   "kind": "breakdown",
+   "n": 1,
+   "start": 155.89,
+   "end": 183.673,
+   "bars": 16.0,
+   "anchor": 156.7,
+   "how": "first word",
+   "lines": [
+    53,
+    62
+   ]
+  },
+  {
+   "id": "verse3",
+   "kind": "verse",
+   "n": 3,
+   "start": 183.673,
+   "end": 213.171,
+   "bars": 16.98,
+   "anchor": 183.8,
+   "how": "first word",
+   "lines": [
+    63,
+    78
+   ]
+  },
+  {
+   "id": "finalhook",
+   "kind": "hook",
+   "n": 4,
+   "start": 213.171,
+   "end": 237.466,
+   "bars": 13.99,
+   "anchor": 213.06,
+   "how": "TEN of potential",
+   "lines": [
+    79,
+    82
+   ]
+  },
+  {
+   "id": "outro",
+   "kind": "outro",
+   "n": 1,
+   "start": 237.466,
+   "end": 256.4,
+   "bars": 10.9,
+   "anchor": 237.34,
+   "how": "TEN of potential",
+   "lines": [
+    83,
+    86
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "i": 0,
+   "text": "You ever wonder what a thought is?",
+   "full": "You ever wonder what a thought is?",
+   "section": "intro",
+   "start": 3.02,
+   "end": 4.78,
+   "heard": 7,
+   "units": 7,
+   "words": [
+    {
+     "w": "You",
+     "n": "you",
+     "start": 3.02,
+     "end": 3.48,
+     "src": "heard"
+    },
+    {
+     "w": "ever",
+     "n": "ever",
+     "start": 3.48,
+     "end": 3.66,
+     "src": "heard"
+    },
+    {
+     "w": "wonder",
+     "n": "wonder",
+     "start": 3.66,
+     "end": 3.86,
+     "src": "heard"
+    },
+    {
+     "w": "what",
+     "n": "what",
+     "start": 3.86,
+     "end": 4.04,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 4.04,
+     "end": 4.24,
+     "src": "heard"
+    },
+    {
+     "w": "thought",
+     "n": "thought",
+     "start": 4.24,
+     "end": 4.4,
+     "src": "weak"
+    },
+    {
+     "w": "is?",
+     "n": "is",
+     "start": 4.4,
+     "end": 4.78,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 1,
+   "text": "It's electric.",
+   "full": "It's electric.",
+   "section": "intro",
+   "start": 6.02,
+   "end": 6.92,
+   "heard": 2,
+   "units": 2,
+   "words": [
+    {
+     "w": "It's",
+     "n": "its",
+     "start": 6.02,
+     "end": 6.54,
+     "src": "heard"
+    },
+    {
+     "w": "electric.",
+     "n": "electric",
+     "start": 6.54,
+     "end": 6.92,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 2,
+   "text": "It's chemical.",
+   "full": "It's chemical.",
+   "section": "intro",
+   "start": 8.36,
+   "end": 9.08,
+   "heard": 2,
+   "units": 2,
+   "words": [
+    {
+     "w": "It's",
+     "n": "its",
+     "start": 8.36,
+     "end": 8.74,
+     "src": "heard"
+    },
+    {
+     "w": "chemical.",
+     "n": "chemical",
+     "start": 8.74,
+     "end": 9.08,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 3,
+   "text": "And it's practice.",
+   "full": "And it's practice.",
+   "section": "intro",
+   "start": 9.68,
+   "end": 10.44,
+   "heard": 3,
+   "units": 3,
+   "words": [
+    {
+     "w": "And",
+     "n": "and",
+     "start": 9.68,
+     "end": 9.76,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 9.76,
+     "end": 10.08,
+     "src": "heard"
+    },
+    {
+     "w": "practice.",
+     "n": "practice",
+     "start": 10.08,
+     "end": 10.44,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 4,
+   "text": "Lights off. Watch it fire.",
+   "full": "Lights off. Watch it fire.",
+   "section": "intro",
+   "start": 11.36,
+   "end": 13.56,
+   "heard": 5,
+   "units": 5,
+   "words": [
+    {
+     "w": "Lights",
+     "n": "lights",
+     "start": 11.36,
+     "end": 11.48,
+     "src": "heard"
+    },
+    {
+     "w": "off.",
+     "n": "off",
+     "start": 11.48,
+     "end": 12.02,
+     "src": "heard"
+    },
+    {
+     "w": "Watch",
+     "n": "watch",
+     "start": 12.62,
+     "end": 12.74,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 12.74,
+     "end": 12.96,
+     "src": "heard"
+    },
+    {
+     "w": "fire.",
+     "n": "fire",
+     "start": 12.96,
+     "end": 13.56,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 5,
+   "text": "Action potential! All or nothin', no in-between,",
+   "full": "Action potential! (Fire!) All or nothin', no in-between,",
+   "section": "hook1",
+   "start": 14.4,
+   "end": 18.36,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 14.4,
+     "end": 14.86,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 14.86,
+     "end": 15.6,
+     "src": "heard"
+    },
+    {
+     "w": "All",
+     "n": "all",
+     "start": 16.44,
+     "end": 16.64,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 16.64,
+     "end": 16.86,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 16.86,
+     "end": 17.22,
+     "src": "heard"
+    },
+    {
+     "w": "no",
+     "n": "no",
+     "start": 17.22,
+     "end": 17.22,
+     "src": "interp"
+    },
+    {
+     "w": "in-between,",
+     "n": "in-between",
+     "start": 17.22,
+     "end": 18.36,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 6,
+   "text": "Action potential! Cross the line, then it's gone downstream,",
+   "full": "Action potential! (Fire!) Cross the line, then it's gone downstream,",
+   "section": "hook1",
+   "start": 20.96,
+   "end": 25.58,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 20.96,
+     "end": 21.68,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 21.68,
+     "end": 22.54,
+     "src": "heard"
+    },
+    {
+     "w": "Cross",
+     "n": "cross",
+     "start": 23.38,
+     "end": 23.54,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 23.54,
+     "end": 23.74,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 23.74,
+     "end": 24.18,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 24.18,
+     "end": 24.36,
+     "src": "interp"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 24.36,
+     "end": 24.48,
+     "src": "heard"
+    },
+    {
+     "w": "gone",
+     "n": "gone",
+     "start": 24.48,
+     "end": 24.76,
+     "src": "heard"
+    },
+    {
+     "w": "downstream,",
+     "n": "downstream",
+     "start": 24.76,
+     "end": 25.58,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 7,
+   "text": "Fire together, wire together, every rep cuts the path,",
+   "full": "Fire together, wire together, every rep cuts the path,",
+   "section": "hook1",
+   "start": 26.06,
+   "end": 28.9,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Fire",
+     "n": "fire",
+     "start": 26.06,
+     "end": 26.24,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 26.24,
+     "end": 26.6,
+     "src": "heard"
+    },
+    {
+     "w": "wire",
+     "n": "wire",
+     "start": 26.96,
+     "end": 27.08,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 27.08,
+     "end": 27.44,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 27.44,
+     "end": 27.68,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 27.68,
+     "end": 27.94,
+     "src": "heard"
+    },
+    {
+     "w": "cuts",
+     "n": "cuts",
+     "start": 27.94,
+     "end": 28.38,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 28.38,
+     "end": 28.54,
+     "src": "heard"
+    },
+    {
+     "w": "path,",
+     "n": "path",
+     "start": 28.54,
+     "end": 28.9,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 8,
+   "text": "What you practice gets faster, that's the brain's own math!",
+   "full": "What you practice gets faster, that's the brain's own math! (Fire!)",
+   "section": "hook1",
+   "start": 31.1,
+   "end": 35.88,
+   "heard": 8,
+   "units": 10,
+   "words": [
+    {
+     "w": "What",
+     "n": "what",
+     "start": 31.1,
+     "end": 31.3,
+     "src": "interp"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 31.3,
+     "end": 31.52,
+     "src": "heard"
+    },
+    {
+     "w": "practice",
+     "n": "practice",
+     "start": 31.52,
+     "end": 31.92,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 31.92,
+     "end": 32.36,
+     "src": "heard"
+    },
+    {
+     "w": "faster,",
+     "n": "faster",
+     "start": 32.36,
+     "end": 33.06,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 33.06,
+     "end": 34.86,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 34.86,
+     "end": 35.0,
+     "src": "heard"
+    },
+    {
+     "w": "brain's",
+     "n": "brains",
+     "start": 35.0,
+     "end": 35.48,
+     "src": "heard"
+    },
+    {
+     "w": "own",
+     "n": "own",
+     "start": 35.48,
+     "end": 35.88,
+     "src": "heard"
+    },
+    {
+     "w": "math!",
+     "n": "math",
+     "start": 35.88,
+     "end": 35.88,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 9,
+   "text": "Eighty-six billion neurons wired in the dark,",
+   "full": "Eighty-six billion neurons wired in the dark,",
+   "section": "verse1",
+   "start": 42.14,
+   "end": 44.02,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "Eighty-six",
+     "n": "eighty-six",
+     "start": 42.14,
+     "end": 42.68,
+     "src": "heard"
+    },
+    {
+     "w": "billion",
+     "n": "billion",
+     "start": 42.68,
+     "end": 42.92,
+     "src": "heard"
+    },
+    {
+     "w": "neurons",
+     "n": "neurons",
+     "start": 43.12,
+     "end": 43.34,
+     "src": "weak"
+    },
+    {
+     "w": "wired",
+     "n": "wired",
+     "start": 43.34,
+     "end": 43.56,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 43.56,
+     "end": 43.7,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 43.7,
+     "end": 43.8,
+     "src": "heard"
+    },
+    {
+     "w": "dark,",
+     "n": "dark",
+     "start": 43.8,
+     "end": 44.02,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 10,
+   "text": "every thought you ever had started out as a spark,",
+   "full": "every thought you ever had started out as a spark,",
+   "section": "verse1",
+   "start": 44.02,
+   "end": 45.74,
+   "heard": 10,
+   "units": 10,
+   "words": [
+    {
+     "w": "every",
+     "n": "every",
+     "start": 44.02,
+     "end": 44.22,
+     "src": "heard"
+    },
+    {
+     "w": "thought",
+     "n": "thought",
+     "start": 44.22,
+     "end": 44.34,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 44.34,
+     "end": 44.54,
+     "src": "heard"
+    },
+    {
+     "w": "ever",
+     "n": "ever",
+     "start": 44.54,
+     "end": 44.62,
+     "src": "heard"
+    },
+    {
+     "w": "had",
+     "n": "had",
+     "start": 44.62,
+     "end": 44.84,
+     "src": "heard"
+    },
+    {
+     "w": "started",
+     "n": "started",
+     "start": 44.84,
+     "end": 45.06,
+     "src": "heard"
+    },
+    {
+     "w": "out",
+     "n": "out",
+     "start": 45.06,
+     "end": 45.32,
+     "src": "heard"
+    },
+    {
+     "w": "as",
+     "n": "as",
+     "start": 45.32,
+     "end": 45.42,
+     "src": "weak"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 45.42,
+     "end": 45.54,
+     "src": "heard"
+    },
+    {
+     "w": "spark,",
+     "n": "spark",
+     "start": 45.54,
+     "end": 45.74,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 11,
+   "text": "dendrites catch the message, branches reachin' like hands,",
+   "full": "dendrites catch the message, branches reachin' like hands,",
+   "section": "verse1",
+   "start": 45.74,
+   "end": 47.5,
+   "heard": 5,
+   "units": 8,
+   "words": [
+    {
+     "w": "dendrites",
+     "n": "dendrites",
+     "start": 45.74,
+     "end": 46.16,
+     "src": "interp"
+    },
+    {
+     "w": "catch",
+     "n": "catch",
+     "start": 46.16,
+     "end": 46.3,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 46.3,
+     "end": 46.42,
+     "src": "heard"
+    },
+    {
+     "w": "message,",
+     "n": "message",
+     "start": 46.42,
+     "end": 46.56,
+     "src": "heard"
+    },
+    {
+     "w": "branches",
+     "n": "branches",
+     "start": 46.56,
+     "end": 46.78,
+     "src": "interp"
+    },
+    {
+     "w": "reachin'",
+     "n": "reaching",
+     "start": 46.78,
+     "end": 47.02,
+     "src": "heard"
+    },
+    {
+     "w": "like",
+     "n": "like",
+     "start": 47.02,
+     "end": 47.22,
+     "src": "interp"
+    },
+    {
+     "w": "hands,",
+     "n": "hands",
+     "start": 47.22,
+     "end": 47.5,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 12,
+   "text": "cell body counts the votes and decides where it stands,",
+   "full": "cell body counts the votes and decides where it stands,",
+   "section": "verse1",
+   "start": 47.5,
+   "end": 49.18,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "cell",
+     "n": "cell",
+     "start": 47.5,
+     "end": 47.66,
+     "src": "heard"
+    },
+    {
+     "w": "body",
+     "n": "body",
+     "start": 47.66,
+     "end": 47.88,
+     "src": "heard"
+    },
+    {
+     "w": "counts",
+     "n": "counts",
+     "start": 47.88,
+     "end": 48.02,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 48.02,
+     "end": 48.16,
+     "src": "heard"
+    },
+    {
+     "w": "votes",
+     "n": "votes",
+     "start": 48.16,
+     "end": 48.34,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 48.34,
+     "end": 48.44,
+     "src": "interp"
+    },
+    {
+     "w": "decides",
+     "n": "decides",
+     "start": 48.44,
+     "end": 48.74,
+     "src": "interp"
+    },
+    {
+     "w": "where",
+     "n": "where",
+     "start": 48.74,
+     "end": 48.9,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 48.9,
+     "end": 49.02,
+     "src": "heard"
+    },
+    {
+     "w": "stands,",
+     "n": "stands",
+     "start": 49.02,
+     "end": 49.18,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 13,
+   "text": "sittin' at minus seventy, loaded, on hold,",
+   "full": "sittin' at minus seventy, loaded, on hold,",
+   "section": "verse1",
+   "start": 49.18,
+   "end": 50.92,
+   "heard": 7,
+   "units": 7,
+   "words": [
+    {
+     "w": "sittin'",
+     "n": "sitting",
+     "start": 49.18,
+     "end": 49.38,
+     "src": "heard"
+    },
+    {
+     "w": "at",
+     "n": "at",
+     "start": 49.38,
+     "end": 49.64,
+     "src": "heard"
+    },
+    {
+     "w": "minus",
+     "n": "minus",
+     "start": 49.64,
+     "end": 49.82,
+     "src": "heard"
+    },
+    {
+     "w": "seventy,",
+     "n": "seventy",
+     "start": 49.82,
+     "end": 50.08,
+     "src": "heard"
+    },
+    {
+     "w": "loaded,",
+     "n": "loaded",
+     "start": 50.2,
+     "end": 50.48,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 50.48,
+     "end": 50.72,
+     "src": "heard"
+    },
+    {
+     "w": "hold,",
+     "n": "hold",
+     "start": 50.72,
+     "end": 50.92,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 14,
+   "text": "push it up to minus fifty-five, that's the threshold,",
+   "full": "push it up to minus fifty-five, that's the threshold,",
+   "section": "verse1",
+   "start": 50.92,
+   "end": 52.62,
+   "heard": 10,
+   "units": 10,
+   "words": [
+    {
+     "w": "push",
+     "n": "push",
+     "start": 50.92,
+     "end": 51.08,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 51.08,
+     "end": 51.2,
+     "src": "heard"
+    },
+    {
+     "w": "up",
+     "n": "up",
+     "start": 51.2,
+     "end": 51.28,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 51.28,
+     "end": 51.42,
+     "src": "heard"
+    },
+    {
+     "w": "minus",
+     "n": "minus",
+     "start": 51.42,
+     "end": 51.58,
+     "src": "heard"
+    },
+    {
+     "w": "fifty-five,",
+     "n": "fifty-five",
+     "start": 51.58,
+     "end": 52.0,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 52.0,
+     "end": 52.18,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 52.18,
+     "end": 52.26,
+     "src": "heard"
+    },
+    {
+     "w": "threshold,",
+     "n": "threshold",
+     "start": 52.26,
+     "end": 52.62,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 15,
+   "text": "sodium gates swing open, voltage flips in a blink,",
+   "full": "sodium gates swing open, voltage flips in a blink,",
+   "section": "verse1",
+   "start": 52.62,
+   "end": 54.82,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "sodium",
+     "n": "sodium",
+     "start": 52.62,
+     "end": 52.94,
+     "src": "heard"
+    },
+    {
+     "w": "gates",
+     "n": "gates",
+     "start": 52.94,
+     "end": 53.28,
+     "src": "heard"
+    },
+    {
+     "w": "swing",
+     "n": "swing",
+     "start": 53.28,
+     "end": 53.54,
+     "src": "heard"
+    },
+    {
+     "w": "open,",
+     "n": "open",
+     "start": 53.54,
+     "end": 53.74,
+     "src": "heard"
+    },
+    {
+     "w": "voltage",
+     "n": "voltage",
+     "start": 53.74,
+     "end": 54.08,
+     "src": "heard"
+    },
+    {
+     "w": "flips",
+     "n": "flips",
+     "start": 54.08,
+     "end": 54.4,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 54.4,
+     "end": 54.56,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 54.56,
+     "end": 54.64,
+     "src": "heard"
+    },
+    {
+     "w": "blink,",
+     "n": "blink",
+     "start": 54.64,
+     "end": 54.82,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 16,
+   "text": "potassium rushes out, it resets 'fore you think,",
+   "full": "potassium rushes out, it resets 'fore you think,",
+   "section": "verse1",
+   "start": 54.82,
+   "end": 56.82,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "potassium",
+     "n": "potassium",
+     "start": 54.82,
+     "end": 55.36,
+     "src": "heard"
+    },
+    {
+     "w": "rushes",
+     "n": "rushes",
+     "start": 55.36,
+     "end": 55.66,
+     "src": "heard"
+    },
+    {
+     "w": "out,",
+     "n": "out",
+     "start": 55.66,
+     "end": 55.86,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 55.86,
+     "end": 56.0,
+     "src": "heard"
+    },
+    {
+     "w": "resets",
+     "n": "resets",
+     "start": 56.0,
+     "end": 56.34,
+     "src": "heard"
+    },
+    {
+     "w": "'fore",
+     "n": "fore",
+     "start": 56.34,
+     "end": 56.48,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 56.48,
+     "end": 56.6,
+     "src": "heard"
+    },
+    {
+     "w": "think,",
+     "n": "think",
+     "start": 56.6,
+     "end": 56.82,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 17,
+   "text": "all or nothin', every spike is the same size,",
+   "full": "all or nothin', every spike is the same size,",
+   "section": "verse1",
+   "start": 56.82,
+   "end": 58.54,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "all",
+     "n": "all",
+     "start": 56.82,
+     "end": 57.18,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 57.18,
+     "end": 57.28,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 57.28,
+     "end": 57.46,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 57.46,
+     "end": 57.64,
+     "src": "heard"
+    },
+    {
+     "w": "spike",
+     "n": "spike",
+     "start": 57.64,
+     "end": 57.86,
+     "src": "heard"
+    },
+    {
+     "w": "is",
+     "n": "is",
+     "start": 57.86,
+     "end": 58.02,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 58.02,
+     "end": 58.16,
+     "src": "heard"
+    },
+    {
+     "w": "same",
+     "n": "same",
+     "start": 58.16,
+     "end": 58.32,
+     "src": "heard"
+    },
+    {
+     "w": "size,",
+     "n": "size",
+     "start": 58.32,
+     "end": 58.54,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 18,
+   "text": "turn the volume up, it don't grow, it fires more times,",
+   "full": "turn the volume up, it don't grow, it fires more times,",
+   "section": "verse1",
+   "start": 58.54,
+   "end": 60.4,
+   "heard": 10,
+   "units": 11,
+   "words": [
+    {
+     "w": "turn",
+     "n": "turn",
+     "start": 58.54,
+     "end": 58.7,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 58.7,
+     "end": 58.8,
+     "src": "heard"
+    },
+    {
+     "w": "volume",
+     "n": "volume",
+     "start": 58.8,
+     "end": 58.98,
+     "src": "heard"
+    },
+    {
+     "w": "up,",
+     "n": "up",
+     "start": 58.98,
+     "end": 59.14,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 59.14,
+     "end": 59.26,
+     "src": "interp"
+    },
+    {
+     "w": "don't",
+     "n": "dont",
+     "start": 59.26,
+     "end": 59.4,
+     "src": "heard"
+    },
+    {
+     "w": "grow,",
+     "n": "grow",
+     "start": 59.4,
+     "end": 59.56,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 59.56,
+     "end": 59.66,
+     "src": "heard"
+    },
+    {
+     "w": "fires",
+     "n": "fires",
+     "start": 59.66,
+     "end": 59.78,
+     "src": "weak"
+    },
+    {
+     "w": "more",
+     "n": "more",
+     "start": 59.78,
+     "end": 60.0,
+     "src": "heard"
+    },
+    {
+     "w": "times,",
+     "n": "times",
+     "start": 60.0,
+     "end": 60.4,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 19,
+   "text": "down the axon in a sleeve of fat, that's myelin,",
+   "full": "down the axon in a sleeve of fat, that's myelin,",
+   "section": "verse1",
+   "start": 60.4,
+   "end": 62.02,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "down",
+     "n": "down",
+     "start": 60.4,
+     "end": 60.64,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 60.64,
+     "end": 60.76,
+     "src": "heard"
+    },
+    {
+     "w": "axon",
+     "n": "axon",
+     "start": 60.92,
+     "end": 61.1,
+     "src": "weak"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 61.1,
+     "end": 61.13,
+     "src": "interp"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 61.13,
+     "end": 61.16,
+     "src": "interp"
+    },
+    {
+     "w": "sleeve",
+     "n": "sleeve",
+     "start": 61.16,
+     "end": 61.3,
+     "src": "heard"
+    },
+    {
+     "w": "of",
+     "n": "of",
+     "start": 61.3,
+     "end": 61.42,
+     "src": "heard"
+    },
+    {
+     "w": "fat,",
+     "n": "fat",
+     "start": 61.42,
+     "end": 61.6,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 61.6,
+     "end": 61.8,
+     "src": "heard"
+    },
+    {
+     "w": "myelin,",
+     "n": "myelin",
+     "start": 61.8,
+     "end": 62.02,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 20,
+   "text": "node to node it's jumpin', that's the speed you been feelin',",
+   "full": "node to node it's jumpin', that's the speed you been feelin',",
+   "section": "verse1",
+   "start": 62.02,
+   "end": 63.76,
+   "heard": 8,
+   "units": 11,
+   "words": [
+    {
+     "w": "node",
+     "n": "node",
+     "start": 62.02,
+     "end": 62.24,
+     "src": "weak"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 62.24,
+     "end": 62.38,
+     "src": "interp"
+    },
+    {
+     "w": "node",
+     "n": "node",
+     "start": 62.38,
+     "end": 62.54,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 62.54,
+     "end": 62.7,
+     "src": "heard"
+    },
+    {
+     "w": "jumpin',",
+     "n": "jumping",
+     "start": 62.7,
+     "end": 62.88,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 62.88,
+     "end": 63.0,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 63.0,
+     "end": 63.12,
+     "src": "interp"
+    },
+    {
+     "w": "speed",
+     "n": "speed",
+     "start": 63.12,
+     "end": 63.3,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 63.3,
+     "end": 63.54,
+     "src": "heard"
+    },
+    {
+     "w": "been",
+     "n": "been",
+     "start": 63.54,
+     "end": 63.56,
+     "src": "heard"
+    },
+    {
+     "w": "feelin',",
+     "n": "feeling",
+     "start": 63.56,
+     "end": 63.76,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 21,
+   "text": "two-seventy miles an hour on the fastest track,",
+   "full": "two-seventy miles an hour on the fastest track,",
+   "section": "verse1",
+   "start": 63.76,
+   "end": 65.5,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "two-seventy",
+     "n": "two-seventy",
+     "start": 63.76,
+     "end": 64.24,
+     "src": "heard"
+    },
+    {
+     "w": "miles",
+     "n": "miles",
+     "start": 64.24,
+     "end": 64.54,
+     "src": "heard"
+    },
+    {
+     "w": "an",
+     "n": "an",
+     "start": 64.54,
+     "end": 64.66,
+     "src": "heard"
+    },
+    {
+     "w": "hour",
+     "n": "hour",
+     "start": 64.66,
+     "end": 64.8,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 64.8,
+     "end": 64.96,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 64.96,
+     "end": 65.08,
+     "src": "heard"
+    },
+    {
+     "w": "fastest",
+     "n": "fastest",
+     "start": 65.08,
+     "end": 65.26,
+     "src": "heard"
+    },
+    {
+     "w": "track,",
+     "n": "track",
+     "start": 65.26,
+     "end": 65.5,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 22,
+   "text": "strip the sleeve and it's crawlin' with the weight on its back,",
+   "full": "strip the sleeve and it's crawlin' with the weight on its back,",
+   "section": "verse1",
+   "start": 65.5,
+   "end": 67.24,
+   "heard": 11,
+   "units": 12,
+   "words": [
+    {
+     "w": "strip",
+     "n": "strip",
+     "start": 65.5,
+     "end": 65.62,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 65.62,
+     "end": 65.74,
+     "src": "heard"
+    },
+    {
+     "w": "sleeve",
+     "n": "sleeve",
+     "start": 65.74,
+     "end": 65.96,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 65.96,
+     "end": 66.1,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 66.1,
+     "end": 66.18,
+     "src": "heard"
+    },
+    {
+     "w": "crawlin'",
+     "n": "crawling",
+     "start": 66.18,
+     "end": 66.36,
+     "src": "heard"
+    },
+    {
+     "w": "with",
+     "n": "with",
+     "start": 66.36,
+     "end": 66.52,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 66.52,
+     "end": 66.66,
+     "src": "heard"
+    },
+    {
+     "w": "weight",
+     "n": "weight",
+     "start": 66.66,
+     "end": 66.8,
+     "src": "interp"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 66.8,
+     "end": 66.92,
+     "src": "heard"
+    },
+    {
+     "w": "its",
+     "n": "its",
+     "start": 66.92,
+     "end": 67.04,
+     "src": "heard"
+    },
+    {
+     "w": "back,",
+     "n": "back",
+     "start": 67.04,
+     "end": 67.24,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 23,
+   "text": "then the end of the line, twenty nanometers wide,",
+   "full": "then the end of the line, twenty nanometers wide,",
+   "section": "verse1",
+   "start": 67.24,
+   "end": 68.76,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "then",
+     "n": "then",
+     "start": 67.24,
+     "end": 67.38,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 67.38,
+     "end": 67.46,
+     "src": "heard"
+    },
+    {
+     "w": "end",
+     "n": "end",
+     "start": 67.46,
+     "end": 67.58,
+     "src": "heard"
+    },
+    {
+     "w": "of",
+     "n": "of",
+     "start": 67.58,
+     "end": 67.72,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 67.72,
+     "end": 67.8,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 67.8,
+     "end": 67.9,
+     "src": "heard"
+    },
+    {
+     "w": "twenty",
+     "n": "twenty",
+     "start": 67.9,
+     "end": 68.02,
+     "src": "heard"
+    },
+    {
+     "w": "nanometers",
+     "n": "nanometers",
+     "start": 68.14,
+     "end": 68.48,
+     "src": "weak"
+    },
+    {
+     "w": "wide,",
+     "n": "wide",
+     "start": 68.48,
+     "end": 68.76,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 24,
+   "text": "lightning turns to chemistry to make it to the other side.",
+   "full": "lightning turns to chemistry to make it to the other side.",
+   "section": "verse1",
+   "start": 68.76,
+   "end": 70.5,
+   "heard": 9,
+   "units": 11,
+   "words": [
+    {
+     "w": "lightning",
+     "n": "lightning",
+     "start": 68.76,
+     "end": 68.94,
+     "src": "heard"
+    },
+    {
+     "w": "turns",
+     "n": "turns",
+     "start": 68.94,
+     "end": 69.08,
+     "src": "interp"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 69.08,
+     "end": 69.22,
+     "src": "interp"
+    },
+    {
+     "w": "chemistry",
+     "n": "chemistry",
+     "start": 69.22,
+     "end": 69.5,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 69.5,
+     "end": 69.64,
+     "src": "heard"
+    },
+    {
+     "w": "make",
+     "n": "make",
+     "start": 69.64,
+     "end": 69.76,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 69.76,
+     "end": 69.88,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 69.88,
+     "end": 69.98,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 69.98,
+     "end": 70.1,
+     "src": "heard"
+    },
+    {
+     "w": "other",
+     "n": "other",
+     "start": 70.1,
+     "end": 70.26,
+     "src": "heard"
+    },
+    {
+     "w": "side.",
+     "n": "side",
+     "start": 70.26,
+     "end": 70.5,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 25,
+   "text": "Glutamate says go, GABA says whoa,",
+   "full": "Glutamate says go (go!), GABA says whoa (whoa!),",
+   "section": "prehook1",
+   "start": 70.5,
+   "end": 73.42,
+   "heard": 2,
+   "units": 6,
+   "words": [
+    {
+     "w": "Glutamate",
+     "n": "glutamate",
+     "start": 70.5,
+     "end": 70.916,
+     "src": "interp"
+    },
+    {
+     "w": "says",
+     "n": "says",
+     "start": 70.916,
+     "end": 71.02,
+     "src": "interp"
+    },
+    {
+     "w": "go,",
+     "n": "go",
+     "start": 71.02,
+     "end": 71.36,
+     "src": "heard"
+    },
+    {
+     "w": "GABA",
+     "n": "gaba",
+     "start": 72.14,
+     "end": 72.82,
+     "src": "interp"
+    },
+    {
+     "w": "says",
+     "n": "says",
+     "start": 72.82,
+     "end": 73.16,
+     "src": "interp"
+    },
+    {
+     "w": "whoa,",
+     "n": "whoa",
+     "start": 73.16,
+     "end": 73.42,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 26,
+   "text": "balance on the line, that's the way the signals flow",
+   "full": "balance on the line, that's the way the signals flow (fire!)",
+   "section": "prehook1",
+   "start": 73.74,
+   "end": 76.28,
+   "heard": 10,
+   "units": 10,
+   "words": [
+    {
+     "w": "balance",
+     "n": "balance",
+     "start": 73.74,
+     "end": 73.98,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 73.98,
+     "end": 74.12,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 74.12,
+     "end": 74.24,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 74.24,
+     "end": 74.6,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 74.6,
+     "end": 74.9,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 74.9,
+     "end": 75.04,
+     "src": "heard"
+    },
+    {
+     "w": "way",
+     "n": "way",
+     "start": 75.04,
+     "end": 75.28,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 75.28,
+     "end": 75.48,
+     "src": "heard"
+    },
+    {
+     "w": "signals",
+     "n": "signals",
+     "start": 75.48,
+     "end": 75.8,
+     "src": "heard"
+    },
+    {
+     "w": "flow",
+     "n": "flow",
+     "start": 75.8,
+     "end": 76.28,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 27,
+   "text": "Action potential! All or nothin', no in-between,",
+   "full": "Action potential! (Fire!) All or nothin', no in-between,",
+   "section": "hook2",
+   "start": 76.76,
+   "end": 81.12,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 76.76,
+     "end": 77.42,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 77.42,
+     "end": 78.24,
+     "src": "heard"
+    },
+    {
+     "w": "All",
+     "n": "all",
+     "start": 78.94,
+     "end": 79.24,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 79.24,
+     "end": 79.46,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 79.46,
+     "end": 79.84,
+     "src": "heard"
+    },
+    {
+     "w": "no",
+     "n": "no",
+     "start": 79.84,
+     "end": 80.18,
+     "src": "interp"
+    },
+    {
+     "w": "in-between,",
+     "n": "in-between",
+     "start": 80.18,
+     "end": 81.12,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 28,
+   "text": "Action potential! Cross the line, then it's gone downstream,",
+   "full": "Action potential! (Fire!) Cross the line, then it's gone downstream,",
+   "section": "hook2",
+   "start": 84.42,
+   "end": 87.74,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 84.42,
+     "end": 84.82,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 84.82,
+     "end": 85.22,
+     "src": "heard"
+    },
+    {
+     "w": "Cross",
+     "n": "cross",
+     "start": 85.92,
+     "end": 86.16,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 86.16,
+     "end": 86.36,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 86.36,
+     "end": 86.82,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 86.82,
+     "end": 86.82,
+     "src": "interp"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 86.82,
+     "end": 87.1,
+     "src": "heard"
+    },
+    {
+     "w": "gone",
+     "n": "gone",
+     "start": 87.1,
+     "end": 87.32,
+     "src": "heard"
+    },
+    {
+     "w": "downstream,",
+     "n": "downstream",
+     "start": 87.32,
+     "end": 87.74,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 29,
+   "text": "Fire together, wire together, every rep cuts the path,",
+   "full": "Fire together, wire together, every rep cuts the path,",
+   "section": "hook2",
+   "start": 88.26,
+   "end": 91.54,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Fire",
+     "n": "fire",
+     "start": 88.26,
+     "end": 88.84,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 88.84,
+     "end": 89.18,
+     "src": "heard"
+    },
+    {
+     "w": "wire",
+     "n": "wire",
+     "start": 89.18,
+     "end": 89.66,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 89.66,
+     "end": 90.02,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 90.02,
+     "end": 90.24,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 90.24,
+     "end": 90.68,
+     "src": "heard"
+    },
+    {
+     "w": "cuts",
+     "n": "cuts",
+     "start": 90.68,
+     "end": 90.92,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 90.92,
+     "end": 91.26,
+     "src": "heard"
+    },
+    {
+     "w": "path,",
+     "n": "path",
+     "start": 91.26,
+     "end": 91.54,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 30,
+   "text": "What you practice gets faster, that's the brain's own math!",
+   "full": "What you practice gets faster, that's the brain's own math! (Fire!)",
+   "section": "hook2",
+   "start": 93.58,
+   "end": 98.547,
+   "heard": 9,
+   "units": 10,
+   "words": [
+    {
+     "w": "What",
+     "n": "what",
+     "start": 93.58,
+     "end": 93.9,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 93.9,
+     "end": 94.14,
+     "src": "heard"
+    },
+    {
+     "w": "practice",
+     "n": "practice",
+     "start": 94.14,
+     "end": 94.52,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 94.52,
+     "end": 94.92,
+     "src": "heard"
+    },
+    {
+     "w": "faster,",
+     "n": "faster",
+     "start": 94.92,
+     "end": 95.56,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 97.1,
+     "end": 97.42,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 97.42,
+     "end": 97.58,
+     "src": "heard"
+    },
+    {
+     "w": "brain's",
+     "n": "brains",
+     "start": 97.58,
+     "end": 98.04,
+     "src": "heard"
+    },
+    {
+     "w": "own",
+     "n": "own",
+     "start": 98.04,
+     "end": 98.4,
+     "src": "weak"
+    },
+    {
+     "w": "math!",
+     "n": "math",
+     "start": 98.4,
+     "end": 98.547,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 31,
+   "text": "Now here's the part that'll change how you look at your days,",
+   "full": "Now here's the part that'll change how you look at your days,",
+   "section": "verse2",
+   "start": 98.84,
+   "end": 100.94,
+   "heard": 12,
+   "units": 12,
+   "words": [
+    {
+     "w": "Now",
+     "n": "now",
+     "start": 98.84,
+     "end": 98.96,
+     "src": "heard"
+    },
+    {
+     "w": "here's",
+     "n": "heres",
+     "start": 99.02,
+     "end": 99.28,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 99.28,
+     "end": 99.44,
+     "src": "heard"
+    },
+    {
+     "w": "part",
+     "n": "part",
+     "start": 99.44,
+     "end": 99.62,
+     "src": "heard"
+    },
+    {
+     "w": "that'll",
+     "n": "thatll",
+     "start": 99.62,
+     "end": 99.86,
+     "src": "heard"
+    },
+    {
+     "w": "change",
+     "n": "change",
+     "start": 99.86,
+     "end": 100.08,
+     "src": "heard"
+    },
+    {
+     "w": "how",
+     "n": "how",
+     "start": 100.08,
+     "end": 100.2,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 100.2,
+     "end": 100.28,
+     "src": "heard"
+    },
+    {
+     "w": "look",
+     "n": "look",
+     "start": 100.28,
+     "end": 100.42,
+     "src": "heard"
+    },
+    {
+     "w": "at",
+     "n": "at",
+     "start": 100.42,
+     "end": 100.56,
+     "src": "heard"
+    },
+    {
+     "w": "your",
+     "n": "your",
+     "start": 100.56,
+     "end": 100.68,
+     "src": "heard"
+    },
+    {
+     "w": "days,",
+     "n": "days",
+     "start": 100.68,
+     "end": 100.94,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 32,
+   "text": "every rep you put in leaves a print in the maze,",
+   "full": "every rep you put in leaves a print in the maze,",
+   "section": "verse2",
+   "start": 101.06,
+   "end": 102.66,
+   "heard": 11,
+   "units": 11,
+   "words": [
+    {
+     "w": "every",
+     "n": "every",
+     "start": 101.06,
+     "end": 101.18,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 101.18,
+     "end": 101.26,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 101.26,
+     "end": 101.38,
+     "src": "heard"
+    },
+    {
+     "w": "put",
+     "n": "put",
+     "start": 101.38,
+     "end": 101.56,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 101.56,
+     "end": 101.82,
+     "src": "heard"
+    },
+    {
+     "w": "leaves",
+     "n": "leaves",
+     "start": 101.82,
+     "end": 101.92,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 101.92,
+     "end": 102.12,
+     "src": "heard"
+    },
+    {
+     "w": "print",
+     "n": "print",
+     "start": 102.12,
+     "end": 102.2,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 102.2,
+     "end": 102.38,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 102.38,
+     "end": 102.56,
+     "src": "heard"
+    },
+    {
+     "w": "maze,",
+     "n": "maze",
+     "start": 102.56,
+     "end": 102.66,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 33,
+   "text": "nineteen forty-nine, Donald Hebb wrote it plain,",
+   "full": "nineteen forty-nine, Donald Hebb wrote it plain,",
+   "section": "verse2",
+   "start": 103.08,
+   "end": 104.42,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "nineteen",
+     "n": "nineteen",
+     "start": 103.08,
+     "end": 103.187,
+     "src": "heard"
+    },
+    {
+     "w": "forty-nine,",
+     "n": "forty-nine",
+     "start": 103.187,
+     "end": 103.4,
+     "src": "heard"
+    },
+    {
+     "w": "Donald",
+     "n": "donald",
+     "start": 103.58,
+     "end": 103.72,
+     "src": "heard"
+    },
+    {
+     "w": "Hebb",
+     "n": "hebb",
+     "start": 103.72,
+     "end": 103.94,
+     "src": "weak"
+    },
+    {
+     "w": "wrote",
+     "n": "wrote",
+     "start": 103.94,
+     "end": 104.08,
+     "src": "weak"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 104.08,
+     "end": 104.22,
+     "src": "interp"
+    },
+    {
+     "w": "plain,",
+     "n": "plain",
+     "start": 104.22,
+     "end": 104.42,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 34,
+   "text": "cells that keep firin' together keep strengthenin' the chain,",
+   "full": "cells that keep firin' together keep strengthenin' the chain,",
+   "section": "verse2",
+   "start": 104.48,
+   "end": 106.58,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "cells",
+     "n": "cells",
+     "start": 104.48,
+     "end": 104.62,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 104.62,
+     "end": 104.82,
+     "src": "heard"
+    },
+    {
+     "w": "keep",
+     "n": "keep",
+     "start": 104.82,
+     "end": 105.04,
+     "src": "heard"
+    },
+    {
+     "w": "firin'",
+     "n": "firing",
+     "start": 105.04,
+     "end": 105.34,
+     "src": "heard"
+    },
+    {
+     "w": "together",
+     "n": "together",
+     "start": 105.34,
+     "end": 105.52,
+     "src": "weak"
+    },
+    {
+     "w": "keep",
+     "n": "keep",
+     "start": 105.78,
+     "end": 105.88,
+     "src": "heard"
+    },
+    {
+     "w": "strengthenin'",
+     "n": "strengthening",
+     "start": 105.88,
+     "end": 106.18,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 106.18,
+     "end": 106.38,
+     "src": "heard"
+    },
+    {
+     "w": "chain,",
+     "n": "chain",
+     "start": 106.38,
+     "end": 106.58,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 35,
+   "text": "long-term potentiation, the synapse gets strong,",
+   "full": "long-term potentiation, the synapse gets strong,",
+   "section": "verse2",
+   "start": 106.66,
+   "end": 108.3,
+   "heard": 7,
+   "units": 7,
+   "words": [
+    {
+     "w": "long-term",
+     "n": "long-term",
+     "start": 106.66,
+     "end": 106.92,
+     "src": "heard"
+    },
+    {
+     "w": "potentiation,",
+     "n": "potentiation",
+     "start": 106.92,
+     "end": 107.38,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 107.54,
+     "end": 107.62,
+     "src": "heard"
+    },
+    {
+     "w": "synapse",
+     "n": "synapse",
+     "start": 107.62,
+     "end": 107.86,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 107.86,
+     "end": 108.02,
+     "src": "heard"
+    },
+    {
+     "w": "strong,",
+     "n": "strong",
+     "start": 108.02,
+     "end": 108.3,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 36,
+   "text": "same signal, bigger answer, 'cause it practiced that song,",
+   "full": "same signal, bigger answer, 'cause it practiced that song,",
+   "section": "verse2",
+   "start": 108.36,
+   "end": 110.06,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "same",
+     "n": "same",
+     "start": 108.36,
+     "end": 108.5,
+     "src": "heard"
+    },
+    {
+     "w": "signal,",
+     "n": "signal",
+     "start": 108.5,
+     "end": 108.74,
+     "src": "heard"
+    },
+    {
+     "w": "bigger",
+     "n": "bigger",
+     "start": 108.8,
+     "end": 108.94,
+     "src": "heard"
+    },
+    {
+     "w": "answer,",
+     "n": "answer",
+     "start": 108.94,
+     "end": 109.14,
+     "src": "heard"
+    },
+    {
+     "w": "'cause",
+     "n": "cause",
+     "start": 109.14,
+     "end": 109.32,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 109.32,
+     "end": 109.44,
+     "src": "heard"
+    },
+    {
+     "w": "practiced",
+     "n": "practiced",
+     "start": 109.44,
+     "end": 109.6,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 109.6,
+     "end": 109.8,
+     "src": "heard"
+    },
+    {
+     "w": "song,",
+     "n": "song",
+     "start": 109.8,
+     "end": 110.06,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 37,
+   "text": "new spines sproutin' on the branches where the messages land,",
+   "full": "new spines sproutin' on the branches where the messages land,",
+   "section": "verse2",
+   "start": 110.14,
+   "end": 112.0,
+   "heard": 9,
+   "units": 10,
+   "words": [
+    {
+     "w": "new",
+     "n": "new",
+     "start": 110.14,
+     "end": 110.22,
+     "src": "heard"
+    },
+    {
+     "w": "spines",
+     "n": "spines",
+     "start": 110.22,
+     "end": 110.44,
+     "src": "heard"
+    },
+    {
+     "w": "sproutin'",
+     "n": "sprouting",
+     "start": 110.44,
+     "end": 110.66,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 110.66,
+     "end": 110.84,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 110.84,
+     "end": 110.96,
+     "src": "heard"
+    },
+    {
+     "w": "branches",
+     "n": "branches",
+     "start": 110.96,
+     "end": 111.12,
+     "src": "heard"
+    },
+    {
+     "w": "where",
+     "n": "where",
+     "start": 111.12,
+     "end": 111.26,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 111.26,
+     "end": 111.38,
+     "src": "heard"
+    },
+    {
+     "w": "messages",
+     "n": "messages",
+     "start": 111.38,
+     "end": 111.58,
+     "src": "heard"
+    },
+    {
+     "w": "land,",
+     "n": "land",
+     "start": 111.88,
+     "end": 112.0,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 38,
+   "text": "more myelin wrappin' when you practice, now it's faster on command,",
+   "full": "more myelin wrappin' when you practice, now it's faster on command,",
+   "section": "verse2",
+   "start": 112.1,
+   "end": 113.94,
+   "heard": 9,
+   "units": 11,
+   "words": [
+    {
+     "w": "more",
+     "n": "more",
+     "start": 112.1,
+     "end": 112.26,
+     "src": "weak"
+    },
+    {
+     "w": "myelin",
+     "n": "myelin",
+     "start": 112.26,
+     "end": 112.44,
+     "src": "interp"
+    },
+    {
+     "w": "wrappin'",
+     "n": "wrapping",
+     "start": 112.44,
+     "end": 112.62,
+     "src": "heard"
+    },
+    {
+     "w": "when",
+     "n": "when",
+     "start": 112.62,
+     "end": 112.78,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 112.78,
+     "end": 112.88,
+     "src": "heard"
+    },
+    {
+     "w": "practice,",
+     "n": "practice",
+     "start": 112.88,
+     "end": 113.08,
+     "src": "heard"
+    },
+    {
+     "w": "now",
+     "n": "now",
+     "start": 113.16,
+     "end": 113.22,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 113.22,
+     "end": 113.36,
+     "src": "heard"
+    },
+    {
+     "w": "faster",
+     "n": "faster",
+     "start": 113.36,
+     "end": 113.54,
+     "src": "interp"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 113.54,
+     "end": 113.66,
+     "src": "heard"
+    },
+    {
+     "w": "command,",
+     "n": "command",
+     "start": 113.66,
+     "end": 113.94,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 39,
+   "text": "and the paths you never use, the brain prunes 'em away,",
+   "full": "and the paths you never use, the brain prunes 'em away,",
+   "section": "verse2",
+   "start": 114.02,
+   "end": 115.7,
+   "heard": 11,
+   "units": 11,
+   "words": [
+    {
+     "w": "and",
+     "n": "and",
+     "start": 114.02,
+     "end": 114.1,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 114.1,
+     "end": 114.2,
+     "src": "heard"
+    },
+    {
+     "w": "paths",
+     "n": "paths",
+     "start": 114.2,
+     "end": 114.32,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 114.32,
+     "end": 114.42,
+     "src": "heard"
+    },
+    {
+     "w": "never",
+     "n": "never",
+     "start": 114.42,
+     "end": 114.56,
+     "src": "heard"
+    },
+    {
+     "w": "use,",
+     "n": "use",
+     "start": 114.56,
+     "end": 114.72,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 114.82,
+     "end": 114.86,
+     "src": "heard"
+    },
+    {
+     "w": "brain",
+     "n": "brain",
+     "start": 114.86,
+     "end": 115.02,
+     "src": "heard"
+    },
+    {
+     "w": "prunes",
+     "n": "prunes",
+     "start": 115.02,
+     "end": 115.28,
+     "src": "weak"
+    },
+    {
+     "w": "'em",
+     "n": "em",
+     "start": 115.28,
+     "end": 115.42,
+     "src": "weak"
+    },
+    {
+     "w": "away,",
+     "n": "away",
+     "start": 115.42,
+     "end": 115.7,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 40,
+   "text": "use it or you lose it, that's the rent that you pay,",
+   "full": "use it or you lose it, that's the rent that you pay,",
+   "section": "verse2",
+   "start": 115.7,
+   "end": 117.44,
+   "heard": 9,
+   "units": 12,
+   "words": [
+    {
+     "w": "use",
+     "n": "use",
+     "start": 115.7,
+     "end": 115.96,
+     "src": "interp"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 115.96,
+     "end": 116.09,
+     "src": "interp"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 116.09,
+     "end": 116.22,
+     "src": "interp"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 116.22,
+     "end": 116.32,
+     "src": "heard"
+    },
+    {
+     "w": "lose",
+     "n": "lose",
+     "start": 116.32,
+     "end": 116.5,
+     "src": "heard"
+    },
+    {
+     "w": "it,",
+     "n": "it",
+     "start": 116.5,
+     "end": 116.58,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 116.6,
+     "end": 116.72,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 116.72,
+     "end": 116.82,
+     "src": "heard"
+    },
+    {
+     "w": "rent",
+     "n": "rent",
+     "start": 116.82,
+     "end": 116.98,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 116.98,
+     "end": 117.12,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 117.12,
+     "end": 117.22,
+     "src": "heard"
+    },
+    {
+     "w": "pay,",
+     "n": "pay",
+     "start": 117.22,
+     "end": 117.44,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 41,
+   "text": "dopamine ain't pleasure, that's a myth on the street,",
+   "full": "dopamine ain't pleasure, that's a myth on the street,",
+   "section": "verse2",
+   "start": 117.92,
+   "end": 119.18,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "dopamine",
+     "n": "dopamine",
+     "start": 117.92,
+     "end": 118.04,
+     "src": "weak"
+    },
+    {
+     "w": "ain't",
+     "n": "aint",
+     "start": 118.04,
+     "end": 118.04,
+     "src": "interp"
+    },
+    {
+     "w": "pleasure,",
+     "n": "pleasure",
+     "start": 118.04,
+     "end": 118.28,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 118.34,
+     "end": 118.48,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 118.48,
+     "end": 118.6,
+     "src": "heard"
+    },
+    {
+     "w": "myth",
+     "n": "myth",
+     "start": 118.6,
+     "end": 118.7,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 118.7,
+     "end": 118.86,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 118.86,
+     "end": 118.98,
+     "src": "heard"
+    },
+    {
+     "w": "street,",
+     "n": "street",
+     "start": 118.98,
+     "end": 119.18,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 42,
+   "text": "it's the \"better than expected,\" it's the guess that you beat,",
+   "full": "it's the \"better than expected,\" it's the guess that you beat,",
+   "section": "verse2",
+   "start": 119.18,
+   "end": 120.88,
+   "heard": 11,
+   "units": 11,
+   "words": [
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 119.18,
+     "end": 119.28,
+     "src": "weak"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 119.28,
+     "end": 119.42,
+     "src": "heard"
+    },
+    {
+     "w": "\"better",
+     "n": "better",
+     "start": 119.42,
+     "end": 119.56,
+     "src": "heard"
+    },
+    {
+     "w": "than",
+     "n": "than",
+     "start": 119.56,
+     "end": 119.72,
+     "src": "heard"
+    },
+    {
+     "w": "expected,\"",
+     "n": "expected",
+     "start": 119.72,
+     "end": 119.98,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 120.06,
+     "end": 120.16,
+     "src": "weak"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 120.16,
+     "end": 120.28,
+     "src": "heard"
+    },
+    {
+     "w": "guess",
+     "n": "guess",
+     "start": 120.28,
+     "end": 120.44,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 120.44,
+     "end": 120.58,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 120.58,
+     "end": 120.68,
+     "src": "heard"
+    },
+    {
+     "w": "beat,",
+     "n": "beat",
+     "start": 120.68,
+     "end": 120.88,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 43,
+   "text": "get exactly what you figured and it barely moves at all,",
+   "full": "get exactly what you figured and it barely moves at all,",
+   "section": "verse2",
+   "start": 120.88,
+   "end": 122.62,
+   "heard": 11,
+   "units": 11,
+   "words": [
+    {
+     "w": "get",
+     "n": "get",
+     "start": 120.88,
+     "end": 121.04,
+     "src": "heard"
+    },
+    {
+     "w": "exactly",
+     "n": "exactly",
+     "start": 121.04,
+     "end": 121.3,
+     "src": "heard"
+    },
+    {
+     "w": "what",
+     "n": "what",
+     "start": 121.3,
+     "end": 121.48,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 121.48,
+     "end": 121.58,
+     "src": "heard"
+    },
+    {
+     "w": "figured",
+     "n": "figured",
+     "start": 121.58,
+     "end": 121.74,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 121.74,
+     "end": 121.9,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 121.9,
+     "end": 122.04,
+     "src": "heard"
+    },
+    {
+     "w": "barely",
+     "n": "barely",
+     "start": 122.04,
+     "end": 122.18,
+     "src": "heard"
+    },
+    {
+     "w": "moves",
+     "n": "moves",
+     "start": 122.18,
+     "end": 122.32,
+     "src": "heard"
+    },
+    {
+     "w": "at",
+     "n": "at",
+     "start": 122.32,
+     "end": 122.48,
+     "src": "heard"
+    },
+    {
+     "w": "all,",
+     "n": "all",
+     "start": 122.48,
+     "end": 122.62,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 44,
+   "text": "come up short and it dips, so you learn from the fall,",
+   "full": "come up short and it dips, so you learn from the fall,",
+   "section": "verse2",
+   "start": 122.62,
+   "end": 124.38,
+   "heard": 11,
+   "units": 12,
+   "words": [
+    {
+     "w": "come",
+     "n": "come",
+     "start": 122.62,
+     "end": 122.78,
+     "src": "heard"
+    },
+    {
+     "w": "up",
+     "n": "up",
+     "start": 122.78,
+     "end": 122.88,
+     "src": "heard"
+    },
+    {
+     "w": "short",
+     "n": "short",
+     "start": 122.88,
+     "end": 123.04,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 123.04,
+     "end": 123.04,
+     "src": "interp"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 123.04,
+     "end": 123.22,
+     "src": "weak"
+    },
+    {
+     "w": "dips,",
+     "n": "dips",
+     "start": 123.34,
+     "end": 123.46,
+     "src": "heard"
+    },
+    {
+     "w": "so",
+     "n": "so",
+     "start": 123.46,
+     "end": 123.62,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 123.62,
+     "end": 123.72,
+     "src": "heard"
+    },
+    {
+     "w": "learn",
+     "n": "learn",
+     "start": 123.72,
+     "end": 123.92,
+     "src": "heard"
+    },
+    {
+     "w": "from",
+     "n": "from",
+     "start": 123.92,
+     "end": 124.06,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 124.06,
+     "end": 124.18,
+     "src": "heard"
+    },
+    {
+     "w": "fall,",
+     "n": "fall",
+     "start": 124.18,
+     "end": 124.38,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 45,
+   "text": "so surprise is the teacher and the error's the lesson,",
+   "full": "so surprise is the teacher and the error's the lesson,",
+   "section": "verse2",
+   "start": 124.38,
+   "end": 126.06,
+   "heard": 8,
+   "units": 10,
+   "words": [
+    {
+     "w": "so",
+     "n": "so",
+     "start": 124.38,
+     "end": 124.5,
+     "src": "heard"
+    },
+    {
+     "w": "surprise",
+     "n": "surprise",
+     "start": 124.5,
+     "end": 124.82,
+     "src": "heard"
+    },
+    {
+     "w": "is",
+     "n": "is",
+     "start": 124.82,
+     "end": 124.96,
+     "src": "weak"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 125.02,
+     "end": 125.1,
+     "src": "heard"
+    },
+    {
+     "w": "teacher",
+     "n": "teacher",
+     "start": 125.1,
+     "end": 125.24,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 125.24,
+     "end": 125.38,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 125.38,
+     "end": 125.52,
+     "src": "heard"
+    },
+    {
+     "w": "error's",
+     "n": "errors",
+     "start": 125.52,
+     "end": 125.7,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 125.7,
+     "end": 125.84,
+     "src": "heard"
+    },
+    {
+     "w": "lesson,",
+     "n": "lesson",
+     "start": 125.84,
+     "end": 126.06,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 46,
+   "text": "every miss is the data, every rep is progression.",
+   "full": "every miss is the data, every rep is progression.",
+   "section": "verse2",
+   "start": 126.06,
+   "end": 127.82,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "every",
+     "n": "every",
+     "start": 126.06,
+     "end": 126.28,
+     "src": "heard"
+    },
+    {
+     "w": "miss",
+     "n": "miss",
+     "start": 126.28,
+     "end": 126.52,
+     "src": "heard"
+    },
+    {
+     "w": "is",
+     "n": "is",
+     "start": 126.52,
+     "end": 126.66,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 126.66,
+     "end": 126.8,
+     "src": "heard"
+    },
+    {
+     "w": "data,",
+     "n": "data",
+     "start": 126.8,
+     "end": 126.92,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 127.02,
+     "end": 127.18,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 127.18,
+     "end": 127.42,
+     "src": "heard"
+    },
+    {
+     "w": "is",
+     "n": "is",
+     "start": 127.42,
+     "end": 127.54,
+     "src": "heard"
+    },
+    {
+     "w": "progression.",
+     "n": "progression",
+     "start": 127.54,
+     "end": 127.82,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 47,
+   "text": "Glutamate says go, GABA says whoa,",
+   "full": "Glutamate says go (go!), GABA says whoa (whoa!),",
+   "section": "prehook2",
+   "start": 127.82,
+   "end": 130.74,
+   "heard": 5,
+   "units": 6,
+   "words": [
+    {
+     "w": "Glutamate",
+     "n": "glutamate",
+     "start": 127.82,
+     "end": 128.236,
+     "src": "mirror:25"
+    },
+    {
+     "w": "says",
+     "n": "says",
+     "start": 128.236,
+     "end": 128.34,
+     "src": "mirror:25"
+    },
+    {
+     "w": "go,",
+     "n": "go",
+     "start": 128.34,
+     "end": 128.68,
+     "src": "mirror:25"
+    },
+    {
+     "w": "GABA",
+     "n": "gaba",
+     "start": 129.46,
+     "end": 130.14,
+     "src": "mirror:25"
+    },
+    {
+     "w": "says",
+     "n": "says",
+     "start": 130.14,
+     "end": 130.48,
+     "src": "mirror:25"
+    },
+    {
+     "w": "whoa,",
+     "n": "whoa",
+     "start": 130.48,
+     "end": 130.74,
+     "src": "mirror:25"
+    }
+   ]
+  },
+  {
+   "i": 48,
+   "text": "balance on the line, that's the way the signals flow",
+   "full": "balance on the line, that's the way the signals flow (fire!)",
+   "section": "prehook2",
+   "start": 131.12,
+   "end": 133.64,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "balance",
+     "n": "balance",
+     "start": 131.12,
+     "end": 131.3,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 131.3,
+     "end": 131.46,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 131.46,
+     "end": 131.62,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 131.62,
+     "end": 131.88,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 131.88,
+     "end": 132.14,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 132.14,
+     "end": 132.4,
+     "src": "interp"
+    },
+    {
+     "w": "way",
+     "n": "way",
+     "start": 132.4,
+     "end": 132.66,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 132.66,
+     "end": 132.9,
+     "src": "heard"
+    },
+    {
+     "w": "signals",
+     "n": "signals",
+     "start": 132.9,
+     "end": 133.14,
+     "src": "heard"
+    },
+    {
+     "w": "flow",
+     "n": "flow",
+     "start": 133.14,
+     "end": 133.64,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 49,
+   "text": "Action potential! All or nothin', no in-between,",
+   "full": "Action potential! (Fire!) All or nothin', no in-between,",
+   "section": "hook3",
+   "start": 134.2,
+   "end": 138.44,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 134.2,
+     "end": 134.76,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 134.76,
+     "end": 135.28,
+     "src": "heard"
+    },
+    {
+     "w": "All",
+     "n": "all",
+     "start": 136.26,
+     "end": 136.58,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 136.58,
+     "end": 136.8,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 136.8,
+     "end": 137.14,
+     "src": "heard"
+    },
+    {
+     "w": "no",
+     "n": "no",
+     "start": 137.14,
+     "end": 137.78,
+     "src": "interp"
+    },
+    {
+     "w": "in-between,",
+     "n": "in-between",
+     "start": 137.78,
+     "end": 138.44,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 50,
+   "text": "Action potential! Cross the line, then it's gone downstream,",
+   "full": "Action potential! (Fire!) Cross the line, then it's gone downstream,",
+   "section": "hook3",
+   "start": 141.12,
+   "end": 145.62,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 141.12,
+     "end": 141.68,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 141.68,
+     "end": 142.26,
+     "src": "heard"
+    },
+    {
+     "w": "Cross",
+     "n": "cross",
+     "start": 143.24,
+     "end": 143.48,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 143.48,
+     "end": 143.68,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 143.68,
+     "end": 144.16,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 144.16,
+     "end": 144.34,
+     "src": "interp"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 144.34,
+     "end": 144.42,
+     "src": "heard"
+    },
+    {
+     "w": "gone",
+     "n": "gone",
+     "start": 144.42,
+     "end": 144.72,
+     "src": "heard"
+    },
+    {
+     "w": "downstream,",
+     "n": "downstream",
+     "start": 145.1,
+     "end": 145.62,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 51,
+   "text": "Fire together, wire together, every rep cuts the path,",
+   "full": "Fire together, wire together, every rep cuts the path,",
+   "section": "hook3",
+   "start": 145.62,
+   "end": 149.14,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Fire",
+     "n": "fire",
+     "start": 145.62,
+     "end": 146.16,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 146.16,
+     "end": 146.54,
+     "src": "heard"
+    },
+    {
+     "w": "wire",
+     "n": "wire",
+     "start": 146.88,
+     "end": 147.04,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 147.04,
+     "end": 147.36,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 147.36,
+     "end": 147.64,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 147.64,
+     "end": 147.88,
+     "src": "heard"
+    },
+    {
+     "w": "cuts",
+     "n": "cuts",
+     "start": 147.88,
+     "end": 148.46,
+     "src": "weak"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 148.46,
+     "end": 148.94,
+     "src": "weak"
+    },
+    {
+     "w": "path,",
+     "n": "path",
+     "start": 148.94,
+     "end": 149.14,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 52,
+   "text": "What you practice gets faster, that's the brain's own math!",
+   "full": "What you practice gets faster, that's the brain's own math! (Fire!)",
+   "section": "hook3",
+   "start": 150.08,
+   "end": 156.7,
+   "heard": 10,
+   "units": 10,
+   "words": [
+    {
+     "w": "What",
+     "n": "what",
+     "start": 150.08,
+     "end": 150.58,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 150.58,
+     "end": 151.48,
+     "src": "heard"
+    },
+    {
+     "w": "practice",
+     "n": "practice",
+     "start": 151.48,
+     "end": 151.9,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 151.9,
+     "end": 152.3,
+     "src": "heard"
+    },
+    {
+     "w": "faster,",
+     "n": "faster",
+     "start": 152.3,
+     "end": 152.92,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 152.92,
+     "end": 154.8,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 154.8,
+     "end": 154.96,
+     "src": "heard"
+    },
+    {
+     "w": "brain's",
+     "n": "brains",
+     "start": 154.96,
+     "end": 155.46,
+     "src": "heard"
+    },
+    {
+     "w": "own",
+     "n": "own",
+     "start": 155.46,
+     "end": 155.86,
+     "src": "heard"
+    },
+    {
+     "w": "math!",
+     "n": "math",
+     "start": 155.86,
+     "end": 156.7,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 53,
+   "text": "Deep in your brain, almond-sized. The amygdala.",
+   "full": "Deep in your brain, almond-sized. The amygdala.",
+   "section": "breakdown",
+   "start": 156.7,
+   "end": 160.04,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "Deep",
+     "n": "deep",
+     "start": 156.7,
+     "end": 156.7,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 156.7,
+     "end": 157.54,
+     "src": "heard"
+    },
+    {
+     "w": "your",
+     "n": "your",
+     "start": 157.54,
+     "end": 157.72,
+     "src": "heard"
+    },
+    {
+     "w": "brain,",
+     "n": "brain",
+     "start": 157.72,
+     "end": 158.14,
+     "src": "heard"
+    },
+    {
+     "w": "almond-sized.",
+     "n": "almond-sized",
+     "start": 158.14,
+     "end": 159.46,
+     "src": "weak"
+    },
+    {
+     "w": "The",
+     "n": "the",
+     "start": 159.46,
+     "end": 159.54,
+     "src": "heard"
+    },
+    {
+     "w": "amygdala.",
+     "n": "amygdala",
+     "start": 159.54,
+     "end": 160.04,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 54,
+   "text": "It spots the threat before you even know it's there.",
+   "full": "It spots the threat before you even know it's there.",
+   "section": "breakdown",
+   "start": 160.74,
+   "end": 163.46,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "It",
+     "n": "it",
+     "start": 160.74,
+     "end": 161.24,
+     "src": "heard"
+    },
+    {
+     "w": "spots",
+     "n": "spots",
+     "start": 161.24,
+     "end": 161.5,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 161.5,
+     "end": 161.72,
+     "src": "heard"
+    },
+    {
+     "w": "threat",
+     "n": "threat",
+     "start": 161.72,
+     "end": 161.98,
+     "src": "heard"
+    },
+    {
+     "w": "before",
+     "n": "before",
+     "start": 161.98,
+     "end": 162.26,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 162.26,
+     "end": 162.46,
+     "src": "heard"
+    },
+    {
+     "w": "even",
+     "n": "even",
+     "start": 162.46,
+     "end": 162.66,
+     "src": "heard"
+    },
+    {
+     "w": "know",
+     "n": "know",
+     "start": 162.66,
+     "end": 162.86,
+     "src": "interp"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 162.86,
+     "end": 163.06,
+     "src": "interp"
+    },
+    {
+     "w": "there.",
+     "n": "there",
+     "start": 163.06,
+     "end": 163.46,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 55,
+   "text": "Fast road. No permission.",
+   "full": "Fast road. No permission.",
+   "section": "breakdown",
+   "start": 163.98,
+   "end": 166.04,
+   "heard": 4,
+   "units": 4,
+   "words": [
+    {
+     "w": "Fast",
+     "n": "fast",
+     "start": 163.98,
+     "end": 164.48,
+     "src": "heard"
+    },
+    {
+     "w": "road.",
+     "n": "road",
+     "start": 164.48,
+     "end": 164.86,
+     "src": "heard"
+    },
+    {
+     "w": "No",
+     "n": "no",
+     "start": 165.36,
+     "end": 165.46,
+     "src": "heard"
+    },
+    {
+     "w": "permission.",
+     "n": "permission",
+     "start": 165.46,
+     "end": 166.04,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 56,
+   "text": "The front of your brain? That's the brakes.",
+   "full": "The front of your brain? That's the brakes.",
+   "section": "breakdown",
+   "start": 166.74,
+   "end": 169.02,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "The",
+     "n": "the",
+     "start": 166.74,
+     "end": 167.14,
+     "src": "heard"
+    },
+    {
+     "w": "front",
+     "n": "front",
+     "start": 167.14,
+     "end": 167.32,
+     "src": "heard"
+    },
+    {
+     "w": "of",
+     "n": "of",
+     "start": 167.32,
+     "end": 167.46,
+     "src": "heard"
+    },
+    {
+     "w": "your",
+     "n": "your",
+     "start": 167.46,
+     "end": 167.56,
+     "src": "heard"
+    },
+    {
+     "w": "brain?",
+     "n": "brain",
+     "start": 167.56,
+     "end": 167.98,
+     "src": "heard"
+    },
+    {
+     "w": "That's",
+     "n": "thats",
+     "start": 168.24,
+     "end": 168.36,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 168.36,
+     "end": 168.54,
+     "src": "heard"
+    },
+    {
+     "w": "brakes.",
+     "n": "brakes",
+     "start": 168.54,
+     "end": 169.02,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 57,
+   "text": "Stress hits hard enough, the brakes go soft.",
+   "full": "Stress hits hard enough, the brakes go soft.",
+   "section": "breakdown",
+   "start": 169.84,
+   "end": 173.54,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "Stress",
+     "n": "stress",
+     "start": 169.84,
+     "end": 170.34,
+     "src": "heard"
+    },
+    {
+     "w": "hits",
+     "n": "hits",
+     "start": 170.34,
+     "end": 170.64,
+     "src": "heard"
+    },
+    {
+     "w": "hard",
+     "n": "hard",
+     "start": 170.64,
+     "end": 170.92,
+     "src": "heard"
+    },
+    {
+     "w": "enough,",
+     "n": "enough",
+     "start": 170.92,
+     "end": 171.32,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 171.32,
+     "end": 172.36,
+     "src": "heard"
+    },
+    {
+     "w": "brakes",
+     "n": "brakes",
+     "start": 172.36,
+     "end": 172.64,
+     "src": "heard"
+    },
+    {
+     "w": "go",
+     "n": "go",
+     "start": 172.64,
+     "end": 172.84,
+     "src": "heard"
+    },
+    {
+     "w": "soft.",
+     "n": "soft",
+     "start": 172.84,
+     "end": 173.54,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 58,
+   "text": "So name it. Say what you feel, out loud.",
+   "full": "So name it. Say what you feel, out loud.",
+   "section": "breakdown",
+   "start": 173.94,
+   "end": 177.76,
+   "heard": 9,
+   "units": 9,
+   "words": [
+    {
+     "w": "So",
+     "n": "so",
+     "start": 173.94,
+     "end": 174.44,
+     "src": "heard"
+    },
+    {
+     "w": "name",
+     "n": "name",
+     "start": 174.44,
+     "end": 174.68,
+     "src": "heard"
+    },
+    {
+     "w": "it.",
+     "n": "it",
+     "start": 174.68,
+     "end": 175.32,
+     "src": "heard"
+    },
+    {
+     "w": "Say",
+     "n": "say",
+     "start": 175.46,
+     "end": 175.92,
+     "src": "heard"
+    },
+    {
+     "w": "what",
+     "n": "what",
+     "start": 175.92,
+     "end": 176.08,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 176.08,
+     "end": 176.26,
+     "src": "heard"
+    },
+    {
+     "w": "feel,",
+     "n": "feel",
+     "start": 176.26,
+     "end": 176.72,
+     "src": "heard"
+    },
+    {
+     "w": "out",
+     "n": "out",
+     "start": 176.72,
+     "end": 177.4,
+     "src": "heard"
+    },
+    {
+     "w": "loud.",
+     "n": "loud",
+     "start": 177.4,
+     "end": 177.76,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 59,
+   "text": "Name it, and the alarm turns down.",
+   "full": "Name it, and the alarm turns down.",
+   "section": "breakdown",
+   "start": 177.76,
+   "end": 180.62,
+   "heard": 7,
+   "units": 7,
+   "words": [
+    {
+     "w": "Name",
+     "n": "name",
+     "start": 177.76,
+     "end": 179.12,
+     "src": "heard"
+    },
+    {
+     "w": "it,",
+     "n": "it",
+     "start": 179.12,
+     "end": 179.28,
+     "src": "heard"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 179.28,
+     "end": 179.44,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 179.44,
+     "end": 179.56,
+     "src": "heard"
+    },
+    {
+     "w": "alarm",
+     "n": "alarm",
+     "start": 179.56,
+     "end": 179.84,
+     "src": "heard"
+    },
+    {
+     "w": "turns",
+     "n": "turns",
+     "start": 179.84,
+     "end": 180.2,
+     "src": "heard"
+    },
+    {
+     "w": "down.",
+     "n": "down",
+     "start": 180.2,
+     "end": 180.62,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 60,
+   "text": "Name it to tame it.",
+   "full": "Name it to tame it.",
+   "section": "breakdown",
+   "start": 180.62,
+   "end": 181.9,
+   "heard": 4,
+   "units": 5,
+   "words": [
+    {
+     "w": "Name",
+     "n": "name",
+     "start": 180.62,
+     "end": 180.86,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 180.86,
+     "end": 181.0,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 181.0,
+     "end": 181.14,
+     "src": "interp"
+    },
+    {
+     "w": "tame",
+     "n": "tame",
+     "start": 181.14,
+     "end": 181.28,
+     "src": "heard"
+    },
+    {
+     "w": "it.",
+     "n": "it",
+     "start": 181.68,
+     "end": 181.9,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 61,
+   "text": "Breathe.",
+   "full": "Breathe.",
+   "section": "breakdown",
+   "start": 182.26,
+   "end": 182.54,
+   "heard": 1,
+   "units": 1,
+   "words": [
+    {
+     "w": "Breathe.",
+     "n": "breathe",
+     "start": 182.26,
+     "end": 182.54,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 62,
+   "text": "Then run it back.",
+   "full": "Then run it back.",
+   "section": "breakdown",
+   "start": 182.66,
+   "end": 183.5,
+   "heard": 4,
+   "units": 4,
+   "words": [
+    {
+     "w": "Then",
+     "n": "then",
+     "start": 182.66,
+     "end": 182.74,
+     "src": "heard"
+    },
+    {
+     "w": "run",
+     "n": "run",
+     "start": 182.74,
+     "end": 182.94,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 182.94,
+     "end": 183.14,
+     "src": "heard"
+    },
+    {
+     "w": "back.",
+     "n": "back",
+     "start": 183.14,
+     "end": 183.5,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 63,
+   "text": "Seahorse in the middle, hippocampus, that's the writer,",
+   "full": "Seahorse in the middle, hippocampus, that's the writer,",
+   "section": "verse3",
+   "start": 183.8,
+   "end": 185.58,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "Seahorse",
+     "n": "seahorse",
+     "start": 183.8,
+     "end": 184.08,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 184.08,
+     "end": 184.24,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 184.24,
+     "end": 184.34,
+     "src": "heard"
+    },
+    {
+     "w": "middle,",
+     "n": "middle",
+     "start": 184.34,
+     "end": 184.52,
+     "src": "heard"
+    },
+    {
+     "w": "hippocampus,",
+     "n": "hippocampus",
+     "start": 184.78,
+     "end": 184.98,
+     "src": "weak"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 184.98,
+     "end": 185.32,
+     "src": "weak"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 185.32,
+     "end": 185.44,
+     "src": "heard"
+    },
+    {
+     "w": "writer,",
+     "n": "writer",
+     "start": 185.44,
+     "end": 185.58,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 64,
+   "text": "writes the whole day fast, then the night makes it tighter,",
+   "full": "writes the whole day fast, then the night makes it tighter,",
+   "section": "verse3",
+   "start": 185.58,
+   "end": 187.3,
+   "heard": 9,
+   "units": 11,
+   "words": [
+    {
+     "w": "writes",
+     "n": "writes",
+     "start": 185.58,
+     "end": 185.74,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 185.74,
+     "end": 185.84,
+     "src": "heard"
+    },
+    {
+     "w": "whole",
+     "n": "whole",
+     "start": 185.84,
+     "end": 186.02,
+     "src": "heard"
+    },
+    {
+     "w": "day",
+     "n": "day",
+     "start": 186.02,
+     "end": 186.22,
+     "src": "heard"
+    },
+    {
+     "w": "fast,",
+     "n": "fast",
+     "start": 186.22,
+     "end": 186.48,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 186.48,
+     "end": 186.62,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 186.62,
+     "end": 186.72,
+     "src": "heard"
+    },
+    {
+     "w": "night",
+     "n": "night",
+     "start": 186.72,
+     "end": 186.88,
+     "src": "heard"
+    },
+    {
+     "w": "makes",
+     "n": "makes",
+     "start": 186.88,
+     "end": 187.04,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 187.04,
+     "end": 187.16,
+     "src": "heard"
+    },
+    {
+     "w": "tighter,",
+     "n": "tighter",
+     "start": 187.16,
+     "end": 187.3,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 65,
+   "text": "go to sleep, it hits rewind and plays your day back,",
+   "full": "go to sleep, it hits rewind and plays your day back,",
+   "section": "verse3",
+   "start": 187.4,
+   "end": 188.84,
+   "heard": 8,
+   "units": 11,
+   "words": [
+    {
+     "w": "go",
+     "n": "go",
+     "start": 187.4,
+     "end": 187.46,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 187.46,
+     "end": 187.56,
+     "src": "heard"
+    },
+    {
+     "w": "sleep,",
+     "n": "sleep",
+     "start": 187.56,
+     "end": 187.7,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 187.7,
+     "end": 187.8,
+     "src": "interp"
+    },
+    {
+     "w": "hits",
+     "n": "hits",
+     "start": 187.8,
+     "end": 187.88,
+     "src": "heard"
+    },
+    {
+     "w": "rewind",
+     "n": "rewind",
+     "start": 187.88,
+     "end": 188.1,
+     "src": "interp"
+    },
+    {
+     "w": "and",
+     "n": "and",
+     "start": 188.1,
+     "end": 188.26,
+     "src": "heard"
+    },
+    {
+     "w": "plays",
+     "n": "plays",
+     "start": 188.26,
+     "end": 188.34,
+     "src": "interp"
+    },
+    {
+     "w": "your",
+     "n": "your",
+     "start": 188.34,
+     "end": 188.48,
+     "src": "heard"
+    },
+    {
+     "w": "day",
+     "n": "day",
+     "start": 188.48,
+     "end": 188.64,
+     "src": "heard"
+    },
+    {
+     "w": "back,",
+     "n": "back",
+     "start": 188.64,
+     "end": 188.84,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 66,
+   "text": "deep sleep ships it to the cortex, files it in the stack,",
+   "full": "deep sleep ships it to the cortex, files it in the stack,",
+   "section": "verse3",
+   "start": 188.9,
+   "end": 190.82,
+   "heard": 8,
+   "units": 12,
+   "words": [
+    {
+     "w": "deep",
+     "n": "deep",
+     "start": 188.9,
+     "end": 189.04,
+     "src": "heard"
+    },
+    {
+     "w": "sleep",
+     "n": "sleep",
+     "start": 189.04,
+     "end": 189.3,
+     "src": "heard"
+    },
+    {
+     "w": "ships",
+     "n": "ships",
+     "start": 189.3,
+     "end": 189.3,
+     "src": "interp"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 189.3,
+     "end": 189.46,
+     "src": "weak"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 189.46,
+     "end": 189.64,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 189.64,
+     "end": 189.76,
+     "src": "heard"
+    },
+    {
+     "w": "cortex,",
+     "n": "cortex",
+     "start": 189.76,
+     "end": 190.06,
+     "src": "heard"
+    },
+    {
+     "w": "files",
+     "n": "files",
+     "start": 190.06,
+     "end": 190.287,
+     "src": "interp"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 190.287,
+     "end": 190.4,
+     "src": "interp"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 190.4,
+     "end": 190.52,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 190.52,
+     "end": 190.66,
+     "src": "interp"
+    },
+    {
+     "w": "stack,",
+     "n": "stack",
+     "start": 190.66,
+     "end": 190.82,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 67,
+   "text": "skip the sleep, skip the save, that's a day you can lose,",
+   "full": "skip the sleep, skip the save, that's a day you can lose,",
+   "section": "verse3",
+   "start": 190.82,
+   "end": 192.54,
+   "heard": 9,
+   "units": 12,
+   "words": [
+    {
+     "w": "skip",
+     "n": "skip",
+     "start": 190.82,
+     "end": 190.92,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 190.92,
+     "end": 191.02,
+     "src": "interp"
+    },
+    {
+     "w": "sleep,",
+     "n": "sleep",
+     "start": 191.02,
+     "end": 191.2,
+     "src": "heard"
+    },
+    {
+     "w": "skip",
+     "n": "skip",
+     "start": 191.3,
+     "end": 191.36,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 191.36,
+     "end": 191.48,
+     "src": "interp"
+    },
+    {
+     "w": "save,",
+     "n": "save",
+     "start": 191.48,
+     "end": 191.7,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 191.78,
+     "end": 191.82,
+     "src": "weak"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 191.82,
+     "end": 191.96,
+     "src": "heard"
+    },
+    {
+     "w": "day",
+     "n": "day",
+     "start": 191.96,
+     "end": 192.08,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 192.08,
+     "end": 192.22,
+     "src": "heard"
+    },
+    {
+     "w": "can",
+     "n": "can",
+     "start": 192.22,
+     "end": 192.38,
+     "src": "heard"
+    },
+    {
+     "w": "lose,",
+     "n": "lose",
+     "start": 192.38,
+     "end": 192.54,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 68,
+   "text": "cram it all night long, then you blank when it's due,",
+   "full": "cram it all night long, then you blank when it's due,",
+   "section": "verse3",
+   "start": 192.54,
+   "end": 194.26,
+   "heard": 11,
+   "units": 11,
+   "words": [
+    {
+     "w": "cram",
+     "n": "cram",
+     "start": 192.54,
+     "end": 192.7,
+     "src": "weak"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 192.7,
+     "end": 192.8,
+     "src": "heard"
+    },
+    {
+     "w": "all",
+     "n": "all",
+     "start": 192.8,
+     "end": 192.96,
+     "src": "heard"
+    },
+    {
+     "w": "night",
+     "n": "night",
+     "start": 192.96,
+     "end": 193.16,
+     "src": "heard"
+    },
+    {
+     "w": "long,",
+     "n": "long",
+     "start": 193.16,
+     "end": 193.42,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 193.48,
+     "end": 193.54,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 193.54,
+     "end": 193.64,
+     "src": "heard"
+    },
+    {
+     "w": "blank",
+     "n": "blank",
+     "start": 193.64,
+     "end": 193.82,
+     "src": "heard"
+    },
+    {
+     "w": "when",
+     "n": "when",
+     "start": 193.82,
+     "end": 193.98,
+     "src": "heard"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 193.98,
+     "end": 194.12,
+     "src": "heard"
+    },
+    {
+     "w": "due,",
+     "n": "due",
+     "start": 194.12,
+     "end": 194.26,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 69,
+   "text": "London cab drivers learned twenty-five thousand streets,",
+   "full": "London cab drivers learned twenty-five thousand streets,",
+   "section": "verse3",
+   "start": 194.26,
+   "end": 196.0,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "London",
+     "n": "london",
+     "start": 194.26,
+     "end": 194.48,
+     "src": "heard"
+    },
+    {
+     "w": "cab",
+     "n": "cab",
+     "start": 194.48,
+     "end": 194.7,
+     "src": "heard"
+    },
+    {
+     "w": "drivers",
+     "n": "drivers",
+     "start": 194.7,
+     "end": 194.92,
+     "src": "heard"
+    },
+    {
+     "w": "learned",
+     "n": "learned",
+     "start": 194.92,
+     "end": 195.14,
+     "src": "heard"
+    },
+    {
+     "w": "twenty-five",
+     "n": "twenty-five",
+     "start": 195.14,
+     "end": 195.48,
+     "src": "heard"
+    },
+    {
+     "w": "thousand",
+     "n": "thousand",
+     "start": 195.48,
+     "end": 195.78,
+     "src": "heard"
+    },
+    {
+     "w": "streets,",
+     "n": "streets",
+     "start": 195.78,
+     "end": 196.0,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 70,
+   "text": "and the back of the hippocampus grew to fit what it keeps,",
+   "full": "and the back of the hippocampus grew to fit what it keeps,",
+   "section": "verse3",
+   "start": 196.0,
+   "end": 197.94,
+   "heard": 7,
+   "units": 12,
+   "words": [
+    {
+     "w": "and",
+     "n": "and",
+     "start": 196.0,
+     "end": 196.16,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 196.16,
+     "end": 196.26,
+     "src": "heard"
+    },
+    {
+     "w": "back",
+     "n": "back",
+     "start": 196.26,
+     "end": 196.46,
+     "src": "heard"
+    },
+    {
+     "w": "of",
+     "n": "of",
+     "start": 196.46,
+     "end": 196.58,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 196.58,
+     "end": 196.68,
+     "src": "heard"
+    },
+    {
+     "w": "hippocampus",
+     "n": "hippocampus",
+     "start": 196.92,
+     "end": 197.08,
+     "src": "weak"
+    },
+    {
+     "w": "grew",
+     "n": "grew",
+     "start": 197.18,
+     "end": 197.24,
+     "src": "heard"
+    },
+    {
+     "w": "to",
+     "n": "to",
+     "start": 197.24,
+     "end": 197.36,
+     "src": "interp"
+    },
+    {
+     "w": "fit",
+     "n": "fit",
+     "start": 197.36,
+     "end": 197.52,
+     "src": "weak"
+    },
+    {
+     "w": "what",
+     "n": "what",
+     "start": 197.52,
+     "end": 197.65,
+     "src": "interp"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 197.65,
+     "end": 197.78,
+     "src": "interp"
+    },
+    {
+     "w": "keeps,",
+     "n": "keeps",
+     "start": 197.78,
+     "end": 197.94,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 71,
+   "text": "so it ain't too late, at forty, fifty, any age,",
+   "full": "so it ain't too late, at forty, fifty, any age,",
+   "section": "verse3",
+   "start": 197.94,
+   "end": 199.58,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "so",
+     "n": "so",
+     "start": 197.94,
+     "end": 198.1,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 198.1,
+     "end": 198.22,
+     "src": "interp"
+    },
+    {
+     "w": "ain't",
+     "n": "aint",
+     "start": 198.22,
+     "end": 198.32,
+     "src": "heard"
+    },
+    {
+     "w": "too",
+     "n": "too",
+     "start": 198.32,
+     "end": 198.42,
+     "src": "heard"
+    },
+    {
+     "w": "late,",
+     "n": "late",
+     "start": 198.42,
+     "end": 198.56,
+     "src": "heard"
+    },
+    {
+     "w": "at",
+     "n": "at",
+     "start": 198.56,
+     "end": 198.68,
+     "src": "heard"
+    },
+    {
+     "w": "forty,",
+     "n": "forty",
+     "start": 198.68,
+     "end": 198.82,
+     "src": "heard"
+    },
+    {
+     "w": "fifty,",
+     "n": "fifty",
+     "start": 198.82,
+     "end": 198.96,
+     "src": "interp"
+    },
+    {
+     "w": "any",
+     "n": "any",
+     "start": 198.96,
+     "end": 199.24,
+     "src": "heard"
+    },
+    {
+     "w": "age,",
+     "n": "age",
+     "start": 199.24,
+     "end": 199.58,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 72,
+   "text": "brain's a draft, not a statue, keep on writin' the page,",
+   "full": "brain's a draft, not a statue, keep on writin' the page,",
+   "section": "verse3",
+   "start": 199.58,
+   "end": 201.46,
+   "heard": 10,
+   "units": 11,
+   "words": [
+    {
+     "w": "brain's",
+     "n": "brains",
+     "start": 199.58,
+     "end": 199.84,
+     "src": "weak"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 199.84,
+     "end": 199.96,
+     "src": "interp"
+    },
+    {
+     "w": "draft,",
+     "n": "draft",
+     "start": 199.96,
+     "end": 200.16,
+     "src": "heard"
+    },
+    {
+     "w": "not",
+     "n": "not",
+     "start": 200.18,
+     "end": 200.28,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 200.28,
+     "end": 200.38,
+     "src": "heard"
+    },
+    {
+     "w": "statue,",
+     "n": "statue",
+     "start": 200.38,
+     "end": 200.46,
+     "src": "heard"
+    },
+    {
+     "w": "keep",
+     "n": "keep",
+     "start": 200.58,
+     "end": 200.72,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 200.72,
+     "end": 200.82,
+     "src": "heard"
+    },
+    {
+     "w": "writin'",
+     "n": "writing",
+     "start": 200.82,
+     "end": 201.14,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 201.14,
+     "end": 201.24,
+     "src": "heard"
+    },
+    {
+     "w": "page,",
+     "n": "page",
+     "start": 201.24,
+     "end": 201.46,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 73,
+   "text": "two percent of your weight, but it burns twenty percent,",
+   "full": "two percent of your weight, but it burns twenty percent,",
+   "section": "verse3",
+   "start": 201.46,
+   "end": 203.16,
+   "heard": 7,
+   "units": 10,
+   "words": [
+    {
+     "w": "two",
+     "n": "two",
+     "start": 201.46,
+     "end": 201.64,
+     "src": "interp"
+    },
+    {
+     "w": "percent",
+     "n": "percent",
+     "start": 201.64,
+     "end": 201.8,
+     "src": "weak"
+    },
+    {
+     "w": "of",
+     "n": "of",
+     "start": 201.8,
+     "end": 201.8,
+     "src": "interp"
+    },
+    {
+     "w": "your",
+     "n": "your",
+     "start": 201.8,
+     "end": 202.02,
+     "src": "heard"
+    },
+    {
+     "w": "weight,",
+     "n": "weight",
+     "start": 202.02,
+     "end": 202.14,
+     "src": "interp"
+    },
+    {
+     "w": "but",
+     "n": "but",
+     "start": 202.14,
+     "end": 202.22,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 202.22,
+     "end": 202.34,
+     "src": "heard"
+    },
+    {
+     "w": "burns",
+     "n": "burns",
+     "start": 202.34,
+     "end": 202.54,
+     "src": "heard"
+    },
+    {
+     "w": "twenty",
+     "n": "twenty",
+     "start": 202.54,
+     "end": 202.76,
+     "src": "heard"
+    },
+    {
+     "w": "percent,",
+     "n": "percent",
+     "start": 202.76,
+     "end": 203.16,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 74,
+   "text": "and that ten percent myth? Every region gets spent,",
+   "full": "and that ten percent myth? Every region gets spent,",
+   "section": "verse3",
+   "start": 203.16,
+   "end": 204.88,
+   "heard": 5,
+   "units": 9,
+   "words": [
+    {
+     "w": "and",
+     "n": "and",
+     "start": 203.16,
+     "end": 203.38,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 203.38,
+     "end": 203.505,
+     "src": "interp"
+    },
+    {
+     "w": "ten",
+     "n": "ten",
+     "start": 203.505,
+     "end": 203.63,
+     "src": "interp"
+    },
+    {
+     "w": "percent",
+     "n": "percent",
+     "start": 203.63,
+     "end": 203.88,
+     "src": "interp"
+    },
+    {
+     "w": "myth?",
+     "n": "myth",
+     "start": 203.88,
+     "end": 204.04,
+     "src": "heard"
+    },
+    {
+     "w": "Every",
+     "n": "every",
+     "start": 204.16,
+     "end": 204.28,
+     "src": "heard"
+    },
+    {
+     "w": "region",
+     "n": "region",
+     "start": 204.28,
+     "end": 204.46,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 204.46,
+     "end": 204.68,
+     "src": "heard"
+    },
+    {
+     "w": "spent,",
+     "n": "spent",
+     "start": 204.68,
+     "end": 204.88,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 75,
+   "text": "workin' memory holds about four at a time,",
+   "full": "workin' memory holds about four at a time,",
+   "section": "verse3",
+   "start": 204.92,
+   "end": 206.42,
+   "heard": 6,
+   "units": 8,
+   "words": [
+    {
+     "w": "workin'",
+     "n": "working",
+     "start": 204.92,
+     "end": 205.12,
+     "src": "heard"
+    },
+    {
+     "w": "memory",
+     "n": "memory",
+     "start": 205.12,
+     "end": 205.42,
+     "src": "heard"
+    },
+    {
+     "w": "holds",
+     "n": "holds",
+     "start": 205.42,
+     "end": 205.62,
+     "src": "heard"
+    },
+    {
+     "w": "about",
+     "n": "about",
+     "start": 205.62,
+     "end": 205.88,
+     "src": "interp"
+    },
+    {
+     "w": "four",
+     "n": "four",
+     "start": 205.88,
+     "end": 205.98,
+     "src": "weak"
+    },
+    {
+     "w": "at",
+     "n": "at",
+     "start": 205.98,
+     "end": 206.14,
+     "src": "weak"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 206.14,
+     "end": 206.26,
+     "src": "interp"
+    },
+    {
+     "w": "time,",
+     "n": "time",
+     "start": 206.26,
+     "end": 206.42,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 76,
+   "text": "so you chunk it into pieces like the bars in a rhyme,",
+   "full": "so you chunk it into pieces like the bars in a rhyme,",
+   "section": "verse3",
+   "start": 206.42,
+   "end": 208.18,
+   "heard": 11,
+   "units": 12,
+   "words": [
+    {
+     "w": "so",
+     "n": "so",
+     "start": 206.42,
+     "end": 206.56,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 206.56,
+     "end": 206.68,
+     "src": "heard"
+    },
+    {
+     "w": "chunk",
+     "n": "chunk",
+     "start": 206.68,
+     "end": 206.8,
+     "src": "heard"
+    },
+    {
+     "w": "it",
+     "n": "it",
+     "start": 206.8,
+     "end": 206.92,
+     "src": "heard"
+    },
+    {
+     "w": "into",
+     "n": "into",
+     "start": 206.92,
+     "end": 207.08,
+     "src": "heard"
+    },
+    {
+     "w": "pieces",
+     "n": "pieces",
+     "start": 207.08,
+     "end": 207.28,
+     "src": "heard"
+    },
+    {
+     "w": "like",
+     "n": "like",
+     "start": 207.28,
+     "end": 207.44,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 207.44,
+     "end": 207.56,
+     "src": "heard"
+    },
+    {
+     "w": "bars",
+     "n": "bars",
+     "start": 207.56,
+     "end": 207.74,
+     "src": "heard"
+    },
+    {
+     "w": "in",
+     "n": "in",
+     "start": 207.74,
+     "end": 207.88,
+     "src": "heard"
+    },
+    {
+     "w": "a",
+     "n": "a",
+     "start": 207.88,
+     "end": 208.0,
+     "src": "heard"
+    },
+    {
+     "w": "rhyme,",
+     "n": "rhyme",
+     "start": 208.0,
+     "end": 208.18,
+     "src": "interp"
+    }
+   ]
+  },
+  {
+   "i": 77,
+   "text": "whatever you run on repeat is the you that you grow,",
+   "full": "whatever you run on repeat is the you that you grow,",
+   "section": "verse3",
+   "start": 208.18,
+   "end": 209.92,
+   "heard": 10,
+   "units": 11,
+   "words": [
+    {
+     "w": "whatever",
+     "n": "whatever",
+     "start": 208.18,
+     "end": 208.4,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 208.4,
+     "end": 208.6,
+     "src": "heard"
+    },
+    {
+     "w": "run",
+     "n": "run",
+     "start": 208.6,
+     "end": 208.76,
+     "src": "heard"
+    },
+    {
+     "w": "on",
+     "n": "on",
+     "start": 208.76,
+     "end": 208.88,
+     "src": "heard"
+    },
+    {
+     "w": "repeat",
+     "n": "repeat",
+     "start": 208.88,
+     "end": 209.06,
+     "src": "heard"
+    },
+    {
+     "w": "is",
+     "n": "is",
+     "start": 209.06,
+     "end": 209.18,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 209.18,
+     "end": 209.3,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 209.3,
+     "end": 209.44,
+     "src": "interp"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 209.44,
+     "end": 209.6,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 209.6,
+     "end": 209.7,
+     "src": "heard"
+    },
+    {
+     "w": "grow,",
+     "n": "grow",
+     "start": 209.7,
+     "end": 209.92,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 78,
+   "text": "all or nothin', cross the line, now go!",
+   "full": "all or nothin', cross the line, now go!",
+   "section": "verse3",
+   "start": 209.92,
+   "end": 212.24,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "all",
+     "n": "all",
+     "start": 209.92,
+     "end": 210.36,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 210.36,
+     "end": 210.48,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 210.48,
+     "end": 210.66,
+     "src": "heard"
+    },
+    {
+     "w": "cross",
+     "n": "cross",
+     "start": 210.66,
+     "end": 210.88,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 210.88,
+     "end": 211.0,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 211.0,
+     "end": 211.2,
+     "src": "heard"
+    },
+    {
+     "w": "now",
+     "n": "now",
+     "start": 211.2,
+     "end": 211.42,
+     "src": "heard"
+    },
+    {
+     "w": "go!",
+     "n": "go",
+     "start": 211.66,
+     "end": 212.24,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 79,
+   "text": "Action potential! All or nothin', no in-between,",
+   "full": "Action potential! (Fire!) All or nothin', no in-between,",
+   "section": "finalhook",
+   "start": 212.24,
+   "end": 216.64,
+   "heard": 7,
+   "units": 8,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 212.24,
+     "end": 212.86,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 212.86,
+     "end": 213.7,
+     "src": "heard"
+    },
+    {
+     "w": "All",
+     "n": "all",
+     "start": 214.38,
+     "end": 214.7,
+     "src": "heard"
+    },
+    {
+     "w": "or",
+     "n": "or",
+     "start": 214.7,
+     "end": 214.96,
+     "src": "heard"
+    },
+    {
+     "w": "nothin',",
+     "n": "nothing",
+     "start": 214.96,
+     "end": 215.28,
+     "src": "heard"
+    },
+    {
+     "w": "no",
+     "n": "no",
+     "start": 215.28,
+     "end": 215.6,
+     "src": "interp"
+    },
+    {
+     "w": "in-between,",
+     "n": "in-between",
+     "start": 215.6,
+     "end": 216.64,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 80,
+   "text": "Action potential! Cross the line, then it's gone downstream,",
+   "full": "Action potential! (Fire!) Cross the line, then it's gone downstream,",
+   "section": "finalhook",
+   "start": 219.06,
+   "end": 223.66,
+   "heard": 8,
+   "units": 9,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 219.06,
+     "end": 219.56,
+     "src": "heard"
+    },
+    {
+     "w": "potential!",
+     "n": "potential",
+     "start": 220.56,
+     "end": 220.96,
+     "src": "heard"
+    },
+    {
+     "w": "Cross",
+     "n": "cross",
+     "start": 221.36,
+     "end": 221.62,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 221.62,
+     "end": 221.84,
+     "src": "heard"
+    },
+    {
+     "w": "line,",
+     "n": "line",
+     "start": 221.84,
+     "end": 222.28,
+     "src": "heard"
+    },
+    {
+     "w": "then",
+     "n": "then",
+     "start": 222.28,
+     "end": 222.28,
+     "src": "interp"
+    },
+    {
+     "w": "it's",
+     "n": "its",
+     "start": 222.28,
+     "end": 222.52,
+     "src": "heard"
+    },
+    {
+     "w": "gone",
+     "n": "gone",
+     "start": 222.52,
+     "end": 222.86,
+     "src": "heard"
+    },
+    {
+     "w": "downstream,",
+     "n": "downstream",
+     "start": 222.86,
+     "end": 223.66,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 81,
+   "text": "Fire together, wire together, every rep cuts the path,",
+   "full": "Fire together, wire together, every rep cuts the path,",
+   "section": "finalhook",
+   "start": 223.66,
+   "end": 226.72,
+   "heard": 7,
+   "units": 9,
+   "words": [
+    {
+     "w": "Fire",
+     "n": "fire",
+     "start": 223.66,
+     "end": 224.32,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 224.32,
+     "end": 224.66,
+     "src": "heard"
+    },
+    {
+     "w": "wire",
+     "n": "wire",
+     "start": 224.66,
+     "end": 225.14,
+     "src": "heard"
+    },
+    {
+     "w": "together,",
+     "n": "together",
+     "start": 225.14,
+     "end": 225.52,
+     "src": "heard"
+    },
+    {
+     "w": "every",
+     "n": "every",
+     "start": 225.52,
+     "end": 225.74,
+     "src": "heard"
+    },
+    {
+     "w": "rep",
+     "n": "rep",
+     "start": 225.74,
+     "end": 225.74,
+     "src": "interp"
+    },
+    {
+     "w": "cuts",
+     "n": "cuts",
+     "start": 225.74,
+     "end": 225.74,
+     "src": "interp"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 225.74,
+     "end": 226.4,
+     "src": "weak"
+    },
+    {
+     "w": "path,",
+     "n": "path",
+     "start": 226.4,
+     "end": 226.72,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 82,
+   "text": "What you practice gets faster, that's the brain's own math!",
+   "full": "What you practice gets faster, that's the brain's own math! (Fire!)",
+   "section": "finalhook",
+   "start": 229.16,
+   "end": 235.56,
+   "heard": 10,
+   "units": 10,
+   "words": [
+    {
+     "w": "What",
+     "n": "what",
+     "start": 229.16,
+     "end": 229.42,
+     "src": "weak"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 229.42,
+     "end": 229.72,
+     "src": "heard"
+    },
+    {
+     "w": "practice",
+     "n": "practice",
+     "start": 229.72,
+     "end": 229.98,
+     "src": "heard"
+    },
+    {
+     "w": "gets",
+     "n": "gets",
+     "start": 229.98,
+     "end": 230.34,
+     "src": "heard"
+    },
+    {
+     "w": "faster,",
+     "n": "faster",
+     "start": 231.32,
+     "end": 231.86,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 232.72,
+     "end": 232.92,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 232.92,
+     "end": 233.08,
+     "src": "heard"
+    },
+    {
+     "w": "brain's",
+     "n": "brains",
+     "start": 233.08,
+     "end": 233.58,
+     "src": "heard"
+    },
+    {
+     "w": "own",
+     "n": "own",
+     "start": 233.58,
+     "end": 233.94,
+     "src": "heard"
+    },
+    {
+     "w": "math!",
+     "n": "math",
+     "start": 234.8,
+     "end": 235.56,
+     "src": "weak"
+    }
+   ]
+  },
+  {
+   "i": 83,
+   "text": "Restin' potential: that's the charge you're holdin'.",
+   "full": "Restin' potential: that's the charge you're holdin'.",
+   "section": "outro",
+   "start": 236.4,
+   "end": 240.96,
+   "heard": 7,
+   "units": 7,
+   "words": [
+    {
+     "w": "Restin'",
+     "n": "resting",
+     "start": 236.4,
+     "end": 236.96,
+     "src": "weak"
+    },
+    {
+     "w": "potential:",
+     "n": "potential",
+     "start": 237.14,
+     "end": 237.72,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 239.34,
+     "end": 239.9,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 239.9,
+     "end": 240.04,
+     "src": "heard"
+    },
+    {
+     "w": "charge",
+     "n": "charge",
+     "start": 240.04,
+     "end": 240.38,
+     "src": "heard"
+    },
+    {
+     "w": "you're",
+     "n": "youre",
+     "start": 240.38,
+     "end": 240.66,
+     "src": "heard"
+    },
+    {
+     "w": "holdin'.",
+     "n": "holding",
+     "start": 240.66,
+     "end": 240.96,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 84,
+   "text": "Everybody's got that.",
+   "full": "Everybody's got that.",
+   "section": "outro",
+   "start": 243.66,
+   "end": 245.06,
+   "heard": 3,
+   "units": 3,
+   "words": [
+    {
+     "w": "Everybody's",
+     "n": "everybodys",
+     "start": 243.66,
+     "end": 244.22,
+     "src": "heard"
+    },
+    {
+     "w": "got",
+     "n": "got",
+     "start": 244.22,
+     "end": 244.38,
+     "src": "heard"
+    },
+    {
+     "w": "that.",
+     "n": "that",
+     "start": 244.38,
+     "end": 245.06,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 85,
+   "text": "Action potential: that's when you cross the line.",
+   "full": "Action potential: that's when you cross the line.",
+   "section": "outro",
+   "start": 246.48,
+   "end": 250.32,
+   "heard": 8,
+   "units": 8,
+   "words": [
+    {
+     "w": "Action",
+     "n": "action",
+     "start": 246.48,
+     "end": 247.04,
+     "src": "heard"
+    },
+    {
+     "w": "potential:",
+     "n": "potential",
+     "start": 247.04,
+     "end": 247.6,
+     "src": "heard"
+    },
+    {
+     "w": "that's",
+     "n": "thats",
+     "start": 248.74,
+     "end": 249.3,
+     "src": "heard"
+    },
+    {
+     "w": "when",
+     "n": "when",
+     "start": 249.3,
+     "end": 249.42,
+     "src": "heard"
+    },
+    {
+     "w": "you",
+     "n": "you",
+     "start": 249.42,
+     "end": 249.52,
+     "src": "heard"
+    },
+    {
+     "w": "cross",
+     "n": "cross",
+     "start": 249.52,
+     "end": 249.78,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 249.78,
+     "end": 250.06,
+     "src": "heard"
+    },
+    {
+     "w": "line.",
+     "n": "line",
+     "start": 250.06,
+     "end": 250.32,
+     "src": "heard"
+    }
+   ]
+  },
+  {
+   "i": 86,
+   "text": "That's the one that moves.",
+   "full": "That's the one that moves.",
+   "section": "outro",
+   "start": 253.52,
+   "end": 254.66,
+   "heard": 5,
+   "units": 5,
+   "words": [
+    {
+     "w": "That's",
+     "n": "thats",
+     "start": 253.52,
+     "end": 253.8,
+     "src": "heard"
+    },
+    {
+     "w": "the",
+     "n": "the",
+     "start": 253.8,
+     "end": 253.92,
+     "src": "heard"
+    },
+    {
+     "w": "one",
+     "n": "one",
+     "start": 253.92,
+     "end": 254.06,
+     "src": "heard"
+    },
+    {
+     "w": "that",
+     "n": "that",
+     "start": 254.06,
+     "end": 254.24,
+     "src": "heard"
+    },
+    {
+     "w": "moves.",
+     "n": "moves",
+     "start": 254.24,
+     "end": 254.66,
+     "src": "heard"
+    }
+   ]
+  }
+ ],
+ "adlibs": [
+  {
+   "line": 5,
+   "w": "Fire!",
+   "start": 16.02,
+   "end": 16.3
+  },
+  {
+   "line": 6,
+   "w": "Fire!",
+   "start": 23.12,
+   "end": 23.28
+  },
+  {
+   "line": 8,
+   "w": "Fire!",
+   "start": 35.88,
+   "end": 36.76
+  },
+  {
+   "line": 25,
+   "w": "go!",
+   "start": 71.36,
+   "end": 72.14
+  },
+  {
+   "line": 25,
+   "w": "whoa!",
+   "start": 73.42,
+   "end": 73.74
+  },
+  {
+   "line": 26,
+   "w": "fire!",
+   "start": 76.28,
+   "end": 76.76
+  },
+  {
+   "line": 27,
+   "w": "Fire!",
+   "start": 78.24,
+   "end": 78.94
+  },
+  {
+   "line": 28,
+   "w": "Fire!",
+   "start": 85.22,
+   "end": 85.92
+  },
+  {
+   "line": 47,
+   "w": "go!",
+   "start": 129.42,
+   "end": 129.42
+  },
+  {
+   "line": 47,
+   "w": "whoa!",
+   "start": 131.02,
+   "end": 131.12
+  },
+  {
+   "line": 48,
+   "w": "fire!",
+   "start": 133.64,
+   "end": 134.08
+  },
+  {
+   "line": 49,
+   "w": "Fire!",
+   "start": 135.28,
+   "end": 136.26
+  },
+  {
+   "line": 50,
+   "w": "Fire!",
+   "start": 142.88,
+   "end": 143.24
+  },
+  {
+   "line": 79,
+   "w": "Fire!",
+   "start": 213.7,
+   "end": 214.38
+  },
+  {
+   "line": 80,
+   "w": "Fire!",
+   "start": 220.96,
+   "end": 221.36
+  }
+ ],
+ "energy_t0": 0.25,
+ "energy_dt": 0.5,
+ "energy": [
+  0.153,
+  0.099,
+  0.064,
+  0.042,
+  0.217,
+  0.141,
+  0.092,
+  0.205,
+  0.225,
+  0.146,
+  0.095,
+  0.221,
+  0.144,
+  0.093,
+  0.189,
+  0.395,
+  0.383,
+  0.298,
+  0.28,
+  0.182,
+  0.14,
+  0.091,
+  0.119,
+  0.117,
+  0.076,
+  0.049,
+  0.043,
+  0.028,
+  0.087,
+  0.141,
+  0.531,
+  0.52,
+  0.409,
+  0.301,
+  0.21,
+  0.164,
+  0.138,
+  0.097,
+  0.136,
+  0.1,
+  0.071,
+  0.046,
+  0.111,
+  0.093,
+  0.575,
+  0.565,
+  0.437,
+  0.317,
+  0.215,
+  0.2,
+  0.13,
+  0.085,
+  0.162,
+  0.138,
+  0.116,
+  0.1,
+  0.083,
+  0.188,
+  0.588,
+  0.552,
+  0.498,
+  0.438,
+  0.397,
+  0.359,
+  0.318,
+  0.294,
+  0.264,
+  0.221,
+  0.208,
+  0.135,
+  0.114,
+  0.255,
+  0.565,
+  0.538,
+  0.586,
+  0.528,
+  0.68,
+  0.609,
+  0.539,
+  0.633,
+  0.548,
+  0.62,
+  0.526,
+  0.65,
+  0.528,
+  0.486,
+  0.46,
+  0.407,
+  0.288,
+  0.231,
+  0.19,
+  0.222,
+  0.413,
+  0.407,
+  0.353,
+  0.258,
+  0.206,
+  0.18,
+  0.203,
+  0.427,
+  0.426,
+  0.388,
+  0.275,
+  0.216,
+  0.161,
+  0.163,
+  0.423,
+  0.411,
+  0.329,
+  0.214,
+  0.178,
+  0.142,
+  0.105,
+  0.465,
+  0.448,
+  0.375,
+  0.477,
+  0.368,
+  0.486,
+  0.384,
+  0.475,
+  0.454,
+  0.397,
+  0.446,
+  0.402,
+  0.472,
+  0.595,
+  0.628,
+  0.553,
+  0.455,
+  0.459,
+  0.396,
+  0.444,
+  0.339,
+  0.513,
+  0.49,
+  0.409,
+  0.462,
+  0.45,
+  0.416,
+  0.526,
+  0.524,
+  0.432,
+  0.352,
+  0.316,
+  0.412,
+  0.352,
+  0.281,
+  0.362,
+  0.276,
+  0.261,
+  0.269,
+  0.293,
+  0.275,
+  0.203,
+  0.633,
+  0.694,
+  0.559,
+  0.454,
+  0.52,
+  0.675,
+  0.73,
+  0.772,
+  0.749,
+  0.559,
+  0.386,
+  0.52,
+  0.64,
+  0.714,
+  0.763,
+  0.729,
+  0.577,
+  0.44,
+  0.545,
+  0.631,
+  0.7,
+  0.755,
+  0.704,
+  0.506,
+  0.4,
+  0.576,
+  0.746,
+  0.828,
+  0.774,
+  0.684,
+  0.606,
+  0.542,
+  0.467,
+  0.417,
+  0.331,
+  0.552,
+  0.513,
+  0.448,
+  0.38,
+  0.248,
+  0.185,
+  0.132,
+  0.512,
+  0.498,
+  0.496,
+  0.354,
+  0.437,
+  0.358,
+  0.26,
+  0.519,
+  0.475,
+  0.485,
+  0.378,
+  0.468,
+  0.498,
+  0.382,
+  0.515,
+  0.432,
+  0.466,
+  0.353,
+  0.429,
+  0.361,
+  0.306,
+  0.472,
+  0.393,
+  0.396,
+  0.33,
+  0.435,
+  0.459,
+  0.646,
+  0.695,
+  0.636,
+  0.604,
+  0.447,
+  0.464,
+  0.386,
+  0.412,
+  0.594,
+  0.547,
+  0.532,
+  0.414,
+  0.497,
+  0.533,
+  0.515,
+  0.578,
+  0.523,
+  0.509,
+  0.359,
+  0.471,
+  0.392,
+  0.498,
+  0.561,
+  0.525,
+  0.517,
+  0.365,
+  0.498,
+  0.526,
+  0.468,
+  0.367,
+  0.374,
+  0.297,
+  0.336,
+  0.328,
+  0.31,
+  0.295,
+  0.244,
+  0.321,
+  0.285,
+  0.356,
+  0.338,
+  0.293,
+  0.318,
+  0.347,
+  0.295,
+  0.212,
+  0.69,
+  0.701,
+  0.545,
+  0.374,
+  0.644,
+  0.733,
+  0.738,
+  0.776,
+  0.721,
+  0.526,
+  0.41,
+  0.625,
+  0.718,
+  0.743,
+  0.8,
+  0.758,
+  0.562,
+  0.414,
+  0.709,
+  0.759,
+  0.833,
+  0.866,
+  0.801,
+  0.579,
+  0.404,
+  0.765,
+  0.817,
+  0.871,
+  0.68,
+  0.523,
+  0.392,
+  0.275,
+  0.226,
+  0.22,
+  0.399,
+  0.358,
+  0.32,
+  0.296,
+  0.206,
+  0.134,
+  0.091,
+  0.435,
+  0.602,
+  0.495,
+  0.508,
+  0.381,
+  0.499,
+  0.418,
+  0.525,
+  0.465,
+  0.33,
+  0.467,
+  0.335,
+  0.532,
+  0.527,
+  0.549,
+  0.488,
+  0.329,
+  0.468,
+  0.359,
+  0.524,
+  0.391,
+  0.501,
+  0.456,
+  0.367,
+  0.472,
+  0.325,
+  0.461,
+  0.3,
+  0.617,
+  0.748,
+  0.615,
+  0.607,
+  0.492,
+  0.533,
+  0.384,
+  0.707,
+  0.703,
+  0.55,
+  0.61,
+  0.531,
+  0.507,
+  0.608,
+  0.682,
+  0.628,
+  0.537,
+  0.441,
+  0.491,
+  0.452,
+  0.424,
+  0.707,
+  0.704,
+  0.609,
+  0.474,
+  0.308,
+  0.235,
+  0.153,
+  0.66,
+  0.705,
+  0.597,
+  0.585,
+  0.579,
+  0.44,
+  0.335,
+  0.737,
+  0.736,
+  0.648,
+  0.553,
+  0.565,
+  0.507,
+  0.506,
+  0.766,
+  0.757,
+  0.663,
+  0.543,
+  0.552,
+  0.433,
+  0.332,
+  0.735,
+  0.73,
+  0.65,
+  0.479,
+  0.528,
+  0.534,
+  0.563,
+  0.769,
+  0.755,
+  0.689,
+  0.506,
+  0.572,
+  0.423,
+  0.312,
+  0.739,
+  0.696,
+  0.65,
+  0.434,
+  0.561,
+  0.612,
+  0.428,
+  0.808,
+  0.758,
+  0.69,
+  0.475,
+  0.576,
+  0.424,
+  0.403,
+  0.814,
+  0.761,
+  0.698,
+  0.48,
+  0.58,
+  0.611,
+  0.437,
+  0.333,
+  0.239,
+  0.189,
+  0.68,
+  0.835,
+  0.684,
+  0.518,
+  0.527,
+  0.774,
+  0.789,
+  0.848,
+  0.84,
+  0.645,
+  0.493,
+  0.603,
+  0.825,
+  0.84,
+  0.883,
+  0.914,
+  0.674,
+  0.484,
+  0.614,
+  0.774,
+  0.856,
+  0.894,
+  0.89,
+  0.623,
+  0.483,
+  0.745,
+  0.88,
+  0.914,
+  0.857,
+  0.748,
+  0.605,
+  0.508,
+  0.444,
+  0.406,
+  0.371,
+  0.632,
+  0.593,
+  0.565,
+  0.474,
+  0.315,
+  0.246,
+  0.222,
+  0.77,
+  0.741,
+  0.721,
+  0.474,
+  0.631,
+  0.491,
+  0.448,
+  0.853,
+  0.837,
+  0.782,
+  0.508,
+  0.644,
+  0.741,
+  0.649,
+  0.848,
+  0.822,
+  0.775,
+  0.503,
+  0.644,
+  0.521,
+  0.567,
+  0.873,
+  0.831,
+  0.774,
+  0.536,
+  0.35,
+  0.243,
+  0.501,
+  0.858,
+  0.919,
+  0.848,
+  0.787,
+  0.511,
+  0.482,
+  0.603,
+  0.921,
+  0.984,
+  0.991,
+  0.978,
+  0.877,
+  0.764,
+  0.742,
+  0.948,
+  0.878
+ ],
+ "hits": [
+  [
+   0.186,
+   0.75,
+   0
+  ],
+  [
+   0.43,
+   0.58,
+   0
+  ],
+  [
+   2.148,
+   0.67,
+   0
+  ],
+  [
+   2.368,
+   1.0,
+   0
+  ],
+  [
+   3.878,
+   0.79,
+   0
+  ],
+  [
+   4.11,
+   0.85,
+   0
+  ],
+  [
+   5.608,
+   0.78,
+   0
+  ],
+  [
+   5.828,
+   0.97,
+   0
+  ],
+  [
+   6.211,
+   0.6,
+   0
+  ],
+  [
+   6.351,
+   0.57,
+   0
+  ],
+  [
+   6.92,
+   0.67,
+   0
+  ],
+  [
+   9.137,
+   0.63,
+   0
+  ],
+  [
+   9.346,
+   0.85,
+   0
+  ],
+  [
+   9.95,
+   0.96,
+   0
+  ],
+  [
+   10.832,
+   0.85,
+   0
+  ],
+  [
+   11.552,
+   0.6,
+   0
+  ],
+  [
+   12.028,
+   0.56,
+   0
+  ],
+  [
+   15.124,
+   0.41,
+   1
+  ],
+  [
+   15.555,
+   0.26,
+   0
+  ],
+  [
+   15.987,
+   0.35,
+   0
+  ],
+  [
+   16.419,
+   0.55,
+   0
+  ],
+  [
+   16.851,
+   0.55,
+   1
+  ],
+  [
+   17.284,
+   0.33,
+   0
+  ],
+  [
+   17.717,
+   0.65,
+   0
+  ],
+  [
+   18.15,
+   0.55,
+   0
+  ],
+  [
+   18.583,
+   0.65,
+   1
+  ],
+  [
+   19.017,
+   0.51,
+   0
+  ],
+  [
+   19.451,
+   0.92,
+   0
+  ],
+  [
+   19.885,
+   0.5,
+   0
+  ],
+  [
+   20.32,
+   0.45,
+   1
+  ],
+  [
+   20.754,
+   0.53,
+   0
+  ],
+  [
+   21.189,
+   0.67,
+   0
+  ],
+  [
+   21.623,
+   0.49,
+   0
+  ],
+  [
+   22.058,
+   0.76,
+   1
+  ],
+  [
+   22.492,
+   0.2,
+   0
+  ],
+  [
+   22.927,
+   0.57,
+   0
+  ],
+  [
+   23.362,
+   0.57,
+   0
+  ],
+  [
+   23.796,
+   0.37,
+   1
+  ],
+  [
+   24.231,
+   0.47,
+   0
+  ],
+  [
+   24.665,
+   0.61,
+   0
+  ],
+  [
+   25.1,
+   0.46,
+   0
+  ],
+  [
+   25.534,
+   0.47,
+   1
+  ],
+  [
+   25.968,
+   0.66,
+   0
+  ],
+  [
+   26.403,
+   1.0,
+   0
+  ],
+  [
+   26.837,
+   0.65,
+   0
+  ],
+  [
+   27.272,
+   0.85,
+   1
+  ],
+  [
+   27.707,
+   0.55,
+   0
+  ],
+  [
+   28.142,
+   0.9,
+   0
+  ],
+  [
+   28.577,
+   0.76,
+   0
+  ],
+  [
+   29.013,
+   0.4,
+   1
+  ],
+  [
+   29.449,
+   0.47,
+   0
+  ],
+  [
+   29.885,
+   0.5,
+   0
+  ],
+  [
+   30.321,
+   0.36,
+   0
+  ],
+  [
+   30.757,
+   0.38,
+   1
+  ],
+  [
+   31.193,
+   0.38,
+   0
+  ],
+  [
+   31.629,
+   0.34,
+   0
+  ],
+  [
+   32.064,
+   0.42,
+   0
+  ],
+  [
+   32.499,
+   0.3,
+   1
+  ],
+  [
+   32.934,
+   0.27,
+   0
+  ],
+  [
+   33.369,
+   0.42,
+   0
+  ],
+  [
+   33.803,
+   0.22,
+   0
+  ],
+  [
+   34.237,
+   0.39,
+   1
+  ],
+  [
+   34.671,
+   0.32,
+   0
+  ],
+  [
+   35.105,
+   0.28,
+   0
+  ],
+  [
+   35.539,
+   0.42,
+   0
+  ],
+  [
+   35.972,
+   0.88,
+   1
+  ],
+  [
+   36.406,
+   0.39,
+   0
+  ],
+  [
+   36.841,
+   0.62,
+   0
+  ],
+  [
+   37.275,
+   0.79,
+   0
+  ],
+  [
+   37.709,
+   0.51,
+   1
+  ],
+  [
+   38.144,
+   0.73,
+   0
+  ],
+  [
+   38.579,
+   0.55,
+   0
+  ],
+  [
+   39.013,
+   0.49,
+   0
+  ],
+  [
+   39.448,
+   0.9,
+   1
+  ],
+  [
+   39.883,
+   0.5,
+   0
+  ],
+  [
+   40.317,
+   0.5,
+   0
+  ],
+  [
+   40.752,
+   0.94,
+   0
+  ],
+  [
+   41.186,
+   0.57,
+   1
+  ],
+  [
+   41.62,
+   0.65,
+   0
+  ],
+  [
+   42.055,
+   0.66,
+   0
+  ],
+  [
+   42.489,
+   0.57,
+   0
+  ],
+  [
+   42.923,
+   1.0,
+   1
+  ],
+  [
+   43.357,
+   0.31,
+   0
+  ],
+  [
+   43.791,
+   0.65,
+   0
+  ],
+  [
+   44.225,
+   0.93,
+   0
+  ],
+  [
+   44.659,
+   0.21,
+   1
+  ],
+  [
+   45.093,
+   0.58,
+   0
+  ],
+  [
+   45.528,
+   0.79,
+   0
+  ],
+  [
+   45.962,
+   0.65,
+   0
+  ],
+  [
+   46.397,
+   1.0,
+   1
+  ],
+  [
+   46.831,
+   0.54,
+   0
+  ],
+  [
+   47.266,
+   0.58,
+   0
+  ],
+  [
+   47.701,
+   0.82,
+   0
+  ],
+  [
+   48.135,
+   0.65,
+   1
+  ],
+  [
+   48.57,
+   0.79,
+   0
+  ],
+  [
+   49.005,
+   1.0,
+   0
+  ],
+  [
+   49.439,
+   0.5,
+   0
+  ],
+  [
+   49.874,
+   1.0,
+   1
+  ],
+  [
+   50.309,
+   0.29,
+   0
+  ],
+  [
+   50.744,
+   0.57,
+   0
+  ],
+  [
+   51.178,
+   0.68,
+   0
+  ],
+  [
+   51.613,
+   1.0,
+   1
+  ],
+  [
+   52.048,
+   0.57,
+   0
+  ],
+  [
+   52.482,
+   0.83,
+   0
+  ],
+  [
+   52.917,
+   0.57,
+   0
+  ],
+  [
+   53.352,
+   1.0,
+   1
+  ],
+  [
+   53.786,
+   0.62,
+   0
+  ],
+  [
+   54.221,
+   0.73,
+   0
+  ],
+  [
+   54.656,
+   0.92,
+   0
+  ],
+  [
+   55.09,
+   0.38,
+   1
+  ],
+  [
+   55.525,
+   0.52,
+   0
+  ],
+  [
+   55.959,
+   0.58,
+   0
+  ],
+  [
+   56.394,
+   0.84,
+   0
+  ],
+  [
+   56.828,
+   0.66,
+   1
+  ],
+  [
+   57.263,
+   0.42,
+   0
+  ],
+  [
+   57.698,
+   0.84,
+   0
+  ],
+  [
+   58.132,
+   0.91,
+   0
+  ],
+  [
+   58.567,
+   0.6,
+   1
+  ],
+  [
+   59.002,
+   0.78,
+   0
+  ],
+  [
+   59.436,
+   0.75,
+   0
+  ],
+  [
+   59.871,
+   0.32,
+   0
+  ],
+  [
+   60.306,
+   0.88,
+   1
+  ],
+  [
+   60.741,
+   0.36,
+   0
+  ],
+  [
+   61.176,
+   0.55,
+   0
+  ],
+  [
+   61.611,
+   0.98,
+   0
+  ],
+  [
+   62.046,
+   0.37,
+   1
+  ],
+  [
+   62.48,
+   0.9,
+   0
+  ],
+  [
+   62.915,
+   0.6,
+   0
+  ],
+  [
+   63.35,
+   0.5,
+   0
+  ],
+  [
+   63.785,
+   0.39,
+   1
+  ],
+  [
+   64.22,
+   0.47,
+   0
+  ],
+  [
+   64.655,
+   0.5,
+   0
+  ],
+  [
+   65.089,
+   1.0,
+   0
+  ],
+  [
+   65.524,
+   0.58,
+   1
+  ],
+  [
+   65.959,
+   0.96,
+   0
+  ],
+  [
+   66.393,
+   0.79,
+   0
+  ],
+  [
+   66.828,
+   0.55,
+   0
+  ],
+  [
+   67.262,
+   1.0,
+   1
+  ],
+  [
+   67.697,
+   0.35,
+   0
+  ],
+  [
+   68.131,
+   0.6,
+   0
+  ],
+  [
+   68.566,
+   0.99,
+   0
+  ],
+  [
+   69.0,
+   0.39,
+   1
+  ],
+  [
+   69.435,
+   1.0,
+   0
+  ],
+  [
+   69.87,
+   0.59,
+   0
+  ],
+  [
+   70.305,
+   1.0,
+   0
+  ],
+  [
+   70.739,
+   0.47,
+   1
+  ],
+  [
+   71.174,
+   0.81,
+   0
+  ],
+  [
+   71.609,
+   0.89,
+   0
+  ],
+  [
+   72.045,
+   0.86,
+   0
+  ],
+  [
+   72.48,
+   0.78,
+   1
+  ],
+  [
+   72.915,
+   0.51,
+   0
+  ],
+  [
+   73.35,
+   1.0,
+   0
+  ],
+  [
+   73.785,
+   0.81,
+   0
+  ],
+  [
+   74.22,
+   0.67,
+   1
+  ],
+  [
+   74.654,
+   0.71,
+   0
+  ],
+  [
+   75.089,
+   0.83,
+   0
+  ],
+  [
+   75.524,
+   1.0,
+   0
+  ],
+  [
+   75.958,
+   0.76,
+   1
+  ],
+  [
+   76.392,
+   0.71,
+   0
+  ],
+  [
+   76.827,
+   0.61,
+   0
+  ],
+  [
+   77.261,
+   0.64,
+   0
+  ],
+  [
+   77.695,
+   0.36,
+   1
+  ],
+  [
+   78.129,
+   0.23,
+   0
+  ],
+  [
+   78.563,
+   0.49,
+   0
+  ],
+  [
+   78.997,
+   0.63,
+   0
+  ],
+  [
+   79.432,
+   0.64,
+   1
+  ],
+  [
+   79.866,
+   1.0,
+   0
+  ],
+  [
+   80.301,
+   0.82,
+   0
+  ],
+  [
+   80.735,
+   0.27,
+   0
+  ],
+  [
+   81.17,
+   0.44,
+   1
+  ],
+  [
+   81.605,
+   0.27,
+   0
+  ],
+  [
+   82.04,
+   0.54,
+   0
+  ],
+  [
+   82.475,
+   0.49,
+   0
+  ],
+  [
+   82.91,
+   0.54,
+   1
+  ],
+  [
+   83.344,
+   1.0,
+   0
+  ],
+  [
+   83.779,
+   0.43,
+   0
+  ],
+  [
+   84.214,
+   0.3,
+   0
+  ],
+  [
+   84.648,
+   0.47,
+   1
+  ],
+  [
+   85.083,
+   0.23,
+   0
+  ],
+  [
+   85.517,
+   0.6,
+   0
+  ],
+  [
+   85.952,
+   0.83,
+   0
+  ],
+  [
+   86.386,
+   0.56,
+   1
+  ],
+  [
+   86.82,
+   0.92,
+   0
+  ],
+  [
+   87.255,
+   0.58,
+   0
+  ],
+  [
+   87.689,
+   0.42,
+   0
+  ],
+  [
+   88.123,
+   0.57,
+   1
+  ],
+  [
+   88.558,
+   0.33,
+   0
+  ],
+  [
+   88.993,
+   0.65,
+   0
+  ],
+  [
+   89.427,
+   0.78,
+   0
+  ],
+  [
+   89.862,
+   0.65,
+   1
+  ],
+  [
+   90.297,
+   0.94,
+   0
+  ],
+  [
+   90.732,
+   0.6,
+   0
+  ],
+  [
+   91.167,
+   0.58,
+   0
+  ],
+  [
+   91.603,
+   0.37,
+   1
+  ],
+  [
+   92.038,
+   0.42,
+   0
+  ],
+  [
+   92.473,
+   0.53,
+   0
+  ],
+  [
+   92.908,
+   0.41,
+   0
+  ],
+  [
+   93.344,
+   0.37,
+   1
+  ],
+  [
+   93.779,
+   0.43,
+   0
+  ],
+  [
+   94.214,
+   0.46,
+   0
+  ],
+  [
+   94.649,
+   0.34,
+   0
+  ],
+  [
+   95.083,
+   0.56,
+   1
+  ],
+  [
+   95.518,
+   0.35,
+   0
+  ],
+  [
+   95.953,
+   0.49,
+   0
+  ],
+  [
+   96.387,
+   0.32,
+   0
+  ],
+  [
+   96.821,
+   0.35,
+   1
+  ],
+  [
+   97.255,
+   0.84,
+   0
+  ],
+  [
+   97.69,
+   0.71,
+   0
+  ],
+  [
+   98.124,
+   0.4,
+   0
+  ],
+  [
+   98.558,
+   0.99,
+   1
+  ],
+  [
+   98.992,
+   0.34,
+   0
+  ],
+  [
+   99.426,
+   0.59,
+   0
+  ],
+  [
+   99.86,
+   0.7,
+   0
+  ],
+  [
+   100.294,
+   0.45,
+   1
+  ],
+  [
+   100.728,
+   1.0,
+   0
+  ],
+  [
+   101.162,
+   0.79,
+   0
+  ],
+  [
+   101.596,
+   0.89,
+   0
+  ],
+  [
+   102.03,
+   1.0,
+   1
+  ],
+  [
+   102.464,
+   0.45,
+   0
+  ],
+  [
+   102.898,
+   0.83,
+   0
+  ],
+  [
+   103.332,
+   0.87,
+   0
+  ],
+  [
+   103.767,
+   0.33,
+   1
+  ],
+  [
+   104.201,
+   0.84,
+   0
+  ],
+  [
+   104.636,
+   0.67,
+   0
+  ],
+  [
+   105.07,
+   0.81,
+   0
+  ],
+  [
+   105.505,
+   1.0,
+   1
+  ],
+  [
+   105.94,
+   0.53,
+   0
+  ],
+  [
+   106.375,
+   0.68,
+   0
+  ],
+  [
+   106.81,
+   1.0,
+   0
+  ],
+  [
+   107.245,
+   0.45,
+   1
+  ],
+  [
+   107.68,
+   1.0,
+   0
+  ],
+  [
+   108.115,
+   1.0,
+   0
+  ],
+  [
+   108.549,
+   0.68,
+   0
+  ],
+  [
+   108.984,
+   1.0,
+   1
+  ],
+  [
+   109.419,
+   0.82,
+   0
+  ],
+  [
+   109.854,
+   0.83,
+   0
+  ],
+  [
+   110.288,
+   1.0,
+   0
+  ],
+  [
+   110.722,
+   0.39,
+   1
+  ],
+  [
+   111.157,
+   1.0,
+   0
+  ],
+  [
+   111.591,
+   0.9,
+   0
+  ],
+  [
+   112.025,
+   1.0,
+   0
+  ],
+  [
+   112.459,
+   0.45,
+   1
+  ],
+  [
+   112.893,
+   0.5,
+   0
+  ],
+  [
+   113.327,
+   0.82,
+   0
+  ],
+  [
+   113.761,
+   0.76,
+   0
+  ],
+  [
+   114.195,
+   0.9,
+   1
+  ],
+  [
+   114.629,
+   0.85,
+   0
+  ],
+  [
+   115.063,
+   1.0,
+   0
+  ],
+  [
+   115.497,
+   0.67,
+   0
+  ],
+  [
+   115.931,
+   0.91,
+   1
+  ],
+  [
+   116.365,
+   0.38,
+   0
+  ],
+  [
+   116.799,
+   0.8,
+   0
+  ],
+  [
+   117.233,
+   1.0,
+   0
+  ],
+  [
+   117.667,
+   0.35,
+   1
+  ],
+  [
+   118.101,
+   1.0,
+   0
+  ],
+  [
+   118.535,
+   0.72,
+   0
+  ],
+  [
+   118.969,
+   0.74,
+   0
+  ],
+  [
+   119.403,
+   1.0,
+   1
+  ],
+  [
+   119.837,
+   0.62,
+   0
+  ],
+  [
+   120.271,
+   0.76,
+   0
+  ],
+  [
+   120.705,
+   0.91,
+   0
+  ],
+  [
+   121.139,
+   0.53,
+   1
+  ],
+  [
+   121.573,
+   1.0,
+   0
+  ],
+  [
+   122.007,
+   1.0,
+   0
+  ],
+  [
+   122.44,
+   0.68,
+   0
+  ],
+  [
+   122.874,
+   1.0,
+   1
+  ],
+  [
+   123.308,
+   0.74,
+   0
+  ],
+  [
+   123.742,
+   0.64,
+   0
+  ],
+  [
+   124.176,
+   1.0,
+   0
+  ],
+  [
+   124.609,
+   0.77,
+   1
+  ],
+  [
+   125.043,
+   1.0,
+   0
+  ],
+  [
+   125.477,
+   1.0,
+   0
+  ],
+  [
+   125.912,
+   0.28,
+   0
+  ],
+  [
+   126.346,
+   0.85,
+   1
+  ],
+  [
+   126.781,
+   0.87,
+   0
+  ],
+  [
+   127.216,
+   1.0,
+   0
+  ],
+  [
+   127.651,
+   1.0,
+   0
+  ],
+  [
+   128.086,
+   1.0,
+   1
+  ],
+  [
+   128.521,
+   1.0,
+   0
+  ],
+  [
+   128.957,
+   0.96,
+   0
+  ],
+  [
+   129.393,
+   1.0,
+   0
+  ],
+  [
+   129.828,
+   0.72,
+   1
+  ],
+  [
+   130.264,
+   1.0,
+   0
+  ],
+  [
+   130.699,
+   1.0,
+   0
+  ],
+  [
+   131.135,
+   0.73,
+   0
+  ],
+  [
+   131.57,
+   1.0,
+   1
+  ],
+  [
+   132.005,
+   0.91,
+   0
+  ],
+  [
+   132.439,
+   1.0,
+   0
+  ],
+  [
+   132.874,
+   1.0,
+   0
+  ],
+  [
+   133.308,
+   0.88,
+   1
+  ],
+  [
+   133.742,
+   0.95,
+   0
+  ],
+  [
+   134.176,
+   0.74,
+   0
+  ],
+  [
+   134.61,
+   0.41,
+   0
+  ],
+  [
+   135.043,
+   0.83,
+   1
+  ],
+  [
+   135.477,
+   0.29,
+   0
+  ],
+  [
+   135.911,
+   0.62,
+   0
+  ],
+  [
+   136.344,
+   0.76,
+   0
+  ],
+  [
+   136.778,
+   0.48,
+   1
+  ],
+  [
+   137.212,
+   1.0,
+   0
+  ],
+  [
+   137.646,
+   0.78,
+   0
+  ],
+  [
+   138.08,
+   0.36,
+   0
+  ],
+  [
+   138.514,
+   0.77,
+   1
+  ],
+  [
+   138.949,
+   0.36,
+   0
+  ],
+  [
+   139.383,
+   0.67,
+   0
+  ],
+  [
+   139.817,
+   0.42,
+   0
+  ],
+  [
+   140.252,
+   0.4,
+   1
+  ],
+  [
+   140.686,
+   0.83,
+   0
+  ],
+  [
+   141.121,
+   0.54,
+   0
+  ],
+  [
+   141.555,
+   0.35,
+   0
+  ],
+  [
+   141.99,
+   0.72,
+   1
+  ],
+  [
+   142.424,
+   0.28,
+   0
+  ],
+  [
+   142.859,
+   0.56,
+   0
+  ],
+  [
+   143.293,
+   0.72,
+   0
+  ],
+  [
+   143.727,
+   0.41,
+   1
+  ],
+  [
+   144.162,
+   0.95,
+   0
+  ],
+  [
+   144.596,
+   0.7,
+   0
+  ],
+  [
+   145.03,
+   0.4,
+   0
+  ],
+  [
+   145.464,
+   0.7,
+   1
+  ],
+  [
+   145.899,
+   0.4,
+   0
+  ],
+  [
+   146.333,
+   0.85,
+   0
+  ],
+  [
+   146.767,
+   0.96,
+   0
+  ],
+  [
+   147.202,
+   0.85,
+   1
+  ],
+  [
+   147.637,
+   1.0,
+   0
+  ],
+  [
+   148.071,
+   1.0,
+   0
+  ],
+  [
+   148.506,
+   0.52,
+   0
+  ],
+  [
+   148.941,
+   0.71,
+   1
+  ],
+  [
+   149.376,
+   0.32,
+   0
+  ],
+  [
+   149.811,
+   0.55,
+   0
+  ],
+  [
+   150.245,
+   0.38,
+   0
+  ],
+  [
+   150.68,
+   0.41,
+   1
+  ],
+  [
+   151.115,
+   0.55,
+   0
+  ],
+  [
+   151.549,
+   0.52,
+   0
+  ],
+  [
+   151.984,
+   0.47,
+   0
+  ],
+  [
+   152.418,
+   0.78,
+   1
+  ],
+  [
+   152.852,
+   0.29,
+   0
+  ],
+  [
+   153.286,
+   0.52,
+   0
+  ],
+  [
+   153.72,
+   0.67,
+   0
+  ],
+  [
+   154.154,
+   0.44,
+   1
+  ],
+  [
+   154.588,
+   0.82,
+   0
+  ],
+  [
+   155.022,
+   0.72,
+   0
+  ],
+  [
+   155.456,
+   0.29,
+   0
+  ],
+  [
+   155.89,
+   0.8,
+   1
+  ],
+  [
+   156.324,
+   0.34,
+   0
+  ],
+  [
+   156.758,
+   0.58,
+   0
+  ],
+  [
+   157.192,
+   0.99,
+   0
+  ],
+  [
+   157.626,
+   0.61,
+   1
+  ],
+  [
+   158.06,
+   0.92,
+   0
+  ],
+  [
+   158.495,
+   0.91,
+   0
+  ],
+  [
+   158.929,
+   0.61,
+   0
+  ],
+  [
+   159.363,
+   1.0,
+   1
+  ],
+  [
+   159.798,
+   0.46,
+   0
+  ],
+  [
+   160.232,
+   0.88,
+   0
+  ],
+  [
+   160.667,
+   1.0,
+   0
+  ],
+  [
+   161.101,
+   0.98,
+   1
+  ],
+  [
+   161.536,
+   0.79,
+   0
+  ],
+  [
+   161.97,
+   0.89,
+   0
+  ],
+  [
+   162.405,
+   0.38,
+   0
+  ],
+  [
+   162.839,
+   1.0,
+   1
+  ],
+  [
+   163.273,
+   0.28,
+   0
+  ],
+  [
+   163.708,
+   0.72,
+   0
+  ],
+  [
+   164.142,
+   1.0,
+   0
+  ],
+  [
+   164.576,
+   0.39,
+   1
+  ],
+  [
+   165.01,
+   1.0,
+   0
+  ],
+  [
+   165.444,
+   0.79,
+   0
+  ],
+  [
+   165.878,
+   0.3,
+   0
+  ],
+  [
+   166.313,
+   0.84,
+   1
+  ],
+  [
+   166.747,
+   0.42,
+   0
+  ],
+  [
+   167.181,
+   0.67,
+   0
+  ],
+  [
+   167.615,
+   0.95,
+   0
+  ],
+  [
+   168.049,
+   0.52,
+   1
+  ],
+  [
+   168.483,
+   1.0,
+   0
+  ],
+  [
+   168.917,
+   0.88,
+   0
+  ],
+  [
+   169.351,
+   0.66,
+   0
+  ],
+  [
+   169.785,
+   0.84,
+   1
+  ],
+  [
+   170.219,
+   0.4,
+   0
+  ],
+  [
+   170.653,
+   0.63,
+   0
+  ],
+  [
+   171.086,
+   0.69,
+   0
+  ],
+  [
+   171.52,
+   0.44,
+   1
+  ],
+  [
+   171.954,
+   1.0,
+   0
+  ],
+  [
+   172.388,
+   0.51,
+   0
+  ],
+  [
+   172.823,
+   0.42,
+   0
+  ],
+  [
+   173.257,
+   1.0,
+   1
+  ],
+  [
+   173.691,
+   0.56,
+   0
+  ],
+  [
+   174.126,
+   0.74,
+   0
+  ],
+  [
+   174.56,
+   0.9,
+   0
+  ],
+  [
+   174.995,
+   0.59,
+   1
+  ],
+  [
+   175.429,
+   1.0,
+   0
+  ],
+  [
+   175.863,
+   0.55,
+   0
+  ],
+  [
+   176.298,
+   0.62,
+   0
+  ],
+  [
+   176.732,
+   1.0,
+   1
+  ],
+  [
+   177.166,
+   0.55,
+   0
+  ],
+  [
+   177.6,
+   0.61,
+   0
+  ],
+  [
+   178.034,
+   0.59,
+   0
+  ],
+  [
+   178.468,
+   1.0,
+   1
+  ],
+  [
+   178.901,
+   1.0,
+   0
+  ],
+  [
+   179.335,
+   0.88,
+   0
+  ],
+  [
+   179.769,
+   0.53,
+   0
+  ],
+  [
+   180.202,
+   0.88,
+   1
+  ],
+  [
+   180.636,
+   0.48,
+   0
+  ],
+  [
+   181.07,
+   0.66,
+   0
+  ],
+  [
+   181.504,
+   0.65,
+   0
+  ],
+  [
+   181.938,
+   0.54,
+   1
+  ],
+  [
+   182.371,
+   0.28,
+   0
+  ],
+  [
+   182.805,
+   0.3,
+   0
+  ],
+  [
+   183.239,
+   0.64,
+   0
+  ],
+  [
+   183.673,
+   1.0,
+   1
+  ],
+  [
+   184.107,
+   0.31,
+   0
+  ],
+  [
+   184.541,
+   0.37,
+   0
+  ],
+  [
+   184.974,
+   0.99,
+   0
+  ],
+  [
+   185.408,
+   0.88,
+   1
+  ],
+  [
+   185.842,
+   0.86,
+   0
+  ],
+  [
+   186.276,
+   1.0,
+   0
+  ],
+  [
+   186.71,
+   0.43,
+   0
+  ],
+  [
+   187.144,
+   1.0,
+   1
+  ],
+  [
+   187.578,
+   0.38,
+   0
+  ],
+  [
+   188.012,
+   0.93,
+   0
+  ],
+  [
+   188.446,
+   0.89,
+   0
+  ],
+  [
+   188.88,
+   0.8,
+   1
+  ],
+  [
+   189.314,
+   1.0,
+   0
+  ],
+  [
+   189.748,
+   1.0,
+   0
+  ],
+  [
+   190.181,
+   0.62,
+   0
+  ],
+  [
+   190.615,
+   1.0,
+   1
+  ],
+  [
+   191.049,
+   0.36,
+   0
+  ],
+  [
+   191.482,
+   0.61,
+   0
+  ],
+  [
+   191.916,
+   1.0,
+   0
+  ],
+  [
+   192.35,
+   0.53,
+   1
+  ],
+  [
+   192.783,
+   1.0,
+   0
+  ],
+  [
+   193.217,
+   0.54,
+   0
+  ],
+  [
+   193.65,
+   0.89,
+   0
+  ],
+  [
+   194.084,
+   1.0,
+   1
+  ],
+  [
+   194.518,
+   0.71,
+   0
+  ],
+  [
+   194.951,
+   0.72,
+   0
+  ],
+  [
+   195.385,
+   1.0,
+   0
+  ],
+  [
+   195.819,
+   0.68,
+   1
+  ],
+  [
+   196.253,
+   1.0,
+   0
+  ],
+  [
+   196.687,
+   0.57,
+   0
+  ],
+  [
+   197.121,
+   0.89,
+   0
+  ],
+  [
+   197.555,
+   1.0,
+   1
+  ],
+  [
+   197.989,
+   0.35,
+   0
+  ],
+  [
+   198.423,
+   0.82,
+   0
+  ],
+  [
+   198.857,
+   1.0,
+   0
+  ],
+  [
+   199.291,
+   0.85,
+   1
+  ],
+  [
+   199.725,
+   0.83,
+   0
+  ],
+  [
+   200.158,
+   0.96,
+   0
+  ],
+  [
+   200.592,
+   0.76,
+   0
+  ],
+  [
+   201.026,
+   0.82,
+   1
+  ],
+  [
+   201.46,
+   0.33,
+   0
+  ],
+  [
+   201.894,
+   0.95,
+   0
+  ],
+  [
+   202.328,
+   1.0,
+   0
+  ],
+  [
+   202.762,
+   0.47,
+   1
+  ],
+  [
+   203.196,
+   0.8,
+   0
+  ],
+  [
+   203.63,
+   0.86,
+   0
+  ],
+  [
+   204.064,
+   0.87,
+   0
+  ],
+  [
+   204.497,
+   1.0,
+   1
+  ],
+  [
+   204.931,
+   0.57,
+   0
+  ],
+  [
+   205.364,
+   0.81,
+   0
+  ],
+  [
+   205.798,
+   1.0,
+   0
+  ],
+  [
+   206.231,
+   0.88,
+   1
+  ],
+  [
+   206.665,
+   0.93,
+   0
+  ],
+  [
+   207.098,
+   0.92,
+   0
+  ],
+  [
+   207.531,
+   0.74,
+   0
+  ],
+  [
+   207.965,
+   1.0,
+   1
+  ],
+  [
+   208.399,
+   0.79,
+   0
+  ],
+  [
+   208.832,
+   0.71,
+   0
+  ],
+  [
+   209.266,
+   0.95,
+   0
+  ],
+  [
+   209.7,
+   0.8,
+   1
+  ],
+  [
+   210.134,
+   0.92,
+   0
+  ],
+  [
+   210.568,
+   0.94,
+   0
+  ],
+  [
+   211.001,
+   0.31,
+   0
+  ],
+  [
+   211.435,
+   0.8,
+   1
+  ],
+  [
+   211.869,
+   0.57,
+   0
+  ],
+  [
+   212.303,
+   0.53,
+   0
+  ],
+  [
+   212.737,
+   0.49,
+   0
+  ],
+  [
+   213.171,
+   0.66,
+   1
+  ],
+  [
+   213.604,
+   0.31,
+   0
+  ],
+  [
+   214.038,
+   0.51,
+   0
+  ],
+  [
+   214.472,
+   0.57,
+   0
+  ],
+  [
+   214.906,
+   0.51,
+   1
+  ],
+  [
+   215.34,
+   1.0,
+   0
+  ],
+  [
+   215.774,
+   0.78,
+   0
+  ],
+  [
+   216.208,
+   0.34,
+   0
+  ],
+  [
+   216.642,
+   0.69,
+   1
+  ],
+  [
+   217.076,
+   0.3,
+   0
+  ],
+  [
+   217.51,
+   0.63,
+   0
+  ],
+  [
+   217.944,
+   0.48,
+   0
+  ],
+  [
+   218.378,
+   0.4,
+   1
+  ],
+  [
+   218.811,
+   0.73,
+   0
+  ],
+  [
+   219.245,
+   0.51,
+   0
+  ],
+  [
+   219.679,
+   0.29,
+   0
+  ],
+  [
+   220.113,
+   0.57,
+   1
+  ],
+  [
+   220.547,
+   0.33,
+   0
+  ],
+  [
+   220.98,
+   0.64,
+   0
+  ],
+  [
+   221.414,
+   0.63,
+   0
+  ],
+  [
+   221.848,
+   0.51,
+   1
+  ],
+  [
+   222.282,
+   0.93,
+   0
+  ],
+  [
+   222.715,
+   0.49,
+   0
+  ],
+  [
+   223.149,
+   0.28,
+   0
+  ],
+  [
+   223.583,
+   0.65,
+   1
+  ],
+  [
+   224.016,
+   0.53,
+   0
+  ],
+  [
+   224.45,
+   0.67,
+   0
+  ],
+  [
+   224.883,
+   0.92,
+   0
+  ],
+  [
+   225.317,
+   0.73,
+   1
+  ],
+  [
+   225.751,
+   1.0,
+   0
+  ],
+  [
+   226.185,
+   0.96,
+   0
+  ],
+  [
+   226.618,
+   0.76,
+   0
+  ],
+  [
+   227.052,
+   1.0,
+   1
+  ],
+  [
+   227.486,
+   0.49,
+   0
+  ],
+  [
+   227.921,
+   0.72,
+   0
+  ],
+  [
+   228.355,
+   0.65,
+   0
+  ],
+  [
+   228.789,
+   0.54,
+   1
+  ],
+  [
+   229.223,
+   0.57,
+   0
+  ],
+  [
+   229.657,
+   0.36,
+   0
+  ],
+  [
+   230.091,
+   0.52,
+   0
+  ],
+  [
+   230.525,
+   0.74,
+   1
+  ],
+  [
+   230.959,
+   0.33,
+   0
+  ],
+  [
+   231.393,
+   0.54,
+   0
+  ],
+  [
+   231.827,
+   0.35,
+   0
+  ],
+  [
+   232.261,
+   0.26,
+   1
+  ],
+  [
+   232.694,
+   0.87,
+   0
+  ],
+  [
+   233.128,
+   0.81,
+   0
+  ],
+  [
+   233.561,
+   0.41,
+   0
+  ],
+  [
+   233.995,
+   0.73,
+   1
+  ],
+  [
+   234.429,
+   0.34,
+   0
+  ],
+  [
+   234.862,
+   0.58,
+   0
+  ],
+  [
+   235.296,
+   0.9,
+   0
+  ],
+  [
+   235.73,
+   0.52,
+   1
+  ],
+  [
+   236.164,
+   1.0,
+   0
+  ],
+  [
+   236.598,
+   1.0,
+   0
+  ],
+  [
+   237.032,
+   0.4,
+   0
+  ],
+  [
+   237.466,
+   0.84,
+   1
+  ],
+  [
+   237.901,
+   0.4,
+   0
+  ],
+  [
+   238.335,
+   0.6,
+   0
+  ],
+  [
+   238.769,
+   0.97,
+   0
+  ],
+  [
+   239.203,
+   0.46,
+   1
+  ],
+  [
+   239.637,
+   0.8,
+   0
+  ],
+  [
+   240.071,
+   0.67,
+   0
+  ],
+  [
+   240.504,
+   0.29,
+   0
+  ],
+  [
+   240.938,
+   1.0,
+   1
+  ],
+  [
+   241.372,
+   0.31,
+   0
+  ],
+  [
+   241.805,
+   0.64,
+   0
+  ],
+  [
+   242.239,
+   1.0,
+   0
+  ],
+  [
+   242.673,
+   0.44,
+   1
+  ],
+  [
+   243.106,
+   1.0,
+   0
+  ],
+  [
+   243.54,
+   1.0,
+   0
+  ],
+  [
+   243.974,
+   0.28,
+   0
+  ],
+  [
+   244.408,
+   0.91,
+   1
+  ],
+  [
+   244.841,
+   0.41,
+   0
+  ],
+  [
+   245.275,
+   0.7,
+   0
+  ],
+  [
+   245.709,
+   1.0,
+   0
+  ],
+  [
+   246.142,
+   0.77,
+   1
+  ],
+  [
+   246.576,
+   0.27,
+   0
+  ],
+  [
+   247.009,
+   0.63,
+   0
+  ],
+  [
+   247.443,
+   0.22,
+   0
+  ],
+  [
+   247.877,
+   1.0,
+   1
+  ],
+  [
+   248.311,
+   0.28,
+   0
+  ],
+  [
+   248.746,
+   0.69,
+   0
+  ],
+  [
+   249.181,
+   0.43,
+   0
+  ],
+  [
+   249.617,
+   0.74,
+   1
+  ],
+  [
+   250.055,
+   0.33,
+   0
+  ],
+  [
+   250.493,
+   0.93,
+   0
+  ],
+  [
+   250.933,
+   0.81,
+   0
+  ],
+  [
+   251.375,
+   0.67,
+   1
+  ],
+  [
+   252.262,
+   0.62,
+   0
+  ],
+  [
+   252.708,
+   0.3,
+   0
+  ],
+  [
+   253.604,
+   0.29,
+   0
+  ],
+  [
+   254.055,
+   0.38,
+   0
+  ],
+  [
+   254.508,
+   0.34,
+   0
+  ],
+  [
+   254.949,
+   0.23,
+   1
+  ],
+  [
+   255.389,
+   0.36,
+   0
+  ],
+  [
+   256.27,
+   0.39,
+   0
+  ]
+ ],
+ "made": {
+  "by": "scripts/musicvideo/make_timeline.py",
+  "at": "2026-12-04 08:25",
+  "beat_lag_ms": -40.4,
+  "hop_jitter_ms": 11.2,
+  "snare_by_phase": [
+   1.579,
+   1.15,
+   1.13,
+   1.089
+  ],
+  "kick_by_phase": [
+   0.999,
+   1.398,
+   1.457,
+   1.311
+  ],
+  "librosa_tempo": 136.0,
+  "whisper_model": "Systran/faster-whisper-medium.en"
+ }
+}
