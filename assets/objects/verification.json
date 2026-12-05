@@ -1,0 +1,92 @@
+{
+  "identity": {
+    "entries": 1451,
+    "comparisons": 34818,
+    "calls": 90024,
+    "maxError": 2.2737367544323206e-13,
+    "failures": []
+  },
+  "parts": {
+    "objects": 265,
+    "queries": 5097,
+    "controls": 3445,
+    "failures": []
+  },
+  "robustness": {
+    "draws": 9929,
+    "deterministic": 4302,
+    "failures": []
+  },
+  "contract": {
+    "objects": 265,
+    "filesRead": 368,
+    "emittedSourceLocationsCovered": 770,
+    "sourceFilesChanged": [],
+    "showcase": {
+      "frames": 33,
+      "objects": 265,
+      "paintEvents": 7387,
+      "textCalls": 349
+    },
+    "hold": {
+      "grips": 737
+    },
+    "semanticStates": [
+      {
+        "name": "objMug",
+        "key": "level",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objBeaker",
+        "key": "level",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objPhone",
+        "key": "screenOn",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objLaptop",
+        "key": "open",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objCoffeePot",
+        "key": "lidOpen",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objShovel",
+        "key": "load",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objWheelbarrow",
+        "key": "load",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objCloth",
+        "key": "foldAcross",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objDoor",
+        "key": "open",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objFridge",
+        "key": "open",
+        "result": "changed actual paint"
+      },
+      {
+        "name": "objDjDeck",
+        "key": "t",
+        "result": "changed actual paint"
+      }
+    ]
+  }
+}

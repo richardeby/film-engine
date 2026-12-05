@@ -1,0 +1,22 @@
+[
+  {"frame":0,"label":"Scrapyard / day","piece":"placeScrapyard","time":"day"},
+  {"frame":1,"label":"Scrapyard / night","piece":"placeScrapyard","time":"night"},
+  {"frame":2,"label":"Street / day","piece":"placeStreet","time":"day"},
+  {"frame":3,"label":"Street / night","piece":"placeStreet","time":"night"},
+  {"frame":4,"label":"Kitchen / day","piece":"placeKitchen","time":"day"},
+  {"frame":5,"label":"Kitchen / night","piece":"placeKitchen","time":"night"},
+  {"frame":6,"label":"Classroom / day","piece":"placeClassroom","time":"day"},
+  {"frame":7,"label":"Classroom / night","piece":"placeClassroom","time":"night"},
+  {"frame":8,"label":"Gym / day","piece":"placeGym","time":"day"},
+  {"frame":9,"label":"Gym / night","piece":"placeGym","time":"night"},
+  {"frame":10,"label":"Stage / day","piece":"placeStage","time":"day"},
+  {"frame":11,"label":"Stage / night","piece":"placeStage","time":"night"},
+  {"frame":12,"label":"Office / day","piece":"placeOffice","time":"day"},
+  {"frame":13,"label":"Office / night","piece":"placeOffice","time":"night"},
+  {"frame":14,"label":"Lab / day","piece":"placeLab","time":"day"},
+  {"frame":15,"label":"Lab / night","piece":"placeLab","time":"night"},
+  {"frame":16,"label":"Living room / day","piece":"placeLivingroom","time":"day"},
+  {"frame":17,"label":"Living room / night","piece":"placeLivingroom","time":"night"},
+  {"frame":18,"label":"Warehouse / day","piece":"placeWarehouse","time":"day"},
+  {"frame":19,"label":"Warehouse / night","piece":"placeWarehouse","time":"night"}
+]

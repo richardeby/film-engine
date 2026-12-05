@@ -1,0 +1,549 @@
+[
+  {
+    "frame": 0,
+    "label": "Objects / 1",
+    "pieces": [
+      "objMug",
+      "objCounter",
+      "objPot",
+      "objSpoon",
+      "objSink",
+      "objSoapDispenser",
+      "objTable",
+      "objPlate",
+      "objFork"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 1,
+    "label": "Objects / 2",
+    "pieces": [
+      "objFood",
+      "objSponge",
+      "objDishRack",
+      "objChoppingBoard",
+      "objCarrot",
+      "objKnife",
+      "objFryingPan",
+      "objPancake",
+      "objGroceryItem"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 2,
+    "label": "Objects / 3",
+    "pieces": [
+      "objServingTray",
+      "objGlass",
+      "objCoffeePot",
+      "objFridge",
+      "objBottle",
+      "objMarshmallow",
+      "objSledgehammer",
+      "objWorkbench",
+      "objNail"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 3,
+    "label": "Objects / 4",
+    "pieces": [
+      "objHammer",
+      "objPlank",
+      "objSaw",
+      "objDrill",
+      "objConveyor",
+      "objMetalScrap",
+      "objSortingBin",
+      "objRuler",
+      "objPencil"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 4,
+    "label": "Objects / 5",
+    "pieces": [
+      "objPaintRoller",
+      "objPipe",
+      "objWrench",
+      "objMetalSheet",
+      "objCuttingTorch",
+      "objVisor",
+      "objHardHat",
+      "objGlove",
+      "objWeldingTorch"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 5,
+    "label": "Objects / 6",
+    "pieces": [
+      "objWeldingMask",
+      "objGrinder",
+      "objCraneCab",
+      "objForklift",
+      "objSafetyBarrier",
+      "objHose",
+      "objWaterSpray",
+      "objBarrel",
+      "objPalletLoad"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 6,
+    "label": "Objects / 7",
+    "pieces": [
+      "objIndustrialScale",
+      "objChoppingBlock",
+      "objAxe",
+      "objBarbell",
+      "objBall",
+      "objDumbbell",
+      "objBow",
+      "objArrow",
+      "objPullupBar"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 7,
+    "label": "Objects / 8",
+    "pieces": [
+      "objGolfClub",
+      "objStep",
+      "objLadder",
+      "objBaseballBat",
+      "objFootball",
+      "objExerciseBike",
+      "objJumpRope",
+      "objRowingMachine",
+      "objTennisRacket"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 8,
+    "label": "Objects / 9",
+    "pieces": [
+      "objHockeyStick",
+      "objPuck",
+      "objSkateboard",
+      "objSkiPole",
+      "objSki",
+      "objPunchingBag",
+      "objKettlebell",
+      "objRopeAnchor",
+      "objBattleRope"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 9,
+    "label": "Objects / 10",
+    "pieces": [
+      "objDart",
+      "objBench",
+      "objClimbingWall",
+      "objCanoe",
+      "objPaddle",
+      "objFrisbee",
+      "objPingPongTable",
+      "objPingPongPaddle",
+      "objBadmintonRacket"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 10,
+    "label": "Objects / 11",
+    "pieces": [
+      "objShuttlecock",
+      "objSurfboard",
+      "objSnowboard",
+      "objHulaHoop",
+      "objHikingPole",
+      "objResistanceBand",
+      "objClimbingRope",
+      "objGuitar",
+      "objDrumstick"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 11,
+    "label": "Objects / 12",
+    "pieces": [
+      "objMicrophone",
+      "objDjDeck",
+      "objPiano",
+      "objViolin",
+      "objViolinBow",
+      "objDrumKit",
+      "objBaton",
+      "objMicStand",
+      "objTrumpet"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 12,
+    "label": "Objects / 13",
+    "pieces": [
+      "objMace",
+      "objSpecimen",
+      "objMagnifier",
+      "objBeaker",
+      "objFlask",
+      "objLiquidStream",
+      "objRefillSpout",
+      "objDrain",
+      "objPipette"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 13,
+    "label": "Objects / 14",
+    "pieces": [
+      "objSampleBottle",
+      "objTestTubeRack",
+      "objMicroscope",
+      "objTelescope",
+      "objScale",
+      "objSample",
+      "objTestTube",
+      "objMortar",
+      "objPestle"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 14,
+    "label": "Objects / 15",
+    "pieces": [
+      "objCircuitBoard",
+      "objSolderingIron",
+      "objSolderWire",
+      "objBook",
+      "objPen",
+      "objLaptop",
+      "objWhiteboard",
+      "objMarker",
+      "objPointer"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 15,
+    "label": "Objects / 16",
+    "pieces": [
+      "objNotepad",
+      "objClipboard",
+      "objTablet",
+      "objStylus",
+      "objPaperStack",
+      "objDesk",
+      "objKeyboard",
+      "objComputer",
+      "objMouse"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 16,
+    "label": "Objects / 17",
+    "pieces": [
+      "objJoystickConsole",
+      "objNewsDesk",
+      "objClicker",
+      "objCallButton",
+      "objSeat",
+      "objWall",
+      "objPhone",
+      "objBox",
+      "objShoppingCart"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 17,
+    "label": "Objects / 18",
+    "pieces": [
+      "objDoor",
+      "objHairbrush",
+      "objWatch",
+      "objMap",
+      "objCamera",
+      "objUmbrella",
+      "objShoppingBag",
+      "objNewspaper",
+      "objKeys"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 18,
+    "label": "Objects / 19",
+    "pieces": [
+      "objSofa",
+      "objGameController",
+      "objBasket",
+      "objTrashBag",
+      "objBin",
+      "objShoelaces",
+      "objKnittedCloth",
+      "objYarn",
+      "objKnittingNeedle"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 19,
+    "label": "Objects / 20",
+    "pieces": [
+      "objPictureHook",
+      "objPictureFrame",
+      "objSoapBubble",
+      "objHat",
+      "objBackpack",
+      "objLogSeat",
+      "objBinoculars",
+      "objToothbrush",
+      "objSuitcase"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 20,
+    "label": "Objects / 21",
+    "pieces": [
+      "objSteeringWheel",
+      "objBusStrap",
+      "objWrappedBundle",
+      "objStroller",
+      "objBroom",
+      "objShovel",
+      "objSoil",
+      "objFishingRod",
+      "objFishingFloat"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 21,
+    "label": "Objects / 22",
+    "pieces": [
+      "objMop",
+      "objIroningBoard",
+      "objIron",
+      "objLaundryStack",
+      "objCloth",
+      "objWateringCan",
+      "objPottedPlant",
+      "objRake",
+      "objLeaves"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 22,
+    "label": "Objects / 23",
+    "pieces": [
+      "objWheelbarrow",
+      "objVacuum",
+      "objTree",
+      "objLog",
+      "objRoastingStick",
+      "objCampfire",
+      "objTrowel",
+      "objSeed",
+      "objSnowShovel"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 23,
+    "label": "Objects / 24",
+    "pieces": [
+      "objStethoscope",
+      "objExerciseMat",
+      "objTrainingManikin",
+      "objThermometer",
+      "objPillBottle",
+      "objCountingSpatula",
+      "objCountingTray",
+      "objCapsule",
+      "objBandage"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 24,
+    "label": "Objects / 25",
+    "pieces": [
+      "objWheelchair",
+      "objCrutch",
+      "objDispenserStand",
+      "objGelDrop",
+      "objWalker",
+      "objControlConsole",
+      "objCheckout",
+      "objCanvas",
+      "objPaintPalette"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 25,
+    "label": "Objects / 26",
+    "pieces": [
+      "objPaintbrush",
+      "objEasel",
+      "objTopHat",
+      "objMagicWand",
+      "objSpotlight",
+      "objSockPuppet",
+      "objPomPom",
+      "objSword",
+      "objShield"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 26,
+    "label": "Objects / 27",
+    "pieces": [
+      "objStaff",
+      "objCape",
+      "objSpear",
+      "objArmWrestlingTable",
+      "objHopscotchGrid",
+      "objSwingSet",
+      "objKiteReel",
+      "objKite",
+      "objBubbleBottle"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 27,
+    "label": "Objects / 28",
+    "pieces": [
+      "objBubbleWand",
+      "objSnowball",
+      "objSnowPatch",
+      "objSandcastle",
+      "objBucket",
+      "objStone",
+      "objYoyo",
+      "objPaperPlane",
+      "objScooter"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 28,
+    "label": "Objects / 29",
+    "pieces": [
+      "objLasso",
+      "objTugRope",
+      "objGlow",
+      "objLightTrail",
+      "objWaterDrops",
+      "objThumbOverlay",
+      "objSteam",
+      "objRain",
+      "objSmoke"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 29,
+    "label": "Objects / 30",
+    "pieces": [
+      "objSparks",
+      "objWind",
+      "objWaterRipples",
+      "objSwordTrail"
+    ],
+    "mode": "grid",
+    "time": 1.1
+  },
+  {
+    "frame": 30,
+    "label": "Object parts / outlined",
+    "pieces": [
+      "objMug",
+      "objPiano",
+      "objBeaker",
+      "objPhone",
+      "objBroom",
+      "objWheelchair"
+    ],
+    "mode": "outlined",
+    "time": 1.1
+  },
+  {
+    "frame": 31,
+    "label": "Object parts / exploded",
+    "pieces": [
+      "objMug",
+      "objPiano",
+      "objBeaker",
+      "objPhone",
+      "objBroom",
+      "objWheelchair"
+    ],
+    "mode": "exploded",
+    "time": 1.1
+  },
+  {
+    "frame": 32,
+    "label": "Object parts / pull-out",
+    "pieces": [
+      "objMug",
+      "objPiano",
+      "objBeaker",
+      "objPhone",
+      "objBroom",
+      "objWheelchair"
+    ],
+    "mode": "pull-out",
+    "time": 1.1
+  }
+]
