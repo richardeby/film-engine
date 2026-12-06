@@ -1,0 +1,338 @@
+{
+  "showcase": [
+    {
+      "effect": "burst",
+      "move": "highfive",
+      "firePeakFade": [
+        {
+          "frame": 30,
+          "seconds": 1
+        },
+        {
+          "frame": 34,
+          "seconds": 1.12
+        },
+        {
+          "frame": 45,
+          "seconds": 1.48
+        }
+      ]
+    },
+    {
+      "effect": "dust",
+      "move": "jump",
+      "firePeakFade": [
+        {
+          "frame": 150,
+          "seconds": 4.9999960211274015
+        },
+        {
+          "frame": 155,
+          "seconds": 5.159996021127402
+        },
+        {
+          "frame": 170,
+          "seconds": 5.639996021127402
+        }
+      ]
+    },
+    {
+      "effect": "speedLines",
+      "move": "sprint",
+      "firePeakFade": [
+        {
+          "frame": 270,
+          "seconds": 9
+        },
+        {
+          "frame": 274,
+          "seconds": 9.129999999999999
+        },
+        {
+          "frame": 286,
+          "seconds": 9.52
+        }
+      ]
+    },
+    {
+      "effect": "sweat",
+      "move": "deadlift",
+      "firePeakFade": [
+        {
+          "frame": 390,
+          "seconds": 13
+        },
+        {
+          "frame": 397,
+          "seconds": 13.22
+        },
+        {
+          "frame": 417,
+          "seconds": 13.88
+        }
+      ]
+    },
+    {
+      "effect": "pop",
+      "move": "startle",
+      "firePeakFade": [
+        {
+          "frame": 510,
+          "seconds": 17
+        },
+        {
+          "frame": 515,
+          "seconds": 17.16
+        },
+        {
+          "frame": 530,
+          "seconds": 17.64
+        }
+      ]
+    },
+    {
+      "effect": "question",
+      "move": "thinking",
+      "firePeakFade": [
+        {
+          "frame": 630,
+          "seconds": 21
+        },
+        {
+          "frame": 638,
+          "seconds": 21.24
+        },
+        {
+          "frame": 659,
+          "seconds": 21.96
+        }
+      ]
+    },
+    {
+      "effect": "idea",
+      "move": "idea",
+      "firePeakFade": [
+        {
+          "frame": 750,
+          "seconds": 25
+        },
+        {
+          "frame": 756,
+          "seconds": 25.17
+        },
+        {
+          "frame": 771,
+          "seconds": 25.68
+        }
+      ]
+    },
+    {
+      "effect": "sparkle",
+      "move": "celebrate",
+      "firePeakFade": [
+        {
+          "frame": 870,
+          "seconds": 29
+        },
+        {
+          "frame": 876,
+          "seconds": 29.2
+        },
+        {
+          "frame": 894,
+          "seconds": 29.8
+        }
+      ]
+    },
+    {
+      "effect": "steam",
+      "move": "angry",
+      "firePeakFade": [
+        {
+          "frame": 990,
+          "seconds": 33
+        },
+        {
+          "frame": 997,
+          "seconds": 33.22
+        },
+        {
+          "frame": 1017,
+          "seconds": 33.88
+        }
+      ]
+    },
+    {
+      "effect": "gloom",
+      "move": "sigh",
+      "firePeakFade": [
+        {
+          "frame": 1110,
+          "seconds": 37
+        },
+        {
+          "frame": 1118,
+          "seconds": 37.26
+        },
+        {
+          "frame": 1142,
+          "seconds": 38.04
+        }
+      ]
+    },
+    {
+      "effect": "shock",
+      "move": "flinch",
+      "firePeakFade": [
+        {
+          "frame": 1230,
+          "seconds": 41
+        },
+        {
+          "frame": 1235,
+          "seconds": 41.14
+        },
+        {
+          "frame": 1247,
+          "seconds": 41.56
+        }
+      ]
+    },
+    {
+      "effect": "zzz",
+      "move": "yawnstretch",
+      "firePeakFade": [
+        {
+          "frame": 1350,
+          "seconds": 45
+        },
+        {
+          "frame": 1359,
+          "seconds": 45.3
+        },
+        {
+          "frame": 1386,
+          "seconds": 46.2
+        }
+      ]
+    }
+  ],
+  "proof": [
+    {
+      "effect": "sweat",
+      "move": "deadlift",
+      "frame": 37,
+      "seconds": 1.22
+    },
+    {
+      "effect": "dust",
+      "move": "jump",
+      "frame": 155,
+      "seconds": 5.159996021127402
+    },
+    {
+      "effect": "burst",
+      "move": "highfive",
+      "frame": 274,
+      "seconds": 9.12
+    },
+    {
+      "effect": "pop",
+      "move": "startle",
+      "frame": 395,
+      "seconds": 13.16
+    },
+    {
+      "effect": "shock",
+      "move": "startle",
+      "frame": 395,
+      "seconds": 13.14
+    },
+    {
+      "effect": "dust",
+      "move": "startle",
+      "frame": 402,
+      "seconds": 13.399994506539063
+    },
+    {
+      "effect": "sparkle",
+      "move": "celebrate",
+      "frame": 516,
+      "seconds": 17.2
+    },
+    {
+      "effect": "moving camera / attached sweat",
+      "move": "deadlift",
+      "frame": 40,
+      "seconds": 1.3333333333333333
+    }
+  ],
+  "phone": [
+    {
+      "effect": "burst",
+      "width": 45.802780207554164,
+      "height": 45.802780207554164
+    },
+    {
+      "effect": "dust",
+      "width": 66.92021228134112,
+      "height": 14.434789540816329
+    },
+    {
+      "effect": "speedLines",
+      "width": 33.02734375,
+      "height": 38.59375
+    },
+    {
+      "effect": "sweat",
+      "width": 43.037608048997,
+      "height": 28.57421875
+    },
+    {
+      "effect": "pop",
+      "width": 10.279296875,
+      "height": 30.318359374999993
+    },
+    {
+      "effect": "question",
+      "width": 24.009765625,
+      "height": 35.145253622414714
+    },
+    {
+      "effect": "idea",
+      "width": 42.67578125,
+      "height": 31.357421875
+    },
+    {
+      "effect": "sparkle",
+      "width": 61.86849112853088,
+      "height": 36.539745820802636
+    },
+    {
+      "effect": "steam",
+      "width": 68.28125,
+      "height": 32.619140625
+    },
+    {
+      "effect": "gloom",
+      "width": 31.9140625,
+      "height": 27.794921875
+    },
+    {
+      "effect": "shock",
+      "width": 56.77734375,
+      "height": 31.54296875
+    },
+    {
+      "effect": "zzz",
+      "width": 20.729296875,
+      "height": 30.1328125
+    }
+  ],
+  "limits": {
+    "longest": 24,
+    "shortest": 7,
+    "width": 475,
+    "visualReview": "pending"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "fps": 30,
+  "duration": 48,
+  "frames": [
+    {
+      "frame": 34,
+      "label": "burst / peak"
+    },
+    {
+      "frame": 30,
+      "label": "burst / fire"
+    },
+    {
+      "frame": 45,
+      "label": "burst / fade"
+    },
+    {
+      "frame": 155,
+      "label": "dust / peak"
+    },
+    {
+      "frame": 150,
+      "label": "dust / fire"
+    },
+    {
+      "frame": 170,
+      "label": "dust / fade"
+    },
+    {
+      "frame": 274,
+      "label": "speedLines / peak"
+    },
+    {
+      "frame": 270,
+      "label": "speedLines / fire"
+    },
+    {
+      "frame": 286,
+      "label": "speedLines / fade"
+    },
+    {
+      "frame": 397,
+      "label": "sweat / peak"
+    },
+    {
+      "frame": 390,
+      "label": "sweat / fire"
+    },
+    {
+      "frame": 417,
+      "label": "sweat / fade"
+    },
+    {
+      "frame": 515,
+      "label": "pop / peak"
+    },
+    {
+      "frame": 510,
+      "label": "pop / fire"
+    },
+    {
+      "frame": 530,
+      "label": "pop / fade"
+    },
+    {
+      "frame": 638,
+      "label": "question / peak"
+    },
+    {
+      "frame": 630,
+      "label": "question / fire"
+    },
+    {
+      "frame": 659,
+      "label": "question / fade"
+    },
+    {
+      "frame": 756,
+      "label": "idea / peak"
+    },
+    {
+      "frame": 750,
+      "label": "idea / fire"
+    },
+    {
+      "frame": 771,
+      "label": "idea / fade"
+    },
+    {
+      "frame": 876,
+      "label": "sparkle / peak"
+    },
+    {
+      "frame": 870,
+      "label": "sparkle / fire"
+    },
+    {
+      "frame": 894,
+      "label": "sparkle / fade"
+    },
+    {
+      "frame": 997,
+      "label": "steam / peak"
+    },
+    {
+      "frame": 990,
+      "label": "steam / fire"
+    },
+    {
+      "frame": 1017,
+      "label": "steam / fade"
+    },
+    {
+      "frame": 1118,
+      "label": "gloom / peak"
+    },
+    {
+      "frame": 1110,
+      "label": "gloom / fire"
+    },
+    {
+      "frame": 1142,
+      "label": "gloom / fade"
+    },
+    {
+      "frame": 1235,
+      "label": "shock / peak"
+    },
+    {
+      "frame": 1230,
+      "label": "shock / fire"
+    },
+    {
+      "frame": 1247,
+      "label": "shock / fade"
+    },
+    {
+      "frame": 1359,
+      "label": "zzz / peak"
+    },
+    {
+      "frame": 1350,
+      "label": "zzz / fire"
+    },
+    {
+      "frame": 1386,
+      "label": "zzz / fade"
+    }
+  ]
+}

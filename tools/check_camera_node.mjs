@@ -47,7 +47,7 @@ eq(Reflect.ownKeys(EX),[...exKeys,'camera']);eq(Reflect.ownKeys(EX.pieces),[...p
 assert.equal(EX.camera,EX.pieces.camera);
 console.log('PASS load isolation: all existing property descriptors and piece identities unchanged');
 const cam=EX.camera;
-const places=Object.keys(EX.pieces).filter(n=>/^place[A-Z]/.test(n));assert.equal(places.length,10);
+const places=Object.keys(EX.pieces).filter(n=>/^place[A-Z]/.test(n));
 for(const spec of [{},{shots:[{at:2,frame:'wide'}]},{shots:[{at:-2,frame:'wide'},{at:1,frame:'wide',move:{kind:'push',dur:2}}]}]) {
   const k=cam.make(spec);
   for(const V of [I,{ox:71,oy:29,s:.625},{ox:-10,oy:21,s:2}])for(const t of [-20,-2,0,2,3,99])for(const l of layers)assert.equal(k.view(V,t,l),V);
@@ -176,7 +176,7 @@ for(const name of places)for(const time of ['day','dusk','night']) {
     for(const t of [0,.1,.3,.7,1])for(const layer of layers){edges(k.view(I,t,layer));edgeCases++;}
   }
 }
-console.log(`PASS edges: ${edgeCases} layer views across all 10 places and all 3 palettes`);
+console.log(`PASS edges: ${edgeCases} layer views across all ${places.length} places and all 3 palettes`);
 let maxStep=0,maxZoom=0;
 function continuity(k,duration,cuts) {
   for(const l of layers) {

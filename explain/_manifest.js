@@ -790,8 +790,46 @@
     'explain/pieces/places/lab.js',
     'explain/pieces/places/livingroom.js',
     'explain/pieces/places/warehouse.js',
+    // [places / a-digital] accepted batch integration
+    'explain/pieces/places/code-world.js',
+    'explain/pieces/places/circuit-city.js',
+    'explain/pieces/places/dreamscape.js',
+    'explain/pieces/places/pixel-world.js',
+    // [places / b-space] accepted batch integration
+    'explain/pieces/places/ship-bridge.js',
+    'explain/pieces/places/cargo-bay.js',
+    'explain/pieces/places/alien-world.js',
+    'explain/pieces/places/moon-base.js',
+    // [places / c-nature] accepted batch integration
+    'explain/pieces/places/swamp.js',
+    'explain/pieces/places/desert.js',
+    'explain/pieces/places/waterfall.js',
+    'explain/pieces/places/snow-pass.js',
+    // [places / d-landmarks] accepted batch integration
+    'explain/pieces/places/bigben.js',
+    'explain/pieces/places/liberty.js',
+    'explain/pieces/places/grandcanyon.js',
+    'explain/pieces/places/devilstower.js',
+    // [places / e-world] accepted batch integration
+    'explain/pieces/places/eiffel.js',
+    'explain/pieces/places/pyramids.js',
+    'explain/pieces/places/colosseum.js',
+    'explain/pieces/places/golden-gate.js',
+    // [places / f-vacation] accepted batch integration
+    'explain/pieces/places/casino.js',
+    'explain/pieces/places/themepark.js',
+    'explain/pieces/places/resortpool.js',
+    'explain/pieces/places/cruisedeck.js',
+    // [places / g-work] accepted batch integration
+    'explain/pieces/places/factory.js',
+    'explain/pieces/places/hospital.js',
+    'explain/pieces/places/airport.js',
+    'explain/pieces/places/tv-studio.js',
     // [camera pack, 2026-12-05] library framing, track follow, cuts and position-only shake
     'explain/pieces/camera/camera.js',
+    // [reactions pack, 2026-12-05] flat effects, shared moments and same-draw anchors
+    'explain/pieces/reactions/effects.js',
+    'explain/pieces/reactions/reactions.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

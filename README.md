@@ -11,7 +11,7 @@ I built it because I learn visually.
 Two looks share one page, `index.html`.
 
 - **The painted look** is a multiplane gouache engine on Canvas 2D and WebGL2: a camera, keyframed light, a world shader for the sky, water and ground, 2D paint layers, and a post chain for bloom, grading and paper grain. People act in it through a library of sets, costumes, props, animals, moves, vehicles and effects.
-- **The flat explainer look** draws diagrams that move, for teaching films: 955 pieces, 949 of them in 68 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
+- **The flat explainer look** draws diagrams that move, for teaching films: 995 pieces, 989 of them in 69 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
 - **The Look B kit** ("Blueprint to color") redraws those pieces as line art that draws itself in ink, then floods with flat color, on tinted drafting paper. It also makes full-bleed title cards in poster type.
 - **The engine film** is a film about this engine, made with it: about two minutes, drawn in the Look B kit. Its scene is `scenes/enginefilm.js`, with its plan and its beats in `scenes/enginefilm/`, and `FILM-RECIPE.md` is the recipe it was built from.
 - **Music videos:** a skeleton that times a video to a song, and one complete video. See "Music videos" below.
@@ -77,7 +77,7 @@ Each pack has a showcase scene, `scenes/_assets-<pack>.js`, with one still per f
 
 The flat look has people now: one flat, faceless figure with 349 moves, from dance, gestures and gym work to sports, jobs, everyday life and teaching. Moves chain on the beat, pair up and fill crowds.
 
-People follow the same rule as the rest of the library. A mover is a piece like any other, called the same way: `EXPLAIN.mover.draw(ctx, V, options)`. It holds any of 265 shared objects, stands in any of 10 flat places, walks between a place's marks, and can point at or touch a named part of any diagram on the narration's word.
+People follow the same rule as the rest of the library. A mover is a piece like any other, called the same way: `EXPLAIN.mover.draw(ctx, V, options)`. It holds any of 265 shared objects, stands in any of 38 flat places, walks between a place's marks, and can point at or touch a named part of any diagram on the narration's word.
 
 `scenes/_mover-proof.js` is the proof: a teacher walks into a classroom and touches a cell's nucleus with a pointer as the narration says "nucleus." `FIGURE.md` is the guide, and the `musicvideo-*` scenes show the moves on a song's beat.
 

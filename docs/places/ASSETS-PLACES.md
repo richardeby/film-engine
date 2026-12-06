@@ -1,5 +1,7 @@
 # Places: editable stages for flat people
 
+**Current pack: 38 places.** The original ten and the 28 accepted batch places are loaded by the manifest, shown in the shared showcase, and indexed in LIBRARY.md. The original ten descriptions below are retained verbatim. The current integration adds frames 20–75; frames 0–19 are unchanged.
+
 Ten original 1280×720 places, each with day, dusk and night palettes, deterministic ambient movement, an open performance floor, and independently selectable furnishings. No text, logos or faces are drawn by the places. The classroom board is blank. Shop signs are shapes and screens are glows. `labels` is accepted and has no drawing effect.
 
 The current manifest includes this pack. Job46 leaves the manifest, library index and FIGURE source unchanged. Browser rendering and artistic approval are pending; the Node proof checks drawing commands and geometry, not pixels.
@@ -70,6 +72,34 @@ Every place has `far`, `wall`, `floor`, and `air`. `air` is low-opacity drifting
 | `placeLab` | `windows`, `shelves`, `hood`, `benches`, `glassware`, `microscope`, `sink`, `lights`, `frontBench`, `pipetteRack`, `washBottle`, `hoodStatus` | `bench`, `hood`, `sink` | `frontBench` |
 | `placeLivingroom` | `window`, `curtains`, `art`, `rug`, `sofa`, `shelves`, `plants`, `lamp`, `table`, `throw`, `slippers`, `recordPlayer` | `sofa`, `window`, `table` | `table` |
 | `placeWarehouse` | `yard`, `door`, `racks`, `boxes`, `jack`, `lights`, `fan`, `foreground`, `strapping`, `dockChain`, `safetyCylinder` | `rack`, `loading`, `pallet`, `jack` | `foreground` |
+| `placeCodeWorld` | `grid`, `towers`, `arches`, `streams`, `terminal`, `foreground` | `terminal`, `arch`, `stream`, `entrance` | `foreground` |
+| `placeCircuitCity` | `traces`, `fan`, `chips`, `towers`, `socket`, `foreground` | `chip`, `socket`, `trace`, `entrance` | `foreground` |
+| `placeDreamscape` | `clouds`, `islands`, `stairs`, `door`, `water`, `clocks`, `foreground` | `stairs`, `door`, `edge`, `entrance` | `foreground` |
+| `placePixelWorld` | `tiles`, `sun`, `clouds`, `hills`, `trees`, `platforms`, `gate`, `foreground` | `platform`, `hill`, `gate`, `entrance` | `foreground` |
+| `placeShipBridge` | `window`, `consoles`, `chair`, `lights`, `rail` | `helm`, `chair`, `window`, `entrance` | `rail` |
+| `placeCargoBay` | `ribs`, `airlock`, `hazards`, `crates`, `nets`, `loader`, `beacon`, `grating`, `frontCrates` | `airlock`, `crates`, `loader`, `entrance` | `frontCrates` |
+| `placeAlienWorld` | `moons`, `planet`, `ridges`, `crystals`, `pool`, `grove`, `foregroundPlants` | `crystal`, `pool`, `grove`, `entrance` | `foregroundPlants` |
+| `placeMoonBase` | `earth`, `base`, `hatch`, `lander`, `solar`, `craters`, `rocks` | `hatch`, `lander`, `crater`, `entrance` | `rocks` |
+| `placeSwamp` | `cypress`, `canopy`, `moss`, `lilies`, `dock`, `stump`, `reeds` | `boardwalk`, `dock`, `stump`, `entrance` | `reeds` |
+| `placeDesert` | `mesas`, `dunes`, `wash`, `cacti`, `rocks`, `hawk`, `sagebrush` | `dune`, `cactus`, `rocks`, `entrance` | `sagebrush` |
+| `placeWaterfall` | `cliffs`, `pool`, `water`, `vines`, `rocks`, `rainbow`, `ferns` | `ledge`, `pool`, `rocks`, `entrance` | `ferns` |
+| `placeSnowPass` | `peaks`, `stream`, `pines`, `trail`, `signpost`, `rocks`, `frontPines` | `trail`, `signpost`, `pines`, `entrance` | `frontPines` |
+| `placeBigBen` | `river`, `parliament`, `tower`, `bridge`, `lamps`, `bench`, `railing` | `railing`, `lamp`, `bench`, `entrance` | `railing` |
+| `placeLiberty` | `harbor`, `pedestal`, `statue`, `torch`, `railing`, `trees` | `plaza`, `railing`, `pedestal`, `entrance` | `railing`, `trees` |
+| `placeGrandCanyon` | `canyon`, `cloudShadows`, `rim`, `junipers`, `railing` | `overlook`, `railing`, `trail`, `entrance` | `railing` |
+| `placeDevilsTower` | `tower`, `forest`, `prairie`, `trailEdges`, `boulders`, `grass`, `pines` | `trail`, `boulders`, `meadow`, `entrance` | `grass`, `pines` |
+| `placeEiffel` | `tower`, `lawns`, `paths`, `trees`, `bench`, `hedge`, `frontTrees` | `path`, `lawn`, `bench`, `entrance` | `hedge`, `frontTrees` |
+| `placePyramids` | `pyramids`, `sphinx`, `ridges`, `stones`, `blocks` | `plateau`, `stones`, `view`, `entrance` | `blocks` |
+| `placeColosseum` | `arcades`, `pines`, `cobbles`, `steps`, `fragments`, `bollards` | `plaza`, `arch`, `steps`, `entrance` | `fragments`, `bollards` |
+| `placeGoldenGate` | `water`, `bridge`, `path`, `bench`, `grasses`, `railing` | `path`, `overlook`, `bench`, `entrance` | `grasses`, `railing` |
+| `placeCasino` | `columns`, `carpet`, `slots`, `bar`, `tables`, `chandeliers`, `frontSlots` | `slots`, `table`, `bar`, `entrance` | `frontSlots` |
+| `placeThemePark` | `coaster`, `wheel`, `booths`, `gate`, `queue`, `balloons`, `frontRail`, `balloonCart` | `booth`, `gate`, `queue`, `entrance` | `frontRail`, `balloonCart` |
+| `placeResortPool` | `pool`, `loungers`, `umbrellas`, `bar`, `palms`, `towels`, `frontPalm`, `planter` | `pool`, `loungers`, `bar`, `entrance` | `frontPalm`, `planter` |
+| `placeCruiseDeck` | `superstructure`, `funnel`, `railings`, `lifeboats`, `chairs`, `bow`, `frontRail` | `railing`, `chairs`, `bow`, `entrance` | `frontRail` |
+| `placeFactory` | `windows`, `structure`, `safety`, `conveyor`, `products`, `robots`, `station`, `lights`, `frontConveyor` | `line`, `robot`, `station`, `entrance` | `frontConveyor` |
+| `placeHospital` | `window`, `cabinet`, `lights`, `curtain`, `bed`, `monitor`, `iv`, `frontRail`, `curtainEdge` | `bed`, `monitor`, `window`, `entrance` | `frontRail`, `curtainEdge` |
+| `placeAirport` | `windows`, `plane`, `mullions`, `seats`, `board`, `gate`, `lights`, `frontSeats` | `gate`, `seats`, `window`, `entrance` | `frontSeats` |
+| `placeTvStudio` | `screen`, `sidePanels`, `desk`, `cameras`, `grid`, `lights`, `floorTape`, `frontCamera` | `desk`, `camera`, `screen`, `entrance` | `frontCamera` |
 
 The scrapyard now centres on a large mixed scrap mound with offcuts, a wheel, radiator and bent pipe. Separate copper coils/pipes, aluminium sheets/extrusions and steel beams/gears remain. Copper and brass gaylords, a ribbed roll-off container, truck-scale deck and scale house, and coloured oil stains establish the working yard. The small shed, mesh fence, wheeled bins, sorting tools and forklift remain. `crane/hook` retains its original ID but now draws the material handler's rotator and four-tine grapple, with calm sway, lift and opening motion; the cab is raised. Nested examples include `copper/coils`, `table/tools`, `forklift/body`, `forklift/cage`, `forklift/forks`, `forklift/wheels`, `crane/hook` and `scale/display`.
 
@@ -118,6 +148,34 @@ explain/pieces/places/office.js
 explain/pieces/places/lab.js
 explain/pieces/places/livingroom.js
 explain/pieces/places/warehouse.js
+explain/pieces/places/code-world.js
+explain/pieces/places/circuit-city.js
+explain/pieces/places/dreamscape.js
+explain/pieces/places/pixel-world.js
+explain/pieces/places/ship-bridge.js
+explain/pieces/places/cargo-bay.js
+explain/pieces/places/alien-world.js
+explain/pieces/places/moon-base.js
+explain/pieces/places/swamp.js
+explain/pieces/places/desert.js
+explain/pieces/places/waterfall.js
+explain/pieces/places/snow-pass.js
+explain/pieces/places/bigben.js
+explain/pieces/places/liberty.js
+explain/pieces/places/grandcanyon.js
+explain/pieces/places/devilstower.js
+explain/pieces/places/eiffel.js
+explain/pieces/places/pyramids.js
+explain/pieces/places/colosseum.js
+explain/pieces/places/golden-gate.js
+explain/pieces/places/casino.js
+explain/pieces/places/themepark.js
+explain/pieces/places/resortpool.js
+explain/pieces/places/cruisedeck.js
+explain/pieces/places/factory.js
+explain/pieces/places/hospital.js
+explain/pieces/places/airport.js
+explain/pieces/places/tv-studio.js
 ```
 
 Then load `scenes/_assets-places.js` as the review scene. `assets/places/showcase.json` enumerates 20 stills at 24 fps: day/night pairs in the above order. Every frame uses `t=1.25`, `seed=42`, `p=1`. The showcase writes no captions into the artwork; names are in its frame catalogue. When both `window.FIGURE` and `EXPLAIN.mover` are loaded, it draws two or three varied people from `FIGURE.CAST`, sorted far to near, between the back/front passes. It uses the mover's default FLAT look, exact authored floor marks, and no captions. Missing FIGURE or mover draws the places alone. Missing optional activity moves fall back to `idle`; `idle` must be loaded. The scene never loads dependencies itself.
@@ -194,3 +252,52 @@ track:[{move:'walk',to:{mark:'board'},beats:8},{hold:20}],t})`. Place mode maps 
 clip destinations in the place's design coordinates, and owns nominal height continuously.
 Use `props:'held'` to omit move-provided floor/body furniture.
 
+## Integrated batches and current showcase
+
+All 38 places share the existing options, floor adapter, layer composition and native parts controls. The appended places include the helper-supplied `entrance` mark; their table rows list it explicitly. Ambient motion is stateless and seeded.
+
+The shared showcase now has **76 stills at 24 fps**: day/night pairs, with the original twenty frames followed by batches a through g. Every appended frame uses the existing ground/back/people/front composition, authored floor marks, `t=1.25`, `seed=42` and `p=1`. The two idle cast members for each appended place are listed in `SCENE.placeCasts`. The seven motion review scenes remain available unchanged.
+
+### a-digital: Digital worlds
+
+Code World has descending light streams and pulsing glyph rows; Circuit City has travelling trace lights and a rotating fan. Dreamscape has bobbing islands, drifting clouds, rising water and turning clock hands; its corrected natural ground retains the shared floor geometry. Pixel World clouds move in discrete 16-pixel steps. Glyphs are abstract geometry, never readable text or branded game motifs.
+
+[Motion review scene](../../scenes/_places-a-digital.js)
+
+### b-space: Space
+
+Ship Bridge has drifting stars and cycling console lights. Cargo Bay has a turning warning beacon and gently idling loader. Alien World has drifting spores and expanding pool ripples. Moon Base has drifting stylized dust and a pulsing base window; dust is an artistic effect, not a lunar atmosphere simulation. No flags appear.
+
+[Motion review scene](../../scenes/_places-b-space.js)
+
+### c-nature: Nature
+
+Swamp has drifting mist and water, swaying moss/reeds and dusk/night fireflies. Desert has a banking hawk and daylight heat shimmer. Waterfall has falling streaks, ripples, spray and a day-only rainbow. Snow Pass has seeded drifting snowfall. The reviewed natural grounds use local floor painters: the swamp boardwalk and the sand, rock and snow surfaces preserve shared floor geometry and marks. Named pool marks are dry standing positions beside water.
+
+[Motion review scene](../../scenes/_places-c-nature.js)
+
+### d-landmarks: Landmarks
+
+Big Ben has moving river ripples, a boat, clouds and dust; its blank clock faces hold approximately 10:05. Liberty has water, gulls and clouds, with a blank tablet and no facial features. Grand Canyon has drifting cloud shadows and a soaring bird. Devils Tower, also called Bear Lodge, has swaying grass, clouds and dust. Its portrayal shows land and vegetation only: no invented ceremonies, cultural objects or symbols.
+
+[Motion review scene](../../scenes/_places-d-landmarks.js)
+
+### e-world: World landmarks
+
+Eiffel has seeded night sparkles. Pyramids has drifting sand and heat shimmer, reduced at night; the Sphinx has no facial features. Colosseum has drifting dust and restrained warm arch glows. Golden Gate has rolling fog, moving water highlights and swaying foreground grasses. These are stylized stages with authored walking contacts, not surveyed models.
+
+[Motion review scene](../../scenes/_places-e-world.js)
+
+### f-vacation: Vacation
+
+Casino reels scroll and rim bulbs chase; symbols are plain discs and cards are blank. Theme Park has rotating wheel gondolas that stay upright, travelling coaster cars, chasing gate bulbs and swaying balloons. Resort Pool has water ripples and swaying palms; its pool mark is a dry deck contact. Cruise Deck has moving ocean strokes while the deck and furnishings stay level and stationary. No brands or specific ride identities appear.
+
+[Motion review scene](../../scenes/_places-f-vacation.js)
+
+### g-work: Work and city
+
+Factory products wrap along the conveyor while robot arms work slowly. Hospital has a scrolling abstract monitor trace and drifting curtain folds. Airport has a taxiing unbranded plane and changing departure-board bars. TV Studio has rotating geometric screen graphics and breathing camera tally lights. Displays contain no readable lettering or numbers.
+
+[Motion review scene](../../scenes/_places-g-work.js)
+
+Run `node tools/check_places_node.mjs` for the enumerated places contract. It checks every registered place and reports original-place failures without modifying artwork. Each run writes a JSON receipt under `docs/places/evidence/integration/`. These are drawing-command and geometry checks, not browser pixels; Claude reviewed each batch in a browser before it was integrated.

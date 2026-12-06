@@ -1,0 +1,22 @@
+/* Original computer city. H.floor and H.register own the common stage. */
+(function(){
+  'use strict';const H=window.EXPLAIN.placesHelpers,F=window.FLAT;
+  const PALETTES={
+    day:{far:'#91c3be',wall:'#639b97',floor:'#377e77',trim:'#284b5a',shade:'#244b68',shadow:'#203d58',rim:'#fff0b9',haze:'#acd5c9',light:'#f5efb2',accent:'#ecb06a',chips:'#3e586f',pins:'#d5c3a5',towers:'#67b5bd',socket:'#b99370',traces:'#dfa264',fan:'#94bab5',air:'#effcdd',foreground:'#c89662'},
+    dusk:{far:'#b48f9e',wall:'#826777',floor:'#555d6b',trim:'#383750',shade:'#3c375d',shadow:'#292c46',rim:'#ffdbad',haze:'#baa0b4',light:'#ffd28a',accent:'#e8a164',chips:'#575878',pins:'#c1aba0',towers:'#8b94b8',socket:'#b38375',traces:'#dc9662',fan:'#9786a5',air:'#ffe3b2',foreground:'#bd897a'},
+    night:{far:'#1a3045',wall:'#234457',floor:'#204d50',trim:'#112b3e',shade:'#122d43',shadow:'#102335',rim:'#c7f9eb',haze:'#3a6774',light:'#94ffe0',accent:'#f8ba76',chips:'#334b66',pins:'#809b9f',towers:'#447f99',socket:'#8a7475',traces:'#b78250',fan:'#527a8a',air:'#a6e9d8',foreground:'#886e67'}
+  };
+  const base=H.base(false,'tile',{pools:[[480,530,240,65],[1060,520,180,65]]});
+  base[0].draw=(g,k)=>H.panel(g.ctx,0,0,1280,440,k,0);
+  base[1].draw=(g,k)=>{const c=g.ctx;H.panel(c,0,330,1280,100,k,0);for(let i=0;i<17;i++){const h=65+(i*31)%125;H.slab(c,i*81-5,430-h,50,h,H.mix(k,g.C.haze,.25));H.line(c,[[i*81+9,428-h],[i*81+9,410]],g.C.trim,3);}};
+  function capacitor(g,x,y,r,h,col){const c=g.ctx;H.panel(c,x-r,y-h,2*r,h,col,8);H.oval(c,x,y,r,r*.3,H.mix(col,g.C.shade,.25));H.oval(c,x,y-h,r,r*.3,H.mix(col,g.C.rim,.3));H.line(c,[[x-r*.55,y-h],[x+r*.55,y-h]],g.C.trim,3);H.line(c,[[x,y-h-r*.16],[x,y-h+r*.16]],g.C.trim,2);H.box(c,x-r+8,y-h+15,6,h-32,H.mix(col,g.C.rim,.35));H.line(c,[[x-r*.5,y-15],[x+r*.5,y-15]],g.C.trim,4);}
+  H.register('placeCircuitCity',PALETTES,{chip:[290,510,1],socket:[880,490,-1],trace:[685,578,1]},base.concat([
+    {id:'traces',draw:(g,k)=>{const c=g.ctx;const paths=[[[0,606],[330,606],[465,476],[790,476],[835,430]],[[270,720],[440,651],[842,651],[1060,490],[1280,490]],[[1280,585],[1000,585],[930,535],[740,535]]];paths.forEach((p,i)=>g.part('road-'+i,k,a=>{H.line(c,p,g.C.trim,19);H.line(c,p,a,11);H.line(c,p,H.mix(a,g.C.rim,.35),2);for(const [x,y] of p){H.oval(c,x,y,11,5,a);H.oval(c,x,y,5,2,g.C.trim);}let lengths=p.slice(1).map((v,j)=>Math.hypot(v[0]-p[j][0],v[1]-p[j][1])),total=lengths.reduce((a,b)=>a+b,0);for(let n=0;n<3;n++){let d=F.mod(g.t*55+g.seed*13+n*total/3,total),j=0;while(d>lengths[j]&&j<lengths.length-1)d-=lengths[j++];const q=d/lengths[j],x=p[j][0]+(p[j+1][0]-p[j][0])*q,y=p[j][1]+(p[j+1][1]-p[j][1])*q;H.oval(c,x,y,8,4,g.C.light);H.glow(c,x,y,20,g.C.light,.22);}}));}},
+    {id:'fan',draw:(g,k)=>{const c=g.ctx;H.panel(c,504,73,237,239,g.C.trim,12);H.fan(g,622,192,98,k);for(let j=0;j<7;j++)H.line(c,[[525,121+j*24],[718,121+j*24]],H.mix(k,g.C.trim,.35),3);for(const x of [518,727])for(const y of [88,296])H.oval(c,x,y,5,5,g.C.pins);}},
+    {id:'chips',draw:(g,k)=>{const c=g.ctx;[[111,213,227,211],[783,260,203,162],[1046,181,167,247]].forEach(([x,y,w,h],i)=>g.part('building-'+i,k,a=>{for(let j=0;j<8;j++){const yy=y+17+j*(h-28)/8;H.slab(c,x-20,yy,20,8,g.C.pins);H.slab(c,x+w,yy,20,8,g.C.pins);}for(let j=0;j<7;j++)H.slab(c,x+18+j*(w-30)/7,y-18,8,18,g.C.pins);H.slab(c,x,y,w,h,a);H.panel(c,x+17,y+18,w-34,h-35,H.mix(a,g.C.shade,.3),4);H.line(c,[[x+28,y+45],[x+w-30,y+45]],g.C.towers,5);for(let row=0;row<3;row++)for(let col=0;col<4;col++)H.panel(c,x+29+col*(w-60)/4,y+68+row*31,16,9,(row+col)%3===0?g.C.light:g.C.traces,2);H.oval(c,x+20,y+h-15,4,4,g.C.pins);}));}},
+    {id:'towers',draw:(g,k)=>{[[52,426,37,242],[402,425,43,279],[998,427,29,143]].forEach(([x,y,r,h],i)=>g.part('capacitor-'+i,k,a=>capacitor(g,x,y,r,h,a)));}},
+    {id:'socket',draw:(g,k)=>{const c=g.ctx;H.slab(c,777,406,184,37,k);H.poly(c,[[792,404],[818,379],[956,379],[939,404]],g.C.trim);for(let j=0;j<3;j++)for(let i=0;i<9;i++)H.box(c,816+i*14-j*8,384+j*6,5,3,g.C.pins);H.line(c,[[963,424],[1009,424],[1009,388]],g.C.pins,5);H.oval(c,1009,387,6,6,g.C.accent);}},
+    {id:'air',draw:(g,k)=>H.dust(g,k)},
+    {id:'foreground',layer:'front',draw:(g,k)=>{const c=g.ctx;g.part('resistors',k,a=>{for(let i=0;i<3;i++){const x=18+i*67,y=686+i%2*14;H.line(c,[[x-12,y],[x+60,y]],g.C.pins,4);H.panel(c,x,y-12,48,24,a,8);for(let j=0;j<3;j++)H.box(c,x+10+j*10,y-11,4,22,j===1?g.C.chips:g.C.traces);}});g.part('capacitors',g.C.towers,a=>{capacitor(g,1177,725,36,95,a);capacitor(g,1250,729,28,72,a);});}}
+  ]));
+})();
