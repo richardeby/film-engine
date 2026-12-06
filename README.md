@@ -11,7 +11,7 @@ I built it because I learn visually.
 Two looks share one page, `index.html`.
 
 - **The painted look** is a multiplane gouache engine on Canvas 2D and WebGL2: a camera, keyframed light, a world shader for the sky, water and ground, 2D paint layers, and a post chain for bloom, grading and paper grain. People act in it through a library of sets, costumes, props, animals, moves, vehicles and effects.
-- **The flat explainer look** draws diagrams that move, for teaching films: 954 pieces, 948 of them in 67 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
+- **The flat explainer look** draws diagrams that move, for teaching films: 955 pieces, 949 of them in 68 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
 - **The Look B kit** ("Blueprint to color") redraws those pieces as line art that draws itself in ink, then floods with flat color, on tinted drafting paper. It also makes full-bleed title cards in poster type.
 - **The engine film** is a film about this engine, made with it: about two minutes, drawn in the Look B kit. Its scene is `scenes/enginefilm.js`, with its plan and its beats in `scenes/enginefilm/`, and `FILM-RECIPE.md` is the recipe it was built from.
 - **Music videos:** a skeleton that times a video to a song, and one complete video. See "Music videos" below.
@@ -67,6 +67,7 @@ Early in the design, I realized the first packs were being built as separate set
 
 - **Sets, costumes, props and animals** register themselves and load by name, so adding one means adding one file. **Moves, vehicles and effects** are code libraries that load up front through their `_manifest.js` files. Today that's 22 places, 15 costumes, 12 props, a dog and a horse, 8 vehicles and 14 effect modules. `SETS.md` is the builder's guide, with working examples.
 - **Explainer pieces** live in `explain/pieces/<pack>/` and are all called the same way: `EXPLAIN.<name>.draw(ctx, V, options)`. `p` builds a piece on, `t` drives its motion, `labels: false` hides its titles and callouts, `highlight` picks out a part, and `parts`, `only` and `except` move, fade, scale, rotate or hide any part.
+- **A camera for the flat look:** wide shots, push-ins that land on a narration word, following someone as they walk, cuts on the beat, and shake, with the front layer sliding for depth. It's a library pack (`EXPLAIN.camera`), and the guide is `docs/camera/ASSETS-CAMERA.md`.
 - **The guides:** `LIBRARY.md` lists every piece with its calls and parts, `PARTS.md` covers movable parts, `MOTION.md` covers shot transitions, morphs, unfolds and pull-outs, `FIGURE.md` covers the people and their moves, and `EXPLAIN.md` covers the explainer module and its timing.
 - **The packs' own notes** are in `docs/<pack>/`: a guide to the pack's pieces and a fact ledger of the claims they draw, each with its basis and its simplifications. They are the build labs' records, kept as written, so they mention briefs, review files and check scripts that aren't in this repo.
 
