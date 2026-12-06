@@ -790,6 +790,8 @@
     'explain/pieces/places/lab.js',
     'explain/pieces/places/livingroom.js',
     'explain/pieces/places/warehouse.js',
+    // [camera pack, 2026-12-05] library framing, track follow, cuts and position-only shake
+    'explain/pieces/camera/camera.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

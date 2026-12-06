@@ -1,0 +1,102 @@
+{
+  "fps": 30,
+  "duration": 48,
+  "frames": [
+    {
+      "frame": 0,
+      "label": "wide / start"
+    },
+    {
+      "frame": 90,
+      "label": "wide / middle"
+    },
+    {
+      "frame": 179,
+      "label": "wide / end"
+    },
+    {
+      "frame": 180,
+      "label": "push to mark / start"
+    },
+    {
+      "frame": 270,
+      "label": "push to mark / middle"
+    },
+    {
+      "frame": 359,
+      "label": "push to mark / end"
+    },
+    {
+      "frame": 360,
+      "label": "push to nucleus on word / start"
+    },
+    {
+      "frame": 450,
+      "label": "push to nucleus on word / middle"
+    },
+    {
+      "frame": 539,
+      "label": "push to nucleus on word / end"
+    },
+    {
+      "frame": 540,
+      "label": "follow walker / start"
+    },
+    {
+      "frame": 630,
+      "label": "follow walker / middle"
+    },
+    {
+      "frame": 719,
+      "label": "follow walker / end"
+    },
+    {
+      "frame": 720,
+      "label": "pan with front parallax / start"
+    },
+    {
+      "frame": 810,
+      "label": "pan with front parallax / middle"
+    },
+    {
+      "frame": 899,
+      "label": "pan with front parallax / end"
+    },
+    {
+      "frame": 900,
+      "label": "cut / start"
+    },
+    {
+      "frame": 990,
+      "label": "cut / middle"
+    },
+    {
+      "frame": 1079,
+      "label": "cut / end"
+    },
+    {
+      "frame": 1080,
+      "label": "shake / start"
+    },
+    {
+      "frame": 1170,
+      "label": "shake / middle"
+    },
+    {
+      "frame": 1259,
+      "label": "shake / end"
+    },
+    {
+      "frame": 1260,
+      "label": "cuts on beats / start"
+    },
+    {
+      "frame": 1350,
+      "label": "cuts on beats / middle"
+    },
+    {
+      "frame": 1439,
+      "label": "cuts on beats / end"
+    }
+  ]
+}
