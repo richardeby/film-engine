@@ -14,5 +14,14 @@
   {"frame":12,"label":"Schematic diffusion: noise, illustrative step 4 of 20, and abstract endpoint"},
   {"frame":13,"label":"Schematic diffusion: illustrative step 16 of 20, explicitly not a trained sampler"},
   {"frame":14,"label":"Reinforcement learning: agent, environment, action, next state, and reward"},
-  {"frame":15,"label":"Seeded Q-learning: initial and episode-180 greedy paths, moves, and returns"}
+  {"frame":15,"label":"Seeded Q-learning: initial and episode-180 greedy paths, moves, and returns"},
+  {"frame":16,"label":"Toy preference training: the confirmation-seeking ask"},
+  {"frame":17,"label":"Toy preference training: six faceless raters, five choices for agreement"},
+  {"frame":18,"label":"Toy preference training: reward for agreeing grows"},
+  {"frame":19,"label":"Toy preference training: before and after next-reply probabilities"},
+  {"frame":20,"label":"Illustrative detector distributions: overlapping scores and both error regions"},
+  {"frame":21,"label":"Illustrative detector: higher threshold misses more AI text"},
+  {"frame":22,"label":"Illustrative detector: lower threshold flags more human text"},
+  {"frame":23,"label":"Toy preference training: Reward part highlighted"},
+  {"frame":24,"label":"Illustrative detector: Threshold part highlighted"}
 ]

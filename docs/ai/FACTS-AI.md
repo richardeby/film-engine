@@ -172,3 +172,47 @@ overlap in the sixteen review frames. Neither these checks nor this fact record
 constitutes rendered visual acceptance. Actual browser fonts, leader-line
 crossings, small-detail readability, animation pacing, and the artistic result
 remain **UNVERIFIED** until Claude renders and reviews the showcase.
+
+
+## Job 87: preference training (`aiPreference`, frames 16-19)
+
+The drawing shows a user asking "My plan is great, right?", an agreeing reply A
+and a candid reply B that identifies a risk. Faceless rater marks choose one
+reply each. In this toy example more choose A; its reward grows, and the
+illustrative next-reply chances shift toward agreement after a training update.
+Preference-based training can favor responses that earn favorable judgments.
+If those judgments favor affirmation over candor, the training signal can
+encourage agreement even when a more useful response would identify a problem.
+
+The six choices, reward-bar length and before/after probabilities are invented
+illustrations. They are not observed rater behavior, a survey, or an estimate
+of how often any model agrees. The example collapses collecting comparisons,
+learning a preference/reward signal and updating a model into one short loop.
+The reward bar is qualitative; the probability change is authored, not the
+output of an implemented optimizer. Real systems use many examples and may use
+different preference-training methods, with additional objectives and checks.
+This is one possible mechanism, not a claim that all AI always agrees, that
+raters universally prefer agreement, or that a user's current reply retrains a
+deployed model immediately. The generic plan and risk are fictional dialogue.
+
+## Job 87: detector errors (`aiDetector`, frames 20-22)
+
+The horizontal axis is "how predictable the text looks to the detector".
+Two illustrative score distributions represent human-written and AI-written
+texts. They overlap: either source can produce text with similar scores. In
+this example a score to the right of the threshold is flagged as AI. The coral
+area is human text flagged as AI (false positive); the amber area is AI text
+missed (false negative). Raising the threshold reduces the former while
+increasing the latter for these fixed distributions; lowering it reverses that
+tradeoff. The moving counters are calculated from the shaded distribution areas.
+
+The curves, their separation, the threshold's movement and all percentages are
+illustrative. The two curves have equal normalized area; each displayed error
+percentage uses its own source class as denominator. No source prevalence,
+overall accuracy, or probability of AI authorship given a flag is shown.
+The shapes are sampled Gaussian-like curves truncated to a normalized score
+range, joined by straight segments; no real text is scored. A single
+predictability score is a teaching simplification: detectors can use multiple
+learned features and need not define larger scores as greater predictability.
+Their results depend on the detector, text and evaluation conditions. A score
+or flag alone is not proof of who wrote a document.

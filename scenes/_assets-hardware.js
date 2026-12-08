@@ -24,6 +24,9 @@
     ['storage', { t: 3.6, charged: false, highlight: 'head' }],
     ['boot', { firmware: 'uefi', step: 1 }],
     ['boot', { firmware: 'bios', step: 2 }],
+    ['hwDataCenter', { t: 1.25 }],
+    ['hwDataCenter', { t: 3.5 }],
+    ['hwDataCenter', { t: 3.5, parts: { 'Cooling tower': { highlight: 1 } } }],
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: FRAMES.length / 24,

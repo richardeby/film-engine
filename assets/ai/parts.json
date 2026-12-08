@@ -34,5 +34,7 @@
   {
     "frame": 8,
     "label": "aiDiffusion — pulled-out"
-  }
+  },
+  {"frame":23,"scene":"_assets-ai","label":"aiPreference — Reward highlighted","piece":"aiPreference","part":"Reward"},
+  {"frame":24,"scene":"_assets-ai","label":"aiDetector — Threshold highlighted","piece":"aiDetector","part":"Threshold"}
 ]

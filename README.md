@@ -11,7 +11,7 @@ I built it because I learn visually.
 Two looks share one page, `index.html`.
 
 - **The painted look** is a multiplane gouache engine on Canvas 2D and WebGL2: a camera, keyframed light, a world shader for the sky, water and ground, 2D paint layers, and a post chain for bloom, grading and paper grain. People act in it through a library of sets, costumes, props, animals, moves, vehicles and effects.
-- **The flat explainer look** draws diagrams that move, for teaching films: 995 pieces, 989 of them in 69 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
+- **The flat explainer look** draws diagrams that move, for teaching films: 998 pieces, 992 of them in 69 packs, from neurons and black holes to markets and code, plus the people, objects and places to put in them.
 - **The Look B kit** ("Blueprint to color") redraws those pieces as line art that draws itself in ink, then floods with flat color, on tinted drafting paper. It also makes full-bleed title cards in poster type.
 - **The engine film** is a film about this engine, made with it: about two minutes, drawn in the Look B kit. Its scene is `scenes/enginefilm.js`, with its plan and its beats in `scenes/enginefilm/`, and `FILM-RECIPE.md` is the recipe it was built from.
 - **Music videos:** a skeleton that times a video to a song, and one complete video. See "Music videos" below.

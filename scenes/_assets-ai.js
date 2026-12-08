@@ -21,7 +21,16 @@
     ['aiDiffusion',{step:4,steps:20,highlight:'current',t:2}],
     ['aiDiffusion',{step:16,steps:20,highlight:'current',t:2}],
     ['aiReinforcement',{mode:'loop',highlight:'agent',t:2}],
-    ['aiReinforcement',{mode:'grid',episode:180,compareEpisode:0,progress:1,t:6}]
+    ['aiReinforcement',{mode:'grid',episode:180,compareEpisode:0,progress:1,t:6}],
+    ['aiPreference',{t:.6}],
+    ['aiPreference',{t:5.8}],
+    ['aiPreference',{t:7.5}],
+    ['aiPreference',{t:10.8}],
+    ['aiDetector',{t:0}],
+    ['aiDetector',{t:2.5}],
+    ['aiDetector',{t:7.5}],
+    ['aiPreference',{t:10.8,parts:{'Reward':{highlight:1}}}],
+    ['aiDetector',{t:0,parts:{'Threshold':{highlight:1}}}]
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,

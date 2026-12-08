@@ -363,3 +363,59 @@ EXPLAIN.aiNetwork.draw(ctx, V, {
 Parents carry their children. Use a captured child ID to isolate a row, label or component; `except` on a parent also excludes its children. Source-specific highlight values still work. No `parts.clip` fallback is used.
 
 [Review scene](../../scenes/_parts-ai.js) and [nine-frame list](../../assets/ai/parts.json) show three pieces outlined, exploded and pulled out. [Group C survey](../../review/parts-survey-c.json) and [runtime index](../../review/library-index-c.md) cover every piece. Commands and actual paint positions were checked offline; browser pixels, fonts, clip appearance and moving visual review remain pending.
+
+
+## Job 87 additions: preference training and detection
+
+These additions preserve every earlier showcase entry. New ordinary review
+frames are **16-22** in `_assets-ai`; the scene remains a sheet of pinned stills.
+Call the pieces with advancing `t` for motion. No browser render is claimed.
+
+### `EXPLAIN.aiPreference`
+
+Source: `explain/pieces/ai/preference.js`.
+`draw(ctx, V, {p=1, t=0, labels=true, duration=12, phase})` returns `state(options)`.
+`phase` in [0,1] pins the teaching sequence; absent/nonfinite phase repeats
+`t / duration`. Duration is bounded to 4-60 display seconds. Sequence: ask,
+replies, six faceless raters, reward for A, then a next-reply probability shift.
+All votes and probabilities are authored toy values, never measurements.
+`state` returns phase, stage, rated, votes, reward, before and after.
+
+Top-level parts: `Title`, `User message`, `A agrees`, `B is honest`, `Raters`,
+`Reward`, `Training update`, `Before`, `After update`, `Note`. Raters owns
+`Rater A` through `Rater F`. Shared `parts`, `only`, `except` support independent
+build, transforms and highlighting. Use the same state when capturing parts.
+Review **16** ask, **17** completed vote, **18** reward, **19** completed shift.
+
+### `EXPLAIN.aiDetector`
+
+Source: `explain/pieces/ai/detector.js`.
+`draw(ctx, V, {p=1, t=0, labels=true, duration=10, threshold})` returns
+`state(options)`. Threshold in [0,1] pins the cutoff; otherwise it sweeps
+smoothly between .2 and .8. Duration is bounded to 4-60 display seconds.
+`state` returns threshold, falsePositive and falseNegative as fractions.
+The counters integrate the same piecewise-linear curves that are painted.
+They are conditional toy error percentages, not overall accuracy or the
+probability that a flagged document is AI-written.
+
+Top-level parts: `Title`, `Human-written texts`, `AI-written texts`,
+`Human text flagged as AI`, `AI text missed`, `Predictability axis`, `Threshold`,
+`Decision rule`. Shared `parts`, `only`, `except` are supported.
+Review **20** middle threshold, **21** high threshold, **22** low threshold.
+
+Both pieces use a 1280x720 local plate, caller-supplied CPU Canvas, FLAT palette,
+36 px content type (about 13.4 px at 475 px wide), and 46 px headings.
+`p` is bounded 0-1; nonfinite scalar options use defaults. `labels:false` hides
+headings and footnotes while keeping depicted text, names, axis and toy values.
+Labels lists behave as true, matching this pack. There is no custom prose input,
+model fitting, random sampling, retained state or network dependency.
+The focused checker is `node tools/check_job87_node.mjs`; see `JOB87-REPORT.md`
+for exact results, review frames and verification limits.
+
+
+Job 87 parts review frames **23-24** live in `_assets-ai`: Reward and Threshold
+are highlighted in their complete diagrams. Their appended `parts.json` records
+explicitly set `scene: "_assets-ai"`. Original parts records 0-8 still refer to
+`_parts-ai`; those existing scenes and frames were not edited. Select the
+record's scene when opening a new parts-review frame. This preserves the strict
+scene write boundary without presenting nonexistent `_parts-ai` frames.

@@ -16,5 +16,8 @@
   {"frame":14,"label":"Storage: NAND charge-storage concept and HDD magnetic platter and head"},
   {"frame":15,"label":"Storage: less charge in the enlarged SLC example; HDD head at another track"},
   {"frame":16,"label":"Typical UEFI boot: OS bootloader currently has control"},
-  {"frame":17,"label":"Legacy BIOS boot: kernel has control after bootloader handoff"}
+  {"frame":17,"label":"Legacy BIOS boot: kernel has control after bootloader handoff"},
+  {"frame":18,"label":"Illustrative data center: local cooling loop, evaporation, make-up water and upstream power plant cooling"},
+  {"frame":19,"label":"Illustrative data center: later flow, vapor, heat glow and meter position"},
+  {"frame":20,"label":"Illustrative data center: Cooling tower part highlighted"}
 ]

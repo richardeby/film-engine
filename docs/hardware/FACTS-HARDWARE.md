@@ -226,3 +226,27 @@ accepted. Drawing-command determinism is not a pixel determinism proof.
 motion and overall teaching/artistic acceptance. The timing numbers are declared
 illustrations rather than measurements, and the identified textbook/source
 passages have not been independently opened in this offline task.
+
+
+## Job 87: computing and water (`hwDataCenter`, frames 18-19)
+
+The drawing separates two paths by which computing can use water. On site,
+server racks release heat; a cooling loop transports that heat to a cooling
+tower. Evaporation removes some heat and water from the illustrated system.
+Make-up water passes from the local supply through a meter to the tower basin.
+A return path carries cooled water back toward the racks. Off site, an
+electricity line traces supply back to a power plant whose own cooling also
+uses water. These paths connect computing demand to local cooling and to the
+water used in producing its electricity.
+
+This is an illustrative evaporative cooling configuration, not a universal
+facility design. Some data centers use other cooling arrangements; electricity
+sources and power-plant cooling systems differ. The drawing collapses heat
+exchangers, pumps, separate internal circuits and controls into one readable
+loop. It omits blowdown, treatment, leakage, seasonal changes and water reused
+or returned to a source. Make-up water can replace losses beyond evaporation.
+The power plant's small loop and vapor are schematic, not a specific fuel,
+plant design or water balance. Visible vapor marks symbolize evaporation;
+water vapor itself is invisible. Flow particles, heat glow and meter ticks
+are teaching motion, not measured rates, temperature, load or consumption.
+No water quantities, facility comparisons or per-query usage are claimed.

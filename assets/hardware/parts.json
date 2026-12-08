@@ -34,5 +34,6 @@
   {
     "frame": 8,
     "label": "binary — pulled-out"
-  }
+  },
+  {"frame":20,"scene":"_assets-hardware","label":"hwDataCenter — Cooling tower highlighted","piece":"hwDataCenter","part":"Cooling tower"}
 ]

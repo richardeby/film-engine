@@ -316,3 +316,41 @@ EXPLAIN.cpu.draw(ctx, V, {
 Parents carry their children. Use a captured child ID to isolate a row, label or component; `except` on a parent also excludes its children. Source-specific highlight values still work. No `parts.clip` fallback is used.
 
 [Review scene](../../scenes/_parts-hardware.js) and [nine-frame list](../../assets/hardware/parts.json) show three pieces outlined, exploded and pulled out. [Group C survey](../../review/parts-survey-c.json) and [runtime index](../../review/library-index-c.md) cover every piece. Commands and actual paint positions were checked offline; browser pixels, fonts, clip appearance and moving visual review remain pending.
+
+
+## Job 87 addition: `EXPLAIN.hwDataCenter`
+
+Source: `explain/pieces/hardware/datacenter.js`.
+`draw(ctx, V, {p=1, t=0, labels=true, alpha=1, speed=1})` draws an illustrative
+water-cooled computing site and upstream power plant. `speed` is clamped to
+0-3 and drives pipe particles, rising vapor, the ticking meter needle and rack
+heat glow. Zero freezes these motions. `alpha` and `p` are clamped to 0-1;
+nonfinite scalar inputs use defaults. Draw returns `{speed}` when built.
+Time is symbolic animation time, not a water-use rate or computational load.
+No litres, gallons or water-volume numbers appear.
+
+Top-level parts: `Title`, `Site boundary`, `Electricity`, `Cooling loop`,
+`Server racks`, `Cooling tower`, `Evaporation`, `Make-up water`, `Water meter`,
+`Power plant`, `Power plant cooling`, `Note`. Shared `parts`, `only`, `except`
+support independent build, transforms, opacity and highlighting. Hardware helper
+text may appear as a child `caption` in captures; query the actual drawn state.
+The blue make-up line connects the local supply, meter and tower basin. The
+coral/teal loop carries heat away and cooled water back. The amber electricity
+line connects the upstream plant to the racks, independently of the water lines.
+The separate plant cooling loop and rising vapor represent off-site water use.
+
+Appended `_assets-hardware` frames **18** (`t=1.25`) and **19** (`t=3.5`) show
+the same mechanism at different motion phases. Earlier frames are unchanged.
+This scene remains a sheet of pinned stills; advance `t` in the piece to play it.
+Coordinates are 1280x720; content type is 36 px (about 13.4 px at 475 px wide),
+with 46 px headings. Caller owns the CPU Canvas and Night ground. `labels:false`
+hides title, subtitle and note, retaining part names and depicted content.
+Labels lists behave as true. No retained state, randomness, image assets or fetches.
+See `../ai/JOB87-REPORT.md` and `tools/check_job87_node.mjs` for checks and limits.
+
+
+Job 87 parts review frame **20** lives in `_assets-hardware`, with Cooling tower
+highlighted in context. Its appended `parts.json` record explicitly sets
+`scene: "_assets-hardware"`. Original parts records 0-8 still refer to
+`_parts-hardware`, which was not edited. Select the record's scene for the new
+frame; it is not a new frame in the legacy `_parts-hardware` review scene.
