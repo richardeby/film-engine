@@ -1,0 +1,26 @@
+[
+  {
+    "frame": 0,
+    "label": "The drawing places words on a map and highlights the nearest neighbours of a query."
+  },
+  {
+    "frame": 1,
+    "label": "The drawing compares downhill steps at three learning rates on the same loss curve."
+  },
+  {
+    "frame": 2,
+    "label": "The drawing follows a forward calculation, backward gradients and one update of two weights."
+  },
+  {
+    "frame": 3,
+    "label": "The drawing compares next-word probabilities and sampled choices at three temperatures."
+  },
+  {
+    "frame": 4,
+    "label": "The drawing follows a goal through model choices, approved tool calls, observations and a stopping point."
+  },
+  {
+    "frame": 5,
+    "label": "The drawing shows direct and indirect instructions trying to redirect an assistant, with several layers of defence."
+  }
+]
