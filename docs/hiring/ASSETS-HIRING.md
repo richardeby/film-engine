@@ -1,0 +1,145 @@
+# Hiring and interviews: reusable explainer assets
+
+Eleven simple diagrams, one shared helper and eleven showcase stills. This pack covers interviewing practice and the recruiting process.
+
+## Files and loading
+
+- `explain/pieces/hiring/_helpers.js`: pack-local drawing helpers, loaded first.
+- `explain/pieces/hiring/structured.js`: `EXPLAIN.hiringStructured`.
+- `explain/pieces/hiring/question-types.js`: `EXPLAIN.hiringQuestionTypes`.
+- `explain/pieces/hiring/star.js`: `EXPLAIN.hiringStar`.
+- `explain/pieces/hiring/halo.js`: `EXPLAIN.hiringHalo`.
+- `explain/pieces/hiring/similar-to-me.js`: `EXPLAIN.hiringSimilarToMe`.
+- `explain/pieces/hiring/scorecard.js`: `EXPLAIN.hiringScorecard`.
+- `explain/pieces/hiring/ats.js`: `EXPLAIN.hiringAts`.
+- `explain/pieces/hiring/sourcing.js`: `EXPLAIN.hiringSourcing`.
+- `explain/pieces/hiring/pipeline.js`: `EXPLAIN.hiringPipeline`.
+- `explain/pieces/hiring/time-to-hire.js`: `EXPLAIN.hiringTimeToHire`.
+- `explain/pieces/hiring/adverse-impact.js`: `EXPLAIN.hiringAdverseImpact`.
+- `scenes/_assets-hiring.js` and `assets/hiring/showcase.json`: matched contact-sheet frames 0-10.
+- `FACTS-HIRING.md`: fixed claim ledger, bibliography, examples and explicit simplifications.
+
+## Shared calling convention
+
+```js
+EXPLAIN.hiringHalo.draw(ctx, {ox:0, oy:0, s:1}, {p:1, t:4, alpha:1, labels:true, highlight:"communication"});
+```
+
+| Option | Meaning |
+|---|---|
+| p | Build opacity from 0 to 1, default 1; zero paints nothing unless a part is independently built. |
+| t | Finite seconds, default zero; state is derived from time without history. Negative time uses the opening state. |
+| alpha | Overall opacity from 0 to 1, default 1. |
+| labels | False hides titles and explanatory notes; depicted names, questions, answers and ratings remain. A list behaves as true. |
+| highlight | Part ID, zero-based index or intensity map; the parts API also supports independent transforms and highlights. |
+
+Each piece is an IIFE registered in EXPLAIN and EXPLAIN.pieces through parts.attach. Named parts own every painted command, and highlights change their paint commands. The default view is identity. Drawings use the 1280 x 720 design frame, FLAT.C Night lab palette and text of at least 36 design pixels. There is no background, external asset, unseeded randomness or live service in a piece.
+
+## Pieces and named parts
+
+### 1. hiringStructured
+
+Two columns compare questions, rating scales and acceptable answers for three invented candidates. One question feeds the candidates in the structured column, with a shared scale and agreed acceptable answers; the other column identifies different questions without inventing additional question wording. Job analysis sits below the structured column. An evidence strip shows .42 and .19, the structured and unstructured average validities in the 2022 re-analysis.
+
+Named semantic parts: `structured`, `unstructured`, `questions`, `scale`, `agreed-answers`, `job-analysis`, `evidence`. Also `title`.
+
+The comparison simplifies each format to three features, three candidates and one question. The average correlations are not the accuracy of an individual interview. Variation across studies and jobs is not drawn; real interviews can fall between the two formats. Basis: F001-F015.
+
+### 2. hiringQuestionTypes
+
+A timeline places a behavioral question toward a real past event and a situational question toward an imagined event. Each has its premise; both feed a common kind of rating scale with example answers.
+
+Named semantic parts: `timeline`, `behavioral`, `situational`, `past-premise`, `future-premise`, `rating-scale`. Also `title`.
+
+The comparison uses one invented competency, handling an upset customer, and one question of each type. It does not rank the formats for every job. The scale is schematic because this example supplies no particular answer anchors. Basis: F016-F028.
+
+### 3. hiringStar
+
+An invented recurring-problem question leads to Situation, Task, Action and Result boxes. Arrows establish the reading order and the answer appears in sequence. The job's competencies and rating scale still determine the rating.
+
+Named semantic parts: `question`, `situation`, `task`, `action`, `result`, `sequence`, `rating`. Also `title`.
+
+The boxes are similar in size for layout; their size and reveal time do not prescribe how long an answer's parts should take. STAR organizes the answer but does not decide its rating. Basis: F029-F039.
+
+### 4. hiringHalo
+
+A candidate's Communication, Problem solving, Planning and Teamwork notes accompany ratings on a 1-5 scale. Communication's strong rating spreads to the others. The halo state is 5, 4, 4, 5; ratings from each competency's own notes are 5, 2, 3, 4.
+
+Named semantic parts: `communication`, `problem-solving`, `planning`, `teamwork`, `halo`, `evidence-ratings`. Also `title` and `limits`.
+
+One candidate, four competencies and one strong impression simplify the effect. The rating shifts are invented, not a measured amount of bias. Basis: F040-F051.
+
+### 5. hiringSimilarToMe
+
+An interviewer enjoys weekend cycling, as does candidate B. Candidates A and B both give answers matching level 3. B's rating rises to 4 with the shared hobby, then returns to 3 after comparison with the anchor.
+
+Named semantic parts: `interviewer`, `candidate-a`, `candidate-b`, `shared-hobby`, `anchor`, `drift`, `anchor-check`. Also `title` and `limits`.
+
+Similarity is reduced to one hobby and one invented shift; the drawing shows neither its frequency nor its size in real interviews. The anchor is identified by level without inventing answer wording absent from the ledger. Basis: F052-F062.
+
+### 6. hiringScorecard
+
+Communication, Problem solving, Teamwork and Planning form the rows. Three independent raters form columns, followed by an Agreed column after discussion. Communication has written anchors at 1, 3 and 5 on a 1-5 scale.
+
+Named semantic parts: `competencies`, `anchors`, `rater-1`, `rater-2`, `rater-3`, `discussion`, `agreed`. Also `title` and `limits`.
+
+One candidate and four competencies simplify the form. Ratings are not percentages or test scores. Agreement follows discussion, not arithmetic averaging. Real scorecards derive their competencies from job analysis. Basis: F063-F074.
+
+### 7. hiringAts
+
+Eight applicant cards move through a required-license filter and a work-gap filter. Two fail the license requirement and one has a gap longer than six months; all three enter the Not seen by a recruiter tray. The remaining five appear in descending order of how many of scheduling, safety and inventory they show. The shortlist outlines the top three.
+
+Named semantic parts: `applicants`, `requirement-filter`, `gap-filter`, `not-seen`, `keyword-ranking`, `shortlist`. Also `title` and `limits`.
+
+One job, eight invented applicants, two filters and three key words simplify the system. Real systems differ in their features and employer settings. The example does not prescribe filters or measure how often applicants are excluded. Basis: F075-F087.
+
+### 8. hiringSourcing
+
+You find us lists Job board, Career site and Job fair; We find you lists Referral, Professional association, Former employee and Event. People move along both routes into one applicant pool. A separate talent pool holds possible candidates for later openings.
+
+Named semantic parts: `you-find-us`, `we-find-you`, `applicant-pool`, `talent-pool`. Also `title` and `limits`.
+
+Two routes, a few channels and one job simplify sourcing. The people and counts are invented and do not compare the routes' effectiveness. Basis: F088-F100.
+
+### 9. hiringPipeline
+
+Five bars show 240 applied, 60 screened, 18 interviewed, 4 offered and 3 hired. All bars use the same scale: 2.5 design pixels per applicant. Between steps the yields are 25%, 30%, about 22% and 75%; overall, 3 of 240 is 1.25%.
+
+Named semantic parts: `applied`, `screened`, `interviewed`, `offered`, `hired`, `yields`, `overall`. Also `title` and `limits`.
+
+Five steps, one job and one source simplify hiring. Real processes may have different steps, and these invented counts are not typical rates. Basis: F101-F112.
+
+### 10. hiringTimeToHire
+
+A calendar-day timeline starts with a validated hiring need on day 0. The tentative offer is accepted on day 49 and entry on duty occurs on day 77. Two spans show 49 and 77 days, and a separate marker shows the 80-day standard. A counter advances to day 77. Weekends and holidays count.
+
+Named semantic parts: `timeline`, `need-validated`, `offer-accepted`, `enters-on-duty`, `count-to-offer`, `count-to-start`, `standard`, `calendar-days`. Also `title`.
+
+One published federal definition and one invented hire simplify the measure. Intermediate steps such as posting and interviewing are not assigned durations. Basis: F113-F123.
+
+### 11. hiringAdverseImpact
+
+Group A has 50 applicants and 30 selected; Group B has 40 applicants and 18 selected. The four steps calculate 60% and 45%, identify A as the highest, divide 45 by 60 to give 0.75 (75%), and compare that result with four-fifths (80%). The rule of thumb indicates adverse impact in this invented example.
+
+Named semantic parts: `group-a`, `group-b`, `selection-rates`, `highest-rate`, `impact-ratio`, `four-fifths-line`, `rule-note`. Also `title`.
+
+Two groups and one decision simplify the calculation; no statistical test is shown. The note identifies the rule of thumb's exceptions for small numbers and significant smaller differences. This describes the guidelines and is not legal advice. Basis: F124-F137.
+
+## Numeric and animation contract
+
+- Structured and question types are static comparisons; p controls build opacity.
+- STAR reveals Situation at zero, Task at 1.5, Action at 3 and Result at 4.5 seconds. Empty boxes retain their identities before their answer text appears.
+- Halo spreads from 1 to 3 seconds, holds, then returns to evidence ratings from 5 to 7 seconds. Displayed integer ratings switch at the midpoint of the transition; they are not interpolated measurements.
+- Similar-to-me shows B at 4 from 2 to 5 seconds, otherwise at 3. A remains at 3.
+- Scorecard independent columns read 4/3/4/2, 4/2/4/3 and 3/3/4/3. Discussion is emphasized at 2 seconds and agreed ratings 4/3/4/3 appear at 4 seconds. No average is calculated.
+- ATS cards start their journeys 0.8 seconds apart. Each passes the license filter, then either reaches the tray or continues to the gap filter. Surviving cards reach their ranked rows by 6.9 seconds. The top-three outline appears at 8 seconds.
+- Sourcing moves people down both routes over 5.3 seconds; they arrive in the applicant pool. The separate talent pool is static.
+- Pipeline and adverse impact are static calculations; p controls build opacity. Pipeline bar widths remain proportional at every build progress.
+- Time to hire advances the day counter from 0 to 77 over 8 presentation seconds, then holds. Timeline positions use a uniform 12.5 design pixels per calendar day; the 49-day, 77-day and 80-day positions do not move.
+- Time is presentation timing, not real hiring duration or measured behavior. Each state is a pure function of p and t.
+
+## Evidence and limits
+
+The fixed fact ledger supplies every claim and invented example. Its bibliography and general conventions occupy lines 5-29. Each piece's header cites its own row range and bibliographic abbreviations. Geometry and command checks do not establish browser appearance or artistic acceptance.
+
+Regenerate the index with `node --expose-internals scripts/build_library.cjs`. These pieces power the hiring pages of the explain encyclopedia (explain.thecodingrecruiter.com), which fits one view across each film's timeline and checks labelled frames at phone width.

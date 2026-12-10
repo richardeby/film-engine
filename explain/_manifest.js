@@ -833,6 +833,19 @@
     // [reactions pack, 2026-12-05] flat effects, shared moments and same-draw anchors
     'explain/pieces/reactions/effects.js',
     'explain/pieces/reactions/reactions.js',
+    // [hiring pack] Interview practice
+    'explain/pieces/hiring/_helpers.js',
+    'explain/pieces/hiring/structured.js',
+    'explain/pieces/hiring/question-types.js',
+    'explain/pieces/hiring/star.js',
+    'explain/pieces/hiring/halo.js',
+    'explain/pieces/hiring/similar-to-me.js',
+    'explain/pieces/hiring/scorecard.js',
+    'explain/pieces/hiring/ats.js',
+    'explain/pieces/hiring/sourcing.js',
+    'explain/pieces/hiring/pipeline.js',
+    'explain/pieces/hiring/time-to-hire.js',
+    'explain/pieces/hiring/adverse-impact.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

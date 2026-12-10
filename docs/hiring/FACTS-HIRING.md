@@ -1,0 +1,257 @@
+# FACTS: hiring and interviews asset pack
+
+Reusable diagrams about how hiring works: interview formats, rating forms, common rating errors and recruiting measures. Each claim row cites a published source; invented examples and drawing choices are marked as simplifications. Rows describe research findings, published guidance and published rules; they are not legal or employment advice.
+
+## Bibliographic basis
+
+- [OPM08] U.S. Office of Personnel Management. Structured Interviews: A Practical Guide. Washington, DC, September 2008. Introduction (pp. 3-4), Section I (pp. 5-14), Section II (pp. 15-17), Appendix D (panel interviews), Appendix F (common rating errors and interviewing mistakes) and Appendices G and H (sample rating forms).
+- [OPMQ] U.S. Office of Personnel Management. Assessment policy answers on structured interviews: "How do structured interviews differ from other types of job interviews?" and "How do I create structured interview questions?" OPM website, undated.
+- [L14] Julia Levashina, Christopher J. Hartwell, Frederick P. Morgeson and Michael A. Campion. Personnel Psychology 67(1), 241-293, 2014. DOI 10.1111/peps.12052. A narrative and meta-analytic summary of structured interview research published since 1996. It restates the 15 components of structure proposed by Michael A. Campion, David K. Palmer and James E. Campion (Personnel Psychology 50, 655-702, 1997) and reports meta-analytic results including those of Taylor and Small (2002) and Huffcutt and colleagues (2004).
+- [S22] Paul R. Sackett, Charlene Zhang, Christopher M. Berry and Filip Lievens. Revisiting meta-analytic estimates of validity in personnel selection: Addressing systematic overcorrection for restriction of range. Journal of Applied Psychology 107(11), 2040-2068, 2022. DOI 10.1037/apl0000994. Abstract, Table 3 (which also lists the 1998 estimates of Frank L. Schmidt and John E. Hunter) and discussion.
+- [T20] Edward L. Thorndike. A constant error in psychological ratings. Journal of Applied Psychology 4(1), 25-29, 1920. DOI 10.1037/h0071663.
+- [R12] Lauren A. Rivera. Hiring as cultural matching: The case of elite professional service firms. ASR, the journal of the American Sociological Association, 77(6), 999-1022, 2012. DOI 10.1177/0003122412463213. Abstract; the study draws on 120 interviews with employers and participant observation of a hiring committee.
+- [UTEP] The University of Texas at El Paso, human resources office. Candidate Interview Scorecard: form and instructions. Undated.
+- [VAC] U.S. Department of Veterans Affairs. The interview process. VA Careers web page, last updated June 16, 2026.
+- [HW21] Joseph B. Fuller, Manjari Raman, Eva Sage-Gavin and Kristen Hines. Hidden Workers: Untapped Talent. Harvard Business School Project on Managing the Future of Work and Accenture, September 2021, updated October 2021. Based on surveys of 8,720 workers and 2,275 executives in the United States, the United Kingdom and Germany.
+- [VAS] U.S. Department of Veterans Affairs, VA for Vets. Combining Recruitment Sourcing Strategies: Passive (You Find Us) and Active (We Find You). Training handout, undated.
+- [SAY] Human Resource Management. Saylor Academy, 2012, adapted under a Creative Commons Attribution-NonCommercial-ShareAlike 3.0 license. Chapter 4, sections 4.1 (The Recruitment Process) and 4.3 (Recruitment Strategies).
+- [T2H] U.S. Office of Personnel Management. Updated Instructions for Reporting Annual Time-to-Hire (T2H). December 2019. [T2H26] U.S. Office of Personnel Management. Guidance on Time-to-Hire Under the Merit Hiring Plan, issued with a memorandum dated September 30, 2026.
+- [UG] Uniform Guidelines on Employee Selection Procedures (1978), 29 CFR Part 1607: section 1607.4(D), adverse impact and the four-fifths rule, and section 1607.16(B) and (R), definitions of adverse impact and selection rate.
+- [UGQA] Questions and Answers to Clarify and Provide a Common Interpretation of the Uniform Guidelines on Employee Selection Procedures. Adopted by the federal agencies that issued the Guidelines; 44 FR 11996, March 2, 1979; published by the Equal Employment Opportunity Commission. Section II, adverse impact.
+
+## General visual conventions
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Navy, teal and blue; amber flow; coral emphasis | Night lab palette inherited from FLAT.C. Colors group parts or show attention; they are not scores, risk levels or measured quantities. |
+| Animation, arrows and moving markers | Deterministic presentation motion from p and t; not real elapsed time, the speed of hiring or measured behavior. |
+| People, groups, competencies, questions, answers, ratings, counts and dates | Invented teaching examples. They do not describe any real employer, product, candidate or interviewer. |
+| Labels and framing | Design frame 1280 x 720; text is at least 36 design pixels. labels:false hides titles and explanatory notes; depicted words, numbers and names remain. |
+
+## What is the difference between structured and unstructured interviews?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F001 | The drawing compares a structured interview with an unstructured one, feature by feature. | [OPM08], [OPMQ], [L14]; authored drawing scope. |
+| F002 | In a structured interview, all candidates are asked the same questions in the same order. | [OPM08] p. 3; [OPMQ]. |
+| F003 | All candidates are evaluated on a common rating scale, and the interviewers agree in advance on acceptable answers. | [OPM08] p. 3; [OPMQ]. |
+| F004 | In an unstructured interview, candidates may be asked different questions, a standardized rating scale is not required, and interviewers do not need to agree on acceptable answers. | [OPM08] p. 3. |
+| F005 | Structured interview questions are based on a job analysis, which identifies the job's tasks and the competencies needed to perform them. | [OPM08] pp. 5-6; [L14], restating Campion, Palmer and Campion (1997). |
+| F006 | Research divides structure into what is asked, such as job-related questions, the same questions for everyone and limited prompting, and how answers are judged, such as rating each answer, anchored rating scales, notes, more than one interviewer and interviewer training. | [L14], restating the content and evaluation components of Campion, Palmer and Campion (1997); a selection of the 15 components. |
+| F007 | A structured interview can be run by one trained interviewer or by a panel whose members rate independently and then agree on final ratings. | [OPM08] p. 15 and Appendix D; [OPMQ]. |
+| F008 | The loose framework and conversational flow of an unstructured interview make it very subjective. | [OPM08] p. 3. |
+| F009 | Unstructured interviews typically show low reliability, meaning ratings are inconsistent among interviewers, and low to moderate validity for predicting job performance. | [OPM08] p. 3. |
+| F010 | Structure ties the decision to job-related factors and limits the influence of information that is not related to the job. | [L14], section on group differences in interview ratings. |
+| F011 | In a 2022 re-analysis of earlier research, structured interviews had an average validity of .42 for predicting job performance, compared with .19 for unstructured interviews. | [S22] Table 3. Corrected average correlations across many studies, not the accuracy of any one interview. |
+| F012 | This drawing simplifies each format to three features, three invented candidates and one invented question. | Explicit drawing simplification. |
+| F013 | Real interviews can fall anywhere between fully structured and unstructured. | [L14], structure as the degree of discretion an interviewer is allowed (Huffcutt and Arthur, 1994); [OPM08] p. 4, an interview that falls between the two. |
+| F014 | The .42 and .19 are averages; results vary across studies and jobs, and the drawing does not show that spread. | [S22] Table 3 standard deviations; explicit drawing simplification. |
+| F015 | Drawing contents: a Structured column and an Unstructured column compare questions, rating scale and acceptable answers for three invented candidates; a job analysis sits under the structured column; the invented question reads "Tell me about a time a project fell behind. What did you do?"; an evidence strip shows .42 and .19. | Authored layout and invented question; the two values are from [S22] Table 3. |
+
+## What is the difference between behavioral and situational interview questions?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F016 | The drawing compares a behavioral question about a real past event with a situational question about a hypothetical one. | [OPM08], [L14]; authored drawing scope. |
+| F017 | Behavioral questions, also called past-behavior questions, ask candidates what they actually did in past situations related to the job. | [OPM08] p. 6; [L14]. |
+| F018 | They rest on the premise that past behavior in similar circumstances is the best predictor of future behavior on the job. | [OPM08] p. 6; [L14] (Janz, 1982). |
+| F019 | Situational questions present a realistic job scenario or dilemma and ask how the candidate would respond. | [OPM08] p. 7; [L14] (Latham, Saari, Pursell and Campion, 1980). |
+| F020 | They rest on the premise that a person's intentions are closely tied to their actual behavior. | [OPM08] p. 7; [L14]. |
+| F021 | Both kinds of question can be scored on the same kind of rating scale, with example answers that show each level. | [OPM08] pp. 8-11. |
+| F022 | In meta-analyses, both question types predicted job performance; past-behavior questions were slightly higher, with average uncorrected validities of .31 against .25 in one analysis and .31 against .26 in another. | [L14], reporting Taylor and Small (2002) and Huffcutt and colleagues (2004). |
+| F023 | Ratings were about as consistent between interviewers for both types: .79 for situational questions and .76 for past-behavior questions. | [L14], reporting the interrater reliability estimates of Taylor and Small (2002). |
+| F024 | When both were written to assess the same qualities, situational questions tended to reflect job knowledge or reasoning ability, while past-behavior questions tended to reflect experience. | [L14], summary of four studies whose findings were not fully consistent. |
+| F025 | Applicants with little job experience may answer past-behavior questions with experience from outside work. | [L14], reporting Gibb and Taylor (2003). |
+| F026 | This drawing simplifies the comparison to one invented competency and one question of each type. | Explicit drawing simplification. |
+| F027 | The validity numbers are averages from many studies and do not rank the two types for every job. | [L14]: results varied with job complexity and study design; explicit simplification. |
+| F028 | Drawing contents: the invented competency is handling an upset customer; the behavioral card asks "Tell me about a time a customer was upset with you. What did you do, and what happened?"; the situational card asks "A customer calls, angry that an order is a week late. What would you do?"; one arrow points back to a past event and one forward to an imagined one. | Authored teaching example. |
+
+## What is the STAR method?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F029 | The drawing splits one invented interview answer into the four parts of the STAR method. | [VAC], [OPMQ]; authored drawing scope. |
+| F030 | STAR stands for situation, task, action and result. | [VAC]. |
+| F031 | A federal careers site encourages candidates to use it for performance-based interview questions, which include behavioral questions about past experience: describe the situation you encountered, the task you needed to complete, the action you took and the results of that action. | [VAC]; its performance-based questions also include situational ones. |
+| F032 | Interviewers can use the same method when writing questions, so that answers include the context or background, exactly what was done, and the consequence of those actions. | [OPMQ]. |
+| F033 | Federal interview guidance also suggests follow-up questions about the situation, the action and the outcome, and asking very similar follow-up questions of all candidates. | [OPM08] pp. 12-13. |
+| F034 | Behavioral questions can use words such as most, last, worst or least to help a candidate focus on one specific event. | [OPM08] p. 7; [OPMQ]. |
+| F035 | Candidates are encouraged to write out a few examples in the STAR format and rehearse them. | [VAC]. |
+| F036 | Other versions of the idea exist, such as problem, action, result. | [VAC], which also lists SOAR and CCAR. |
+| F037 | This drawing simplifies an answer into four short boxes of similar size; the box sizes do not show how long each part should take. | Explicit drawing simplification. |
+| F038 | A STAR answer is still rated against the competencies and rating scale for the job; the format alone does not decide the rating. | [OPM08] pp. 8-11 and 17; explicit simplification. |
+| F039 | Drawing contents: invented question "Tell me about a time you fixed a problem that kept happening." Invented answer. Situation: "Our weekly report kept going out late." Task: "I was asked to get it out on time." Action: "I made a checklist and moved two slow steps earlier." Result: "It went out on time for the next eight weeks." | Authored teaching example. |
+
+## What is the halo effect in interviews?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F040 | The drawing shows one strong first rating spreading to a candidate's other ratings, then the same ratings made from each competency's own evidence. | [OPM08], [T20]; authored drawing scope. |
+| F041 | In interviews, the halo effect means allowing the rating of one competency to influence the ratings of other competencies. | [OPM08] Appendix F. |
+| F042 | For example, a high rating for oral communication can raise the rating for problem solving, whatever the candidate showed about problem solving. | [OPM08] Appendix F, paraphrasing its example. |
+| F043 | The effect was named in 1920, when ratings of the same people on separate traits were found to be too highly and too evenly correlated. | [T20]. |
+| F044 | The raters seemed to think of each person as generally good or generally poor and let that general feeling color their judgments of each quality. | [T20]. |
+| F045 | In one example, a flight commander's ratings of 137 aviation cadets for intelligence correlated .51, .58 and .64 with his ratings of their physique, leadership and character, which the author judged higher than reality could give. | [T20] p. 25. |
+| F046 | The 1920 paper recommended reporting the evidence and rating each quality separately, without knowledge of the evidence about the person's other qualities. | [T20] p. 29. |
+| F047 | Interviewers can reduce rating errors by understanding the competencies being assessed and comparing each answer with the example behaviors that anchor each rating level. | [OPM08] Appendix F. |
+| F048 | Rating each answer separately and using anchored rating scales are both parts of interview structure. | [L14], restating Campion, Palmer and Campion (1997). |
+| F049 | This drawing simplifies the effect to one invented candidate, four competencies and one strong impression. | Explicit drawing simplification. |
+| F050 | The size of the shift in the drawing is invented; it is not a measured amount of bias. | Explicit drawing simplification. |
+| F051 | Drawing contents: an invented candidate is rated 1 to 5 on Communication, Problem solving, Planning and Teamwork, with short invented notes: "Clear, confident answers"; "Missed the main cause"; "Plan had no timeline"; "Shared credit, asked for input". With the halo, the ratings read 5, 4, 4, 5; rated from each competency's own notes, they read 5, 2, 3, 4. | Authored teaching example. |
+
+## What is similar-to-me bias?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F052 | The drawing shows two candidates whose answers match the same rating level, and a rating that drifts upward for the one who shares the interviewer's hobby. | [OPM08], [R12]; authored drawing scope. |
+| F053 | Similar-to-me bias is giving higher ratings than deserved to candidates who appear similar to the interviewer. | [OPM08] Appendix F. |
+| F054 | People have a natural tendency to prefer others who are similar to themselves in various ways. | [OPM08] Appendix F. |
+| F055 | A field study of hiring at elite professional service firms found that evaluators sought candidates who were not only competent but also culturally similar to themselves in leisure pursuits, experiences and self-presentation styles. | [R12] abstract; interviews and observation at those firms, not a measured effect size. |
+| F056 | In that study, concerns about shared culture often outweighed concerns about how productive a candidate would be. | [R12] abstract. |
+| F057 | Interviewers are advised to concentrate on the candidate's answers rather than the candidate's outward characteristics and personality. | [OPM08] Appendix F. |
+| F058 | Comparing each answer with written anchors, and using a panel of interviewers, can reduce the risk of biased ratings. | [OPM08] Appendices D and F; [L14], anchored rating scales. |
+| F059 | Five studies of structured interviews, mostly field studies with large applicant samples, found small or no effects of race or gender similarity between interviewers and applicants. | [L14], studies of one-on-one and panel structured interviews. |
+| F060 | This drawing simplifies similarity to one shared hobby and shows one invented rating shift. | Explicit drawing simplification. |
+| F061 | It does not show how often this bias happens or how large it is in real interviews. | Explicit drawing simplification. |
+| F062 | Drawing contents: invented candidates A and B give answers that both match rating level 3 on an anchored scale; candidate B also mentions weekend cycling, which the interviewer enjoys; B's rating drifts to 4, and comparing the answer with the anchor returns it to 3. | Authored teaching example. |
+
+## What is an interview scorecard?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F063 | The drawing shows a scorecard on which three interviewers rate one candidate on the same competencies and then agree on final ratings. | [UTEP], [OPM08], [L14]; authored drawing scope. |
+| F064 | An interview scorecard is a form for rating candidates on the competencies that matter for a job, meant to make interview evaluations consistent, fair and objective. | [UTEP]; [OPM08] Appendices G and H show the same kind of form under the name rating form. |
+| F065 | Each answer is rated on a numbered scale, such as 1 to 5. | [UTEP]; [OPM08] p. 8. |
+| F066 | Using a common rating scale for all candidates is a key part of a structured interview. | [OPM08] p. 8. |
+| F067 | Anchored rating scales give example behaviors or answers for points on the scale, and the interviewer matches each answer with the closest written anchor. | [L14]; [OPM08] pp. 9-10. |
+| F068 | Federal guidance suggests at least three rating levels, aiming for five to seven, with at least three of the levels labelled. | [OPM08] p. 8. |
+| F069 | In studies of past-behavior interviews, using anchored rating scales went with higher validity, .35 against .26, and higher agreement between interviewers, .77 against .73. | [L14], reporting Taylor and Small (2002). |
+| F070 | Interviewers take notes during the interview and rate right after the candidate leaves, tying each rating to examples from the answers. | [OPM08] pp. 15 and 17. |
+| F071 | On a panel, each member first rates independently, then the panel discusses differences and reaches a consensus rating for each candidate. | [OPM08] Appendix D. |
+| F072 | This drawing simplifies a scorecard to four invented competencies and one candidate. | Explicit drawing simplification. |
+| F073 | Real scorecards use competencies from a job analysis, and the numbers are ratings, not percentages or test scores. | [OPM08] pp. 5-6; explicit simplification. |
+| F074 | Drawing contents: invented competencies Communication, Problem solving, Teamwork and Planning are rated 1 to 5; anchors for Communication read 1 "Hard to follow", 3 "Clear with some prompting" and 5 "Clear, concise, fits the listener"; three interviewers' independent ratings are 4, 4, 3; 3, 2, 3; 4, 4, 4; and 2, 3, 3; the panel's agreed ratings are 4, 3, 4 and 3. | Authored teaching example; agreed ratings come from discussion in the example, not from averaging. |
+
+## How does an applicant tracking system work?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F075 | The drawing follows invented applications through an applicant tracking system: two filters, a key-word ranking and the shortlist a recruiter sees. | [HW21]; authored drawing scope. |
+| F076 | An applicant tracking system is software that helps an organization manage and track applicants through each step of its hiring process. | [HW21] pp. 3 and 8. |
+| F077 | Employers can set requirements, such as a specific degree, license or certification, that filter the applicant pool and reduce it. | [HW21] p. 20. |
+| F078 | The remaining applicants can then be ranked on other attributes, such as a minimum period of experience or key words in a resume or application. | [HW21] p. 20. |
+| F079 | Criteria can be affirmative, such as requiring a specific skill or credential, or negative, such as excluding applications that have a particular attribute. | [HW21] pp. 20-21. |
+| F080 | Another negative filter removes resumes with a gap in work history of more than six months; in the report's survey of employers in three countries, 48% filtered middle-skills candidates this way. | [HW21] pp. 21-22. |
+| F081 | A recruiter may never see an application removed by a filter, even if the applicant could meet the employer's real requirements. | [HW21] p. 21. |
+| F082 | In the same survey, 88% of employers agreed that qualified high-skills candidates were screened out because they did not match the exact criteria in the job description; for middle-skills candidates the figure was 94%. | [HW21] p. 3. |
+| F083 | The report's authors recommend shifting from negative filters toward affirmative ones that identify applicants with the specific skills and experiences needed for the core requirements of the role. | [HW21] pp. 3-4, recommendations. |
+| F084 | Related recruiting software can support advertising openings, sourcing candidates, building talent pools, automated candidate scoring and interview scheduling. | [HW21] pp. 3 and 8, recruiting management or marketing systems. |
+| F085 | This drawing simplifies a system to one job, eight invented applicants, two filters and three key words. | Explicit drawing simplification. |
+| F086 | Real systems differ in their features and in how each employer sets them up. | Explicit simplification; [HW21] describes criteria that employers set. |
+| F087 | Drawing contents: eight invented applicants; an affirmative filter requires a license and removes two applicants; a negative filter removes one applicant with a work gap longer than six months; the five who remain are ranked by how many of three key words (scheduling, safety, inventory) appear; the recruiter's shortlist shows the top three; the three filtered applicants sit in a tray marked "Not seen by a recruiter". | Authored teaching example. |
+
+## What is candidate sourcing?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F088 | The drawing shows two ways of finding candidates, waiting for them to find a job posting and reaching out to find them, both feeding one pool of applicants. | [VAS], [SAY]; authored drawing scope. |
+| F089 | Recruitment is a process that provides an organization with a pool of qualified job candidates from which to choose. | [SAY] section 4.1. |
+| F090 | Sourcing strategies can be passive, in which people find the job announcement, or active, in which the organization seeks out and contacts candidates. | [VAS], "you find us" and "we find you". |
+| F091 | Passive examples include posting the job on job boards and career websites, job fairs and advertisements seen by a general audience. | [VAS]. |
+| F092 | Active examples include employee referrals, professional associations, schools with matching programs, events such as conferences, internships that lead to hiring, and contacting former employees. | [VAS]. |
+| F093 | A federal recruiting handout notes that top candidates are often already employed and not looking for other jobs. | [VAS]. |
+| F094 | The same handout says broad outreach can bring many applications, but high volume does not necessarily mean high quality. | [VAS]. |
+| F095 | It says targeted outreach typically yields a higher-quality applicant pool and a higher rate of job acceptance, and it recommends combining passive and active strategies. | [VAS]; guidance from practice, not a measured study. |
+| F096 | Recruiters also keep a constant pipeline of possible candidates in case a matching position opens. | [SAY] section 4.3. |
+| F097 | Recruiting software can support sourcing candidates and building talent pools. | [HW21] pp. 3 and 8. |
+| F098 | This drawing simplifies sourcing to two routes, a few invented channels and a single job. | Explicit drawing simplification. |
+| F099 | The counts of people in the drawing are invented and do not compare how well the two routes work. | Explicit drawing simplification. |
+| F100 | Drawing contents: the "You find us" route lists job board, career site and job fair; the "We find you" route lists referral, professional association, former employee and event; both feed an applicant pool; a talent pool beside it holds possible candidates for later openings. | Authored teaching example. |
+
+## What is a recruitment pipeline?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F101 | The drawing follows invented applicants for one job from application to hire, with the share who move on at each step. | [HW21], [SAY]; authored drawing scope. |
+| F102 | A recruitment pipeline is the flow of applicants through each step of the hiring process; applicant tracking software helps employers manage and track it. | [HW21] pp. 3 and 8, the pipeline of applicants in each step of the recruiting process. |
+| F103 | At each step, some applicants move on and others do not. | [SAY] section 4.3, applicants who make it to the next stage; authored phrasing. |
+| F104 | A yield ratio is the percentage of applicants from one source who make it to the next stage of the selection process, such as getting an interview. | [SAY] section 4.3. |
+| F105 | For example, if 52 of 200 resumes from one job advertisement reach the interview stage, the yield is 26 percent. | [SAY] section 4.3, the textbook's example. |
+| F106 | Comparing yield ratios can show which recruiting sources work best for a particular position, although the cost of each source also matters. | [SAY] section 4.3. |
+| F107 | Yield ratios may vary for particular jobs. | [SAY] section 4.3. |
+| F108 | Recruiters may also keep a pipeline of possible candidates for future openings. | [SAY] section 4.3. |
+| F109 | In the drawing, 240 people apply, 60 pass screening, 18 are interviewed, 4 receive offers and 3 are hired. | Authored teaching example. |
+| F110 | The step yields are 60/240 = 25%, 18/60 = 30%, 4/18 = about 22% and 3/4 = 75%; overall, 3 of 240 applicants, or 1.25%, are hired. | Exact arithmetic on the invented counts; step percentages rounded to whole numbers. |
+| F111 | This drawing simplifies hiring to five steps for one job and one source. | Explicit drawing simplification. |
+| F112 | Real processes may have different steps, and the invented numbers are not typical rates. | Explicit drawing simplification. |
+
+## How do you calculate time to hire?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F113 | The drawing counts calendar days along one invented hiring timeline, from the validated hiring need to two end points. | [T2H]; authored drawing scope. |
+| F114 | The U.S. Office of Personnel Management's instructions for federal agencies measure time to hire in calendar days, counting weekends and holidays. | [T2H]. |
+| F115 | The count starts on the date the hiring manager validates the need to hire, which is generally when a request goes to human resources. | [T2H]. |
+| F116 | Agencies report two end points: the day the selected candidate accepts the tentative offer, and the day the new employee enters on duty. | [T2H]. |
+| F117 | OPM's current guidance keeps the same start and end points and sets an 80-calendar-day standard: 66 days from the validated hiring need to a tentative job offer, acceptance within 2 days, and entry on duty within 14 days of acceptance. | [T2H26], governmentwide time-to-hire standard; [T2H] used the same 80-day hiring model. |
+| F118 | When several managers hire from one shared list of candidates, each later manager's count starts when that manager starts a new hiring request. | [T2H], example 2. |
+| F119 | Agencies report the average number of calendar days per hire for each end point. | [T2H] Part 2. |
+| F120 | In the drawing, the need is validated on day 0, the offer is accepted on day 49 and the new employee starts on day 77; a marker shows the 80-day standard. | Authored teaching example; the standard is from [T2H26]. |
+| F121 | So this hire's time to hire is 49 days to the accepted offer and 77 days to the first day on duty. | Exact arithmetic on the invented dates, counted as differences in calendar days. |
+| F122 | This drawing shows one published definition for one invented hire. | Explicit drawing simplification. |
+| F123 | It does not show the steps in between, such as posting the job or interviewing, at their real lengths. | Explicit drawing simplification. |
+
+## How do you calculate adverse impact?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F124 | The drawing applies the four-fifths rule of thumb to two invented groups of applicants. | [UG], [UGQA]; authored drawing scope. |
+| F125 | Under the Uniform Guidelines on Employee Selection Procedures, adverse impact is a substantially different rate of selection in hiring, promotion or another employment decision that works to the disadvantage of members of a race, sex or ethnic group. | [UG] 1607.16(B); [UGQA]. |
+| F126 | A selection rate is the proportion of applicants or candidates who are hired, promoted or otherwise selected. | [UG] 1607.16(R). |
+| F127 | The agencies' four steps are: calculate each group's selection rate, find the group with the highest rate, divide each group's rate by that highest rate, and check whether any result is below four-fifths, or 80 percent. | [UGQA], answer to "How is adverse impact determined?" |
+| F128 | A selection rate below four-fifths of the highest group's rate will generally be regarded by federal enforcement agencies as evidence of adverse impact, while a higher rate generally will not. | [UG] 1607.4(D). |
+| F129 | The agencies call this a rule of thumb, not a legal definition: a practical way to keep attention on serious differences in selection rates. | [UGQA]. |
+| F130 | Smaller differences may still be adverse impact when they are significant in both statistical and practical terms. | [UG] 1607.4(D). |
+| F131 | Larger differences may not be adverse impact when they rest on small numbers and are not statistically significant. | [UG] 1607.4(D); [UGQA], example with very few selections. |
+| F132 | The rule speaks only to adverse impact; it does not settle whether unlawful discrimination occurred. | [UGQA]. |
+| F133 | Adverse impact is checked first for the overall selection process for each job. | [UGQA]. |
+| F134 | In the drawing, Group A has 50 applicants and 30 are selected, a rate of 60 percent; Group B has 40 applicants and 18 are selected, a rate of 45 percent. | Authored teaching example; the group labels are placeholders. |
+| F135 | Group B's impact ratio is 45/60 = 0.75, or 75 percent, which is below the four-fifths line, so the rule of thumb indicates adverse impact in this invented example. | Exact arithmetic on the invented counts. |
+| F136 | This drawing simplifies the calculation to two groups and one decision, with no statistical test. | Explicit drawing simplification. |
+| F137 | It describes what the guidelines say; it is not legal advice. | Explicit scope statement. |
+
+## Selection methods and job performance
+
+These rows support pages that use the existing selection drawing in the occupational psychology pack; no drawing in this pack shows them.
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F138 | In a 2022 re-analysis of meta-analytic estimates, structured interviews emerged as the top-ranked selection procedure for predicting job performance. | [S22] abstract. |
+| F139 | The authors describe structured interviews as the strongest predictor of job performance in their re-analysis. | [S22] discussion. |
+| F140 | Its revised average validities include .42 for structured interviews, .33 for work sample tests, .31 for cognitive ability tests and .19 for unstructured interviews. | [S22] Table 3. |
+| F141 | These are average correlations with job performance, corrected for unreliability in the performance measures; range-restriction corrections were applied only where the authors judged the needed data available. | [S22]; simplified description of the correction method. |
+| F142 | Earlier estimates published in 1998 were higher: .51 for structured interviews, .54 for work samples, .51 for cognitive ability tests and .38 for unstructured interviews. | [S22] Table 3, the Schmidt and Hunter (1998) column. |
+| F143 | The re-analysis argued that earlier corrections for range restriction were often too large, and its revised estimates were about .10 to .20 lower for many procedures. | [S22] abstract. |
+| F144 | The strongest predictors in the re-analysis were job-specific measures: structured interviews, job knowledge tests, empirically keyed biographical data and work samples. | [S22] discussion. |
+| F145 | Validity varies across settings: for structured interviews the estimated standard deviation was .19. | [S22] Table 3. |
+| F146 | The authors note that in-person structured interviews are generally not practical for high-volume hiring, where interviews are commonly used with a smaller group screened by quicker methods. | [S22] discussion. |
+| F147 | A correlation of .42 does not mean that 42 percent of hiring decisions are correct. | Standard interpretation of a correlation coefficient; [S22] reports correlations. |
+
+## Source locations
+
+These lines are for checking the sources and are not cited by any page.
+
+- OPM08: opm.gov, policy-data-oversight/assessment-and-selection/structured-interviews/guide.pdf
+- OPMQ: opm.gov, frequently-asked-questions/assessment-policy-faq/structured-interviews/
+- L14: DOI 10.1111/peps.12052
+- S22: DOI 10.1037/apl0000994
+- T20: DOI 10.1037/h0071663
+- R12: DOI 10.1177/0003122412463213
+- UTEP: utep.edu, human-resources/_Files/docs/Candidate Interview Scorecard.docx
+- VAC: vacareers.va.gov, job-application-process/the-interview-process/
+- HW21: hbs.edu, managing-the-future-of-work/Documents/research/hiddenworkers09032021.pdf
+- VAS: vaforvets.va.gov, vaforvets/docs/training/Combine_Recruiting_Strategies_to_Create_Your_Talent_Pool.pdf
+- SAY: saylordotorg.github.io, text_human-resource-management/ (sections s08-01 and s08-03)
+- T2H: opm.gov, chcoc/transmittals/2020/attachments/Time-to-Hire Instructions.pdf
+- UG: 29 CFR 1607.4 and 1607.16 (eCFR or the Cornell Legal Information Institute copy)
+- UGQA: eeoc.gov, laws/guidance/questions-and-answers-clarify-and-provide-common-interpretation-uniform-guidelines
