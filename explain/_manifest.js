@@ -861,6 +861,14 @@
     'explain/pieces/aihiring/eu-high-risk.js',
     'explain/pieces/aihiring/human-loop.js',
     'explain/pieces/aihiring/candidate-data.js',
+    // [decipher pack] How we crack lost writing
+    'explain/pieces/decipher/_helpers.js',
+    'explain/pieces/decipher/linear-a.js',
+    'explain/pieces/decipher/linear-b.js',
+    'explain/pieces/decipher/rosetta.js',
+    'explain/pieces/decipher/ai-decipher.js',
+    'explain/pieces/decipher/voynich.js',
+    'explain/pieces/decipher/conlang.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();
