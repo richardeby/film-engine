@@ -853,6 +853,14 @@
     'explain/pieces/hiring/pipeline.js',
     'explain/pieces/hiring/time-to-hire.js',
     'explain/pieces/hiring/adverse-impact.js',
+    // [aihiring pack] AI in hiring
+    'explain/pieces/aihiring/_helpers.js',
+    'explain/pieces/aihiring/resume-screening.js',
+    'explain/pieces/aihiring/proxy-bias.js',
+    'explain/pieces/aihiring/bias-audit.js',
+    'explain/pieces/aihiring/eu-high-risk.js',
+    'explain/pieces/aihiring/human-loop.js',
+    'explain/pieces/aihiring/candidate-data.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();
