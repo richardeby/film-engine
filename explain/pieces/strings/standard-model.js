@@ -9,7 +9,7 @@
    t modulates highlighted tile markers only. Gravity is outside the SM. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   const particles = [
     ['up', 'u', 'up', 'quarks', 0, 0, '+2/3', 0.5], ['charm', 'c', 'charm', 'quarks', 1, 0, '+2/3', 0.5],
     ['top', 't', 'top', 'quarks', 2, 0, '+2/3', 0.5], ['down', 'd', 'down', 'quarks', 0, 1, '−1/3', 0.5],
@@ -64,5 +64,5 @@
         { color: C.textDim, weight: 400 });
     });
   }
-  K.register('stringsStandardModel', { draw, particles });
+  H.register('stringsStandardModel', { draw, particles });
 })();

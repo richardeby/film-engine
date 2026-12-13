@@ -10,29 +10,10 @@
    Animation is deterministic; no quantities are encoded by icon/particle counts. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
-  const num = (v, d = 0) => typeof v === 'number' && Number.isFinite(v) ? v : d;
-  const progress = (o = {}) => F.clamp(num(o.p, 1));
-  const step = (o, i, n) => window.EXPLAIN.parts.progress(F.stagger(progress(o), i, n, 0.48));
-  const visible = (o) => o.labels !== false;
-  function highlight(o, id) {
-    const h = o.highlight;
-    return window.EXPLAIN.parts.hot(id, typeof h === 'string' ? +(h === id) : Array.isArray(h) ? +h.includes(id)
-      : h && typeof h === 'object' ? F.clamp(num(h[id])) : 0);
-  }
-  function begin(ctx, V, o, draw) {
-    o = o || {}; V = V || { ox: 0, oy: 0, s: 1 };
-    if (window.EXPLAIN.parts.build(progress(o)) <= 0 || num(o.alpha, 1) <= 0) return;
-    ctx.save();
-    try {
-      ctx.translate(num(V.ox), num(V.oy));
-      const s = Math.max(0.001, num(V.s, 1)); ctx.scale(s, s);
-      ctx.globalAlpha *= F.clamp(num(o.alpha, 1));
-      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-      draw(o);
-    } finally { ctx.restore(); }
-  }
-  function pop(ctx, x, y, p, draw) {p = window.EXPLAIN.parts.progress(p); 
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, K=EX.kit, P=EX.parts;
+
+  // not in EXPLAIN.kit: back-rise; transform before alpha.
+  function pop(ctx, x, y, p, draw) {p = P.progress(p); 
     if (p <= 0) return;
     ctx.save();
     try {
@@ -41,16 +22,20 @@
       ctx.globalAlpha *= F.ease.out(p); draw();
     } finally { ctx.restore(); }
   }
-  function rect(ctx, x, y, w, h, r, color) { return window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => {
+  // not in EXPLAIN.kit: pre-path fill style order.
+  function rect(ctx, x, y, w, h, r, color) { return P.leaf(ctx, "rect", 'mark', () => {
     ctx.fillStyle = color; ctx.beginPath(); F.rrect(ctx, x, y, w, h, r); ctx.fill();
   }); }
-  function ellipse(ctx, x, y, rx, ry, color, angle = 0) { return window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => {
+  // not in EXPLAIN.kit: pre-path fill style order.
+  function ellipse(ctx, x, y, rx, ry, color, angle = 0) { return P.leaf(ctx, "ellipse", 'mark', () => {
     ctx.fillStyle = color; ctx.beginPath(); ctx.ellipse(x, y, rx, ry, angle, 0, F.TAU); ctx.fill();
   }); }
-  function stroke(ctx, points, color, width = 3) { return window.EXPLAIN.parts.leaf(ctx, "stroke", 'edge', () => {
+  // not in EXPLAIN.kit: pre-path style and trim order.
+  function stroke(ctx, points, color, width = 3) { return P.leaf(ctx, "stroke", 'edge', () => {
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); F.line(ctx, points); ctx.stroke();
   }); }
-  function panel(ctx, x, y, w, h, p, light = 0) {p = window.EXPLAIN.parts.progress(p); 
+  // not in EXPLAIN.kit: two-path panel and accent stripe.
+  function panel(ctx, x, y, w, h, p, light = 0) {
     pop(ctx, x + w / 2, y + h / 2, p, () => {
       rect(ctx, -w / 2, -h / 2, w, h, 24, F.rgba(C.ink, 0.54));
       ctx.strokeStyle = F.mix(C.dusk, C.coral, light, 0.9); ctx.lineWidth = 2 + light;
@@ -58,28 +43,14 @@
       rect(ctx, -w / 2 + 20, -h / 2 + 18, 5, h - 36, 2, F.mixHex(C.teal, C.coral, light));
     });
   }
-  function label(ctx, text, x, y, p, o = {}) {p = window.EXPLAIN.parts.progress(p);  return window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => {
-    F.label(ctx, String(text), x, y, p, Object.assign({ size: 36, color: C.text }, o));
-  }); }
-  function heading(ctx, o, title, sub) { return window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => {
-    if (!visible(o)) return;
-    label(ctx, o.title === undefined ? title : o.title, 48, 65, step(o, 0, 8), { size: 48 });
-    const s = o.subtitle === undefined ? sub : o.subtitle;
-    if (s) label(ctx, s, 48, 115, step(o, 1, 8), { color: C.textDim, weight: 400 });
-  }); }
-  function note(ctx, o, text, y = 680) { return window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => {
-    if (visible(o)) label(ctx, o.note === undefined ? text : o.note, 48, y, step(o, 7, 8), { color: C.textDim, weight: 400 });
-  }); }
-  function callout(ctx, o, a) { return window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => {
-    if (!visible(o)) return;
-    F.callout(ctx, Object.assign({ p: progress(o), t: num(o.t), size: 36, subSize: 36, color: C.tealLt, side: 'right' }, a));
-  }); }
+
   /* All food drawings fit a nominal 100px square, with a soft 2px bob.
      size is the square's width. Small shapes add identity, not nutrient counts. */
-  function icon(ctx, kind, x, y, size, p = 1, t = 0, light = 0) {p = window.EXPLAIN.parts.progress(p);  return window.EXPLAIN.parts.leaf(ctx, "icon", 'mark', () => {
+  // not in EXPLAIN.kit: authored food icon library
+  function icon(ctx, kind, x, y, size, p = 1, t = 0, light = 0) {p = P.progress(p);  return P.leaf(ctx, "icon", 'mark', () => {
     pop(ctx, x, y, p, () => {
-      const s = Math.max(1, num(size, 100)) / 100; ctx.scale(s, s);
-      ctx.translate(0, F.breathe(num(t), 4.4, 1.8));
+      const s = Math.max(1, K.number(size,{fallback:100})) / 100; ctx.scale(s, s);
+      ctx.translate(0, F.breathe(K.number(t), 4.4, 1.8));
       const base = F.mixHex(C.teal, C.coral, light * 0.65);
       ellipse(ctx, 0, 43, 43, 6, F.rgba(C.ink, 0.35));
       if (['beans', 'lentils', 'quinoa', 'rice', 'oats', 'seeds'].includes(kind)) {
@@ -162,47 +133,68 @@
       }
     });
   }); }
-  function token(ctx, text, x, y, r, p, o = {}) {p = window.EXPLAIN.parts.progress(p);  return window.EXPLAIN.parts.leaf(ctx, "token", 'mark', () => {
+  // not in EXPLAIN.kit: authored symbolic token geometry and animation
+  function token(ctx, text, x, y, r, p, o = {}) {p = P.progress(p);  return P.leaf(ctx, "token", 'mark', () => {
     pop(ctx, x, y, p, () => {
-      ellipse(ctx, 0, 0, r, r, F.mixHex(C.blue, C.coral, num(o.light) * 0.65));
+      ellipse(ctx, 0, 0, r, r, F.mixHex(C.blue, C.coral, K.number(o.light) * 0.65));
       ctx.strokeStyle = C.blueLt; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, r - 8, 0, F.TAU); ctx.stroke();
-      label(ctx, text, 0, 14, 1, { size: 42, align: 'center' });
+      K.text(ctx,{...H.ink,text,x:0,y:14,p:P.progress(1),size: 42,align: 'center'});
     });
   }); }
-  function route(ctx, points, p, t, o = {}) {p = window.EXPLAIN.parts.progress(p);  return window.EXPLAIN.parts.leaf(ctx, "route", 'edge', () => {
+  // not in EXPLAIN.kit: FLAT arrow and traveling spark choreography
+  function route(ctx, points, p, t, o = {}) {p = P.progress(p);  return P.leaf(ctx, "route", 'edge', () => {
     const q = F.ease.out(p); if (q <= 0) return;
     F.arrow(ctx, points, q, { color: o.color || C.amber, width: 4, dash: o.dash ? [8, 10] : undefined, head: 12 });
     if (o.animate !== false && p > 0.8) {
       const path = F.poly(F.sample(points, false, 8));
       // One traveling highlight indicates a relationship, never a conversion %.
-      F.spark(ctx, path, F.mod(num(t) * 0.23 + 0.19, 1.3), 0.16, o.color || C.amber, 2.3, F.seg(p, 0.8, 1) * 0.55);
+      F.spark(ctx, path, F.mod(K.number(t) * 0.23 + 0.19, 1.3), 0.16, o.color || C.amber, 2.3, F.seg(p, 0.8, 1) * 0.55);
     }
   }); }
+  // not in EXPLAIN.kit: authored bar layout, values and choreography
   function bars(ctx, data, o = {}) {
     const list = Array.isArray(data) ? data.filter(d => d && Number.isFinite(d.value) && d.value >= 0).slice(0, 8) : [];
-    const x = num(o.x, 380), y = num(o.y, 220), w = Math.max(1, num(o.w, 650)), row = Math.max(55, num(o.row, 94));
-    const max = Math.max(1, num(o.max), ...list.map(d => d.value)), ends = [];
-    list.forEach((d, i) => { return window.EXPLAIN.parts.part(ctx, d.id || ("bar-" + (i + 1)), 'bar', () => {
-      const p = step(o, i, list.length), yy = y + i * row, width = w * d.value / max;
+    const x = K.number(o.x,{fallback:380}), y = K.number(o.y,{fallback:220}), w = Math.max(1,
+      K.number(o.w,{fallback:650})), row = Math.max(55, K.number(o.row,{fallback:94}));
+    const max = Math.max(1, K.number(o.max), ...list.map(d => d.value)), ends = [];
+    list.forEach((d, i) => { return P.part(ctx, d.id || ("bar-" + (i + 1)), 'bar', () => {
+      const p = K.progress(K.number(o.p,H.unit),{i,n:list.length,spread:.48}), yy = y + i * row, width = w * d.value / max;
       pop(ctx, x, yy, p, () => {
         rect(ctx, 0, -22, w, 44, 22, F.rgba(C.dusk, 0.6));
         if (width > 0) {
-          rect(ctx, 0, -22, width * F.ease.out(p), 44, Math.min(22, width / 2), F.mixHex(d.color || C.teal, C.coral, highlight(o, d.id)));
+          rect(ctx, 0, -22, width * F.ease.out(p), 44, Math.min(22, width / 2), F.mixHex(d.color || C.teal, C.coral, K.hot(o.highlight,{id:d.id})));
           // A quiet sheen changes with time; the bar's numerical length does not.
-          stroke(ctx, [[6, -12], [Math.max(6, width * F.ease.out(p) - 6), -12]], F.rgba(C.tealLt, 0.3 + 0.1 * Math.sin(num(o.t) * 1.5 + i)), 2);
+          stroke(ctx, [[6, -12], [Math.max(6, width * F.ease.out(p) - 6), -12]], F.rgba(C.tealLt, 0.3 + 0.1 * Math.sin(K.number(o.t) * 1.5 + i)), 2);
         }
       });
       {
-        label(ctx, d.label || d.id || '', x - 28, yy + 12, p, { align: 'right' });
-        label(ctx, String(d.value) + (o.unit ? ' ' + o.unit : ''), x + w + 26, yy + 12, p);
+        K.text(ctx,{...H.ink,text:d.label || d.id || '',x:x - 28,y:yy + 12,p:P.progress(p),align: 'right'});
+        K.text(ctx,{...H.ink,text:String(d.value) + (o.unit ? ' ' + o.unit : ''),x:x + w + 26,y:yy + 12,p:P.progress(p)});
       }
       ends.push([x + width, yy]);
     }); });
     return ends;
   }
+  // not in EXPLAIN.kit: bare-name progress and ownership differ.
   function nameCall(ctx,o,a){
-    if(visible(o))return callout(ctx,o,a);
-    return label(ctx,a.text,a.lx,a.ly,a.p===undefined?progress(o):a.p,{size:a.size||36,color:a.color||C.tealLt,align:a.side==='left'?'right':'left'});
+    if((o.labels!==false))return K.callout(ctx,{...H.callInk,p:K.number(o.p,H.unit),t:K.number(o.t),labels:o.labels,...a});
+    return K.text(ctx,{...H.ink,text:a.text,x:a.lx,y:a.ly,p:P.progress(a.p===undefined?K.number(o.p,
+      H.unit):a.p),size:a.size||36,color:a.color||C.tealLt,align:a.side==='left'?'right':'left'});
   }
-  EX.veganKit = { nameCall, num, progress, step, visible, highlight, begin, pop, rect, ellipse, stroke, panel, label, heading, note, callout, icon, token, route, bars };
+  const H={labelPart:{id:'label',kind:'label',mode:'leaf'}};
+  // Shared authored options are data; EXPLAIN.kit owns their drawing.
+  H.ink={shadow:true,part:H.labelPart};
+  H.callInk={color:C.tealLt,part:H.labelPart};
+  H.unit={fallback:1,min:0,max:1};
+
+  H.titleInk={...H.ink,x:48,y:65,size:48};
+  H.dimInk={...H.ink,color:C.textDim,weight:400};
+  H.subInk={...H.dimInk,x:48,y:115};
+  H.noteInk={...H.dimInk,x:48,y:680};
+  // Authored build positions for the pack's one-to-nine-stage layouts.
+  H.timing=Array.from({length:10},(_,n)=>Array.from({length:10},(_,i)=>({i,n,spread:.48})));
+
+  H.titlePart={id:'title',kind:'title',mode:'leaf'};
+
+  EX.veganKit = {...H, nameCall, pop, rect, ellipse, stroke, panel, icon, token, route, bars };
 })();

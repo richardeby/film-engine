@@ -6,7 +6,7 @@
    note,status. t gently pulses selected marks; positions carry no data. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   function draw(ctx, V, o = {}) {
     K.stage(ctx, V, o, s => {
       const tests = o.mode === 'tests';
@@ -48,5 +48,5 @@
       K.status(ctx, s);
     });
   }
-  K.register('stringsLandscape', { draw });
+  H.register('stringsLandscape', { draw });
 })();

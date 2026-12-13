@@ -6,7 +6,8 @@
    an explicit comparison. Coin area is symbolic. Parts: greedy/optimal >
    coin-0 > label; denominations, remainder, verdict. No universal success claim. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     const src=o.coins===undefined?[1,3,4]:o.coins,amount=o.amount===undefined?6:o.amount;
     if(!H.ints(src,1,9,1,4)||new Set(src).size!==src.length)return {error:'Use 1–4 distinct integer coin values from 1 to 9.'};
@@ -22,12 +23,13 @@
     trace.push({action:verdict,remainder,greedy:greedy.slice(),compare:true});
     return {coins,amount,trace,greedy,optimal,reachable,success,count:dp[amount]};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,'Greedy coin change','Choose the largest coin that fits the remaining amount.');
       H.text(ctx,o,'denominations','Coins: '+m.coins.join(', ')+'     Target: '+m.amount,48,176);
-      function row(id,title,coins,y,color,known=true){H.group(ctx,id,()=>{
+      function row(id,title,coins,y,color,known=true){K.scope(ctx,{id},()=>{
         H.text(ctx,o,'heading',title,48,y-66);
         coins.forEach((v,i)=>H.node(ctx,o,'coin-'+i,89+(i%12)*99,y,v,color,false,35));
         H.text(ctx,o,'count',known?'Coins used: '+coins.length:s.compare?'No exact solution':'Awaiting comparison',48,y+69);
@@ -39,7 +41,7 @@
       (H.annotationEnabled(o, "remaining-summary") ? H.text(ctx,o,'remainder','Remaining: '+s.remainder,710,361) : undefined);
       H.annotation(ctx,o,'verdict',s.action,48,619,{color:C.amberCore});
       H.note(ctx,o,'Unlimited supply; the minimum is checked by an exact solver.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoCoinChange',{make,draw});
+  K.register('algoCoinChange',{make,draw});
 })();

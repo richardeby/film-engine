@@ -7,43 +7,46 @@
    No background, I/O, real prices, mutable clock, advice or recommendation. */
 (function () {
   'use strict';
-  const E=window.EXPLAIN,F=window.FLAT,P=E.parts,C=F.C,H={};
-  H.finite=v=>typeof v==='number'&&Number.isFinite(v);
-  H.valid=(v,a,b)=>H.finite(v)&&v>=a&&v<=b;
+  const E=window.EXPLAIN,F=window.FLAT,P=E.parts,C=F.C,H={}, K=E.kit;
+  H.dim={color:C.textDim};
+  H.centerDim={align:'center',color:C.textDim};
+  H.muted={color:C.textDim,weight:400};
+  // Shared formatting data; all callers use EXPLAIN.kit directly.
+  H.locale={style:'locale',digits:2};
+  H.percent={style:'locale',digits:1,scale:100,suffix:'%'};
+  // not in EXPLAIN.kit: model validation/defaults.
+  H.valid=(v,a,b)=>Number.isFinite(v)&&v>=a&&v<=b;
   H.value=(v,d)=>v===undefined?d:v;
-  H.unit=(v,d=1)=>F.clamp(H.finite(v)?v:d);
   H.bad=error=>({ok:false,error});
-  H.num=(v,d=2)=>v.toLocaleString('en-US',{maximumFractionDigits:d});
-  H.money=(v,d=2)=>(v<0?'-$':'$')+H.num(Math.abs(v),d);
-  H.signed=(v,d=2)=>(v>0?'+':v<0?'-':'')+'$'+H.num(Math.abs(v),d);
-  H.pct=(v,d=1)=>H.num(v*100,d)+'%';
+  // not in EXPLAIN.kit: currency sign precedes the dollar symbol.
+  H.money=(v,d=2)=>(v<0?'-$':'$')+K.format(Math.abs(v),{...H.locale,digits:d});
+  H.signed=(v,d=2)=>(v>0?'+':v<0?'-':'')+'$'+K.format(Math.abs(v),{...H.locale,digits:d});
+  // not in EXPLAIN.kit: string/array-only selectors.
   H.selected=(h,id)=>h===id||(Array.isArray(h)&&h.includes(id));
-  H.state=o=>({p:H.unit(o.p),t:H.finite(o.t)?o.t:0,alpha:H.unit(o.alpha),labels:o.labels!==false,highlight:o.highlight,hot:0});
-  H.stage=(ctx,V,o,fn)=>{
-    const S=H.state(o);V=V||{};ctx.save();
-    try{ctx.translate(H.finite(V.ox)?V.ox:0,H.finite(V.oy)?V.oy:0);
-      const s=H.valid(V.s,.001,100)?V.s:1;ctx.scale(s,s);ctx.globalAlpha*=S.alpha;
-      ctx.lineCap='round';ctx.lineJoin='round';fn(S);
-    }finally{ctx.restore();}
+  // not in EXPLAIN.kit: market model validation and initial hot:0.
+  H.stage=(ctx,V,o,fn,model)=>{
+    const S=K.state(o,{labels:'boolean',defaults:{hot:0}});
+    return K.view(ctx,{view:V,alpha:S.alpha,scaleMax:100,invalidScale:'fallback'},()=>{
+      const m=model(o);return m.ok?fn(S,m):H.problem(ctx,S,m);
+    });
   };
-  H.part=(ctx,S,id,kind,fn)=>P.part(ctx,id,kind,()=>{
+  // not in EXPLAIN.kit: child path/inherited-hot state.
+  H.part=(ctx,S,id,kind,fn)=>K.scope(ctx,{id,kind},()=>{
     const path=S.path?S.path+'/'+id:id;
-    const q=H.unit(P.progress(S.p)),rawHot=P.hot(null,H.selected(S.highlight,path)||H.selected(S.highlight,id)?1:S.hot);
-    const hot=rawHot===true?1:rawHot===false?0:H.unit(rawHot,0);
+    const q=P.progress(S.p),rawHot=P.hot(null,H.selected(S.highlight,path)||H.selected(S.highlight,id)?1:S.hot);
+    const hot=rawHot===true?1:rawHot===false?0:K.number(rawHot,{fallback:0,min:0,max:1});
     fn({...S,p:q,hot,path});
   });
-  H.paint=(ctx,S,fn)=>{
-    const q=H.unit(P.progress(S.p));if(q<=0)return;
-    ctx.save();try{ctx.globalAlpha*=F.ease.out(q);fn(q);}finally{ctx.restore();}
-  };
+  // not in EXPLAIN.kit: scoped surface-aware text tint.
   H.color=(S,c)=>S.hot&&!S.highlightedSurface?F.mixHex(c,C.coral,S.hot):c;
   H.text=(ctx,S,id,text,x,y,o={})=>{
     
-    H.part(ctx,S,id,'label',T=>F.label(ctx,String(text),x,y,T.p,{size:36,shadow:false,
+    H.part(ctx,S,id,'label',T=>K.text(ctx,{text:String(text),x,y,p:T.p,
       ...o,color:H.color(T,o.color||C.text)}));
   };
+  // not in EXPLAIN.kit: raw style order and surface state.
   H.rect=(ctx,S,x,y,w,h,color=C.ink,r=16)=>{
-    H.paint(ctx,S,()=>{
+    K.paint(ctx,{p:P.progress(S.p)},()=>{
       if(w<=0||h<=0)return;ctx.fillStyle=H.color(S,color);ctx.beginPath();F.rrect(ctx,x,y,w,h,r);ctx.fill();
     });
     // Native part highlights already handle this fill, so the kit fallback
@@ -51,50 +54,48 @@
     // Gate on the controlled path to preserve all ordinary showcase traces.
     if(P.enabled(ctx)&&S.hot>0&&w>0&&h>0)S.highlightedSurface=true;
   };
+  // not in EXPLAIN.kit: panel/heading/note/error layouts.
   H.panel=(ctx,S,x,y,w,h,color=C.teal)=>{
     H.rect(ctx,{...S,hot:0},x,y,w,h,C.ink);H.rect(ctx,S,x,y,w,6,color,3);
   };
-  H.line=(ctx,S,pts,color=C.blueLt,width=3,dash=[])=>H.paint(ctx,S,q=>{
+  H.line=(ctx,S,pts,color=C.blueLt,width=3,dash=[])=>K.paint(ctx,{p:P.progress(S.p)},()=>{
     if(pts.length<2)return;ctx.strokeStyle=H.color(S,color);ctx.lineWidth=width;ctx.setLineDash(dash);
-    ctx.beginPath();F.line(ctx,F.sub(F.poly(pts),0,F.ease.out(q)));ctx.stroke();
+    ctx.beginPath();F.line(ctx,F.sub(F.poly(pts),0,F.ease.out(P.progress(S.p))));ctx.stroke();
   });
-  H.dot=(ctx,S,x,y,r=7,color=C.amber,pulse=false)=>H.paint(ctx,S,()=>{
+  H.dot=(ctx,S,x,y,r=7,color=C.amber,pulse=false)=>K.paint(ctx,{p:P.progress(S.p)},()=>{
     ctx.fillStyle=H.color(S,color);ctx.beginPath();ctx.arc(x,y,r+(pulse?1.2*Math.sin(S.t*2):0),0,F.TAU);ctx.fill();
   });
   H.arrow=(ctx,S,id,a,b,color=C.amber)=>H.part(ctx,S,id,'edge',T=>{
-    H.paint(ctx,T,q=>F.arrow(ctx,[a,b],F.ease.out(q),{color:H.color(T,color),width:4,head:11}));
+    K.paint(ctx,{p:P.progress(T.p)},()=>F.arrow(ctx,[a,b],F.ease.out(P.progress(T.p)),{color:H.color(T,color),width:4,head:11}));
   });
   H.header=(ctx,S,title,sub)=>{ if (S.labels === false) return ; return H.part(ctx,S,'title','title',T=>{
     H.text(ctx,T,'heading',title,60,65,{size:46});
-    H.text(ctx,T,'subtitle',sub,60,116,{color:C.textDim,weight:400});
+    H.text(ctx,T,'subtitle',sub,60,116,H.muted);
   }); };
   H.footer=(ctx,S,lines)=>{ if (S.labels === false) return ; return H.part(ctx,S,'notes','legend',T=>{
-    lines.forEach((s,i)=>H.text(ctx,T,'line-'+(i+1),s,60,637+i*45,{color:C.textDim,weight:400}));
+    lines.forEach((s,i)=>H.text(ctx,T,'line-'+(i+1),s,60,637+i*45,H.muted));
   }); };
   H.problem=(ctx,S,m)=>{ if (S.labels === false) return ; return H.part(ctx,S,'error','card',T=>{
     H.panel(ctx,T,60,200,1160,240,C.coral);
     H.text(ctx,T,'heading','Example data needs correction',90,274,{color:C.coral,size:42});
     H.text(ctx,T,'reason',m.error,90,344);
   }); };
-  H.register=(name,api)=>{
-    if(!/^markets[A-Z]/.test(name)||E[name]||E.pieces[name])throw Error('markets: duplicate or invalid export '+name);
-    P.attach(api,name);E[name]=api;E.pieces[name]=api;
-  };
   /* Axes are separate from data. Linear mapping, zero shown explicitly. */
+  // not in EXPLAIN.kit: chart/payoff models and layouts.
   H.axes=(ctx,S,o)=>{
     const [x,y,w,h]=o.box,X=v=>x+(v-o.xmin)/(o.xmax-o.xmin)*w,Y=v=>y+h-(v-o.ymin)/(o.ymax-o.ymin)*h;
     H.part(ctx,S,'axes','axis',T=>{
       H.line(ctx,T,[[x,y],[x,y+h],[x+w,y+h]],C.blueLt,2);
       (o.yticks||[]).forEach((v,i)=>H.part(ctx,T,'y-'+i,'axis',U=>{
         H.line(ctx,U,[[x,Y(v)],[x+w,Y(v)]],v===0?C.textDim:C.dusk,v===0?2:1,v===0?[]:[5,8]);
-        H.text(ctx,U,'value',o.yformat?o.yformat(v):H.num(v),x-17,Y(v)+12,{align:'right',color:C.textDim});
+        H.text(ctx,U,'value',o.yformat?o.yformat(v):K.format(v,H.locale),x-17,Y(v)+12,{align:'right',color:C.textDim});
       }));
       (o.xticks||[]).forEach((v,i)=>H.part(ctx,T,'x-'+i,'axis',U=>{
         H.line(ctx,U,[[X(v),y+h],[X(v),y+h+7]],C.blueLt,2);
-        H.text(ctx,U,'value',o.xformat?o.xformat(v):H.num(v),X(v),y+h+43,{align:'center',color:C.textDim});
+        H.text(ctx,U,'value',o.xformat?o.xformat(v):K.format(v,H.locale),X(v),y+h+43,H.centerDim);
       }));
-      H.text(ctx,T,'y-title',o.ylabel,x,y-26,{color:C.textDim});
-      H.text(ctx,T,'x-title',o.xlabel,x+w/2,y+h+88,{align:'center',color:C.textDim});
+      H.text(ctx,T,'y-title',o.ylabel,x,y-26,H.dim);
+      H.text(ctx,T,'x-title',o.xlabel,x+w/2,y+h+88,H.centerDim);
     });
     return {X,Y};
   };
@@ -111,8 +112,8 @@
       low,high,profit:profit(spot),intrinsic:payoff(spot),points:xvalues.map(s=>[s,profit(s)]),
       maxLoss:kind==='covered'?stockCost-premium:premium,maxProfit:kind==='call'?null:kind==='put'?strike-premium:strike-stockCost+premium};
   };
-  H.drawPayoff=(ctx,V,o,kind)=>H.stage(ctx,V,o,S=>{
-    const m=H.payoff(kind,o);if(!m.ok)return H.problem(ctx,S,m);
+  H.drawPayoff=(ctx,V,o,kind)=>H.stage(ctx,V,o,(S,m)=>{
+    
     const title={call:'Long call: profit at expiry',put:'Long put: profit at expiry',covered:'Covered call: profit at expiry'}[kind];
     H.header(ctx,S,title,'Hypothetical dollars per share; premium included');
     const g=H.axes(ctx,S,{box:[145,212,620,280],xmin:0,xmax:m.xmax,ymin:m.ymin,ymax:m.ymax,
@@ -138,7 +139,7 @@
     });
     H.footer(ctx,S,kind==='covered'?['Own 100 shares + sell 1 call covering 100 shares.','At expiry; early assignment, fees and dividends omitted.']:
       ['Buy 1 option; example contract covers 100 shares.','Expiry only; fees omitted. No advice or recommendations.']);
-  });
+  },()=>H.payoff(kind,o));
   E.marketsKit=H;
 
   // Text is diagram content. Annotations retain the existing labels switch.

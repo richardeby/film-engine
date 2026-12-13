@@ -8,23 +8,21 @@
    Helpers are drawing primitives, not registered teaching pieces. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={};
+  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={},K=EX.kit;
   // Explicit annotation selectors; content does not consult this gate.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
-  H.highlightAmount=v=>v===true?1:v===false?0:H.unit(v,0);
+  H.highlightAmount=v=>v===true?1:v===false?0:K.unit(v,0);
   H.fmt=(v,n=2)=>Number(v.toFixed(n)).toString();
-  H.options=o=>({...o,p:H.unit(o&&o.p),t:H.num(o&&o.t),alpha:H.unit(o&&o.alpha),labels: o && Array.isArray(o.labels) ? o.labels : !o || o.labels !== false});
+  H.options=o=>({...o,p:K.unit(o&&o.p),t:K.num(o&&o.t),alpha:K.unit(o&&o.alpha),labels: o && Array.isArray(o.labels) ? o.labels : !o || o.labels !== false});
   H.hit=(o,id)=>typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):H.highlightAmount(o.highlight&&o.highlight[id]);
   H.stage=(ctx,V,options,fn)=>{
     const o=H.options(options);V=V||{};
     ctx.save();
     try {
       o.paintAlpha=ctx.globalAlpha*o.alpha;
-      ctx.translate(H.num(V.ox),H.num(V.oy));
-      const s=H.num(V.s,1)>0?H.num(V.s,1):1;ctx.scale(s,s);
+      ctx.translate(K.num(V.ox),K.num(V.oy));
+      const s=K.num(V.s,1)>0?K.num(V.s,1):1;ctx.scale(s,s);
       ctx.lineCap='round';ctx.lineJoin='round';
       return fn(o);
     } finally {ctx.restore();}
@@ -32,7 +30,7 @@
   H.part=(ctx,o,id,kind,fn)=>P.part(ctx,id,kind,()=>{
     ctx.save();
     try {
-      const q=H.unit(P.progress(o.p));
+      const q=K.unit(P.progress(o.p));
       // Reset SOURCE build alpha per scope; native ancestral alpha still composes.
       // Never gate the callback: independently built descendants remain reachable.
       ctx.globalAlpha=o.paintAlpha*F.ease.out(q);

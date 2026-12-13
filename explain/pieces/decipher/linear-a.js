@@ -4,35 +4,36 @@
    Invented tablet; schematic signs and map, not reproductions.
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
+  'use strict';
+  const K=window.EXPLAIN.kit;const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // Three entries feed the same accumulator; the context stays stationary.
     const entries=[{start:1.2,end:4.1,n:10},{start:5.1,end:8,n:5},{start:9,end:12.2,n:7}];
     const total=entries.reduce((sum,r)=>sum+r.n*H.progress(o,r.end,r.end+.9),0);
-    H.title(ctx,o,'Linear A: not deciphered');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'Linear A: not deciphered',x:48,y:62,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'}),6):undefined);
     H.part(ctx,o,'find-map','map',hot=>{
-      H.text(ctx,'Most Linear A finds',48,115,hot||C.tealLt);
-      H.line(ctx,[[52,155],[112,142],[172,151],[224,147],[294,158],[312,172],[251,182],[177,177],[120,181],[63,169],[52,155]],hot||C.tealLt,4);
-      H.text(ctx,'Crete',340,176,hot||C.tealLt);
-      H.lines(ctx,['Aegean islands','Mainland Greece (sporadic)','Western Anatolia (sporadic)','Levant (sporadic)'],48,222,hot||C.text,39);
+      K.text(ctx,{text:'Most Linear A finds',x:48,y:115,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[52,155],[112,142],[172,151],[224,147],[294,158],[312,172],[251,182],[177,177],[120,181],[63,169],[52,155]],stroke:hot||C.tealLt,width:4,isolate:false});
+      K.text(ctx,{text:'Crete',x:340,y:176,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:['Aegean islands','Mainland Greece (sporadic)','Western Anatolia (sporadic)','Levant (sporadic)'],x:48,y:222,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:39});
     },0);
     H.part(ctx,o,'date','timeline',hot=>{
-      H.line(ctx,[[48,377],[584,377]],hot||C.blueLt,5);
-      H.text(ctx,'c. 1800-1450 BCE',48,420,hot||C.blueLt);
+      K.path(ctx,{points:[[48,377],[584,377]],stroke:hot||C.blueLt,width:5,isolate:false});
+      K.text(ctx,{text:'c. 1800-1450 BCE',x:48,y:420,color:hot||C.blueLt,size:36,align:'left',weight:500,enter:'direct'});
     },1);
     H.part(ctx,o,'counts','tiles',hot=>{
       [[90,79,['About 1,400 documents','(counts vary)']],[176,44,['About 7,500 characters']],[227,79,['~180 simple signs,','~164 complex, ~30 fractions']],[313,75,['Linear B: about 6,000','documents']]].forEach(([y,h,lines])=>{
-        H.box(ctx,650,y,580,h,hot||C.blueLt);H.lines(ctx,lines,672,y+34,hot||C.text,36);
+        K.box(ctx,{x:650,y:y,w:580,h:h,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.text(ctx,{text:lines,x:672,y:y+34,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:36});
       });
     },2);
     H.part(ctx,o,'tablet','tablet',hot=>{
-      H.box(ctx,48,450,305,191,hot||C.tealLt);
-      H.text(ctx,'Tablet (fictional)',62,489,hot||C.tealLt);
-      [10,5,7].forEach((n,i)=>{H.sign(ctx,70+i*88,508,i,hot||C.tealLt);H.text(ctx,n,70+i*88,576,hot||C.text);});
-      H.reveal(ctx,o,0.72,0.72,()=>{
-        H.text(ctx,'ku-ro '+Math.round(total),62,622,hot||C.amber);
-      H.text(ctx,'ku-ro = total',378,642,hot||C.amber);
-      });
+      K.box(ctx,{x:48,y:450,w:305,h:191,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:'Tablet (fictional)',x:62,y:489,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      [10,5,7].forEach((n,i)=>{H.sign(ctx,70+i*88,508,i,hot||C.tealLt);K.text(ctx,{text:n,x:70+i*88,y:576,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});});
+      (()=>{
+        K.text(ctx,{text:'ku-ro '+Math.round(total),x:62,y:622,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'ku-ro = total',x:378,y:642,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
+      })();
       entries.forEach((r,i)=>{
         H.overlay(ctx,o,()=>EX.motion.mover(ctx,o.clock,{
         start:r.start,end:(r.end)+.2*o.clockScale,trail:.25*o.clockScale,
@@ -46,21 +47,21 @@
       });
     },3);
     H.part(ctx,o,'borrowed-values','comparison',hot=>{
-      H.text(ctx,'Linear B values',386,465,hot||C.blueLt);
+      K.text(ctx,{text:'Linear B values',x:386,y:465,color:hot||C.blueLt,size:36,align:'left',weight:500,enter:'direct'});
       [0,1,2].forEach(i=>H.sign(ctx,390+i*75,482,i,hot||C.blueLt));
-      H.reveal(ctx,o,0.4,0.44,()=>{
-        H.arrow(ctx,[[624,490],[624,534]],hot||C.amber);
+      (()=>{
+        K.path(ctx,{points:[[624,490],[624,534]],stroke:hot||C.amber,width:4,arrow:true,head:12,headStyle:'open',isolate:false});
       [0,1,2].forEach(i=>H.sign(ctx,390+i*75,528,i,hot||C.tealLt));
-      H.lines(ctx,['Minoan words:','no known match'],662,488,hot||C.text,40);
-      H.text(ctx,'Schematic signs',386,597,hot||C.textDim);
-      });
+      K.text(ctx,{text:['Minoan words:','no known match'],x:662,y:488,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:40});
+      K.text(ctx,{text:'Schematic signs',x:386,y:597,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
+      })();
     },4);
     H.part(ctx,o,'reasons','cards',hot=>{
       [['Too little text'],['No bilingual'],['Unknown','language']].forEach((lines,i)=>{
-        const y=402+i*78;H.box(ctx,946,y,286,i===2?88:65,hot||C.blueLt);H.lines(ctx,lines,958,y+38,hot||C.amber,37);
+        const y=402+i*78;K.box(ctx,{x:946,y:y,w:286,h:i===2?88:65,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.text(ctx,{text:lines,x:958,y:y+38,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct',leading:37});
       });
-      H.text(ctx,'Not deciphered',946,690,hot||C.amber);
+      K.text(ctx,{text:'Not deciphered',x:946,y:690,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
     },5);
-    H.note(ctx,o,['Schematic map; dates and counts approximate.']);
-  });}H.register('decLinearA',{draw});
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['Schematic map; dates and counts approximate.'],x:48,y:686,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:42}),7):undefined);
+  });}K.register('decLinearA',{draw});
 })();

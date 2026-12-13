@@ -9,7 +9,7 @@
    Invalid chart data gets an error panel. Lines build on; values never tween. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers,K=window.EXPLAIN.kit;
   const INTERVAL = 210000, SAT = 100000000;
   function subsidy(height) {
     if (!Number.isSafeInteger(height) || height < 0) return 0;
@@ -32,11 +32,11 @@
     if (!Array.isArray(d) || d.length < 2 || d.length > 12 || !d.every((v, i) => v && Number.isFinite(v.x) && Number.isFinite(v.y) && v.y >= 0 && (!i || v.x > d[i - 1].x))) {
       H.words(ctx, s, 'Chart needs 2-12 ordered, finite data points.', 640, 360, { align: 'center', color: C.coral }); return;
     }
-    const xmin = d[0].x, xmax = Math.max(d[d.length - 1].x, H.num(o.xMax, d[d.length - 1].x));
+    const xmin = d[0].x, xmax = Math.max(d[d.length - 1].x, K.num(o.xMax, d[d.length - 1].x));
     if (!Number.isFinite(xmax - xmin)) {
       H.words(ctx, s, 'Chart x range is too large.', 640, 360, { align: 'center', color: C.coral }); return;
     }
-    const peak = Math.max(...d.map(v => v.y), H.num(o.maxY)), ymax = peak > 0 ? peak : 1;
+    const peak = Math.max(...d.map(v => v.y), K.num(o.maxY)), ymax = peak > 0 ? peak : 1;
     const X = x => 220 + (x - xmin) / (xmax - xmin) * 970, Y = y => 540 - y / ymax * 270;
     window.EXPLAIN.parts.part(ctx,String("axes"),'region',()=> (H.item(ctx, s, 700, 405, 0, 4, () => {
       [0, ymax / 2, ymax].forEach(value => { return window.EXPLAIN.parts.part(ctx,String(value),'group',()=>{

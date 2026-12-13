@@ -6,20 +6,19 @@
    a child may build while its parent/global p is zero. Synchronous and stateless. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={};
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={},K=EX.kit;
   H.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
   H.options=o=>o&&typeof o==='object'?o:{};
   H.time=o=>o.animate===false?0:H.num(o.t);
-  H.progress=(o,i=0,n=1)=>P.progress(F.stagger(H.unit(o.p),i,n,0.35));
+  H.progress=(o,i=0,n=1)=>P.progress(F.stagger(K.unit(o.p),i,n,0.35));
   H.hot=(o,id)=>P.hot(id,typeof o.highlight==='string'?+(o.highlight===id):
     Array.isArray(o.highlight)?+o.highlight.includes(id):o.highlight&&typeof o.highlight==='object'?
-      H.unit(o.highlight[id],0):H.unit(o.highlight,0));
+      K.unit(o.highlight[id],0):K.unit(o.highlight,0));
   H.color=(o,id,col=C.teal)=>F.mixHex(col,C.coral,H.hot(o,id));
   H.view=(ctx,V,o,fn)=>{
     V=H.options(V); ctx.save();
     try { ctx.translate(H.num(V.ox),H.num(V.oy)); const s=Math.max(0.001,H.num(V.s,1));
-      ctx.scale(s,s); ctx.globalAlpha*=H.unit(o.alpha); ctx.lineCap='round';ctx.lineJoin='round';fn();
+      ctx.scale(s,s); ctx.globalAlpha*=K.unit(o.alpha); ctx.lineCap='round';ctx.lineJoin='round';fn();
     } finally {ctx.restore();}
   };
   H.part=(ctx,id,kind,o,fn,i=0,n=1)=>P.part(ctx,id,kind,()=>fn(H.progress(o,i,n)));
@@ -67,7 +66,6 @@
       H.part(ctx,'closed-eye','mark',o,z=>H.line(ctx,[[x+55*u,y+63*u],[x+66*u,y+68*u],[x+77*u,y+63*u]],C.ink,4*u,z));
     });
   });
-  H.register=(name,api)=>{P.attach(api,name,2);EX[name]=api;EX.pieces[name]=api;};
   EX.dreamsKit=H;
 
   // Text is diagram content. Annotations retain the existing labels switch.

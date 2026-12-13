@@ -5,18 +5,17 @@
    EXPLAIN.coinHelpers is a drawing utility, not a cryptographic implementation. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
   // Explicit annotation selectors; content does not consult this gate.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num = (v, fallback = 0) => typeof v === 'number' && Number.isFinite(v) ? v : fallback;
-  H.unit = (v, fallback = 0) => F.clamp(H.num(v, fallback));
-  H.int = (v, fallback, lo, hi) => Math.floor(F.clamp(H.num(v, fallback), lo, hi));
+  H.unit = (v, fallback = 0) => F.clamp(K.num(v, fallback));
+  H.int = (v, fallback, lo, hi) => Math.floor(F.clamp(K.num(v, fallback), lo, hi));
   H.short = (v, fallback, limit = 16) => typeof v === 'string' && v.length ? v.slice(0, limit) : fallback;
-  H.fmt = (v, digits = 8) => H.num(v).toLocaleString('en-US', { maximumFractionDigits: digits });
-  H.state = (o) => ({ ...o, p: H.unit(o.p, 1), t: H.num(o.t), alpha: H.unit(o.alpha, 1), labels: Array.isArray(o.labels) ? o.labels : o.labels !== false });
-  H.view = (V) => V && H.num(V.s) > 0 ? { ox: H.num(V.ox), oy: H.num(V.oy), s: V.s } : { ox: 0, oy: 0, s: 1 };
+  H.fmt = (v, digits = 8) => K.num(v).toLocaleString('en-US', { maximumFractionDigits: digits });
+  H.state = (o) => ({ ...o, p: H.unit(o.p, 1), t: K.num(o.t), alpha: H.unit(o.alpha, 1), labels: Array.isArray(o.labels) ? o.labels : o.labels !== false });
+  H.view = (V) => V && K.num(V.s) > 0 ? { ox: K.num(V.ox), oy: K.num(V.oy), s: V.s } : { ox: 0, oy: 0, s: 1 };
   H.anchor = (pt, V) => F.pt(pt || [640, 360], H.view(V));
   H.draw = (ctx, V, o, fn) => {
     const s = H.state(o || {}), v = H.view(V);

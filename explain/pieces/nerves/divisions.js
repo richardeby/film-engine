@@ -3,7 +3,7 @@
    Somatic output includes voluntary movement AND reflexes. Autonomic ganglia
    are outside the CNS. Typical two-neuron chain; adrenal-medulla exception omitted. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.nervesKit,C=window.FLAT.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,H=EX.nervesKit,C=window.FLAT.C;
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
     H.group(ctx,'somatic','group',()=>{
       H.text(ctx,'heading','Somatic motor',65,153,o,{size:42,color:C.tealLt});
@@ -24,5 +24,5 @@
     });
     H.note(ctx,['Motor output comparison; both systems use sensory input.','Somatic includes reflexes; autonomic output is involuntary.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesDivisions',{draw});
+  K.register('nervesDivisions',{draw});
 })();

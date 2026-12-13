@@ -4,7 +4,7 @@
    t pulses the target; the ladder measures semitones, not staff positions.
    Parts: title, ladder/step-0..12, root-note, target-note, distance, spelling, note. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   const data={P1:['Perfect unison',0,'C4',1],m2:['Minor second',1,'Db4',2],M2:['Major second',2,'D4',2],m3:['Minor third',3,'Eb4',3],M3:['Major third',4,'E4',3],P4:['Perfect fourth',5,'F4',4],A4:['Augmented fourth',6,'F#4',4],d5:['Diminished fifth',6,'Gb4',5],P5:['Perfect fifth',7,'G4',5],m6:['Minor sixth',8,'Ab4',6],M6:['Major sixth',9,'A4',6],m7:['Minor seventh',10,'Bb4',7],M7:['Major seventh',11,'B4',7],P8:['Perfect octave',12,'C5',8]};
   function model(code='M3'){if(!Object.hasOwn(data,code))return {error:'Choose a supported interval code, e.g. M3, d5, or P8.'};const [name,semitones,target,letterCount]=data[code];return {name,semitones,target,letterCount,letterNames:Array.from({length:letterCount},(_,i)=>'CDEFGAB'[i%7])};}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
@@ -29,5 +29,5 @@
     });
     H.note(ctx,o,'Aug. 4th / dim. 5th: 6 semitones, different spellings.');
   });}
-  H.register('musicIntervals',{draw,model,codes:Object.keys(data)});
+  K.register('musicIntervals',{draw,model,codes:Object.keys(data)});
 })();

@@ -5,7 +5,7 @@
    labels:false retains the depicted warning card; title, side note and
    qualifications hide. Colours are NOT identifying. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'Deadly lookalikes exist','Death cap: Amanita phalloides can be fatal');
     H.part(ctx,a,'warning-symbol','mark',b=>{
@@ -29,5 +29,5 @@
       H.text(ctx,b,'line-2','examining the specimen in person.',540,579);
     });
     H.note(ctx,a,'Illustration only: shape and colour cannot prove safety.','No edible comparison or identification checklist is provided.');
-  });}H.register('fungiWarning',{draw});
+  });}K.register('fungiWarning',{draw});
 })();

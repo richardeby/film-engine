@@ -4,7 +4,7 @@
    lower-cortex,rhizines}, light, title, qualification.
    t moves direction dots. Not all lichens share these layers; not just two species. */
 (function(){
-  'use strict';const C=window.FLAT.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const C=window.FLAT.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'Lichens: living partnerships','A fungus with a photosynthetic alga or cyanobacterium');
     H.part(ctx,a,'thallus','group',b=>{
@@ -26,5 +26,5 @@
     });
     H.flow(ctx,a,'light',[[379,168],[379,221]],'Light',457,196,C.amber);
     H.note(ctx,a,'Partner supplies sugars; fungus gives structure and shelter.','Layered example, not to scale; other microbes may occur.');
-  });}H.register('fungiLichen',{draw});
+  });}K.register('fungiLichen',{draw});
 })();

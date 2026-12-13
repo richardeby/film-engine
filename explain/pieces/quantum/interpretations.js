@@ -5,7 +5,7 @@
    claim, numerical solver, branching rate, collapse mechanism or Bohm trajectory.
    Pilot-wave card refers to nonrelativistic equilibrium Bohmian mechanics. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,s=>{const after=o.stage!=='before',outcome=o.outcome===1?1:0;
     H.title(ctx,s,'Interpretations, side by side','Different accounts of measurement — not settled science');
     const cards=[['copenhagen',60,'Copenhagen',['Collapse rule:','one result.']],['many-worlds',470,'Many-worlds',['Unitary law;','both branches.']],['pilot-wave',880,'Pilot wave',['Guiding wave;','one position.']]];
@@ -30,5 +30,5 @@
     });
     H.note(ctx,s,'Symbolic records; matching Born predictions in this setup.');
   });}
-  H.register('quantumInterpretations',{draw});
+  K.register('quantumInterpretations',{draw});
 })();

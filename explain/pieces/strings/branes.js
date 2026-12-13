@@ -8,7 +8,7 @@
    bulk/{closed-string,label}; dimensions: brane-0/1/2. Plus title,note,status. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   function sheet(ctx, q, x, y, w, h) {
     K.polygon(ctx, q, [[x, y + h], [x + w * 0.25, y], [x + w, y], [x + w * 0.75, y + h]], C.tealDk);
   }
@@ -71,5 +71,5 @@
       K.status(ctx, s);
     });
   }
-  K.register('stringsBranes', { draw });
+  H.register('stringsBranes', { draw });
 })();

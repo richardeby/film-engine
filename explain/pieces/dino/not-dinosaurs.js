@@ -5,7 +5,7 @@
    Group membership defines a dinosaur. Schematic and not to common scale. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   const library=[
     {id:'pterosaur',name:'Pterosaurs',why:['Flying archosaurs;','a separate branch.'],part:'Wing on finger IV'},
     {id:'plesiosaur',name:'Plesiosaurs',why:['Marine sauropterygians;','outside Dinosauria.'],part:'Four flippers'},
@@ -69,7 +69,7 @@
   }); }
   function draw(ctx,V,o={}){
     if(!H.begin(ctx,V,o))return;
-    const p=H.progress(o),page=Math.round(H.unit(o.page)),t=H.time(o);
+    const p=H.progress(o),page=Math.round(K.unit(o.page,0)),t=H.time(o);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Not dinosaurs','Kinship defines the group—not where an animal lived.',o)));
     library.slice(page*2,page*2+2).forEach((d,i)=>{ return window.EXPLAIN.parts.part(ctx, d.id, 'group', () => {
       const x=60+i*620,q=window.EXPLAIN.parts.progress(F.stagger(p,i,2));
@@ -85,6 +85,6 @@
     if(o.labels!==false)window.EXPLAIN.parts.leaf(ctx, "label-all-four-are-outside-dinosauria-schematic-not-to-scale", 'label', () => (H.label(ctx,'All four are outside Dinosauria · schematic, not to scale',60,685,p,{color:C.textDim})));
     ctx.restore();
   }
-  H.register('notDinosaurs',{draw,icon,library});
+  K.register('notDinosaurs',{draw,icon,library});
 window.EXPLAIN.parts.attach(window.EXPLAIN.notDinosaurs, 'notDinosaurs', 5, ['icon']);
 })();

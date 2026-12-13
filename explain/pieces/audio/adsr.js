@@ -8,10 +8,10 @@
    Sustain is a level; hold is the chosen key-held time, not an ADSR parameter.
    Simplified: no retrigger, early note-off, exponential curves or audio engine. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,C=window.FLAT.C;
   function state(o={}){const a=H.clamp(o.attack,.4,.1,1.5),d=H.clamp(o.decay,.6,.1,1.5),s=H.clamp(o.sustain,.45,0,1),h=H.clamp(o.hold,1.4,.2,3),r=H.clamp(o.release,1,.1,2);
     return {a,d,s,h,r,noteOff:a+d+h,total:a+d+h+r};}
-  function value(t,o={}){const q=state(o);t=H.num(t);if(t<0)return 0;if(t<q.a)return t/q.a;if(t<q.a+q.d)return 1-(1-q.s)*(t-q.a)/q.d;if(t<q.noteOff)return q.s;if(t<q.total)return q.s*(1-(t-q.noteOff)/q.r);return 0;}
+  function value(t,o={}){const q=state(o);t=K.num(t);if(t<0)return 0;if(t<q.a)return t/q.a;if(t<q.a+q.d)return 1-(1-q.s)*(t-q.a)/q.d;if(t<q.noteOff)return q.s;if(t<q.total)return q.s*(1-(t-q.noteOff)/q.r);return 0;}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     const q=state(o),g=H.plot(130,210,1040,280,0,q.total,0,1),time=H.clamp(o.cursor,H.time(o),0,q.total);
     H.title(ctx,o,'ADSR: shape a note over time','Attack → decay → sustain while held → release at note-off');
@@ -30,5 +30,5 @@
     H.part(ctx,o,'playhead','mark',(p,c)=>H.dot(ctx,g.X(time),g.Y(value(time,o)),9,c,p),C.amberCore);
     H.note(ctx,o,'Linear segments • sustain is a level, not a duration.');
   });}
-  H.register('audioADSR',{draw,state,value});
+  K.register('audioADSR',{draw,state,value});
 })();

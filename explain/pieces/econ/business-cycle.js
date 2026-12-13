@@ -6,16 +6,16 @@
    The curve is piecewise linear to avoid invented spline turning points. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function calculate(o = {}) {
     const data = o.data === undefined ? [100, 108, 116, 111, 104, 110, 119] : o.data;
-    const peak = H.num(o.peakIndex, 2), trough = H.num(o.troughIndex, 4);
+    const peak = K.num(o.peakIndex, 2), trough = K.num(o.troughIndex, 4);
     if (!Array.isArray(data) || data.length < 5 || data.length > 100 || !data.every((v) => Number.isFinite(v) && v > 0) ||
       !Number.isInteger(peak) || !Number.isInteger(trough) || peak < 1 || trough <= peak || trough >= data.length - 1)
       return { valid: false, reason: 'Provide a positive series with internal peak and trough.' };
     if (!data.every((v, i) => i === 0 || ((i <= peak || i > trough) ? v > data[i - 1] : v < data[i - 1])))
       return { valid: false, reason: 'This phase diagram needs a rise, a fall, then a rise.' };
-    const time = H.unit(o.u) * (data.length - 1), k = Math.min(data.length - 2, Math.floor(time));
+    const time = K.unit(o.u) * (data.length - 1), k = Math.min(data.length - 2, Math.floor(time));
     return { valid: true, data, peak, trough, time, value: F.lerp(data[k], data[k + 1], time - k) };
   }
   function draw(ctx, V, o = {}) {
@@ -38,5 +38,5 @@
     window.EXPLAIN.parts.fragment(ctx,String("expansion"),'mark',null,()=> (H.callout(ctx, g.point(m.peak / 2, m.data[Math.floor(m.peak / 2)]), 56, 575, 'Expansion', null, o, H.on(o, 'expansion') ? C.coral : C.tealLt)));
     H.end(ctx, o, 'Recession means a broad activity decline, not just this curve.');
   }
-  H.register('businessCycle', { draw, calculate });
+  K.register('businessCycle', { draw, calculate });
 })();

@@ -7,7 +7,7 @@
    All states are pure functions; see FACTS-NUTRITION.md. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.nutritionHelpers;
+  const {nutritionHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
   const catalog=[
     {id:'carbohydrate',name:'Carbohydrate',kcal:4,role:'Fuel for cells',detail:'Sugars and starches',kind:'carbohydrate'},
     {id:'protein',name:'Protein',kcal:4,role:'Builds and repairs',detail:'Also makes enzymes',kind:'protein'},
@@ -15,34 +15,46 @@
     {id:'alcohol',name:'Alcohol',kcal:7,role:'Supplies energy',detail:'Not an essential nutrient',kind:'alcohol'},
   ];
   function draw(ctx,V,o={}) {
-    const q=H.begin(ctx,V,o); if(!q)return;
+    const q=K.state(o,{labels:'boolean'});
+    return K.view(ctx,{view:V,alpha:q.alpha,skip:P.build(q.p)<=0||q.alpha<=0},()=>{
     const data=(Array.isArray(o.items)?o.items:catalog).filter(d=>d&&typeof d==='object').slice(0,4);
     const roles=o.mode==='roles';
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,q,roles?'What these provide':'Energy per gram','Macronutrients + alcohol')));
+    K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
+    if (q.labels===false) return;
+    K.text(ctx,{...H.titleInk,text:roles?'What these provide':'Energy per gram',p:P.progress(q.p)});
+    K.text(ctx,{...H.subInk,text:'Macronutrients + alcohol',p:P.progress(q.p)});
+})));
     if(roles){
-      data.forEach((d,i)=>window.EXPLAIN.parts.part(ctx, d.id, 'group', () => (H.item(ctx,q,i,data.length,p=>{
+      data.forEach((d,i)=>P.part(ctx, d.id, 'group', () => (H.item(ctx,q,i,data.length,p=>{
         const x=48+(i%2)*608,y=150+Math.floor(i/2)*240,col=i===3?C.blue:C.teal;
-        window.EXPLAIN.parts.leaf(ctx, d.id, 'mark', () => (H.box(ctx,x,y,576,220,C.navy,H.accent(q,d.id))));
-        window.EXPLAIN.parts.leaf(ctx, d.id, 'mark', () => (H.symbol(ctx,d.kind,x+68,y+76,{p,t:q.t,scale:0.8,color:col,hot:H.hot(q,d.id)})));
-        window.EXPLAIN.parts.leaf(ctx, "label-name", 'label', () => (H.nameCall(ctx,q,[x+116,y+68],x+160,y+54,d.name,null,C.tealLt,'right',p)));
+        K.box(ctx,{...H.boxInk,x,y,w:576,h:220,stroke:F.mixHex(C.dusk,C.coral,K.hot(q.highlight,{id:d.id}))});
+        H.symbol(ctx,d.kind,x+68,y+76,{p,t:q.t,scale:0.8,color:col,hot:K.hot(q.highlight,{id:d.id})});
+        P.leaf(ctx, "label-name", 'label', () => (H.nameCall(ctx,q,[x+116,y+68],x+160,y+54,d.name,null,C.tealLt,'right',p)));
         {
-          window.EXPLAIN.parts.leaf(ctx, "label-role", 'label', () => ((H.text(ctx,d.role,x+24,y+149,p,36))));
-          window.EXPLAIN.parts.leaf(ctx, "label-detail", 'label', () => ((((q.labels !== false || d.detail !== 'Not an essential nutrient') && H.text(ctx,d.detail,x+24,y+195,p,36,C.textDim)))));
+          P.leaf(ctx, "label-role", 'label', () => ((K.text(ctx,{...H.ink,text:d.role,x:x+24,y:y+149,p:P.progress(p)}))));
+          P.leaf(ctx, "label-detail", 'label', () => ((((q.labels !== false || d.detail !== 'Not an essential nutrient') && K.text(ctx,
+      {...H.ink,text:d.detail,x:x+24,y:y+195,p:P.progress(p),color:C.textDim})))));
         }
       }))));
-      window.EXPLAIN.parts.leaf(ctx, "label-selected-roles-symbols-are-not-molecular-structures", 'label', () => (H.note(ctx,q,'Selected roles; symbols are not molecular structures.')));
+      P.leaf(ctx, "label-selected-roles-symbols-are-not-molecular-structures", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (q.labels===false) return;
+    K.text(ctx,{...H.noteInk,text:'Selected roles; symbols are not molecular structures.',p:P.progress(q.p)});
+})));
     }else{
-      const rows=data.map((d,i)=>({id:d.id,value:H.num(d.kcal,0),unit:'kcal/g',color:i===3?C.blue:C.teal}));
+      const rows=data.map((d,i)=>({id:d.id,value:K.number(d.kcal),unit:'kcal/g',color:i===3?C.blue:C.teal}));
       const anchors=H.bars(ctx,rows,{...q,x:445,y:181,w:480,rowH:114,h:36,max:9});
-      data.forEach((d,i)=>window.EXPLAIN.parts.fragment(ctx, d.id, 'bar', null, () => (window.EXPLAIN.parts.leaf(ctx, d.id, 'group', () => (H.item(ctx,q,i,data.length,p=>{
+      data.forEach((d,i)=>P.fragment(ctx, d.id, 'bar', null, () => (H.item(ctx,q,i,data.length,p=>{
         const yy=199+i*114;
-        window.EXPLAIN.parts.leaf(ctx, d.id, 'mark', () => (H.symbol(ctx,d.kind,355,yy,{p,t:q.t,scale:0.55,color:i===3?C.blue:C.teal,hot:H.hot(q,d.id)})));
-        window.EXPLAIN.parts.leaf(ctx, "label-name", 'label', () => (H.nameCall(ctx,q,[322,yy],64,yy-12,d.name,null,C.tealLt,'right',p)));
-        if(anchors[i]&&H.hot(q,d.id))window.EXPLAIN.parts.leaf(ctx, d.id, 'mark', () => (F.glow(ctx,anchors[i][0],yy,40,C.amber,0.2*H.hot(q,d.id))));
-      }))))));
-      window.EXPLAIN.parts.leaf(ctx, "label-approximate-factors-fibre-and-sugar-alcohols-differ", 'label', () => (H.note(ctx,q,'Approximate factors; fibre and sugar alcohols differ.')));
+        H.symbol(ctx,d.kind,355,yy,{p,t:q.t,scale:0.55,color:i===3?C.blue:C.teal,hot:K.hot(q.highlight,{id:d.id})});
+        P.leaf(ctx, "label-name", 'label', () => (H.nameCall(ctx,q,[322,yy],64,yy-12,d.name,null,C.tealLt,'right',p)));
+        if(anchors[i]&&K.hot(q.highlight,{id:d.id}))F.glow(ctx,anchors[i][0],yy,40,C.amber,0.2*K.hot(q.highlight,{id:d.id}));
+      }))));
+      P.leaf(ctx, "label-approximate-factors-fibre-and-sugar-alcohols-differ", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (q.labels===false) return;
+    K.text(ctx,{...H.noteInk,text:'Approximate factors; fibre and sugar alcohols differ.',p:P.progress(q.p)});
+})));
     }
-    H.end(ctx);
+    });
   }
-  EX.macronutrients={draw,catalog}; window.EXPLAIN.parts.attach(EX.macronutrients,'macronutrients',2); EX.pieces.macronutrients=EX.macronutrients;
+  K.register('macronutrients',{draw,catalog});
 })();

@@ -6,7 +6,7 @@
    Intensity changes symbolic photon flux at each FIXED frequency, not Kmax.
    t drives schematic absorption/emission cycles; no flight-time or current calibration. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,hEV=6.62607015e-34/1.602176634e-19;
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,hEV=6.62607015e-34/1.602176634e-19,K=EX.kit;
   function solve(ratio=1.4,workEV=2.3){ratio=H.bound(ratio,1.4,.2,2);workEV=H.bound(workEV,2.3,1,6);const photonEV=ratio*workEV;return {ratio,workEV,photonEV,thresholdTHz:workEV/hEV/1e12,frequencyTHz:photonEV/hEV/1e12,emits:ratio>1,kineticEV:ratio>=1?Math.max(0,photonEV-workEV):null};}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,s=>{const work=H.bound(o.workEV,2.3,1,6),specs=[['below',60,H.bound(o.lowRatio,.8,.2,.99),Math.round(H.bound(o.lowIntensity,3,1,3))],['above',670,H.bound(o.highRatio,1.4,1.01,2),Math.round(H.bound(o.highIntensity,1,1,3))]];
     H.title(ctx,s,'Photoelectric effect: frequency first','Threshold f₀ = Φ/h; above it, Kmax = hf − Φ');
@@ -33,5 +33,5 @@
     H.label(ctx,s,'work','Same surface: Φ = '+H.fixed(work,2)+' eV; f₀ ≈ '+H.fixed(solve(1,work).thresholdTHz,0)+' THz',60,635);
     H.note(ctx,s,'Fixed f: intensity adds flux. Single-photon model.');
   });}
-  H.register('quantumPhotoelectric',{draw,solve});
+  K.register('quantumPhotoelectric',{draw,solve});
 })();

@@ -5,6 +5,7 @@
    Parts: axes, profit-curve, strike, breakeven, example, worked/row-0..5,
    title, notes. t only pulses the example marker. 100-share contract example.
    Expiry-only; no early exercise, option pricing, fees, tax or advice. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit;
-  H.register('marketsLongCall',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'call'),model:(o={})=>H.payoff('call',o)});
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit, K=EXPLAIN.kit;
+  K.register('marketsLongCall',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'call'),model:(o={})=>H.payoff('call',o)});
 })();

@@ -3,8 +3,9 @@
    Four-stage teaching example, clockwise; not a universal definition of a loop.
    t moves reading dots, never player simulation. V maps a 1280x720 artboard.
    Parts: act,feedback,learn,retry own name/detail; four named edges own signal. */
-(function(){'use strict';const E=window.EXPLAIN,H=E.gamedesignKit;
-  function draw(ctx,V,o={}){return H.run(ctx,V,o,s=>{
+(function(){'use strict';
+  const {kit:K,gamedesignKit:H}=EXPLAIN;
+  function draw(ctx,V,s={}){s=K.state(H.options(s));return K.view(ctx,{...H.V,view:V,alpha:s.alpha},()=>{
     H.heading(ctx,s,'The core loop','Simplified example: repeat, observe and adapt.');
     H.subtitle(ctx,s,'One jump challenge, repeated with new information');
     const examples=['Jump a gap','Land or fall','Adjust timing','Try again'];
@@ -18,5 +19,5 @@
     H.card(ctx,s,'learn',860,425,320,155,'Learn',examples[2]);
     H.card(ctx,s,'retry',100,425,320,155,'Retry',examples[3]);
     (H.annotationEnabled(s, "repeat-caption") ? H.text(ctx,s,'repeat-label','Repeat',640,392,44,'center') : undefined);
-  });}H.register('gamedesignCoreLoop',{draw});
+  });}K.register('gamedesignCoreLoop',{draw},{prefix:'gamedesign'});
 })();

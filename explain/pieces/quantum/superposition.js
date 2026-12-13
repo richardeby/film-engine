@@ -5,8 +5,8 @@
    at probability-zero endpoints map to the certain result. No random collapse
    simulation. t animates a presentation indicator, never the state probabilities. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
-  function model(o={}){const theta=H.bound(o.theta,Math.PI/2,0,Math.PI),phi=F.mod(H.num(o.phi),F.TAU),basis=o.basis==='X'?'X':'Z';
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
+  function model(o={}){const theta=H.bound(o.theta,Math.PI/2,0,Math.PI),phi=F.mod(K.num(o.phi),F.TAU),basis=o.basis==='X'?'X':'Z';
     const p0=F.clamp(basis==='X'?(1+Math.sin(theta)*Math.cos(phi))/2:Math.cos(theta/2)**2),p1=1-p0;
     let outcome=o.outcome===1?1:0;if(p0<1e-14)outcome=1;if(p1<1e-14)outcome=0;
     return {theta,phi,basis,p0,p1,outcome,names:basis==='X'?['|+⟩','|−⟩']:['|0⟩','|1⟩'],measured:o.measured===true};}
@@ -40,5 +40,5 @@
     H.label(ctx,s,'coherence',Math.sin(m.theta)>1e-12?'A coherent superposition retains relative phase.':'At a pole, this is a single Z-basis state.',60,625);
     H.note(ctx,s,'Ideal measurement; displayed result selected by caller.');
   });}
-  H.register('quantumSuperposition',{draw,model});
+  K.register('quantumSuperposition',{draw,model});
 })();

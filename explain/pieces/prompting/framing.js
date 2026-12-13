@@ -4,19 +4,19 @@
    composed frame. t moves corner attention ticks only. This is reframing, not
    a crop of one photograph. Parts: landscape,square,portrait and their subject. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   const frames=[{id:'landscape',x:60,w:512,ratio:'16:9',label:'Landscape'},
     {id:'square',x:636,w:288,ratio:'1:1',label:'Square'},
     {id:'portrait',x:1034,w:162,ratio:'9:16',label:'Portrait'}];
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
     // All cards, characters and labels are present before the mechanism starts.
     H.heading(ctx,o,'Aspect ratios and framing','Aspect ratio = width : height');
-    const u=H.unit(o.focusX,.35);
+    const u=K.number(o.focusX,{fallback:.35,min:0,max:1});
     frames.forEach((a,i)=>H.part(ctx,o,a.id,'group',1,(q,h)=>{
       const beat=H.beat(time,1.5+i*4,2,1.2),focus=.5+(u-.5)*beat.value;
       // Square corners preserve the exact visible rectangle dimensions.
-      H.part(ctx,o,'frame','region',q,(r,b)=>H.ink(ctx,r,()=>{ctx.fillStyle=C.indigo;ctx.fillRect(a.x,235,a.w,288);ctx.strokeStyle=b||h?C.coral:C.blueLt;ctx.lineWidth=3;ctx.strokeRect(a.x,235,a.w,288);}));
+      H.part(ctx,o,'frame','region',q,(r,b)=>K.paint(ctx,{p:r,skipZero:false},()=>{ctx.fillStyle=C.indigo;ctx.fillRect(a.x,235,a.w,288);ctx.strokeStyle=b||h?C.coral:C.blueLt;ctx.lineWidth=3;ctx.strokeRect(a.x,235,a.w,288);}));
       H.part(ctx,o,'composition','group',q,r=>{
         // Deliberate viewport clip: subject movement remains within this frame.
         ctx.save();try{ctx.beginPath();ctx.rect(a.x+2,237,a.w-4,284);ctx.clip();
@@ -35,5 +35,5 @@
     });
     H.note(ctx,o,'Equal heights shown. Recompose for the intended frame.');
   });}
-  H.register('promptingFraming',draw,{ratios:[[16,9],[1,1],[9,16]]});
+  K.register('promptingFraming',{draw,ratios:[[16,9],[1,1],[9,16]]});
 })();

@@ -4,7 +4,7 @@
    highlight: node/edge ids; pathProgress 0..1 (defaults 1). Fictional metadata, not proof of intent. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers;
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,K=EX.kit;
   const graph={nodes:[
     {id:'A',x:170,y:330,icon:'person',label:'Person A'}, {id:'call',x:455,y:330,icon:'signal',label:'Call 01'},
     {id:'B',x:740,y:330,icon:'person',label:'Person B'}, {id:'place',x:1080,y:330,icon:'place',label:'Place X'},
@@ -17,7 +17,7 @@
     H.graph(ctx,o,g);
     const nodes=Array.isArray(g.nodes)?g.nodes:[],edges=Array.isArray(g.edges)?g.edges:[];
     const path=Array.isArray(o.path)?o.path.slice(0,24):['A','call','B','place'];
-    const u=F.clamp(H.num(o.pathProgress,1)),byId=new Map(nodes.filter(n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)).map(n=>[n.id,n]));
+    const u=F.clamp(K.num(o.pathProgress,1)),byId=new Map(nodes.filter(n=>n&&Number.isFinite(n.x)&&Number.isFinite(n.y)).map(n=>[n.id,n]));
     for(let i=1;i<path.length;i++){
       const a=byId.get(path[i-1]),b=byId.get(path[i]);
       if(!a||!b||!edges.some(e=>e&&((e.a===a.id&&e.b===b.id)||(!e.directed&&e.b===a.id&&e.a===b.id))))continue;

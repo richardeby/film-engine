@@ -4,85 +4,70 @@
    No timers, DOM, random state, dependencies or retained drawing state. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C;
   const H = {};
+  // Shared option data; all behavior belongs to EXPLAIN.kit.
+  H.captionPart={id:'caption',kind:'label',mode:"leaf"};
+
   // Explicit annotation selectors; content does not consult this gate.
+  // not in EXPLAIN.kit: ancestor label selectors.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num = (v, fallback = 0) => typeof v === 'number' && Number.isFinite(v) ? v : fallback;
-  H.unit = (v, fallback = 1) => F.clamp(H.num(v, fallback));
-  H.options = (o) => Object.assign({}, o, { p: H.unit(o && o.p), t: H.num(o && o.t), labels: o && Array.isArray(o.labels) ? o.labels : !o || o.labels !== false });
-  H.begin = (ctx, V, o) => {
-    o = H.options(o); V = V || {};
-    ctx.save(); ctx.translate(H.num(V.ox), H.num(V.oy));
-    const s = Math.max(0.01, H.num(V.s, 1)); ctx.scale(s, s);
-    ctx.globalAlpha *= H.unit(o.alpha); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    return o;
-  };
-  H.end = (ctx) => ctx.restore();
-  H.part = (o, i = 0, n = 1) => F.stagger(o.p, i, n, 0.48);
-  H.pop = (ctx, x, y, p, draw) => { p=window.EXPLAIN.parts.progress(window.EXPLAIN.parts.build(p));
-    p = H.unit(p); if (!p) return;
+
+// not in EXPLAIN.kit: local-coordinate rise and scale use different back parameters from opacity and native build recovery.
+  H.pop = (ctx, x, y, p, draw) => { p=P.progress(P.build(p));
+    p = K.number(p,{fallback:1,min:0,max:1}); if (!p) return;
     ctx.save(); ctx.globalAlpha *= F.ease.out(p);
     const s = 0.9 + 0.1 * F.ease.back(p, 1.3);
     ctx.translate(x, y + 12 * (1 - F.ease.back(p))); ctx.scale(s, s); draw(); ctx.restore();
   };
+  // not in EXPLAIN.kit: surface and outline have distinct ownership; fillStyle precedes path construction.
   H.box = (ctx, x, y, w, h, color = C.teal, stroke) => {
-    ctx.fillStyle = color; ctx.beginPath(); F.rrect(ctx, x, y, w, h, 16); window.EXPLAIN.parts.leaf(ctx, "surface", 'mark', () => (ctx.fill()));
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; window.EXPLAIN.parts.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); }
+    ctx.fillStyle = color; ctx.beginPath(); F.rrect(ctx, x, y, w, h, 16); P.leaf(ctx, "surface", 'mark', () => (ctx.fill()));
+    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; P.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); }
   };
   // labels:false hides annotation; values, axes and diagram names are content.
-  H.annotation = (...args) => { if (args[4].labels === false) return; return H.text(...args); };
-  H.text = (ctx, s, x, y, o, extra = {}) => {
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx, String(s), x, y, window.EXPLAIN.parts.progress(window.EXPLAIN.parts.progress(o.p)), Object.assign({ size: 36 }, extra))));
-  };
-  H.value = (ctx, s, x, y, p, extra = {}) => (p=window.EXPLAIN.parts.progress(p), window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx, String(s), x, y, window.EXPLAIN.parts.progress(p), Object.assign({ size: 36, align: 'center' }, extra)))));
-  H.card = (ctx, x, y, w, h, lines, p, color = C.teal, active = false) => { p=window.EXPLAIN.parts.progress(p);
+
+// not in EXPLAIN.kit: progress resolves before and after entering caption ownership.
+  H.value = (ctx, s, x, y, p, extra = {}) => (p=P.progress(p), P.leaf(ctx, "caption", 'label', () => (K.text(ctx,{text:String(s),x,y,p:P.progress(p),shadow:true,...Object.assign({ size: 36, align: 'center' }, extra)}))));
+  // not in EXPLAIN.kit: authored local card rows, active glow and separately owned box.
+  H.card = (ctx, x, y, w, h, lines, p, color = C.teal, active = false) => { p=P.progress(p);
     H.pop(ctx, x, y, p, () => {
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx, -w / 2, -h / 2, w, h, color, active ? C.amber : null)));
-      if (active) window.EXPLAIN.parts.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, 0, 0, Math.max(w, h) * 0.65, C.amber, 0.12)));
-      (lines || []).forEach((s, i) => window.EXPLAIN.parts.part(ctx, String('lines-' + (i + 1)), 'row', () => (window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.text(ctx, String(s), 0, (i - (lines.length - 1) / 2) * 40 + 12, { size: 36, align: 'center' }))))));
+      P.leaf(ctx, "box", 'card', () => (H.box(ctx, -w / 2, -h / 2, w, h, color, active ? C.amber : null)));
+      if (active) P.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, 0, 0, Math.max(w, h) * 0.65, C.amber, 0.12)));
+      (lines || []).forEach((s, i) => P.part(ctx, String('lines-' + (i + 1)), 'row', () => (P.leaf(ctx, "caption", 'label', () => (F.text(ctx, String(s), 0, (i - (lines.length - 1) / 2) * 40 + 12, { size: 36, align: 'center' }))))));
     });
   };
+  // not in EXPLAIN.kit: two captions have nested legacy ownership and independent annotation gates.
   H.heading = (ctx, title, sub, o) => {
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, title, 48, 62, o, { size: 44 })));
-    if (sub) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, sub, 48, 110, o, { color: C.textDim })));
+    P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(title),x:48,y:62,p:P.progress(o.p),shadow:true, size: 44 ,role:'annotation',labels:o.labels!==false}))));
+    if (sub) P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(sub),x:48,y:110,p:P.progress(o.p),shadow:true, color: C.textDim ,role:'annotation',labels:o.labels!==false}))));
   };
-  H.footer = (ctx, s, o) => window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, s, 48, 684, o, { color: C.textDim })));
-  H.call = (ctx, o, x, y, lx, ly, text, side = 'right', color = C.amber) => {
-    if (o.labels) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.callout(ctx, { x, y, lx, ly, text, side, p: window.EXPLAIN.parts.progress(o.p), t: o.t, size: 36, color })));
-  };
+  // not in EXPLAIN.kit: legacy footer has nested ownership outside its annotation gate.
+  H.footer = (ctx, s, o) => P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(s),x:48,y:684,p:P.progress(o.p),shadow:true, color: C.textDim ,role:'annotation',labels:o.labels!==false}))));
+  
   // A diagram name uses the callout's text position and reveal timing, without its decoration.
-  H.plainName = (ctx, o) => {
-    const p = o.p || 0, fade = 1 - F.ease.inOut(o.out || 0);
-    if (p <= 0 || fade <= 0) return;
-    const pt = F.seg(p, .42, 1), align = o.side === 'left' ? 'right' : 'left';
-    if (pt <= 0) return;
-    F.label(ctx, o.text, o.lx, o.ly, pt, { size: o.size || 42, weight: 600, align, alpha: fade });
-    if (o.nameSub && o.sub) F.label(ctx, o.sub, o.lx, o.ly + 14 + (o.subSize || 36) + 8,
-      o.subP !== undefined ? o.subP : F.seg(p, .6, 1),
-      { size: o.subSize || 36, weight: 400, align, color: F.C.textDim, alpha: fade });
-  };
-  H.nameCall = (ctx, o, x, y, lx, ly, text, side = 'right', color = C.amber) => {
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((o.labels === false ? H.plainName : F.callout)(ctx, { x, y, lx, ly, text, side, p: window.EXPLAIN.parts.progress(o.p), t: o.t, size: 36, color })));
-  };
 
-  H.link = (ctx, points, p, color = C.blueLt, dash) => (p=window.EXPLAIN.parts.progress(p), window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx, points, window.EXPLAIN.parts.progress(p), { color, width: 3, head: 9, smooth: false, dash }))));
+// not in EXPLAIN.kit: FLAT arrow has legacy trim, head and dash geometry not reproduced by kit.path.
+  H.link = (ctx, points, p, color = C.blueLt, dash) => (p=P.progress(p), P.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx, points, P.progress(p), { color, width: 3, head: 9, smooth: false, dash }))));
+  // not in EXPLAIN.kit: pack-specific seekable signal timing and native build recovery.
   H.signal = (ctx, points, o, offset = 0) => {
-    if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(o.p)) <= 0) return;
-    window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => (F.spark(ctx, F.poly(points), F.mod(o.t * 0.45 + offset, 1.35), 0.13, C.amber, 3, window.EXPLAIN.parts.progress(o.p))));
+    if (P.build(P.progress(o.p)) <= 0) return;
+    P.leaf(ctx, "spark", 'mark', () => (F.spark(ctx, F.poly(points), F.mod(o.t * 0.45 + offset, 1.35), 0.13, C.amber, 3, P.progress(o.p))));
   };
-  H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name); EX[name] = api; EX.pieces[name] = api; };
+  
+  // not in EXPLAIN.kit: integer-array model validation.
   H.numbers = (v, fallback = [7, 3, 5, 2, 8, 4], max = 8) => {
     if (!Array.isArray(v)) return fallback.slice();
     return v.slice(0, max).filter((n) => typeof n === 'number' && Number.isInteger(n) && Math.abs(n) <= 99);
   };
+  // not in EXPLAIN.kit: trace interpolation uses pack-specific event duration.
   H.sample = (trace, o, seconds = 1) => {
-    const cursor = F.clamp(H.num(o.step, Math.max(0, o.t) / seconds), 0, trace.length - 1);
+    const cursor = F.clamp(K.number(o.step,{fallback:Math.max(0, o.t) / seconds}), 0, trace.length - 1);
     const i = Math.floor(cursor);
     return { current: trace[i], next: trace[Math.min(i + 1, trace.length - 1)], i, u: F.ease.inOut(cursor - i) };
   };
-  EX.langHelpers = H;
+  EXPLAIN.langHelpers = H;
 })();
 
 /* Shared implementation for seven individually registered pieces.
@@ -97,21 +82,22 @@
    Every draw recomputes from immutable input; no mutation persists. */
 (function () {
   'use strict';
+  const K=EXPLAIN.kit,P=EXPLAIN.parts;
   const F = FLAT, C = F.C, H = EXPLAIN.langHelpers;
   const kinds = ['array', 'list', 'stack', 'queue', 'map', 'tree', 'graph'];
   function make(kind, o = {}) {
     kind = kinds.includes(kind) ? kind : 'array';
     const defaults = kind === 'tree' ? [8, 4, 12] : kind === 'map' ? [1, 5, 2] : kind === 'graph' ? [1, 2, 3] : [4, 7, 9];
     let before = H.numbers(o.values, defaults, kind === 'tree' ? 4 : 5);
-    const insert = Math.round(F.clamp(H.num(o.insert, kind === 'map' ? 9 : kind === 'graph' ? 4 : 6), -99, 99));
+    const insert = Math.round(F.clamp(K.number(o.insert,{fallback:kind === 'map' ? 9 : kind === 'graph' ? 4 : 6}), -99, 99));
     if (['tree', 'map', 'graph'].includes(kind)) before = Array.from(new Set(before));
     const a = before.slice();
-    let index = ['array', 'list'].includes(kind) ? Math.floor(F.clamp(H.num(o.index, 1), 0, a.length)) : a.length;
+    let index = ['array', 'list'].includes(kind) ? Math.floor(F.clamp(K.number(o.index,{fallback:1}), 0, a.length)) : a.length;
     let added = true;
     if (['tree', 'map', 'graph'].includes(kind) && a.includes(insert)) { index = a.indexOf(insert); added = false; }
     else a.splice(index, 0, insert);
-    const query = H.num(o.query, insert), path = [], links = [];
-    let found = -1, lookupIndex = Math.floor(F.clamp(H.num(o.lookupIndex, index), 0, Math.max(0, a.length - 1)));
+    const query = K.number(o.query,{fallback:insert}), path = [], links = [];
+    let found = -1, lookupIndex = Math.floor(F.clamp(K.number(o.lookupIndex,{fallback:index}), 0, Math.max(0, a.length - 1)));
     let buckets, positions;
     if (kind === 'array') { path.push(lookupIndex); found = lookupIndex; }
     if (kind === 'list') { for (let i = 0; i < a.length; i++) { path.push(i); if (a[i] === query) { found = i; break; } } }
@@ -136,7 +122,7 @@
     if (kind === 'graph') {
       const input = Array.isArray(o.edges) ? o.edges : [[0, 1], [0, 2], [1, 2]];
       input.forEach((e) => { if (Array.isArray(e) && e.length === 2 && e.every((i) => Number.isInteger(i) && i >= 0 && i < before.length) && e[0] !== e[1] && !links.some((l) => l.includes(e[0]) && l.includes(e[1]))) links.push(e.slice()); });
-      if (added && before.length) links.push([Math.floor(F.clamp(H.num(o.attach, before.length - 1), 0, before.length - 1)), index]);
+      if (added && before.length) links.push([Math.floor(F.clamp(K.number(o.attach,{fallback:before.length - 1}), 0, before.length - 1)), index]);
       const queue = a.length ? [0] : [], seen = new Set(queue);
       while (queue.length) {
         const u = queue.shift(); path.push(u); if (a[u] === query) { found = u; break; }
@@ -147,68 +133,69 @@
     return { kind, before, values: a, insert, index, added, query, lookupIndex, path, found, links, buckets, positions };
   }
   function draw(kind, ctx, V, options = {}) {
-    const o = H.begin(ctx, V, options), m = make(kind, o), n = m.values.length;
+    const o = K.state(options), m = make(kind, o), n = m.values.length;
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
     const op = o.op === 'lookup' || (!o.op && o.t >= 3) ? 'lookup' : 'insert';
-    const u = H.unit(o.u, op === 'insert' ? o.t / 2 : (o.t - 3) / 3), e = F.ease.inOut(u);
+    const u = K.number(o.u,{fallback:op === 'insert' ? o.t / 2 : (o.t - 3) / 3,min:0,max:1}), e = F.ease.inOut(u);
     const reached = op === 'lookup' ? Math.min(m.path.length, Math.floor(u * (m.path.length + 1))) : 0;
     const active = Number.isInteger(o.highlight) ? o.highlight : op === 'insert' ? m.index : reached ? m.path[reached - 1] : -1;
     const names = { array: 'Array', list: 'Linked list', stack: 'Stack', queue: 'Queue', map: 'Hash map', tree: 'Binary search tree', graph: 'Graph' };
     const descriptions = { array: 'Insert shifts a suffix; lookup reads a zero-based index.', list: 'Insert rewires links; value lookup walks from the head.', stack: 'Push at the top; peek reads the top. Last in, first out.', queue: 'Enqueue at the rear; peek reads the front. First in, first out.', map: 'Toy integer keys: h(k) = k mod 4; collisions use chains.', tree: 'Left values < node < right values; unique keys, no balancing.', graph: 'Undirected graph; breadth-first search starts at the first node.' };
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, names[m.kind], descriptions[m.kind], o)));
+    P.leaf(ctx, "title", 'title', () => (H.heading(ctx, names[m.kind], descriptions[m.kind], o)));
     const request = op === 'insert' ? 'Insert: ' + m.insert : m.kind === 'array' ? 'Lookup index: ' + m.lookupIndex : m.kind === 'stack' || m.kind === 'queue' ? 'Lookup: peek' : 'Find: ' + m.query;
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "operation-request") ? H.text(ctx, request, 60, 175, o, { color: C.amber }) : undefined)));
+    P.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "operation-request") ? K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(request),x:60,y:175,p:P.progress(o.p),shadow:true, color: C.amber })) : undefined)));
     let positions = m.positions;
     if (!positions) positions = m.values.map((v, i) => [160 + i * (960 / Math.max(1, n - 1)), 360]);
     if (m.kind === 'stack') positions = m.values.map((v, i) => [630, 570 - i * 68]);
     if (m.kind === 'map') {
       positions = new Array(n);
-      m.buckets.forEach((bucket, b) => { const _partC9936 = window.EXPLAIN.parts.begin(ctx, 'bucket-'+b, 'card', undefined); try {
-        window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, 150, 220 + b * 108, 120, 76, [b], window.EXPLAIN.parts.progress(H.part(o, b, 4)), C.blue)));
-        bucket.forEach((i, j) => { const _partC10053 = window.EXPLAIN.parts.begin(ctx, 'link-to-'+m.values[i], 'edge', undefined); try {
+      m.buckets.forEach((bucket, b) => { const _partC9936 = P.begin(ctx, 'bucket-'+b, 'card', undefined); try {
+        P.leaf(ctx, "card", 'card', () => (H.card(ctx, 150, 220 + b * 108, 120, 76, [b], K.progress(o.p,{i:b,n:4,spread:.48}), C.blue)));
+        bucket.forEach((i, j) => { const _partC10053 = P.begin(ctx, 'link-to-'+m.values[i], 'edge', undefined); try {
           positions[i] = [390 + j * 160, 220 + b * 108];
           const start = j ? positions[bucket[j - 1]][0] + 65 : 215;
-          if (!(i === m.index && m.added && op === 'insert' && u < 0.6)) window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[start, positions[i][1]], [positions[i][0] - 65, positions[i][1]]], window.EXPLAIN.parts.progress(o.p))));
-        } finally { window.EXPLAIN.parts.end(_partC10053); } });
-      } finally { window.EXPLAIN.parts.end(_partC9936); } });
-      window.EXPLAIN.parts.leaf(ctx, "key-value", 'label', () => (H.text(ctx, 'key / value', 950, 175, o, { color: C.textDim })));
+          if (!(i === m.index && m.added && op === 'insert' && u < 0.6)) P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[start, positions[i][1]], [positions[i][0] - 65, positions[i][1]]], P.progress(o.p))));
+        } finally { P.end(_partC10053); } });
+      } finally { P.end(_partC9936); } });
+      P.leaf(ctx, "key-value", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'key / value',x:950,y:175,p:P.progress(o.p),shadow:true, color: C.textDim }))));
     }
     if (m.kind === 'list') {
       // Before insertion completes, keep the old predecessor -> successor link.
-      for (let i = 0; i < n - 1; i++) { const _partC10595 = window.EXPLAIN.parts.begin(ctx, 'link-'+(i+1)+'-to-'+(i+2), 'edge', undefined); try {
+      for (let i = 0; i < n - 1; i++) { const _partC10595 = P.begin(ctx, 'link-'+(i+1)+'-to-'+(i+2), 'edge', undefined); try {
         if (op === 'insert' && m.added && u < 0.65 && (i === m.index || i + 1 === m.index)) continue;
-        window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[i][0] + 60, 360], [positions[i + 1][0] - 60, 360]], window.EXPLAIN.parts.progress(H.part(o, i + 1, n)))));
-      } finally { window.EXPLAIN.parts.end(_partC10595); } }
-      if (op === 'insert' && m.added && u < 0.65 && m.index > 0 && m.index < n - 1) window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[m.index - 1][0] + 60, 360], [positions[m.index - 1][0] + 75, 460], [positions[m.index + 1][0] - 75, 460], [positions[m.index + 1][0] - 60, 360]], window.EXPLAIN.parts.progress(o.p))));
-      window.EXPLAIN.parts.leaf(ctx, "null", 'label', () => (H.text(ctx, 'null', 1160, 460, o, { align: 'right' })));
-      window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[n - 1][0], 397], [positions[n - 1][0], 420]], window.EXPLAIN.parts.progress(o.p))));
+        P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[i][0] + 60, 360], [positions[i + 1][0] - 60, 360]], K.progress(o.p,{i:i + 1,n,spread:.48}))));
+      } finally { P.end(_partC10595); } }
+      if (op === 'insert' && m.added && u < 0.65 && m.index > 0 && m.index < n - 1) P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[m.index - 1][0] + 60, 360], [positions[m.index - 1][0] + 75, 460], [positions[m.index + 1][0] - 75, 460], [positions[m.index + 1][0] - 60, 360]], P.progress(o.p))));
+      P.leaf(ctx, "null", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'null',x:1160,y:460,p:P.progress(o.p),shadow:true, align: 'right' }))));
+      P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[positions[n - 1][0], 397], [positions[n - 1][0], 420]], P.progress(o.p))));
     }
-    m.links.forEach(([a, b], i) => { const _partC11265 = window.EXPLAIN.parts.begin(ctx, 'link-'+m.values[a]+'-to-'+m.values[b], 'edge', undefined); try {
+    m.links.forEach(([a, b], i) => { const _partC11265 = P.begin(ctx, 'link-'+m.values[a]+'-to-'+m.values[b], 'edge', undefined); try {
       const involvesNew = m.added && (a === m.index || b === m.index);
       if (involvesNew && op === 'insert' && u < 0.65) return;
       const pa = positions[a], pb = positions[b], dx = pb[0] - pa[0], dy = pb[1] - pa[1], d = Math.hypot(dx, dy) || 1;
       const pts = [[pa[0] + dx / d * 42, pa[1] + dy / d * 42], [pb[0] - dx / d * 42, pb[1] - dy / d * 42]];
-      if (m.kind === 'graph') { ctx.save(); ctx.globalAlpha *= window.EXPLAIN.parts.progress(H.part(o, i, m.links.length)); ctx.strokeStyle = C.blueLt; ctx.lineWidth = 3; ctx.beginPath(); window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (F.line(ctx, pts))); window.EXPLAIN.parts.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); ctx.restore(); }
-      else window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, pts, window.EXPLAIN.parts.progress(H.part(o, i, m.links.length)))));
-      if (op === 'lookup' && reached > 1 && m.path.slice(0, reached).includes(a) && m.path.slice(0, reached).includes(b)) window.EXPLAIN.parts.leaf(ctx, "signal", 'edge', () => (H.signal(ctx, pts, o)));
-    } finally { window.EXPLAIN.parts.end(_partC11265); } });
-    m.values.forEach((v, i) => { const _partC12085 = window.EXPLAIN.parts.begin(ctx, ['map','tree','graph'].includes(m.kind)?'node-'+v:'item-'+(i+1), 'node', undefined, m.kind==='map'?'bucket-'+F.mod(v,4):undefined); try {
-      let [x, y] = positions[i], p = window.EXPLAIN.parts.progress(H.part(o, i, n));
+      if (m.kind === 'graph') { ctx.save(); ctx.globalAlpha *= K.progress(o.p,{i,n:m.links.length,spread:.48}); ctx.strokeStyle = C.blueLt; ctx.lineWidth = 3; ctx.beginPath(); P.leaf(ctx, "line", 'edge', () => (F.line(ctx, pts))); P.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); ctx.restore(); }
+      else P.leaf(ctx, "link", 'edge', () => (H.link(ctx, pts, K.progress(o.p,{i,n:m.links.length,spread:.48}))));
+      if (op === 'lookup' && reached > 1 && m.path.slice(0, reached).includes(a) && m.path.slice(0, reached).includes(b)) P.leaf(ctx, "signal", 'edge', () => (H.signal(ctx, pts, o)));
+    } finally { P.end(_partC11265); } });
+    m.values.forEach((v, i) => { const _partC12085 = P.begin(ctx, ['map','tree','graph'].includes(m.kind)?'node-'+v:'item-'+(i+1), 'node', undefined, m.kind==='map'?'bucket-'+F.mod(v,4):undefined); try {
+      let [x, y] = positions[i], p = K.progress(o.p,{i,n,spread:.48});
       if (op === 'insert' && m.added) {
         if (i === m.index) { y -= (1 - e) * 140; p *= u; }
         else if (m.kind === 'array' && i > m.index) x -= (1 - e) * (960 / Math.max(1, n - 1));
       }
       const isVisited = op === 'lookup' && m.path.slice(0, reached).includes(i);
-      window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, m.kind === 'stack' ? 250 : 120, m.kind === 'stack' ? 60 : m.kind === 'map' ? 92 : 74, m.kind === 'map' ? [v, v * 10] : [v], p, isVisited ? C.blue : C.tealDk, active === i)));
-      if (m.kind === 'array') window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.value(ctx, i, positions[i][0], 440, window.EXPLAIN.parts.progress(H.part(o, i, n)), { color: C.textDim })));
-    } finally { window.EXPLAIN.parts.end(_partC12085); } });
+      P.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, m.kind === 'stack' ? 250 : 120, m.kind === 'stack' ? 60 : m.kind === 'map' ? 92 : 74, m.kind === 'map' ? [v, v * 10] : [v], p, isVisited ? C.blue : C.tealDk, active === i)));
+      if (m.kind === 'array') P.leaf(ctx, "caption", 'label', () => (H.value(ctx, i, positions[i][0], 440, K.progress(o.p,{i,n,spread:.48}), { color: C.textDim })));
+    } finally { P.end(_partC12085); } });
     const target = positions[Math.max(0, active)] || [640, 360];
     const result = op === 'insert' ? (m.added ? 'Insert ' + m.insert : 'Key already present') : reached < m.path.length || u < 1 ? 'Lookup in progress' : m.found < 0 ? 'Not found' : 'Found ' + m.values[m.found];
-    if (m.kind === 'stack') window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, positions[n - 1][0] + 125, positions[n - 1][1], 850, 230, 'top / peek')));
-    else if (m.kind === 'queue') { window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, positions[0][0], 320, 65, 220, 'front / peek'))); window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, positions[n - 1][0], 320, 1200, 220, 'rear / enqueue', 'left'))); }
-    else window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, target[0], target[1] + 40, 70, 620, op === 'lookup' && m.kind === 'array' ? 'Read index ' + m.lookupIndex : result)));
-    if (m.kind === 'stack' || m.kind === 'queue') window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, result, 48, 620, o)));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Schematic; amber marks the active item. Spacing is illustrative.', o)));
-    H.end(ctx);
+    if (m.kind === 'stack') P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:positions[n - 1][0] + 125,y:positions[n - 1][1],lx:850,ly:230,text:'top / peek',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false}))));
+    else if (m.kind === 'queue') { P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:positions[0][0],y:320,lx:65,ly:220,text:'front / peek',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false})))); P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:positions[n - 1][0],y:320,lx:1200,ly:220,text:'rear / enqueue',side:'left',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false})))); }
+    else P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:target[0],y:target[1] + 40,lx:70,ly:620,text:op === 'lookup' && m.kind === 'array' ? 'Read index ' + m.lookupIndex : result,color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false}))));
+    if (m.kind === 'stack' || m.kind === 'queue') P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(result),x:48,y:620,p:P.progress(o.p),shadow:true,role:'annotation',labels:o.labels!==false}))));
+    P.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Schematic; amber marks the active item. Spacing is illustrative.', o)));
+    });
   }
   EXPLAIN.langStructures = { make, draw, kinds };
 })();
@@ -223,6 +210,7 @@
    measured execution time. No speed claim is implied by visual duration. */
 (function () {
   'use strict';
+  const K=EXPLAIN.kit,P=EXPLAIN.parts;
   const F = FLAT, C = F.C, H = EXPLAIN.langHelpers;
   function make(kind, values) {
     const a = H.numbers(values).map((value, id) => ({ id, value })), trace = [];
@@ -282,45 +270,47 @@
     const magnitudes = a.items.map((q) => Math.abs(q.value)), max = Math.max(1, ...magnitudes);
     const negative = a.items.some((q) => q.value < 0), zeroY = negative ? rect.y + rect.h / 2 : rect.y + rect.h;
     const extent = negative ? rect.h / 2 : rect.h;
-    H.pop(ctx, rect.x, zeroY, window.EXPLAIN.parts.progress(o.p), () => { ctx.strokeStyle = C.blueLt; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rect.w, 0); window.EXPLAIN.parts.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); });
-    a.items.forEach((item, i) => { const _partC17944 = window.EXPLAIN.parts.begin(ctx, 'bar-'+item.id, 'bar', undefined); try {
+    H.pop(ctx, rect.x, zeroY, P.progress(o.p), () => { ctx.strokeStyle = C.blueLt; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rect.w, 0); P.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); });
+    a.items.forEach((item, i) => { const _partC17944 = P.begin(ctx, 'bar-'+item.id, 'bar', undefined); try {
       const j = b.items.findIndex((q) => q.id === item.id), x = rect.x + (F.lerp(i, j, s.u) + 0.5) * pitch;
       const travel = i === j ? 0 : Math.sin(s.u * Math.PI) * 28 * (i < j ? -1 : 1);
       const h = Math.max(3, Math.abs(item.value) / max * (extent - 22)), top = item.value < 0 ? zeroY : zeroY - h;
-      const active = a.active.includes(item.id) || window.EXPLAIN.parts.hot(null, o.highlight === item.id);
-      H.pop(ctx, x, top + travel, window.EXPLAIN.parts.progress(H.part(o, i, n)), () => {
-        window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx, -w / 2, 0, w, h, item.id === a.pivot ? C.coral : active ? C.blue : C.teal, active ? C.amber : null)));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.text(ctx, String(item.value), 0, item.value < 0 ? h + 40 : -12, { size: 36, align: 'center' })));
+      const active = a.active.includes(item.id) || P.hot(null, o.highlight === item.id);
+      H.pop(ctx, x, top + travel, K.progress(o.p,{i,n,spread:.48}), () => {
+        P.leaf(ctx, "box", 'card', () => (H.box(ctx, -w / 2, 0, w, h, item.id === a.pivot ? C.coral : active ? C.blue : C.teal, active ? C.amber : null)));
+        P.leaf(ctx, "caption", 'label', () => (F.text(ctx, String(item.value), 0, item.value < 0 ? h + 40 : -12, { size: 36, align: 'center' })));
       });
-    } finally { window.EXPLAIN.parts.end(_partC17944); } });
+    } finally { P.end(_partC17944); } });
     return s;
   }
   const titles = { bubble: 'Bubble sort', merge: 'Merge sort', quick: 'Quicksort' };
   function draw(kind, ctx, V, options = {}) {
-    const o = H.begin(ctx, V, options), trace = make(kind, o.values), s = H.sample(trace, o, 0.9);
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, titles[kind], 'Input: ' + H.numbers(o.values).join(', ') + '. Steps are not CPU time.', o)));
+    const o = K.state(options), trace = make(kind, o.values), s = H.sample(trace, o, 0.9);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
+    P.leaf(ctx, "title", 'title', () => (H.heading(ctx, titles[kind], 'Input: ' + H.numbers(o.values).join(', ') + '. Steps are not CPU time.', o)));
     bars(ctx, trace, o, { x: 100, y: 210, w: 1080, h: 240 });
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, s.current.action, 60, 527, o, { color: C.amber })));
+    P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(s.current.action),x:60,y:527,p:P.progress(o.p),shadow:true, color: C.amber ,role:'annotation',labels:o.labels!==false}))));
     if (kind === 'merge') {
-      window.EXPLAIN.parts.leaf(ctx, "buffer", 'label', () => (H.text(ctx, 'Buffer', 60, 605, o)));
-      s.current.buffer.forEach((q, i) => window.EXPLAIN.parts.part(ctx, 'buffer-item-'+q.id, 'card', () => (window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, 275 + i * 125, 590, 92, 60, [q.value], window.EXPLAIN.parts.progress(o.p), C.blue))))));
+      P.leaf(ctx, "buffer", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Buffer',x:60,y:605,p:P.progress(o.p),shadow:true}))));
+      s.current.buffer.forEach((q, i) => P.part(ctx, 'buffer-item-'+q.id, 'card', () => (P.leaf(ctx, "card", 'card', () => (H.card(ctx, 275 + i * 125, 590, 92, 60, [q.value], P.progress(o.p), C.blue))))));
     } else {
       const idx = Math.max(0, s.current.items.findIndex((q) => q.id === s.current.active[0]));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, 100 + (idx + 0.5) * 1080 / Math.max(1, s.current.items.length), 465, 60, 610, kind === 'quick' ? 'Coral: last-element pivot' : 'Compare, then swap if needed')));
+      P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:100 + (idx + 0.5) * 1080 / Math.max(1, s.current.items.length),y:465,lx:60,ly:610,text:kind === 'quick' ? 'Coral: last-element pivot' : 'Compare, then swap if needed',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false}))));
     }
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, kind === 'merge' ? 'Simplified: merge into a buffer, then commit the whole range.' : 'Ascending order; bar identity stays fixed, including duplicate values.', o)));
-    H.end(ctx);
+    P.leaf(ctx, "note", 'label', () => (H.footer(ctx, kind === 'merge' ? 'Simplified: merge into a buffer, then commit the whole range.' : 'Ascending order; bar identity stays fixed, including duplicate values.', o)));
+    });
   }
   function drawComparison(ctx, V, options = {}) {
-    const o = H.begin(ctx, V, options);
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Three sorts, the same input', 'Equal trace index, not a timing benchmark. Inspect one sort for details.', o)));
-    ['bubble', 'merge', 'quick'].forEach((kind, i) => { const _partC20097 = window.EXPLAIN.parts.begin(ctx, kind, 'group', undefined); try {
+    const o = K.state(options);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
+    P.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Three sorts, the same input', 'Equal trace index, not a timing benchmark. Inspect one sort for details.', o)));
+    ['bubble', 'merge', 'quick'].forEach((kind, i) => { const _partC20097 = P.begin(ctx, kind, 'group', undefined); try {
       const trace = make(kind, o.values), y = 165 + i * 152;
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, titles[kind], 48, y + 55, o)));
+      P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(titles[kind]),x:48,y:y + 55,p:P.progress(o.p),shadow:true}))));
       bars(ctx, trace, o, { x: 335, y, w: 860, h: 108 });
-    } finally { window.EXPLAIN.parts.end(_partC20097); } });
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Amber: comparison or move. Coral: quicksort pivot. No runtime measured.', o)));
-    H.end(ctx);
+    } finally { P.end(_partC20097); } });
+    P.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Amber: comparison or move. Coral: quicksort pivot. No runtime measured.', o)));
+    });
   }
   EXPLAIN.langSorting = { make, draw, bars, drawComparison };
 })();

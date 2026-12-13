@@ -5,11 +5,11 @@
    hands and head features move independently. t animates highlight, not data.
    No openness -> trust, confidence, agreement or personality inference. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,C=window.FLAT.C,K=EX.kit;
   H.register('bodyPosture',(ctx,S)=>{
     H.header(ctx,S,'Posture and openness','Describe the visible position before interpreting it');
     if(S.mode==='single') {
-      H.person(ctx,S,'posture',380,535,1.28,{openness:H.unit(S.openness,.5)});
+      H.person(ctx,S,'posture',380,535,1.28,{openness:K.unit(S.openness,.5)});
       (S.labels !== false && H.card(ctx,S,'alternatives',760,205,455,325,'Possible influences\nComfort or cold\nHabit or task\nContext matters',C.tealDk));
     } else {
       [['arms-apart',330,1,'Arms apart'],['arms-folded',950,0,'Arms folded']].forEach(([id,x,open,label])=>{

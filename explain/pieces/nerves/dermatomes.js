@@ -5,7 +5,7 @@
    explicit. Posterior, perineal and other segments are omitted, not absent.
    Not a clinical examination/localisation chart. t animates highlighted markers. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   const pages=[[
     {id:'C5',words:['C5','Lateral elbow'],pt:[533,351],x:65,y:173,side:-1},
     {id:'C6',words:['C6','Thumb'],pt:[469,420],x:65,y:290,side:-1},
@@ -23,7 +23,7 @@
     {id:'S1',words:['S1','Lateral foot'],pt:[569,607],x:866,y:510,side:1}
   ]];
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
-    const page=H.num(o.page)===1?1:0;H.body(ctx,o);
+    const page=K.num(o.page)===1?1:0;H.body(ctx,o);
     H.group(ctx,'hands','region',()=>{for(const side of [-1,1]){const flip=x=>side===-1?x:1280-x;for(const end of [[469,420],[477,447],[484,455],[494,450],[504,438]])H.stroke(ctx,[[flip(491),423],[flip(end[0]),end[1]]],C.dusk,7,o);}});
     H.text(ctx,'view','Anterior landmarks',640,123,o,{align:'center',color:C.textDim});
     pages[page].forEach((r,i)=>H.group(ctx,r.id,'region',()=>{
@@ -34,5 +34,5 @@
     }));
     H.note(ctx,['Selected landmarks only; dermatomes overlap and vary.','Posterior / perineal regions omitted. Not a clinical chart.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesDermatomes',{draw,landmarks:pages});
+  K.register('nervesDermatomes',{draw,landmarks:pages});
 })();

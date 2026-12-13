@@ -5,7 +5,8 @@
    returns bestBid,bestAsk,spread. No crossed/locked books or order matching.
    Parts: bids/level-<price>, asks/level-<price>, spread, exchange, title, notes.
    Aggregated visible quantities at one toy venue; t pulses its matching symbol. */
-(function(){'use strict';const E=window.EXPLAIN,H=E.marketsKit,C=window.FLAT.C;
+(function(){'use strict';
+const E=window.EXPLAIN,H=E.marketsKit,C=window.FLAT.C, K=E.kit;
   function model(o={}){
     const bids=H.value(o.bids,[{price:49.9,size:80},{price:49.8,size:120},{price:49.7,size:200}]);
     const asks=H.value(o.asks,[{price:50.1,size:60},{price:50.2,size:140},{price:50.3,size:220}]);
@@ -15,19 +16,19 @@
     if(b[0].price>=a[0].price)return H.bad('Use an uncrossed book: best bid below best ask.');
     return {ok:true,bids:b,asks:a,bestBid:b[0].price,bestAsk:a[0].price,spread:a[0].price-b[0].price};
   }
-  function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
-    const m=model(o);if(!m.ok)return H.problem(ctx,S,m);
+  function draw(ctx,V,o={}){H.stage(ctx,V,o,(S,m)=>{
+    
     H.header(ctx,S,'An exchange & its order book','Hypothetical visible orders at one venue');
     ['bids','asks'].forEach((side,j)=>H.part(ctx,S,side,'group',T=>{
       const x=j?745:60,color=j?C.blue:C.teal;
       H.panel(ctx,T,x,162,475,348,color);
       H.text(ctx,T,'heading',j?'Asks: offers to sell':'Bids: offers to buy',x+22,210,{size:38});
-      H.text(ctx,T,'price-heading','Price',x+28,266,{color:C.textDim});
+      H.text(ctx,T,'price-heading','Price',x+28,266,H.dim);
       H.text(ctx,T,'size-heading','Shares',x+446,266,{align:'right',color:C.textDim});
       m[side].forEach((v,i)=>H.part(ctx,T,'level-'+String(v.price),'row',U=>{
         const y=290+i*70;H.rect(ctx,U,x+18,y,439,56,i===0?color:C.indigo,9);
         H.text(ctx,U,'price',H.money(v.price),x+30,y+41);
-        H.text(ctx,U,'size',H.num(v.size,0),x+446,y+41,{align:'right'});
+        H.text(ctx,U,'size',K.format(v.size,{...H.locale,digits:0}),x+446,y+41,{align:'right'});
       }));
     }));
     H.part(ctx,S,'exchange','node',T=>{
@@ -41,6 +42,6 @@
       H.text(ctx,T,'equation','Spread = '+H.money(m.bestAsk)+' - '+H.money(m.bestBid)+' = '+H.money(m.spread),640,581,{align:'center',size:38,color:C.amber});
     });
     H.footer(ctx,S,['Best bid = highest bid. Best ask = lowest ask.','Snapshot; hidden orders and other venues omitted.']);
-  });}
-  H.register('marketsOrderBook',{draw,model});
+  },model);}
+  K.register('marketsOrderBook',{draw,model});
 })();

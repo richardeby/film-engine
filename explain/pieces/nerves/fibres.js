@@ -6,7 +6,7 @@
    A/B myelinated; C unmyelinated. Calls the existing EXPLAIN.neuron.draw for a
    generic myelinated multipolar neuron inset, NOT a morphology of every class. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   const types=[
     {id:'A-alpha',name:'A\u03b1',range:'80\u2013120',speed:100,role:'Motor; proprioception',myelin:true},
     {id:'A-beta',name:'A\u03b2',range:'35\u201375',speed:50,role:'Touch / pressure',myelin:true},
@@ -16,7 +16,7 @@
     {id:'C',name:'C',range:'0.5\u20132',speed:1,role:'Slow pain; autonomic*',myelin:false}
   ];
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
-    const page=H.num(o.page)===1?1:0;
+    const page=K.num(o.page)===1?1:0;
     H.group(ctx,'base-neuron','group',()=>{
       H.group(ctx,'illustration','region',()=>H.paint(ctx,o,()=>EX.neuron.draw(H.insetContext(ctx),{ox:240,oy:207,s:.24},{t:0,alpha:ctx.globalAlpha,grow:H.q(o),next:0,labelsOff:true})));
       H.text(ctx,'label','Generic myelinated neuron',65,121,o,{color:C.tealLt});
@@ -34,5 +34,5 @@
     }));
     H.note(ctx,page?['A / B: myelinated; C: unmyelinated. *Postganglionic output.','Approximate ranges; example dots use time slowed 100\u00d7.']:['Generic axon shapes; ranges overlap and vary with conditions.','Approximate ranges; example dots use time slowed 100\u00d7.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesFibres',{draw,types});
+  K.register('nervesFibres',{draw,types});
 })();

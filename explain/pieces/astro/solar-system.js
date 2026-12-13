@@ -9,7 +9,10 @@
    data: mean diameter km, semimajor axis AU, period Earth years. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.astro, C = F.C;
+  
+  const F = window.FLAT, EX = window.EXPLAIN,K=EX.kit,Q=EX.parts, H = EX.astro, C = F.C;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
   const data = [
     {name:'Mercury', au:.387, diameter:4879, years:.24085},
     {name:'Venus', au:.723, diameter:12104, years:.6152},
@@ -22,7 +25,7 @@
   ];
   const AU_KM = 149597870.7, SUN_R = 695700;
   function geometry(o = {}) {
-    const real = o.scale === 'true', rate = H.num(o.yearsPerSecond, .05), t = H.num(o.t, 0), unit = 232 / data[7].au;
+    const real = o.scale === 'true', rate = K.number(o.yearsPerSecond,{fallback:.05}), t = K.number(o.t), unit = 232 / data[7].au;
     return data.map((d, i) => {
       const radius = real ? d.au * unit : 46 + i * 26.5;
       const angle = .65 + i * .83 + F.TAU * t * rate / d.years;
@@ -35,11 +38,11 @@
     const real = o.scale === 'true', g = geometry(o), unit = 232 / data[7].au;
     const direct=o.labelMode==='direct'||(!o.labelMode&&!real),large=o.tableMode!=='full',diam=o.value==='diameter';
     H.leaf(ctx, "title", 'title', () => (H.title(ctx, s, 'The solar system', real ? 'TO SCALE: the orbital map uses one common length scale.' : 'NOT TO SCALE: sizes and orbit spacing are expanded.')));
-    for (let i = 7; i >= 0; i--) H.scope(ctx, data[i].name, 'region', () => (H.ellipse(ctx, 300, 374, g[i].orbit, g[i].orbit, C.blueLt, 1.5, .32 * F.ease.out(window.EXPLAIN.parts.progress(H.part(s, i, 8))))));
-    if (real) H.leaf(ctx, "Sun", 'region', () => (H.circle(ctx, 300, 374, SUN_R / AU_KM * unit, C.amber, F.ease.out(window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p))))));
-    else H.reference(ctx, "Sun", 'region', () => (H.sun(ctx, 300, 374, 25, window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)), s.t)));
+    for (let i = 7; i >= 0; i--) H.scope(ctx, data[i].name, 'region', () => (H.ellipse(ctx, 300, 374, g[i].orbit, g[i].orbit, C.blueLt, 1.5, .32 * F.ease.out(K.progress(s.p || bd(s.p),{...O.progress,i:i,n:8})))));
+    if (real) H.leaf(ctx, "Sun", 'region', () => (H.circle(ctx, 300, 374, SUN_R / AU_KM * unit, C.amber, F.ease.out(pr(s.p || bd(s.p))))));
+    else H.reference(ctx, "Sun", 'region', () => (H.sun(ctx, 300, 374, 25, pr(s.p || bd(s.p)), s.t)));
     data.forEach((d, i) => { return H.scope(ctx, d.name, 'row', () => {
-      const q = g[i], p = window.EXPLAIN.parts.progress(H.part(s, i, 8)), on = H.active(s, d.name);
+      const q = g[i], p = K.progress(s.p || bd(s.p),{...O.progress,i:i,n:8}), on = K.hot(typeof s.highlight==='object'&&!Array.isArray(s.highlight)?{[d.name]:+!!s.highlight?.[d.name]}:s.highlight,{id:d.name});
       if (real) {
         H.reference(ctx, d.name + "/body", 'region', () => (H.circle(ctx, q.x, q.y, q.r, i % 2 ? C.tealLt : C.blueLt, F.ease.out(p))));
         H.reference(ctx, d.name + "/crosshair", 'edge', () => (H.line(ctx, [[q.x - 4,q.y],[q.x + 4,q.y]], on ? C.coral : C.blueLt, 1, .7 * F.ease.out(p))));
@@ -64,16 +67,16 @@
         }
       }
     }); });
-    if(direct)H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,diam?'Enlarged keys: mean diameter':'Enlarged keys: orbit radius',638,174,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:36,color:C.textDim})));
+    if(direct)H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,diam?'Enlarged keys: mean diameter':'Enlarged keys: orbit radius',638,174,pr(s.p || bd(s.p)),{size:36,color:C.textDim})));
     else{
-      H.leaf(ctx, "Planet", 'label', () => (H.content(ctx,s,'Planet',638,177,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:40})));
-      if(!large)H.leaf(ctx, "Orbit (AU)", 'label', () => (H.content(ctx,s,'Orbit (AU)',923,177,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:36,align:'right'})));
-      H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,large?(diam?'Mean diameter (km)':'Orbit (AU)'):'Diameter (km)',1215,177,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:large?40:36,align:'right'})));
+      H.leaf(ctx, "Planet", 'label', () => (H.content(ctx,s,'Planet',638,177,pr(s.p || bd(s.p)),{size:40})));
+      if(!large)H.leaf(ctx, "Orbit (AU)", 'label', () => (H.content(ctx,s,'Orbit (AU)',923,177,pr(s.p || bd(s.p)),{size:36,align:'right'})));
+      H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,large?(diam?'Mean diameter (km)':'Orbit (AU)'):'Diameter (km)',1215,177,pr(s.p || bd(s.p)),{size:large?40:36,align:'right'})));
     }
     H.reference(ctx, "Sun", 'label', () => (H.key(ctx,s,{x:83,y:645,text:'Sun',color:C.amber})));
-    H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,real?'Crosshairs = centres':'1 AU = 149.6 million km',56,696,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:36})));
-    H.leaf(ctx, "Circular model; illustrative angles", 'label', () => (H.text(ctx,s,'Circular model; illustrative angles',638,696,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{size:36,color:C.textDim})));
+    H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,real?'Crosshairs = centres':'1 AU = 149.6 million km',56,696,pr(s.p || bd(s.p)),{size:36})));
+    H.leaf(ctx, "Circular model; illustrative angles", 'label', () => (H.text(ctx,s,'Circular model; illustrative angles',638,696,pr(s.p || bd(s.p)),{size:36,color:C.textDim})));
     H.end(ctx);
   }
-  EX.solarSystem = {draw, geometry, data, AU_KM, SUN_R}; EX.parts.attach(EX.solarSystem, "solarSystem"); EX.pieces.solarSystem = EX.solarSystem;
+  K.register('solarSystem',{draw, geometry, data, AU_KM, SUN_R});
 })();

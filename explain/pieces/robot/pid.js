@@ -8,12 +8,12 @@
    Metrics: sampled peak and last exit from a 2% target band within the finite horizon. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, H = EX.robotKit;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C, H = EXPLAIN.robotKit;
   function simulate(o = {}) {
-    const kp = Math.max(0, H.num(o.kp, 9)), ki = Math.max(0, H.num(o.ki, 3)), kd = Math.max(0, H.num(o.kd, 4));
-    const mass = H.length(o.mass, 1), damping = Math.max(0, H.num(o.damping, 2));
-    const duration = F.clamp(H.num(o.duration, 10), 0.1, 30), dt0 = F.clamp(H.num(o.dt, 1 / 240), 0.001, 1 / 60);
-    const n = Math.ceil(duration / dt0), dt = duration / n, target = H.num(o.target, 1), samples = [];
+    const kp = Math.max(0, K.number(o.kp,{fallback:9})), ki = Math.max(0, K.number(o.ki,{fallback:3})), kd = Math.max(0, K.number(o.kd,{fallback:4}));
+    const mass = H.length(o.mass, 1), damping = Math.max(0, K.number(o.damping,{fallback:2}));
+    const duration = F.clamp(K.number(o.duration,{fallback:10}), 0.1, 30), dt0 = F.clamp(K.number(o.dt,{fallback:1 / 240}), 0.001, 1 / 60);
+    const n = Math.ceil(duration / dt0), dt = duration / n, target = K.number(o.target,{fallback:1}), samples = [];
     const deriv = a => [a[1], (kp * (target - a[0]) + ki * a[2] - (kd + damping) * a[1]) / mass, target - a[0]];
     const add = (a, b, f) => a.map((v, i) => v + b[i] * f);
     let state = [0, 0, 0];
@@ -39,54 +39,56 @@
     { key: 'pid', name: 'PID example', color: C.tealLt, kp: 9, ki: 3, kd: 4 },
   ];
   const runs = presets.map(simulate);
-  function at(run, time) { return run.samples[Math.min(run.samples.length - 1, Math.max(0, Math.round(H.num(time, 0) / run.dt)))]; }
+  function at(run, time) { return run.samples[Math.min(run.samples.length - 1, Math.max(0, Math.round(K.number(time) / run.dt)))]; }
   function draw(ctx, V, options = {}) {
-    const o = H.options(options); if (!H.begin(ctx, V, o)) return;
+    const o = K.state(options);
+    if(P.build(P.progress(o.p))<=0||o.alpha<=0)return;
+    return K.view(ctx,{view:V,alpha:o.alpha*FLAT.ease.out(P.build(P.progress(o.p)))},()=>{
     if (o.mode === 'terms') {
-      const s = at(runs[2], H.num(o.time, o.t)), items = [
+      const s = at(runs[2], K.number(o.time,{fallback:o.t})), items = [
         ['P', 'Present error', 'Kp × e', s.P, C.blueLt], ['I', 'Accumulated error', 'Ki × ∫e dt', s.I, C.tealLt], ['D', 'Output rate', '−Kd × dy/dt', s.D, C.coral],
       ];
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, 'e = target − output = ' + s.e.toFixed(3), 72, 191, o)));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, 't = ' + s.t.toFixed(2) + ' s', 1208, 191, o, { align: 'right', color: C.textDim })));
+      P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('e = target − output = ' + s.e.toFixed(3)),x:72,y:191,p:P.progress(o.p),shadow:true}))));
+      P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('t = ' + s.t.toFixed(2) + ' s'),x:1208,y:191,p:P.progress(o.p),shadow:true, align: 'right', color: C.textDim }))));
       const max = Math.max(1, ...items.map(d => Math.abs(d[3])));
-      items.forEach((d, i) => window.EXPLAIN.parts.part(ctx, d[0], 'card', () => (H.part(ctx, o, i, 3, 240 + 400 * i, 400, () => {
-        const x = 240 + 400 * i; window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, x - 180, 236, 360, 320, C.ink, 24, 0.45)));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, d[0] + ': ' + d[3].toFixed(3), x, 293, o, { align: 'center', color: d[4] })));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, d[1], x, 352, o, { align: 'center' })));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, d[2], x, 407, o, { align: 'center' })));
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x, 442], [x, 518]], C.textDim, 2, 0.5)));
+      items.forEach((d, i) => P.part(ctx, d[0], 'card', () => (H.part(ctx, o, i, 3, 240 + 400 * i, 400, () => {
+        const x = 240 + 400 * i; P.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, x - 180, 236, 360, 320, C.ink, 24, 0.45)));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[0] + ': ' + d[3].toFixed(3)),x,y:293,p:P.progress(o.p),shadow:true, align: 'center', color: d[4] }))));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[1]),x,y:352,p:P.progress(o.p),shadow:true, align: 'center' }))));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[2]),x,y:407,p:P.progress(o.p),shadow:true, align: 'center' }))));
+        P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x, 442], [x, 518]], C.textDim, 2, 0.5)));
         const w = d[3] / max * 138;
-        window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, Math.min(x, x + w), 464, Math.max(1, Math.abs(w)), 28, d[4], 9)));
-        window.EXPLAIN.parts.leaf(ctx, "focus", 'mark', () => (H.focus(ctx, x, 478, 48, window.EXPLAIN.parts.hot(null, o.highlight === d[0]), o.t)));
+        P.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, Math.min(x, x + w), 464, Math.max(1, Math.abs(w)), 28, d[4], 9)));
+        P.leaf(ctx, "focus", 'mark', () => (H.focus(ctx, x, 478, 48, P.hot(null, o.highlight === d[0]), o.t)));
       }))));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "output-summary") ? H.text(ctx, 'u = P + I + D = ' + s.u.toFixed(3), 640, 620, o, { align: 'center', color: C.amber }) : undefined)));
+      P.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "output-summary") ? K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('u = P + I + D = ' + s.u.toFixed(3)),x:640,y:620,p:P.progress(o.p),shadow:true, align: 'center', color: C.amber })) : undefined)));
     } else {
       const x0 = 100, y0 = 570, w = 660, h = 370, ymax = 1.6;
       const point = s => [x0 + s.t / 10 * w, y0 - s.y / ymax * h];
-      window.EXPLAIN.parts.part(ctx, 'axes', 'group', () => (H.part(ctx, o, 0, 4, 430, 380, () => {
-        window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, x0, y0 - 1.02 / ymax * h, w, 0.04 / ymax * h, C.teal, 0, 0.22)));
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x0, y0 - h], [x0, y0], [x0 + w, y0]], C.blueLt, 3)));
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x0, y0 - h / ymax], [x0 + w, y0 - h / ymax]], C.amber, 2, 0.8, [9, 7])));
-        window.EXPLAIN.parts.leaf(ctx, "1", 'label', () => (H.text(ctx, '1', 60, y0 - h / ymax + 12, o))); window.EXPLAIN.parts.leaf(ctx, "0", 'label', () => (H.text(ctx, '0', 60, y0 + 12, o)));
-        for (const t of [0, 5, 10]) { const _partC4824=window.EXPLAIN.parts.begin(ctx,'tick-'+t,'axis',undefined); try {window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, String(t), x0 + t / 10 * w, 616, o, { align: 'center' })));} finally {window.EXPLAIN.parts.end(_partC4824);}}
-        window.EXPLAIN.parts.leaf(ctx, "time-s", 'label', () => (H.text(ctx, 'Time (s)', 430, 663, o, { align: 'center', color: C.textDim })));
-        window.EXPLAIN.parts.leaf(ctx, "target-1", 'label', () => (H.call(ctx, 'Target = 1', 580, y0 - h / ymax, 420, 181, o, { color: C.amber })));
+      P.part(ctx, 'axes', 'group', () => (H.part(ctx, o, 0, 4, 430, 380, () => {
+        P.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, x0, y0 - 1.02 / ymax * h, w, 0.04 / ymax * h, C.teal, 0, 0.22)));
+        P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x0, y0 - h], [x0, y0], [x0 + w, y0]], C.blueLt, 3)));
+        P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x0, y0 - h / ymax], [x0 + w, y0 - h / ymax]], C.amber, 2, 0.8, [9, 7])));
+        P.leaf(ctx, "1", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'1',x:60,y:y0 - h / ymax + 12,p:P.progress(o.p),shadow:true})))); P.leaf(ctx, "0", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'0',x:60,y:y0 + 12,p:P.progress(o.p),shadow:true}))));
+        for (const t of [0, 5, 10]) { const _partC4824=P.begin(ctx,'tick-'+t,'axis',undefined); try {P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(String(t)),x:x0 + t / 10 * w,y:616,p:P.progress(o.p),shadow:true, align: 'center' }))));} finally {P.end(_partC4824);}}
+        P.leaf(ctx, "time-s", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Time (s)',x:430,y:663,p:P.progress(o.p),shadow:true, align: 'center', color: C.textDim }))));
+        P.leaf(ctx, "target-1", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{text:'Target = 1',x:580,y:y0 - h / ymax,lx:420,ly:181,p:P.progress(o.p),t:o.t,color:FLAT.C.tealLt,labels:o.labels!==false, color: C.amber }))));
       })));
-      const progress = H.unit(o.progress);
-      presets.forEach((d, i) => window.EXPLAIN.parts.part(ctx, d.key, 'region', () => (H.part(ctx, o, i + 1, 4, 430, 380, () => {
+      const progress = K.number(o.progress,{fallback:1,min:0,max:1});
+      presets.forEach((d, i) => P.part(ctx, d.key, 'region', () => (H.part(ctx, o, i + 1, 4, 430, 380, () => {
         const run = runs[i], n = Math.max(1, Math.floor((run.samples.length - 1) * progress));
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, run.samples.slice(0, n + 1).map(point), d.color, window.EXPLAIN.parts.hot(null, o.highlight === d.key) ? 6 : 3.5)));
-        const marker = point(at(run, H.num(o.time, o.t)));
-        if (H.num(o.time, o.t) <= progress * 10) window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, ...marker, 6, d.color)));
+        P.leaf(ctx, "line", 'edge', () => (H.line(ctx, run.samples.slice(0, n + 1).map(point), d.color, P.hot(null, o.highlight === d.key) ? 6 : 3.5)));
+        const marker = point(at(run, K.number(o.time,{fallback:o.t})));
+        if (K.number(o.time,{fallback:o.t}) <= progress * 10) P.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, ...marker, 6, d.color)));
         const y = 226 + i * 154;
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, d.name, 830, y, o, { color: d.color })));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, 'Gains ' + [d.kp, d.ki, d.kd].join(' / '), 830, y + 46, o)));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, run.overshootPct.toFixed(1) + '% / ' + (run.settlingTime === null ? '>10' : run.settlingTime.toFixed(2)) + ' s', 830, y + 92, o)));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d.name),x:830,y,p:P.progress(o.p),shadow:true, color: d.color }))));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('Gains ' + [d.kp, d.ki, d.kd].join(' / ')),x:830,y:y + 46,p:P.progress(o.p),shadow:true}))));
+        P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(run.overshootPct.toFixed(1) + '% / ' + (run.settlingTime === null ? '>10' : run.settlingTime.toFixed(2)) + ' s'),x:830,y:y + 92,p:P.progress(o.p),shadow:true}))));
       }))));
-      window.EXPLAIN.parts.leaf(ctx, "kp-ki-kd", 'label', () => (H.text(ctx, 'Kp / Ki / Kd', 830, 175, o, { color: C.textDim })));
-      window.EXPLAIN.parts.leaf(ctx, "peak-settling-2", 'label', () => (H.text(ctx, 'Peak % / settling (2%)', 830, 663, o, { color: C.textDim })));
+      P.leaf(ctx, "kp-ki-kd", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Kp / Ki / Kd',x:830,y:175,p:P.progress(o.p),shadow:true, color: C.textDim }))));
+      P.leaf(ctx, "peak-settling-2", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Peak % / settling (2%)',x:830,y:663,p:P.progress(o.p),shadow:true, color: C.textDim }))));
     }
-    ctx.restore();
+    });
   }
-  H.register('robotPid', { draw, simulate, at, presets });
+  K.register('robotPid',{ draw, simulate, at, presets });
 })();

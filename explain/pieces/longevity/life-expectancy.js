@@ -6,7 +6,7 @@
    Parts: axes, series, year-YYYY (point,value), coverage, interpretation.
    reveal builds line left-to-right. t never changes recorded values. */
 (function(){
-  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C;
+  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C,K=window.EXPLAIN.kit;
   const series={century:[[1900,47.3],[1950,68.2],[2000,76.8],[2019,78.8]],recent:[[2019,78.8],[2020,77.0],[2021,76.4],[2022,77.5]]};
   H.register('longevityExpectancy',(ctx,S)=>{
     const recent=S.mode==='recent',data=series[recent?'recent':'century'];
@@ -23,7 +23,7 @@
       });
       data.forEach(d=>H.text(ctx,S,'year-'+d[0],String(d[0]),xy(d)[0],585,{align:'center'}));
     });
-    H.mark(ctx,S,'series','edge',(q,hot)=>H.line(ctx,FLAT.sub(FLAT.poly(data.map(xy)),0,H.unit(S.reveal)),hot?C.coral:C.tealLt,6));
+    H.mark(ctx,S,'series','edge',(q,hot)=>H.line(ctx,FLAT.sub(FLAT.poly(data.map(xy)),0,K.unit(S.reveal)),hot?C.coral:C.tealLt,6));
     data.forEach((d,i)=>{
       const [x,y]=xy(d);
       H.group(ctx,'year-'+d[0],'group',()=>{

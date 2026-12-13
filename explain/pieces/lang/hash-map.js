@@ -3,8 +3,9 @@
    the operation data. See _helpers.js and ASSETS-LANG.md for this kind. */
 (function () {
   'use strict';
+  const K=EXPLAIN.kit;
   const S = EXPLAIN.langStructures;
-  EXPLAIN.langHelpers.register('langHashMap', {
+  K.register('langHashMap',{
     draw: (ctx, V, o = {}) => S.draw('map', ctx, V, o),
     make: (o = {}) => S.make('map', o),
   });

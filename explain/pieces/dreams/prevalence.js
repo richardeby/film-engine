@@ -6,7 +6,7 @@
    Parts: grid/{point-1..100}, estimate/{value,label}, attention, source-note,
    uncertainty-note, unit-note. No other pack dependency. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){o=H.options(o);H.view(ctx,V,o,()=>{
     const monthly=o.frequency==='monthly',value=monthly?23:55;
     H.part(ctx,'grid','group',o,()=>{
@@ -24,5 +24,5 @@
     H.text(ctx,'unit-note',o.labels === false ? 'Each square = 1 percentage point' : 'Each square = 1 percentage point; rounded estimate.',640,646,o,{align:'center'});
     H.annotation(ctx,'uncertainty-note','Self-reports; study populations and methods vary.',640,694,o,{align:'center',color:C.textDim});
   });}
-  H.register('dreamsPrevalence',{draw,estimates:Object.freeze({ever:55,monthly:23})});
+  K.register('dreamsPrevalence',{draw,estimates:Object.freeze({ever:55,monthly:23})});
 })();

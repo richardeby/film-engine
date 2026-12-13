@@ -6,7 +6,7 @@
    Card connectors use year granularity, not an implied exact position within a year. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers;
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,K=EX.kit;
   const events=[
     {date:'25–26 Jul 1939',year:1939,icon:'people',lines:['Polish breakthroughs','shared with British','and French partners']},
     {date:'18 Mar 1940',year:1940,icon:'process',lines:['First British Bombe','arrives at','Bletchley Park']},
@@ -18,8 +18,8 @@
   H.register('intelTimeline',(ctx,o)=>{
     const supplied=Array.isArray(o.events)?o.events.filter(e=>e&&typeof e==='object').slice(0,6):[];
     const all=supplied.length?supplied:events,page=o.page===1?1:0;
-    const start=Math.round(H.num(o.startYear,1939)),end=Math.max(start+1,Math.round(H.num(o.endYear,1945))),span=end-start;
-    const toX=year=>100+F.clamp((H.num(year,start)-start)/span)*1080;
+    const start=Math.round(K.num(o.startYear,1939)),end=Math.max(start+1,Math.round(K.num(o.endYear,1945))),span=end-start;
+    const toX=year=>100+F.clamp((K.num(year,start)-start)/span)*1080;
     H.heading(ctx,o,supplied.length?'History timeline':'Bletchley Park and Enigma • 1939–1945',supplied.length?'Selected events • positions on the rail use year granularity':'Selected milestones • a wider Polish, British and Allied effort');
     H.line(ctx,[[100,225],[1180,225]],C.tealLt,4);
     const years=Array.from(new Set(Array.from({length:Math.min(7,span+1)},(_,i)=>Math.round(start+span*i/Math.min(6,span)))));

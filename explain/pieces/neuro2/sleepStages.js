@@ -5,7 +5,7 @@
    reading cursor, not the EEG features. EEG alone does not establish REM. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, H=EX.neuro2, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, H=EX.neuro2, C=F.C, K=EX.kit, P=EX.parts;
   const stages={N1:['Theta (4-7 Hz)','Light transition'],N2:['Spindles; K-complex','Characteristic events'],
     N3:['Slow waves','High-amplitude delta'],REM:['Low-amplitude','Mixed frequencies']};
   function waveform(stage,seconds=4) {
@@ -22,26 +22,31 @@
     return out;
   }
   function draw(ctx,V,o={}) {
-    if(!H.begin(ctx,V,o))return;
+    o=K.state(o,{labels:'boolean'});
+    return K.view(ctx,{view:V,alpha:o.alpha*F.ease.out(P.build(o.p)),skip:!P.build(o.p)||!o.alpha},()=>{
     const selected=stages[o.stage]?[o.stage]:(o.page===1?['N3','REM']:['N1','N2']);
-    selected.forEach((stage,i)=>{ return window.EXPLAIN.parts.part(ctx, stage, 'group', () => {
+    selected.forEach((stage,i)=>{ return P.part(ctx, stage, 'group', () => {
       const top=selected.length===1?265:180+i*235, h=selected.length===1?230:120;
-      window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.content(ctx,stage,60,top+46,o,{size:44,color:H.hot(o,stage)?C.coral:C.text,i,n:selected.length})));
-      stages[stage].forEach((s,j)=>window.EXPLAIN.parts.part(ctx, "stages-stage" + '-' + (j + 1), 'group', () => (H.content(ctx,s,60,top+102+j*45,o,{color:C.textDim,weight:400,i,n:selected.length}))));
+      K.scope(ctx,H.labelPart,()=> (K.scope(ctx,H.labelPart,()=>
+      K.text(ctx,{...H.ink,text:stage,x:60,y:top+46,p:H.g(o,i,selected.length),size:44,color:K.hot(o.highlight,{id:stage})?C.coral:C.text,i,n:selected.length}))));
+      stages[stage].forEach((s,j)=>P.part(ctx, "stages-stage" + '-' + (j + 1), 'group', () => (K.scope(ctx,H.labelPart,()=>
+      K.text(ctx,{...H.ink,text:s,x:60,y:top+102+j*45,p:H.g(o,i,selected.length),color:C.textDim,weight:400,i,n:selected.length})))));
       EX.signalChart.draw(ctx,null,Object.assign({},o,{p:H.g(o,i,selected.length),rect:[505,top,680,h],
         xDomain:[0,4],yDomain:[-1,1],xTicks:[{value:0,label:'0 s'},{value:2,label:'2 s'},{value:4,label:'4 s'}],
         series:[{id:stage,points:waveform(stage),color:stage==='REM'?C.tealLt:C.amber}],
-        cursor:o.animate===false?null:F.mod(H.t(o)*0.45,4)}));
+        cursor:o.animate===false?null:F.mod(o.t*0.45,4)}));
     }); });
     if(selected.includes('N2')) {
       const top=selected.length===1?265:415,h=selected.length===1?230:120,data=waveform('N2');
       const target=t=>{const pt=data[Math.round(t*240)];
         return EX.signalChart.project(pt[0],pt[1],{rect:[505,top,680,h],xDomain:[0,4],yDomain:[-1,1]});};
-      window.EXPLAIN.parts.leaf(ctx, "label-k-complex", 'label', () => (H.call(ctx,target(0.82),565,top-38,'K-complex',o,{color:C.blueLt})));
-      window.EXPLAIN.parts.leaf(ctx, "label-spindle", 'label', () => (H.call(ctx,target(2.7),1185,top-38,'Spindle',o,{side:'left',color:C.blueLt})));
+      P.leaf(ctx, "label-k-complex", 'label', () => (K.scope(ctx,H.labelPart,()=>
+      K.callout(ctx,{x:target(0.82)[0],y:target(0.82)[1],lx:565,ly:top-38,text:'K-complex',p:H.g(o),t:o.t,labels:o.labels,color:C.blueLt}))));
+      P.leaf(ctx, "label-spindle", 'label', () => (K.scope(ctx,H.labelPart,()=>
+      K.callout(ctx,{x:target(2.7)[0],y:target(2.7)[1],lx:1185,ly:top-38,text:'Spindle',p:H.g(o),t:o.t,labels:o.labels,side:'left',color:C.blueLt}))));
     }
-    window.EXPLAIN.parts.leaf(ctx, "label-illustrative-eeg-relative-amplitude-rem-also-needs-eye-muscle-si", 'label', () => (H.note(ctx,'Illustrative EEG; relative amplitude. REM also needs eye / muscle signals.',o)));
-    H.end(ctx);
+    P.leaf(ctx, "label-illustrative-eeg-relative-amplitude-rem-also-needs-eye-muscle-si", 'label', () => (H.note(ctx,'Illustrative EEG; relative amplitude. REM also needs eye / muscle signals.',o)));
+    });
   }
-  H.register('sleepStages',{draw,waveform,stages});
+  K.register('sleepStages',{draw,waveform,stages});
 })();

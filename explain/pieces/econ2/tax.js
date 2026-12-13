@@ -9,7 +9,7 @@
    no deductions, credits, benefits phase-outs, payroll taxes or jurisdiction. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, C = window.FLAT.C, H = EX.econ2;
+  const EX = window.EXPLAIN, C = window.FLAT.C, H = EX.econ2, K=EX.kit;
   function model(o = {}) {
     const income = o.income === undefined ? 55000 : o.income, extra = o.extra === undefined ? 1000 : o.extra;
     const input = o.brackets === undefined ? [{ upTo: 10000, rate: .1 }, { upTo: 40000, rate: .2 }, { upTo: Infinity, rate: .3 }] : o.brackets;
@@ -20,7 +20,7 @@
     for (let i = 0; i < input.length; i++) {
       const b = input[i]; if (!b) return H.bad('Every bracket needs an upper bound and rate.');
       const upper = b.upTo === null ? Infinity : b.upTo;
-      if (!(upper > lower) || !(H.finite(upper) || upper === Infinity) || !H.valid(b.rate, 0, 1) || (upper === Infinity && i !== input.length - 1)) return H.bad('Bounds must rise; rates must be between 0 and 1.');
+      if (!(upper > lower) || !(Number.isFinite(upper) || upper === Infinity) || !H.valid(b.rate, 0, 1) || (upper === Infinity && i !== input.length - 1)) return H.bad('Bounds must rise; rates must be between 0 and 1.');
       if (b.rate < previousRate) return H.bad('Progressive bracket rates must not decrease.');
       brackets.push({ lower, upper, rate: b.rate }); lower = upper; previousRate = b.rate;
     }
@@ -31,10 +31,10 @@
     return { ok: true, income, extra, slices, total, effective: income === 0 ? null : total / income, marginal, newTotal, deltaTax: newTotal - total, kept: extra - (newTotal - total) };
   }
   function draw(ctx, V, o = {}) {
-    const S = H.state(o), M = model(o), colors = [C.teal, C.blue, C.coral, C.amber];
+    const S = K.state(o,{labels:'boolean'}), M = model(o), colors = [C.teal, C.blue, C.coral, C.amber];
     H.stage(ctx, V, S, () => {
       if (!M.ok) return H.problem(ctx, S, M);
-      H.heading(ctx, 'Progressive tax: slices, not a single rate', 'Illustrative brackets; taxable income ' + H.money(M.income) + '. No actual tax law.', S);
+      H.heading(ctx, 'Progressive tax: slices, not a single rate', 'Illustrative brackets; taxable income ' + K.format(M.income,H.moneyFixed) + '. No actual tax law.', S);
       if (o.mode !== 'increment') {
         let x = 60;
         M.slices.forEach((b, i) => window.EXPLAIN.parts.fragment(ctx,String('bracket-'+b.lower),'group',null,()=> (H.part(ctx, S, i, M.slices.length, () => {
@@ -46,39 +46,39 @@
         M.slices.forEach((b, i) => window.EXPLAIN.parts.fragment(ctx,String('bracket-'+b.lower),'group',null,()=> (H.part(ctx, S, i, M.slices.length, () => {
           const y = 272 + i * 74;
           H.panel(ctx, 60, y, 710, 64, colors[i], window.EXPLAIN.parts.hot(null,S.highlight === i) ? S.emphasis : 0);
-          H.text(ctx, H.pct(b.rate), 80, y + 46, S, { color: colors[i] });
-          const compact = (v) => v >= 1000 && v % 1000 === 0 ? H.num(v / 1000) + 'k' : H.num(v, 2);
+          H.text(ctx, K.format(b.rate,H.percent), 80, y + 46, S, { color: colors[i] });
+          const compact = (v) => v >= 1000 && v % 1000 === 0 ? K.format(v / 1000,H.locale) + 'k' : K.format(v,{...H.locale,digits:2});
           H.text(ctx, b.upper === Infinity ? compact(b.lower) + '+' : compact(b.lower) + '\u2013' + compact(b.upper), 215, y + 46, S);
-          H.text(ctx, H.num(b.amount), 420, y + 46, S); H.text(ctx, H.num(b.tax), 620, y + 46, S);
+          H.text(ctx, K.format(b.amount,H.locale), 420, y + 46, S); H.text(ctx, K.format(b.tax,H.locale), 620, y + 46, S);
         }))));
         H.panel(ctx, 815, 235, 405, 324, C.blue);
-        H.text(ctx, 'Total tax', 840, 282, S); H.text(ctx, H.money(M.total), 840, 338, S, { size: 48, color: C.amber });
-        H.text(ctx, 'Effective: ' + (M.effective === null ? 'n/a' : H.pct(M.effective, 2)), 840, 412, S, { color: window.EXPLAIN.parts.hot(null,S.highlight === 'effective') ? C.coral : C.text });
-        H.text(ctx, 'Marginal: ' + H.pct(M.marginal), 840, 477, S, { color: window.EXPLAIN.parts.hot(null,S.highlight === 'marginal') ? C.coral : C.text });
-        H.annotation(ctx, '(next dollar)', 840, 528, S, { color: C.textDim });
+        H.text(ctx, 'Total tax', 840, 282, S); H.text(ctx, K.format(M.total,H.moneyFixed), 840, 338, S, { size: 48, color: C.amber });
+        H.text(ctx, 'Effective: ' + (M.effective === null ? 'n/a' : K.format(M.effective,{...H.percent,digits:2})), 840, 412, S, { color: window.EXPLAIN.parts.hot(null,S.highlight === 'effective') ? C.coral : C.text });
+        H.text(ctx, 'Marginal: ' + K.format(M.marginal,H.percent), 840, 477, S, { color: window.EXPLAIN.parts.hot(null,S.highlight === 'marginal') ? C.coral : C.text });
+        H.annotation(ctx,'(next dollar)',840,528,S,H.dim);
         H.call(ctx, S, { x: 815, y: 412, lx: 800, ly: 605, side: 'left', text: 'Effective rate = total tax / taxable income', color: C.amber });
         H.note(ctx, 'Only the slice in each bracket gets that bracket\u2019s rate.', 679, S);
       } else {
-        H.annotation(ctx, 'Add ' + H.money(M.extra) + ' of taxable income', 60, 200, S, { size: 42 });
+        H.annotation(ctx, 'Add ' + K.format(M.extra,H.moneyFixed) + ' of taxable income', 60, 200, S, { size: 42 });
         const frac = M.extra ? M.deltaTax / M.extra : 0;
-        window.EXPLAIN.parts.part(ctx,String("income-split"),'region',()=> (H.part(ctx, S, 0, 3, () => {
+        K.scope(ctx,{id:String("income-split"),kind:'region'},()=> (H.part(ctx, S, 0, 3, () => {
           if (M.extra > 0) {
             H.rect(ctx, 80, 270, 1120 * frac, 75, C.coral, 0);
             H.rect(ctx, 80 + 1120 * frac, 270, 1120 * (1 - frac), 75, C.teal, 0);
           }
         })));
-        window.EXPLAIN.parts.part(ctx,String("extra-tax"),'region',()=> (H.part(ctx, S, 1, 3, () => {
+        K.scope(ctx,{id:String("extra-tax"),kind:'region'},()=> (H.part(ctx, S, 1, 3, () => {
           H.nameCall(ctx, S, { x: 80 + 560 * frac, y: 345, lx: 80, ly: 421, text: 'Extra tax', color: C.coral });
-          H.text(ctx, H.money(M.deltaTax), 80, 497, S, { size: 54, color: C.coral });
+          H.text(ctx, K.format(M.deltaTax,H.moneyFixed), 80, 497, S, { size: 54, color: C.coral });
         })));
-        window.EXPLAIN.parts.part(ctx,String("after-tax"),'region',()=> (H.part(ctx, S, 2, 3, () => {
+        K.scope(ctx,{id:String("after-tax"),kind:'region'},()=> (H.part(ctx, S, 2, 3, () => {
           H.nameCall(ctx, S, { x: 80 + 1120 * frac + 560 * (1 - frac), y: 345, lx: 710, ly: 421, text: 'Extra income after tax', color: C.tealLt });
-          H.text(ctx, H.money(M.kept), 710, 497, S, { size: 54, color: C.tealLt });
+          H.text(ctx, K.format(M.kept,H.moneyFixed), 710, 497, S, { size: 54, color: C.tealLt });
         })));
-        H.note(ctx, 'Tax rises from ' + H.money(M.total) + ' to ' + H.money(M.newTotal) + '.', 601, S);
+        H.note(ctx, 'Tax rises from ' + K.format(M.total,H.moneyFixed) + ' to ' + K.format(M.newTotal,H.moneyFixed) + '.', 601, S);
         H.note(ctx, 'Crossing a threshold does not re-tax earlier slices.', 658, S);
       }
     });
   }
-  EX.tax = { draw, model }; window.EXPLAIN.parts.attach(EX.tax,'tax'); EX.pieces.tax = EX.tax;
+  K.register('tax',{ draw, model });
 })();

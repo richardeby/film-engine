@@ -4,7 +4,8 @@
    The damaged inscription is invented, not Greek or Latin.
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
+  'use strict';
+  const K=window.EXPLAIN.kit;const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
   const signX=i=>566+i*78,signY=658,signScale=1.5;
   // Three passes over the same known context, never over an inferred sign.
   // Each pass pauses at both readable boundaries before returning its guess.
@@ -49,39 +50,39 @@
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // Readable neighbours supply a tentative restoration, one missing sign
     // per pass. The research scores and the unknown-script limit never move.
-    H.title(ctx,o,'AI and ancient texts: different tasks');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'AI and ancient texts: different tasks',x:48,y:62,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'}),6):undefined);
     H.part(ctx,o,'known-answer','card',hot=>{
-      H.box(ctx,48,98,568,224,hot||C.tealLt);
-      H.lines(ctx,['Known answer, tested again','Ugaritic and Linear B'],70,143,hot||C.text,49);
-      H.reveal(ctx,o,.22,.22,()=>H.lines(ctx,['67.3% of cognates','(Linear B)'],70,241,hot||C.text,49));
+      K.box(ctx,{x:48,y:98,w:568,h:224,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:['Known answer, tested again','Ugaritic and Linear B'],x:70,y:143,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:49});
+      (()=>K.text(ctx,{text:['67.3% of cognates','(Linear B)'],x:70,y:241,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:49}))();
     },0);
     H.part(ctx,o,'damaged-text','card',hot=>{
-      H.box(ctx,648,98,584,224,hot||C.blueLt);
-      H.lines(ctx,['Known language,','damaged text'],670,140,hot||C.text,40);
-      H.reveal(ctx,o,.41,.41,()=>H.lines(ctx,['Ithaca (Greek): 62% alone','historians 25% to 72%','Aeneas (Latin)'],670,220,hot||C.text,40));
+      K.box(ctx,{x:648,y:98,w:584,h:224,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:['Known language,','damaged text'],x:670,y:140,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:40});
+      (()=>K.text(ctx,{text:['Ithaca (Greek): 62% alone','historians 25% to 72%','Aeneas (Latin)'],x:670,y:220,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:40}))();
     },1);
     H.part(ctx,o,'hidden-text','card',hot=>{
-      H.box(ctx,48,350,568,242,hot||C.tealLt);
-      H.lines(ctx,['Known language, hidden text','Vesuvius Challenge:','Greek, AD 79'],70,396,hot||C.text,44);
-      H.box(ctx,155,518,320,54,hot||C.tealLt);
+      K.box(ctx,{x:48,y:350,w:568,h:242,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:['Known language, hidden text','Vesuvius Challenge:','Greek, AD 79'],x:70,y:396,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:44});
+      K.box(ctx,{x:155,y:518,w:320,h:54,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
       ctx.beginPath();ctx.ellipse(155,545,22,27,0,0,Math.PI*2);ctx.strokeStyle=hot||C.tealLt;ctx.lineWidth=4;ctx.stroke();
-      H.line(ctx,[[185,533],[429,533]],hot||C.tealLt,3);H.line(ctx,[[185,557],[429,557]],hot||C.tealLt,3);
+      K.path(ctx,{points:[[185,533],[429,533]],stroke:hot||C.tealLt,width:3,isolate:false});K.path(ctx,{points:[[185,557],[429,557]],stroke:hot||C.tealLt,width:3,isolate:false});
     },2);
     H.part(ctx,o,'unknown-script','card',hot=>{
-      H.box(ctx,648,350,584,242,hot||C.blueLt);
-      H.lines(ctx,['Unknown script','Linear A','No accepted decipherment','(Dec 2026)'],670,398,hot||C.text,48);
-      H.reveal(ctx,o,.95,.95,()=>H.text(ctx,'Claims reported, not confirmed',670,574,hot||C.text));
+      K.box(ctx,{x:648,y:350,w:584,h:242,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:['Unknown script','Linear A','No accepted decipherment','(Dec 2026)'],x:670,y:398,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:48});
+      (()=>K.text(ctx,{text:'Claims reported, not confirmed',x:670,y:574,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'}))();
     },3);
     H.part(ctx,o,'inscription','example',hot=>{
-      H.text(ctx,'Inscription (fictional)',48,654,hot||C.textDim);
-      H.text(ctx,'tentative',48,704,hot||C.amber);
+      K.text(ctx,{text:'Inscription (fictional)',x:48,y:654,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'tentative',x:48,y:704,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
       [0,1,2,0,1,2,0,1].forEach((s,i)=>{
         const x=signX(i);
         if(i>=2&&i<=4){
           const start=1.2+(i-2)*4.4,grow=H.progress(o,start+3.45,start+4.1);
           // Empty gap markers are present from frame zero. The arrived guess
           // grows across the gap, retaining a dashed amber uncertainty style.
-          H.line(ctx,[[x,706],[x+42,706]],hot||C.blueLt,2);
+          K.path(ctx,{points:[[x,706],[x+42,706]],stroke:hot||C.blueLt,width:2,isolate:false});
           if(grow>0){
             ctx.save();ctx.beginPath();ctx.rect(x-3,signY-3,48*grow,48);ctx.clip();
             ctx.translate(x,signY);ctx.scale(signScale,signScale);ctx.setLineDash([4,4]);
@@ -93,5 +94,5 @@
           H.sign(ctx,0,0,s,hot||C.tealLt);ctx.restore();}
       });
     },4);
-  });}H.register('decAi',{draw});
+  });}K.register('decAi',{draw});
 })();

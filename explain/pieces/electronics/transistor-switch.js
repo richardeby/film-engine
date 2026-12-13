@@ -4,8 +4,8 @@
    state(o): assumed VBE=.7 V, VCE(sat)=.2 V; saturation is an explicit model
    assumption, not a guarantee for arbitrary transistors. No inductive loads. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,F=window.FLAT,C=F.C;
-  function state(o={}){const on=typeof o.on==='boolean'?o.on:F.mod(H.num(o.t),6)>=3;return {on,baseCurrent:on?(3.3-.7)/4700:0,collectorCurrent:on?(5-.2)/1000:0};}
+  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,F=window.FLAT,C=F.C,K=EX.kit;
+  function state(o={}){const on=typeof o.on==='boolean'?o.on:F.mod(K.num(o.t),6)>=3;return {on,baseCurrent:on?(3.3-.7)/4700:0,collectorCurrent:on?(5-.2)/1000:0};}
   function draw(ctx,V,options={}){return H.stage(ctx,V,options,o=>{
     const s=state(o);H.title(ctx,o,'A transistor as a switch','NPN low-side switch • resistive load • assumed saturation');
     H.part(ctx,o,'circuit','group',()=>{

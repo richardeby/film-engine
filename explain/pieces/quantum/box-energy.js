@@ -4,7 +4,7 @@
    in a 1D infinite well. Level y is linear in E/E1. t is E1*time/hbar;
    selected wave is Re[psi_n exp(-i n²t)], not a string displacement. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
   const h=6.62607015e-34,e=1.602176634e-19,me=9.1093837e-31;
   function energy(n=1,lengthNm=1){n=Math.round(H.bound(n,1,1,4));const L=H.bound(lengthNm,1,.2,5)*1e-9;return n*n*h*h/(8*me*L*L*e);}
   function model(o={}){const n=Math.round(H.bound(o.n,2,1,4)),lengthNm=H.bound(o.lengthNm,1,.2,5),E1=energy(1,lengthNm);return {n,lengthNm,E1,levels:[1,2,3,4].map(k=>({n:k,energyEV:energy(k,lengthNm),ratio:k*k}))};}
@@ -29,5 +29,5 @@
     });
     H.note(ctx,s,'Electron; infinite walls; wave is not a physical bend.');
   });}
-  H.register('quantumBoxEnergy',{draw,model,energy});
+  K.register('quantumBoxEnergy',{draw,model,energy});
 })();

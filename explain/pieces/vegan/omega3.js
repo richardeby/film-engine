@@ -7,35 +7,47 @@
    not molecules, efficiencies, reaction speeds or physiological flow counts. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, H = EX.veganKit, C = window.FLAT.C;
+  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, C = window.FLAT.C;
   function draw(ctx, V, o = {}) {
-    H.begin(ctx, V, o, () => {
-      window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, o, 'Omega-3: two routes', 'ALA is essential; conversion to EPA and DHA is limited.')));
+    o=K.state(o,{labels:'boolean'});
+    const {title='Omega-3: two routes',
+      subtitle='ALA is essential; conversion to EPA and DHA is limited.',
+      note='Direct source: check the EPA / DHA on the product label.'}=o;
+    K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+      K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
+    if (!o.labels) return;
+    K.text(ctx,{...H.titleInk,text:title,p:K.progress(o.p,H.timing[8][0])});
+    if (subtitle) K.text(ctx,{...H.subInk,text:subtitle,p:K.progress(o.p,H.timing[8][1])});
+})));
       const nodes = Array.isArray(o.nodes) && o.nodes.length === 3 ? o.nodes : ['ALA', 'EPA', 'DHA'];
       const ids = ['ala', 'epa', 'dha'];
-      nodes.forEach((s, i) => window.EXPLAIN.parts.part(ctx, ids[i], 'edge', () => (H.token(ctx, s, 240 + i * 400, 320, 67, H.step(o, i + 1, 8), { labels: H.visible(o), light: H.highlight(o, ids[i]) }))));
-      window.EXPLAIN.parts.link(ctx, "label", 'label', "ala", () => (H.callout(ctx, o, { x: 280, y: 268, lx: 350, ly: 175, text: o.sourceLabel || 'Flax, chia, walnuts', sub: o.sourceDetail || 'ALA sources', p: H.step(o, 2, 8) })));
-      if (o.showConversion !== false) {const _scopeA1320 = window.EXPLAIN.parts.begin(ctx, "conversion", 'group', undefined); try {
+      nodes.forEach((s, i) => P.part(ctx, ids[i], 'edge', () => (H.token(ctx, s, 240 + i * 400, 320, 67, K.progress(o.p,H.timing[8][i + 1]), { labels: o.labels, light: K.hot(o.highlight,{id:ids[i]}) }))));
+      P.link(ctx, "label", 'label', "ala", () => (K.callout(ctx,{...H.callInk,t:o.t,labels:o.labels,x: 280,y: 268,lx: 350,
+      ly: 175,text: o.sourceLabel || 'Flax, chia, walnuts',sub: o.sourceDetail || 'ALA sources',p: K.progress(o.p,H.timing[8][2])})));
+      if (o.showConversion !== false) {K.scope(ctx,{id:"conversion",kind:'group'},()=>{
 
-        const col = H.highlight(o, 'conversion') ? C.coral : C.amber;
-        window.EXPLAIN.parts.leaf(ctx, "route", 'edge', () => (H.route(ctx, [[320, 320], [425, 320], [555, 320]], H.step(o, 3, 8), o.t, { dash: true, color: col })));
-        window.EXPLAIN.parts.leaf(ctx, "route", 'edge', () => (H.route(ctx, [[720, 320], [825, 320], [955, 320]], H.step(o, 4, 8), H.num(o.t) + 0.6, { dash: true, color: col })));
-        if (H.visible(o)) window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.label(ctx, o.conversionLabel || 'Limited conversion', 820, 215, H.step(o, 4, 8), { align: 'center', color: C.textDim })));
+        const col = K.hot(o.highlight,{id:'conversion'}) ? C.coral : C.amber;
+        H.route(ctx, [[320, 320], [425, 320], [555, 320]], K.progress(o.p,H.timing[8][3]), o.t, { dash: true, color: col });
+        H.route(ctx, [[720, 320], [825, 320], [955, 320]], K.progress(o.p,H.timing[8][4]), o.t + 0.6, { dash: true, color: col });
+        if (o.labels) K.scope(ctx,H.labelPart,()=> (K.text(ctx,{...H.ink,text:o.conversionLabel || 'Limited conversion',x:820,y:215,p:K.progress(o.p,H.timing[8][4]),align: 'center',color: C.textDim})));
       
-} finally { window.EXPLAIN.parts.end(_scopeA1320); }
+});
 }
-      if (o.showDirect !== false) {const _scopeA1816 = window.EXPLAIN.parts.begin(ctx, "algae-source", 'group', undefined); try {
+      if (o.showDirect !== false) {K.scope(ctx,{id:"algae-source",kind:'group'},()=>{
 
-        window.EXPLAIN.parts.leaf(ctx, 'algae', 'mark', () => (H.icon(ctx, 'algae', 240, 526, 130, H.step(o, 4, 8), o.t, H.highlight(o, 'algae'))));
-        window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.nameCall(ctx, o, { x: 285, y: 523, lx: 355, ly: 500, text: o.directLabel || 'Algae oil', sub: o.directDetail || 'DHA; some EPA', p: H.step(o, 5, 8) })));
-        const col = H.highlight(o, 'algae') ? C.coral : C.tealLt;
-        window.EXPLAIN.parts.leaf(ctx, "route", 'edge', () => (H.route(ctx, [[645, 528], [666, 468], [646, 402]], H.step(o, 5, 8), o.t, { color: col })));
-        window.EXPLAIN.parts.leaf(ctx, "route", 'edge', () => (H.route(ctx, [[680, 552], [1000, 532], [1040, 402]], H.step(o, 6, 8), H.num(o.t) + 1.4, { color: col })));
+        H.icon(ctx, 'algae', 240, 526, 130, K.progress(o.p,H.timing[8][4]), o.t, K.hot(o.highlight,{id:'algae'}));
+        K.scope(ctx,H.labelPart,()=> (H.nameCall(ctx, o, { x: 285, y: 523, lx: 355, ly: 500, text: o.directLabel || 'Algae oil', sub: o.directDetail || 'DHA; some EPA', p: K.progress(o.p,H.timing[8][5]) })));
+        const col = K.hot(o.highlight,{id:'algae'}) ? C.coral : C.tealLt;
+        H.route(ctx, [[645, 528], [666, 468], [646, 402]], K.progress(o.p,H.timing[8][5]), o.t, { color: col });
+        H.route(ctx, [[680, 552], [1000, 532], [1040, 402]], K.progress(o.p,H.timing[8][6]), o.t + 1.4, { color: col });
       
-} finally { window.EXPLAIN.parts.end(_scopeA1816); }
+});
 }
-      window.EXPLAIN.parts.leaf(ctx, "label-direct-source-check-the-epa-dha-on-the-product-label", 'label', () => (H.note(ctx, o, 'Direct source: check the EPA / DHA on the product label.')));
+      P.leaf(ctx, "label-direct-source-check-the-epa-dha-on-the-product-label", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (!o.labels) return;
+    K.text(ctx,{...H.noteInk,text:note,p:K.progress(o.p,H.timing[8][7])});
+})));
     });
   }
-  EX.omega3 = { draw }; window.EXPLAIN.parts.attach(EX.omega3,'omega3',2); EX.pieces.omega3 = EX.omega3;
+  K.register('omega3',{draw});
 })();

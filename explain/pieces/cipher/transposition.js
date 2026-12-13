@@ -5,7 +5,7 @@
    Input and output rows remain as reference. Labels display one-based indices. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, C=F.C, H=EX.cipherKit;
+  const F=window.FLAT, EX=window.EXPLAIN, C=F.C, H=EX.cipherKit,K=EX.kit;
   function make(o={}) { return H.result(()=>{
     const text=H.letters(o.text===undefined?'SECRET':o.text), n=text.length;
     const order=o.order===undefined?(n===6?[2,0,4,1,5,3]:Array.from({length:n},(_,i)=>n-1-i)):o.order;
@@ -15,7 +15,7 @@
     return {text,order:order.slice(),cipher:order.map(i=>text[i]).join('')};
   }); }
   function draw(ctx,V,o={}) {
-    if(!H.begin(ctx,V,o))return; const m=make(o),t=H.num(o.t);
+    if(!H.begin(ctx,V,o))return; const m=make(o),t=K.num(o.t);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Transposition','The letters stay; their positions change.')));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
     const n=m.text.length,w=Math.min(125,1080/n),x=(1280-n*w)/2,active=H.index(o.highlight,n,Math.floor(t*0.55)%n);
@@ -27,11 +27,11 @@
       const src=x+m.order[j]*w+(w-12)/2, dst=xx+(w-12)/2;
       window.EXPLAIN.parts.part(ctx, 'route-'+(m.order[j]+1)+'-to-'+(j+1), 'edge', () => (F.arrow(ctx,[[src,300],[dst,446]],window.EXPLAIN.parts.progress(F.ease.out(b)),{color:j===active?C.amber:C.dusk,width:j===active?4:2,head:8,alpha:j===active?1:0.55})));
     }
-    const u=F.ease.inOut(H.unit(o.move,F.mod(t/4,1))), src=x+m.order[active]*w, dst=x+active*w;
-    window.EXPLAIN.parts.fragment(ctx, "travelling-letter", 'card', null, () => (H.tile(ctx,m.text[m.order[active]],F.lerp(src,dst,u),F.lerp(220,458,u),w-12,70,window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))),C.teal,true,t)));
+    const u=F.ease.inOut(K.unit(o.move,F.mod(t/4,1))), src=x+m.order[active]*w, dst=x+active*w;
+    window.EXPLAIN.parts.fragment(ctx, "travelling-letter", 'card', null, () => (H.tile(ctx,m.text[m.order[active]],F.lerp(src,dst,u),F.lerp(220,458,u),w-12,70,window.EXPLAIN.parts.progress(K.unit(window.EXPLAIN.parts.progress(o.p))),C.teal,true,t)));
     window.EXPLAIN.parts.link(ctx, 'caption', 'label', 'output/letter-'+(m.order[active]+1), () => (H.callout(ctx,o,{x:dst+(w-12)/2,y:538,lx:60,ly:606,text:'Input '+(m.order[active]+1)+' becomes output '+(active+1)})));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'A fixed permutation; no letters added or removed.',60,680)));
     H.end(ctx);
   }
-  H.register('transposition',{draw,make});
+  K.register('transposition',{draw,make});
 })();

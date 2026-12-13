@@ -3,5 +3,6 @@
    The trace implementation is in _helpers.js. */
 (function () {
   'use strict';
-  EXPLAIN.langHelpers.register('langSortCompare', { draw: EXPLAIN.langSorting.drawComparison });
+  const K=EXPLAIN.kit;
+  K.register('langSortCompare',{ draw: EXPLAIN.langSorting.drawComparison });
 })();

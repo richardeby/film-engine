@@ -4,7 +4,7 @@
    sequence, or an accepted clinical score. Parts are stable hallmark IDs,
    containing surface, symbol, name. Symbol is a numbered index, not anatomy. */
 (function(){
-  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C;
+  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C,K=window.EXPLAIN.kit;
   const catalog=[
     {id:'genomic-instability',label:'Genomic\ninstability'},
     {id:'telomere-attrition',label:'Telomere\nattrition'},
@@ -20,7 +20,7 @@
     {id:'dysbiosis',label:'Dysbiosis'}
   ];
   H.register('longevityHallmarks',(ctx,S)=>{
-    const page=Math.round(H.unit(S.page,0));
+    const page=Math.round(K.unit(S.page,0));
     H.header(ctx,S,'The 12 hallmarks of aging (2023)','Research framework | mechanisms, not a treatment checklist');
     catalog.slice(page*6,page*6+6).forEach((d,i)=>{
       const x=48+(i%3)*402,y=148+Math.floor(i/3)*230;

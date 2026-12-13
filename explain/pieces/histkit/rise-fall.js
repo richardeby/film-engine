@@ -7,7 +7,7 @@
    API: data, bands. Custom labels must fit the documented layout. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const data = [
     { year: 1, value: 12, id: 'start' }, { year: 100, value: 40, id: 'growth' },
     { year: 200, value: 100, id: 'peak' }, { year: 300, value: 82, id: 'retreat' },
@@ -35,7 +35,7 @@
     ctx.restore();
   }
   function extent(ctx, o, S) {
-    const d = H.domain(o.domain, [1, 500]), max = Math.max(0.001, H.num(o.max, 100));
+    const d = H.domain(o.domain, [1, 500]), max = Math.max(0.001, K.num(o.max, 100));
     const rows = H.list(o.data, data).filter(r => H.validYear(r.year) && Number.isFinite(r.value) && r.value >= 0 && r.value <= max && H.year(r.year) >= H.year(d[0]) && H.year(r.year) <= H.year(d[1])).slice().sort((a, b) => H.year(a.year) - H.year(b.year));
     const x = 155, y = 558, w = 1025, h = 310;
     if (S.labels) H.title(ctx, o.title || 'An empire’s rise and fall', o.unit || 'Relative extent • illustrative index', S.p);
@@ -44,7 +44,7 @@
       H.line(ctx, [[x, yy], [x + w, yy]], F.rgba(C.blueLt, 0.2), 2, S.p);
        H.text(ctx, String(Math.round(v * 100) / 100), x - 24, yy + 12, S.p, { align: 'right', color: C.textDim });
     }
-    const reveal = F.ease.out(S.p) * H.unit(o.cursor);
+    const reveal = F.ease.out(S.p) * K.unit(o.cursor);
     const right = x + w * reveal;
     const pts = rows.map(r => [H.yearX(r.year, d, x, w), y - r.value / max * h]);
     window.EXPLAIN.parts.fragment(ctx,"extent",'region',null,()=>{ctx.save(); ctx.beginPath(); ctx.rect(x - 1, y - h - 8, Math.max(0, right - x + 1), h + 16); ctx.clip();
@@ -75,7 +75,7 @@
   }
   function strip(ctx, o, S) {
     const d = H.domain(o.domain, [550, 1300]);
-    const page = Math.max(0, Math.floor(H.num(o.page)));
+    const page = Math.max(0, Math.floor(K.num(o.page)));
     const rows = H.list(o.bands, bands).filter(r => H.validYear(r.start) && H.validYear(r.end) && H.year(r.end) > H.year(r.start)).slice(page * 3, page * 3 + 3);
     if (S.labels) H.title(ctx, o.title || 'Dynasties on a shared clock', 'Selected Chinese dynasties • gaps are retained', S.p);
     H.axis(ctx, d, Array.isArray(o.ticks) ? o.ticks : [600, 900, 1200], 90, 562, 1100, S.p, S.labels);
@@ -100,5 +100,5 @@
     if (S.labels) H.text(ctx, o.note || 'Tang gap: Wu Zhou (690–705); regional rivals omitted', 56, 677, S.p, { color: C.textDim });
     if (!rows.length) H.empty(ctx, S.p, S.labels);
   }
-  H.register('histRiseFall', { draw, data, bands, intervals });
+  K.register('histRiseFall', { draw, data, bands, intervals });
 })();

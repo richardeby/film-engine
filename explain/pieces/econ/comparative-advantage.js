@@ -9,7 +9,7 @@
    Linear technologies, divisible goods, full employment, no trade costs. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function calculate(o = {}) {
     const prod = o.productivity === undefined ? [[4, 2], [1, 3]] : o.productivity;
     const labour = o.labour === undefined ? [10, 10] : o.labour;
@@ -25,7 +25,7 @@
     const before = prod.map((r, i) => [r[0] * labour[i] * shares[i], r[1] * labour[i] * (1 - shares[i])]);
     const production = prod.map((r, i) => i === exporter0 ? [r[0] * labour[i], 0] : [0, r[1] * labour[i]]);
     if (tr.good0 > production[exporter0][0] || tr.good1 > production[exporter1][1]) return { valid: false, reason: 'Trade cannot exceed the specialized output.' };
-    const u = H.unit(o.u), after = production.map((r) => r.slice());
+    const u = K.unit(o.u), after = production.map((r) => r.slice());
     after[exporter0][0] -= tr.good0 * u; after[exporter1][0] += tr.good0 * u;
     after[exporter1][1] -= tr.good1 * u; after[exporter0][1] += tr.good1 * u;
     const gains = after.map((r, i) => r.map((v, j) => v - before[i][j]));
@@ -43,7 +43,7 @@
     if (!trade) {
       H.text(ctx, goods[0], 355, 206, o, { color: C.tealLt }); H.text(ctx, goods[1], 620, 206, o, { color: C.blueLt });
       countries.forEach((name, i) => window.EXPLAIN.parts.part(ctx,String(i ? 'B' : 'A'),'group',()=> (H.item(ctx, o, i, 2, () => {
-        H.box(ctx, 56, 235 + i * 140, 790, 112, i ? C.blue : C.teal, H.on(o, i ? 'B' : 'A'), H.num(o.t, 0));
+        H.box(ctx, 56, 235 + i * 140, 790, 112, i ? C.blue : C.teal, H.on(o, i ? 'B' : 'A'), K.num(o.t, 0));
         H.text(ctx, name, 90, 307 + i * 140, o, { size: 44 });
         H.text(ctx, H.fmt(m.prod[i][0]), 385, 307 + i * 140, o, { size: 48 });
         H.text(ctx, H.fmt(m.prod[i][1]), 650, 307 + i * 140, o, { size: 48 });
@@ -58,15 +58,15 @@
       H.text(ctx, goods[0] + ' / ' + goods[1], 56, 190, o, { color: C.textDim });
       H.text(ctx, 'Before', 410, 190, o); H.text(ctx, 'After trade', 750, 190, o);
       countries.forEach((name, i) => window.EXPLAIN.parts.part(ctx,String(i ? 'B' : 'A'),'group',()=> (H.item(ctx, o, i, 2, () => {
-        H.box(ctx, 56, 220 + i * 135, 1168, 110, i ? C.blue : C.teal, H.on(o, i ? 'B' : 'A'), H.num(o.t, 0));
+        H.box(ctx, 56, 220 + i * 135, 1168, 110, i ? C.blue : C.teal, H.on(o, i ? 'B' : 'A'), K.num(o.t, 0));
         H.text(ctx, name, 88, 290 + i * 135, o, { size: 44 });
         H.text(ctx, pair(m.before[i]), 410, 290 + i * 135, o, { size: 42 });
         H.text(ctx, pair(m.after[i]), 750, 290 + i * 135, o, { size: 42, color: C.amber });
       }))));
       const wheat = [[1100, 270], [1100, 405]], cloth = [[1180, 405], [1180, 270]];
       if (m.exporter0 === 1) { wheat.reverse(); cloth.reverse(); }
-      H.arrow(ctx, wheat, Object.assign({}, o, { p: Math.min(H.unit(o.p), m.u) }), C.tealLt, true);
-      H.arrow(ctx, cloth, Object.assign({}, o, { p: Math.min(H.unit(o.p), m.u) }), C.blueLt, true);
+      H.arrow(ctx, wheat, Object.assign({}, o, { p: Math.min(K.unit(o.p), m.u) }), C.tealLt, true);
+      H.arrow(ctx, cloth, Object.assign({}, o, { p: Math.min(K.unit(o.p), m.u) }), C.blueLt, true);
       H.annotation(ctx, 'Exchange: ' + H.fmt(m.tr.good0 * m.u, 1) + ' ' + goods[0] + ' for ' + H.fmt(m.tr.good1 * m.u, 1) + ' ' + goods[1], 56, 527, o);
       H.callout(ctx, [1040, 420], 680, 577, m.bothGain ? 'Both bundles improve' : 'Compare the bundles',
         m.bothGain ? 'More of at least one good' : 'Gains depend on the trade', o, H.on(o, 'trade') ? C.coral : C.amber);
@@ -74,5 +74,5 @@
     }
     H.end(ctx, o, 'Simplified: constant productivity, full employment, no trade costs.');
   }
-  H.register('comparativeAdvantage', { draw, calculate });
+  K.register('comparativeAdvantage', { draw, calculate });
 })();

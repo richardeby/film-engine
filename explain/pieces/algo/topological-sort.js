@@ -6,7 +6,8 @@
    Parts: graph > task-A > line-0/line-1, edge-A-B; indegrees > degree-A;
    ready > slot-0; output > task-A; status, note. No task duration/scheduling. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     if(o.cycle!==undefined&&typeof o.cycle!=='boolean')return {error:'cycle must be true or false.'};
     const nodes=[{id:'A',label:'Plan'},{id:'B',label:'Art'},{id:'C',label:'Code'},{id:'D',label:'Test'},{id:'E',label:'Ship'}];
@@ -19,34 +20,35 @@
     const status=order.length===nodes.length?'sorted':'cycle';snap(status==='sorted'?'A valid topological order':'Cycle: no full ordering exists.',null,status);
     return {nodes,edges,trace,order,status};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,'Topological sort: prerequisites first','Arrow A → B means A must come before B.');
       const pos={A:[155,320],B:[430,220],C:[430,425],D:[755,320],E:[1105,320]};
-      H.group(ctx,'graph',()=>{
+      K.scope(ctx,{id:'graph'},()=>{
         m.edges.forEach(([a,b])=>{
           if(a==='E'&&b==='A'){
-            H.group(ctx,'edge-E-A',()=>H.paint(ctx,o,'edge-E-A',q=>FLAT.arrow(ctx,[[1105,373],[1105,490],[155,490],[155,373]],q,{color:C.coral,width:4,head:10,smooth:false})),'edge');
+            K.scope(ctx,{id:'edge-E-A',kind:'edge'},()=>H.paint(ctx,o,'edge-E-A',q=>FLAT.arrow(ctx,[[1105,373],[1105,490],[155,490],[155,373]],q,{color:C.coral,width:4,head:10,smooth:false})));
           }else H.edge(ctx,o,'edge-'+a+'-'+b,pos[a],pos[b],{pad:84,arrow:true,color:s.released.includes(a+'-'+b)?C.dusk:C.blueLt});
         });
         m.nodes.forEach(n=>H.card(ctx,o,'task-'+n.id,...pos[n.id],152,100,[n.id,n.label],s.order.includes(n.id)?C.blue:C.tealDk,s.current===n.id));
       });
-      H.group(ctx,'indegrees',()=>{
+      K.scope(ctx,{id:'indegrees'},()=>{
         H.text(ctx,o,'heading','Prereqs left:',48,558);
         m.nodes.forEach((n,i)=>H.text(ctx,o,'degree-'+n.id,n.id+': '+s.degree[n.id],420+i*160,558));
       });
-      H.group(ctx,'ready',()=>{
+      K.scope(ctx,{id:'ready'},()=>{
         H.text(ctx,o,'heading','Ready:',48,616);
         s.ready.forEach((n,i)=>H.card(ctx,o,'slot-'+i,236+i*80,604,64,50,[n],C.tealDk));
         if(!s.ready.length)H.text(ctx,o,'empty','none',195,616,{color:C.textDim});
       });
-      H.group(ctx,'output',()=>{
+      K.scope(ctx,{id:'output'},()=>{
         H.text(ctx,o,'heading','Order:',540,616);
         s.order.forEach((n,i)=>H.card(ctx,o,'task-'+n,735+i*100,604,80,50,[n],C.blue));
       });
       H.annotation(ctx,o,'status',s.action,48,686,{color:C.amberCore});
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoTopological',{make,draw});
+  K.register('algoTopological',{make,draw});
 })();

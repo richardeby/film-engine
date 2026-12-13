@@ -4,10 +4,10 @@
    t drives a small attention marker; this is not an image generator or lens
    simulation. V defaults to identity; common options in prompting/_helpers.js. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   const ingredients=[['subject','Subject','A courier'],['style','Style','Flat drawing'],['composition','Composition','Space on right'],['lighting','Lighting','Warm side light'],['lens','Lens','Wide-angle feel'],['mood','Mood','Quiet, hopeful']];
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
     // All cards, characters and labels are present before the mechanism starts.
     const visits=[3,2,4,5],starts=[1.2,4.5,7.6,10.8];
     const beats=ingredients.map((_,i)=>{
@@ -62,5 +62,5 @@
     });
     H.note(ctx,o,'Lens words suggest a look; they do not guarantee optics.');
   });}
-  H.register('promptingAnatomy',draw);
+  K.register('promptingAnatomy',{draw});
 })();

@@ -7,56 +7,61 @@
    Wavelength ratios are geometric, not an animation-speed or Doppler claim. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, A = EX.astro2;
-  const speed = (d, h = 70) => A.num(d, 0, 0, 1e6) * A.num(h, 70, 1, 200);
-  const redshift = (a = 2) => A.num(a, 2, 1, 2) - 1;
+  
+  const F = window.FLAT, EX = window.EXPLAIN,K=EX.kit,Q=EX.parts, C = F.C, A = EX.astro2;
+  const {progress:pr,build:bd}=Q;
+  const O=A.optionsData;
+  const speed = (d, h = 70) => K.number(d,O.n4) * K.number(h,O.n7);
+  const redshift = (a = 2) => K.number(a,O.n8) - 1;
   function hubble(ctx, s) {
-    const h = A.num(s.H0, 70, 1, 200), vmax = h * 200;
-    A.leaf(ctx, "title", 'title', () => (A.title(ctx, s, 'The expanding universe: Hubble’s law', 'Recession speed grows with distance')));
-    const xy = A.reference(ctx, "chart", 'region', () => (A.chart(ctx, s, {x: 175, y: 220, w: 560, h: 320, xmax: 200, ymax: vmax * 1.1,
+    const h = K.number(s.H0,O.n7), vmax = h * 200;
+    K.scope(ctx,O.heading,() => (A.title(ctx, s, 'The expanding universe: Hubble’s law', 'Recession speed grows with distance')));
+    const xy = K.scope(ctx,{...O.ref,id:"chart"},() => (A.chart(ctx, s, {x: 175, y: 220, w: 560, h: 320, xmax: 200, ymax: vmax * 1.1,
       xTicks: [0, 100, 200], yTicks: [0, h * 100, vmax], xLabel: 'Distance (Mpc)', yLabel: 'Recession speed (km/s)',
-      series: [{id:"hubble-law",points: [[0, 0], [200, vmax]], color: A.light(s, 'law') ? C.coral : C.tealLt}]})));
-    [50, 100, 150, 200].forEach((d, i) => { return A.scope(ctx, "distance-" + d + "-Mpc", 'region', () => {
-      const q = xy(d, speed(d, h)); A.scope(ctx, "galaxy", 'region', () => (A.pop(ctx, q[0], q[1], window.EXPLAIN.parts.progress(A.build(s, i, 4)), () => A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, q[0], q[1], 7, 7, C.amber))))));
+      series: [{id:"hubble-law",points: [[0, 0], [200, vmax]], color: K.hot(s.highlight,{id:'law',arrays:'map'}) ? C.coral : C.tealLt}]})));
+    [50, 100, 150, 200].forEach((d, i) => { return K.scope(ctx,{...O.region,id:"distance-" + d + "-Mpc"},() => {
+      const q = xy(d, speed(d, h)); K.scope(ctx,{...O.region,id:"galaxy"},() => (A.pop(ctx, q[0], q[1], K.progress(s.p || bd(s.p),{...O.progress,i:i,n:4}), () => K.marker(ctx,{...O.disk,x:q[0],y:q[1],rx:7,ry:7,fill:C.amber,part:O.ellipse}))));
     }); });
-    A.reference(ctx, "v = H₀ × d", 'label', () => (A.callout(ctx, s, 'v = H₀ × d', 'Nearby Hubble flow', ...xy(150, speed(150, h)), 830, 268)));
-    A.reference(ctx, "Farther → faster", 'label', () => (A.callout(ctx, s, 'Farther → faster', 'Ideal trend', ...xy(80, speed(80, h)), 830, 455, {color: C.amber, i: 1, n: 2})));
-    A.leaf(ctx, "note", 'label', () => (A.note(ctx, s, `H₀ = ${h} km/s/Mpc is illustrative; local motions omitted.`)));
+    K.scope(ctx,{...O.ref,id:"v = H₀ × d"},() => (A.callout(ctx, s, 'v = H₀ × d', 'Nearby Hubble flow', ...xy(150, speed(150, h)), 830, 268)));
+    K.scope(ctx,{...O.ref,id:"Farther → faster"},() => (A.callout(ctx, s, 'Farther → faster', 'Ideal trend', ...xy(80, speed(80, h)), 830, 455, {color: C.amber, i: 1, n: 2})));
+    K.scope(ctx,{...O.label,id:"note"},() => (A.note(ctx, s, `H₀ = ${h} km/s/Mpc is illustrative; local motions omitted.`)));
   }
   const raisins = [[-0.34, -0.27], [0.12, -0.35], [0.34, 0.1], [-0.2, 0.3], [-0.05, 0.04]];
-  function bread(ctx, x, y, factor, s, i) { return A.scope(ctx, i ? "after" : "before", 'region', () => {
-    A.scope(ctx, "bread", 'region', () => (A.pop(ctx, x, y, window.EXPLAIN.parts.progress(A.build(s, i, 2)), () => {
-      A.leaf(ctx, "box", 'region', () => (A.box(ctx, x - 88 * factor, y - 57 * factor, 176 * factor, 114 * factor, F.rgba(C.teal, 0.26), C.tealLt)));
-      raisins.forEach((q, j) => { return A.scope(ctx, 'space', 'region', () => {
+  function bread(ctx, x, y, factor, s, i) { return K.scope(ctx,{...O.region,id:i ? "after" : "before"},() => {
+    K.scope(ctx,{...O.region,id:"bread"},() => (A.pop(ctx, x, y, K.progress(s.p || bd(s.p),{...O.progress,i:i,n:2}), () => {
+      K.box(ctx,{x:x - 88 * factor,y:y - 57 * factor,w:Math.max(0,176 * factor),h:Math.max(0,114 * factor),fill:F.rgba(C.teal, 0.26),radius:22,isolate:false,width:3,stroke:C.tealLt,part:O.box});
+      raisins.forEach((q, j) => { return K.scope(ctx,{...O.region,id:'space'},() => {
         const px = x + q[0] * 170 * factor, py = y + q[1] * 110 * factor;
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px, py, 8, 7, C.blueLt)));
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px - 2, py - 2, 2, 2, C.text)));
-        if (j === 4 && A.light(s, 'space')) A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px, py, 13, 13, null, C.coral, 2)));
+        K.marker(ctx,{...O.disk,x:px,y:py,rx:8,ry:7,fill:C.blueLt,part:O.ellipse});
+        K.marker(ctx,{...O.disk,x:px - 2,y:py - 2,rx:2,ry:2,fill:C.text,part:O.ellipse});
+        if (j === 4 && K.hot(s.highlight,{id:'space',arrays:'map'})) K.marker(ctx,{...O.disk,x:px,y:py,rx:13,ry:13,fill:null,stroke:C.coral,width:2,part:O.ellipse});
       }); });
     })));
   }); }
   function analogy(ctx, s) {
-    const a = A.num(s.scaleFactor, 1 + A.phase(s), 1, 2);
-    A.leaf(ctx, "title", 'title', () => (A.title(ctx, s, 'Expansion stretches light', 'Raisin-bread analogy: galaxies are the raisins')));
+    const a = K.number(s.scaleFactor,{fallback:1 + A.phase(s),min:1,max:2});
+    K.scope(ctx,O.heading,() => (A.title(ctx, s, 'Expansion stretches light', 'Raisin-bread analogy: galaxies are the raisins')));
     bread(ctx, 190, 300, 1, s, 0); bread(ctx, 600, 300, a, s, 1);
-    A.leaf(ctx, "arrow", 'mark', () => (F.arrow(ctx, [[310, 300], [385, 300]], window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)), {color: C.tealLt})));
-    A.reference(ctx, 'space', 'label', () => (A.callout(ctx, s, 'Space expands', 'Bound galaxies do not', 600 + 88 * a, 300, 875, 225, {color: A.light(s, 'space') ? C.coral : C.tealLt})));
-    A.leaf(ctx, "Emitted light", 'label', () => (A.text(ctx, s, 'Emitted light', 80, 475)));
-    A.leaf(ctx, "Observed light", 'label', () => (A.text(ctx, s, 'Observed light', 700, 475)));
-    for (let k = 0; k < 2; k++) { A.scope(ctx, "detail-" + k, 'region', () => {
+    K.scope(ctx,O.arrow,() => (F.arrow(ctx, [[310, 300], [385, 300]], pr(s.p || bd(s.p)), {color: C.tealLt})));
+    K.scope(ctx,{...O.ref,id:'space'},() => (A.callout(ctx, s, 'Space expands', 'Bound galaxies do not', 600 + 88 * a, 300, 875, 225, {color: K.hot(s.highlight,{id:'space',arrays:'map'}) ? C.coral : C.tealLt})));
+    K.scope(ctx,{...O.label,id:"Emitted light"},() => (A.text(ctx, s, 'Emitted light', 80, 475)));
+    K.scope(ctx,{...O.label,id:"Observed light"},() => (A.text(ctx, s, 'Observed light', 700, 475)));
+    for (let k = 0; k < 2; k++) { K.scope(ctx,{...O.region,id:"detail-" + k},() => {
       const x0 = k ? 700 : 80, lambda = 60 * (k ? a : 1), pts = [];
       for (let j = 0; j <= 220; j++) {
         const x = j * 2;
         pts.push([x0 + x, 529 + 22 * Math.sin(F.TAU * (x - s.t * 10) / lambda)]);
       }
-      A.reference(ctx, 'wave', 'edge', () => (A.line(ctx, pts, k ? C.coral : C.blueLt, 4 + A.light(s, 'wave'), window.EXPLAIN.parts.progress(A.build(s, k, 2)))));
+      K.scope(ctx,{...O.route,id:'wave'},() => (A.line(ctx, pts, k ? C.coral : C.blueLt, 4 + K.hot(s.highlight,{id:'wave',arrays:'map'}), K.progress(s.p || bd(s.p),{...O.progress,i:k,n:2}))));
       // Wavelength rulers measure one complete cycle on each waveform.
-      A.leaf(ctx, "line", 'edge', () => (A.line(ctx, [[x0 + 15, 571], [x0 + 15 + lambda, 571]], C.amber, 3, window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)))));
-      for (const x of [x0 + 15, x0 + 15 + lambda]) A.scope(ctx, "detail-" + x, 'region', () => (A.line(ctx, [[x, 564], [x, 578]], C.amber, 3, window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)))));
+      A.line(ctx, [[x0 + 15, 571], [x0 + 15 + lambda, 571]], C.amber, 3, pr(s.p || bd(s.p)));
+      for (const x of [x0 + 15, x0 + 15 + lambda]) K.scope(ctx,{...O.region,id:"detail-" + x},() => (A.line(ctx, [[x, 564], [x, 578]], C.amber, 3, pr(s.p || bd(s.p)))));
     }); }
-    A.leaf(ctx, "text", 'label', () => (A.text(ctx, s, `λobs / λemit = aobs / aemit = 1 + z = ${a.toFixed(2)}`, 80, 630, {size: 38})));
-    A.leaf(ctx, "Analogy: bread has an edge; the universe need not.", 'label', () => (A.note(ctx, s, 'Analogy: bread has an edge; the universe need not.')));
+    K.scope(ctx,O.text,() => (A.text(ctx, s, `λobs / λemit = aobs / aemit = 1 + z = ${a.toFixed(2)}`, 80, 630, {size: 38})));
+    K.scope(ctx,{...O.label,id:"Analogy: bread has an edge; the universe need not."},() => (A.note(ctx, s, 'Analogy: bread has an edge; the universe need not.')));
   }
-  function draw(ctx, V, o = {}) { A.stage(ctx, V, o, s => s.mode === 'analogy' ? analogy(ctx, s) : hubble(ctx, s)); }
-  EX.expansion = {draw, speed, redshift}; EX.parts.attach(EX.expansion, "expansion"); EX.pieces.expansion = EX.expansion;
+  function draw(ctx, V, o = {}) { const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
+      skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{s.mode === 'analogy' ? analogy(ctx, s) : hubble(ctx, s);}); }
+  K.register('expansion',{draw, speed, redshift});
 })();

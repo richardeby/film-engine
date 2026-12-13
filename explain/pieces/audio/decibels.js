@@ -7,7 +7,7 @@
    Parts: scale/tick-N, readout, probe, formulas; or physical,perception,reference.
    No absolute SPL, weighting, LUFS, safe exposure or universal loudness claims. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,C=window.FLAT.C;
   function ratios(db=0){const d=H.clamp(db,0,-120,120);return {amplitude:10**(d/20),power:10**(d/10)};}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     if(o.mode==='loudness'){
@@ -49,5 +49,5 @@
       H.note(ctx,o,'Equal impedance • amplitude is not perceived loudness.');
     }
   });}
-  H.register('audioDecibels',{draw,ratios});
+  K.register('audioDecibels',{draw,ratios});
 })();

@@ -5,10 +5,10 @@
    Parts: person-a,person-b,turn-a,turn-b,gaze-a,gaze-b; pupils belong to heads.
    Mouth motion indicates the scripted speaker only. Gaze is not lie evidence. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C,K=EX.kit;
   H.register('bodyGaze',(ctx,S)=>{
     const phase=F.mod(S.t,6),speaker=H.pick(S.turn,['a','b'],phase<3?'a':'b');
-    const look=H.unit(S.look,F.smooth(F.seg(F.mod(S.t,3),.7,2.2)));
+    const look=K.unit(S.look,F.smooth(F.seg(F.mod(S.t,3),.7,2.2)));
     H.header(ctx,S,'Gaze and conversational turns','Illustrative sequence; gaze can help coordinate speaking');
     ['a','b'].forEach((id,i)=>{
       const x=i?965:315,sg=i?-1:1,active=id===speaker,gaze=active?sg*(look*2-1):sg;

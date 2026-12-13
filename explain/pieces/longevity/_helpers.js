@@ -7,25 +7,23 @@
    t animates emphasis only; never changes a measurement or evidence level. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={};
-  H.num=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
-  H.on=(S,id)=>typeof S.highlight==='string'?+(S.highlight===id):Array.isArray(S.highlight)?+S.highlight.includes(id):S.highlight&&typeof S.highlight==='object'?H.unit(S.highlight[id],0):0;
+  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={},K=EX.kit;
+  H.on=(S,id)=>typeof S.highlight==='string'?+(S.highlight===id):Array.isArray(S.highlight)?+S.highlight.includes(id):S.highlight&&typeof S.highlight==='object'?K.unit(S.highlight[id],0):0;
   H.group=(ctx,id,kind,fn,label)=>P.part(ctx,id,kind,fn,label||id);
   H.mark=function(ctx,S,id,kind,fn,accentId=id){
     P.part(ctx,id,kind,()=>{
-      const q=H.unit(P.progress(S.p)),hot=H.unit(Number(P.hot(id,H.on(S,accentId))),0);
+      const q=K.unit(P.progress(S.p)),hot=K.unit(Number(P.hot(id,H.on(S,accentId))),0);
       ctx.save();try{ctx.globalAlpha*=F.ease.out(q)*(1-.08*hot+.08*hot*Math.cos(S.t*2));fn(q,hot);}finally{ctx.restore();}
     });
   };
   H.text=function(ctx,S,id,text,x,y,o={}){
     
     P.part(ctx,id,o.kind||'label',()=>{
-      const q=H.unit(P.progress(S.p)),hot=H.unit(Number(P.hot(id,H.on(S,id))),0);
-      const lines=String(text).split('\n'),size=Math.max(36,H.num(o.size,36));
+      const q=K.unit(P.progress(S.p)),hot=K.unit(Number(P.hot(id,H.on(S,id))),0);
+      const lines=String(text).split('\n'),size=Math.max(36,K.num(o.size,36));
       lines.forEach((line,i)=>{
         if(S.labels===false && o.annotationLines && o.annotationLines.includes(i))return;
-        F.label(ctx,line,x,y+i*H.num(o.leading,43),q,
+        F.label(ctx,line,x,y+i*K.num(o.leading,43),q,
         {size,align:o.align||'left',weight:o.weight||600,color:hot?C.coral:o.color||C.text,shadow:false});});
     },String(text));
   };
@@ -60,10 +58,10 @@
     if(!name.startsWith('longevity')||EX[name])throw Error('longevity: duplicate or invalid name '+name);
     const api={...extra,draw(ctx,V,o={}){
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
-      const S={...o,p:H.unit(o.p),t:H.num(o.t,0),labels:o.labels!==false};
+      const S={...o,p:K.unit(o.p),t:K.num(o.t,0),labels:o.labels!==false};
       ctx.save();try{
-        ctx.translate(H.num(V.ox,0),H.num(V.oy,0));const s=Math.max(.001,H.num(V.s,1));ctx.scale(s,s);
-        ctx.globalAlpha*=H.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';body(ctx,S);
+        ctx.translate(K.num(V.ox,0),K.num(V.oy,0));const s=Math.max(.001,K.num(V.s,1));ctx.scale(s,s);
+        ctx.globalAlpha*=K.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';body(ctx,S);
       }finally{ctx.restore();}
     }};
     P.attach(api,name);EX[name]=api;EX.pieces[name]=api;return api;

@@ -5,9 +5,9 @@
    focus pins its panel (default cycles every 2s). Parts: likeness,copyright,
    disclosure; all own icon and text. Labels are authored recommendations. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   const ids=['likeness','copyright','disclosure'];
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
     const focus=H.choice(o.focus,ids,ids[F.mod(Math.floor(o.t/2),3)]);
     H.heading(ctx,o,'Likeness, copyright and disclosure','Questions to resolve before sharing');
     const entries=[['likeness','Likeness',['Seek consent for',"a real person's",'likeness. Avoid','implying their','endorsement.']],
@@ -25,6 +25,6 @@
       });
     });
     H.note(ctx,o,'Review prompts. Check applicable rules for your use.');
-  });}
-  H.register('promptingResponsibility',draw);
+  },false);}
+  K.register('promptingResponsibility',{draw});
 })();

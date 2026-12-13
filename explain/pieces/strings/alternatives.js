@@ -7,7 +7,7 @@
    t pulses highlighted nodes only; no graph evolution is claimed. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   const nodes = [[142, 293], [326, 206], [511, 291], [181, 470], [385, 463], [557, 401]];
   const links = [[0, 1], [1, 2], [0, 3], [3, 4], [4, 5], [5, 2], [1, 4]];
   function draw(ctx, V, o = {}) {
@@ -48,5 +48,5 @@
       K.status(ctx, s, 'Quantum-gravity proposals remain experimentally unconfirmed.');
     });
   }
-  K.register('stringsAlternatives', { draw });
+  H.register('stringsAlternatives', { draw });
 })();

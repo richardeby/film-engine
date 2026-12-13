@@ -3,7 +3,7 @@
    flow through the EXTERNAL wire only; KNO3 bridge sends NO3− left and K+ right.
    Fixed illustrative concentrations/volumes; no cell potential claim. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,'Galvanic cell · zinc / copper',o)));
     [80,800].forEach((x,i)=>{ return H.scope(ctx, i ? "cathode" : "anode", 'region', () => {
@@ -26,5 +26,5 @@
     {H.leaf(ctx, "NO₃⁻", 'label', () => (H.text(ctx,'NO₃⁻',535,368,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));H.leaf(ctx, "K⁺", 'label', () => (H.text(ctx,'K⁺',730,368,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));}
     H.reference(ctx, 'bridge', 'label', () => (H.call(ctx,o,640,307,550,242,'salt bridge',undefined,'right','bridge')));
     {H.leaf(ctx, "anode (−) · oxidation", 'label', () => ((o.labels && H.text(ctx,'anode (−) · oxidation',72,618,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p))))));H.leaf(ctx, "cathode (+) · reduction", 'label', () => ((o.labels && H.text(ctx,'cathode (+) · reduction',777,618,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p))))));H.leaf(ctx, "Zn → Zn²⁺ + 2e⁻", 'label', () => (H.text(ctx,'Zn → Zn²⁺ + 2e⁻',72,674,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));H.leaf(ctx, "Cu²⁺ + 2e⁻ → Cu", 'label', () => (H.text(ctx,'Cu²⁺ + 2e⁻ → Cu',777,674,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));}
-  });}H.register('galvanicCell',{draw});
+  });}K.register('galvanicCell',{draw});
 })();

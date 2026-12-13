@@ -6,21 +6,21 @@
    An example of diffusion, not a claim that every output bit must change. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function compare(o={}){return H.result(()=>{
     const a=String(o.a===undefined?'cat':o.a),b=String(o.b===undefined?'bat':o.b);
     H.require(a.length<=4096&&b.length<=4096,'Use messages up to 4096 characters.');
     const ha=H.sha256(a),hb=H.sha256(b);return {a,b,ha,hb,changed:H.bitDistance(ha,hb)};
   });}
   function oneWay(ctx,o){
-    const t=H.num(o.t);
+    const t=K.num(o.t);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Hash functions: one-way','SHA-256 maps messages to 256-bit digests.')));
     window.EXPLAIN.parts.fragment(ctx, "message", 'card', null, () => (H.tile(ctx,'message',75,230,280,95,window.EXPLAIN.parts.progress(H.build(o,0,3)),C.tealDk,false,t,40)));
     window.EXPLAIN.parts.fragment(ctx, "hash", 'card', null, () => (H.tile(ctx,'SHA-256',495,230,290,95,window.EXPLAIN.parts.progress(H.build(o,1,3)),C.blue,true,t,40)));
     window.EXPLAIN.parts.fragment(ctx, "digest", 'card', null, () => (H.tile(ctx,'256 bits',925,230,280,95,window.EXPLAIN.parts.progress(H.build(o,2,3)),C.tealDk,false,t,40)));
     window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx,[[375,278],[475,278]],o,0,2)));window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx,[[805,278],[905,278]],o,1,2)));
-    window.EXPLAIN.parts.fragment(ctx,'inverse','edge',null,()=>{window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,[[1065,360],[640,420],[215,360]],window.EXPLAIN.parts.progress(F.ease.out(window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))))),{color:C.coral,width:3,dash:[10,8]})));
-    const p=window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p)));ctx.save();ctx.globalAlpha*=F.ease.out(p);ctx.strokeStyle=C.coral;ctx.lineWidth=6;
+    window.EXPLAIN.parts.fragment(ctx,'inverse','edge',null,()=>{window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,[[1065,360],[640,420],[215,360]],window.EXPLAIN.parts.progress(F.ease.out(window.EXPLAIN.parts.progress(K.unit(window.EXPLAIN.parts.progress(o.p))))),{color:C.coral,width:3,dash:[10,8]})));
+    const p=window.EXPLAIN.parts.progress(K.unit(window.EXPLAIN.parts.progress(o.p)));ctx.save();ctx.globalAlpha*=F.ease.out(p);ctx.strokeStyle=C.coral;ctx.lineWidth=6;
     ctx.beginPath();ctx.moveTo(620,397);ctx.lineTo(660,437);ctx.moveTo(620,437);ctx.lineTo(660,397);window.EXPLAIN.parts.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));ctx.restore();});
     window.EXPLAIN.parts.fragment(ctx, "inverse", 'edge', null, () => (H.callout(ctx,o,{x:640,y:420,lx:60,ly:496,text:'No efficient general inverse known'})));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Many possible inputs; a fixed-size output.',60,589)));
@@ -29,7 +29,7 @@
   function draw(ctx,V,o={}){
     if(!H.begin(ctx,V,o))return;
     if(o.mode==='oneWay'){oneWay(ctx,o);H.end(ctx);return;}
-    const m=compare(o),t=H.num(o.t),active=H.index(o.highlight,64,Math.floor(t*4)%64);
+    const m=compare(o),t=K.num(o.t),active=H.index(o.highlight,64,Math.floor(t*4)%64);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Hash avalanche','SHA-256: UTF-8 input, all 256 output bits shown in hex')));
     if(m.error||m.a.length>20||m.b.length>20){H.error(ctx,o,m.error||'View: use input labels <= 20 characters.');H.end(ctx);return;}
     if(![m.a,m.b].every(s=>H.fits(ctx,s,470,40))){H.error(ctx,o,'Use shorter input labels for this view.');H.end(ctx);return;}
@@ -49,5 +49,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Coral marks changed hex digits; not every bit changes.',60,680)));
     H.end(ctx);
   }
-  H.register('hash',{draw,compare,sha256:H.sha256});
+  K.register('hash',{draw,compare,sha256:H.sha256});
 })();

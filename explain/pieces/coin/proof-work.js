@@ -7,11 +7,11 @@
    Lower target means fewer accepted values, NOT progress toward a lucky hash. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers,K=window.EXPLAIN.kit;
   const HASHES = Object.freeze([114,41,113,81,178,194,16,254,173,227,15,242,249,207,2,107,39,74,32,196,110,216,40,0,144,247,189,56,114,122,66,11,99,206,215,226,82,139,58,77]);
   function search(o = {}) {
     const target = H.int(o.target, 64, 1, 256), first = HASHES.findIndex(h => h < target);
-    const trial = Math.min(H.int(o.trial, Math.floor(Math.max(0, H.num(o.t)) * 2), 0, HASHES.length - 1), first < 0 ? HASHES.length - 1 : first);
+    const trial = Math.min(H.int(o.trial, Math.floor(Math.max(0, K.num(o.t)) * 2), 0, HASHES.length - 1), first < 0 ? HASHES.length - 1 : first);
     return { target, trial, nonce: trial, hash: HASHES[trial], success: HASHES[trial] < target, first, fraction: target / 256 };
   }
   function draw(ctx, V, o = {}) {

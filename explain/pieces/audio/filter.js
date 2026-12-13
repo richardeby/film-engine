@@ -7,7 +7,7 @@
    t drives a frequency probe over 8 s; explicit probe overrides.
    Parts: axes, response, reference, cutoff, probe, readout. No DSP/audio output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,C=window.FLAT.C;
   function response(hz,o={}){const z=H.lowpass(hz,H.clamp(o.cutoff,1000,100,10000),H.clamp(o.q,Math.SQRT1_2,.5,3));return {...z,db:H.db(z.magnitude)};}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     const f0=H.clamp(o.cutoff,1000,100,10000),q=H.clamp(o.q,Math.SQRT1_2,.5,3),probe=H.clamp(o.probe,20*1000**H.phase(o,8),20,20000);
@@ -22,5 +22,5 @@
     H.label(ctx,o,'readout','Q = '+H.fmt(q,2)+' • at f₀: '+H.fmt(H.db(q),1)+' dB',130,163);
     H.note(ctx,o,'f₀ is −3 dB only at Q ≈ 0.707 • curve floor: −48 dB.');
   });}
-  H.register('audioFilter',{draw,response});
+  K.register('audioFilter',{draw,response});
 })();

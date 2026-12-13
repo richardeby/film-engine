@@ -4,7 +4,7 @@
    mineral-return, plant/{roots,trunk,canopy}, litter-return. t drives arrow dots.
    Arrows encode selected material routes, not energy recycling or real rates. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'Fungi recycle nutrients','Decomposer fungi digest outside, then absorb');
     H.part(ctx,a,'litter','region',b=>{
@@ -33,5 +33,5 @@
     H.flow(ctx,a,'root-uptake',[[1105,482],[1105,406],[1043,406]],'Uptake',1156,457);
     H.flow(ctx,a,'litter-return',[[858,212],[550,212],[467,268]],'Litter returns',655,188);
     H.note(ctx,a,'Some nutrients enter fungal biomass; some return to soil.','Selected routes only. Matter cycles; energy dissipates.');
-  });}H.register('fungiDecomposition',{draw});
+  });}K.register('fungiDecomposition',{draw});
 })();

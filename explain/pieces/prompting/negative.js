@@ -4,10 +4,10 @@
    are conditional on tool support; no syntax, hard exclusion or measured
    effect is implied. Parts: request,avoid-list,instruction,target,attention,note. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
-    const avoid=H.unit(o.avoid,1),left=avoid*H.ease(time,8.15,9.15),right=avoid*H.ease(time,12.15,13.15);
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
+    const avoid=K.number(o.avoid,{fallback:1,min:0,max:1}),left=avoid*H.ease(time,8.15,9.15),right=avoid*H.ease(time,12.15,13.15);
     // All cards, characters and labels are present before the mechanism starts.
     H.heading(ctx,o,'Negative prompts','Describe what to avoid, where the tool supports it');
     H.card(ctx,o,'request',60,180,555,150,1,'Describe the target',['One courier, empty plaza']);
@@ -30,5 +30,5 @@
     });
     H.note(ctx,o,'Illustrated intent only. Inspect the actual result.');
   });}
-  H.register('promptingNegative',draw);
+  K.register('promptingNegative',{draw});
 })();

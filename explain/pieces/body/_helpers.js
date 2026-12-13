@@ -9,12 +9,10 @@
    See docs/body/ASSETS-BODY.md and FACTS-BODY.md for claims and limitations. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={};
-  H.num=(x,d=0)=>typeof x==='number'&&Number.isFinite(x)?x:d;
-  H.unit=(x,d=1)=>F.clamp(H.num(x,d));
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={},K=EX.kit;
   H.pick=(x,values,d)=>values.includes(x)?x:d;
   H.selected=(h,id)=>typeof h==='string'?+(h===id):Array.isArray(h)?+h.includes(id):
-    h&&typeof h==='object'?H.unit(h[id],0):H.unit(h,0);
+    h&&typeof h==='object'?K.unit(h[id],0):K.unit(h,0);
   H.group=function(ctx,S,id,kind,fn) {
     return P.part(ctx,id,kind,()=>{
       const path=S.path?S.path+'/'+id:id;
@@ -29,7 +27,7 @@
       try {ctx.globalAlpha*=F.ease.out(T.p);return fn(T);} finally {ctx.restore();}
     });
   };
-  H.color=(S,base)=>F.mixHex(base,C.coral,H.unit(S.hot,0)*(.88+.12*Math.cos(S.t*2)));
+  H.color=(S,base)=>F.mixHex(base,C.coral,K.unit(S.hot,0)*(.88+.12*Math.cos(S.t*2)));
   H.line=function(ctx,pts,color=C.blueLt,width=3,dash=[]) {
     ctx.save();ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.lineJoin='round';ctx.setLineDash(dash);
     ctx.beginPath();F.line(ctx,pts);ctx.stroke();ctx.restore();
@@ -105,7 +103,7 @@
   // Front-view person, feet anchor (x,y); height 260*s. openness is geometric.
   H.person=function(ctx,S,id,x,y,s=1,o={}) {
     H.group(ctx,S,id,'group',T=>{
-      const open=H.unit(o.openness,.55),lean=F.clamp(H.num(o.lean),-1,1)*12;
+      const open=K.unit(o.openness,.55),lean=F.clamp(K.num(o.lean),-1,1)*12;
       ctx.save();ctx.translate(x,y);ctx.scale(s,s);
       try {
         ['left','right'].forEach((side,i)=>H.paint(ctx,T,'leg-'+side,'region',U=>{
@@ -124,7 +122,7 @@
           H.paint(ctx,U,'forearm','region',A=>H.capsule(ctx,el,ha,9,H.color(A,C.tealLt)));
           H.paint(ctx,U,'hand','region',A=>H.ellipse(ctx,ha[0],ha[1],11,11,H.color(A,C.tealLt)));
         }));
-        H.face(ctx,T,'head',lean,-217,37,'neutral',H.num(o.gaze),H.unit(o.mouth,0));
+        H.face(ctx,T,'head',lean,-217,37,'neutral',K.num(o.gaze),K.unit(o.mouth,0));
       } finally {ctx.restore();}
     });
   };
@@ -132,10 +130,10 @@
     if(!/^body[A-Z]/.test(name)||EX[name])throw Error('Body registration collision: '+name);
     const api=Object.assign({},extra,{draw(ctx,V,o={}) {
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
-      const S=Object.assign({},o,{p:H.unit(o.p),t:H.num(o.t),labels:o.labels!==false,hot:0,path:''});
-      const alpha=H.unit(o.alpha);if(alpha===0)return;
+      const S=Object.assign({},o,{p:K.unit(o.p),t:K.num(o.t),labels:o.labels!==false,hot:0,path:''});
+      const alpha=K.unit(o.alpha);if(alpha===0)return;
       ctx.save();
-      try {ctx.translate(H.num(V.ox),H.num(V.oy));const scale=F.clamp(H.num(V.s,1),.01,20);ctx.scale(scale,scale);
+      try {ctx.translate(K.num(V.ox),K.num(V.oy));const scale=F.clamp(K.num(V.s,1),.01,20);ctx.scale(scale,scale);
         ctx.globalAlpha*=alpha;ctx.lineCap='round';ctx.lineJoin='round';return draw(ctx,S);
       } finally {ctx.restore();}
     }});

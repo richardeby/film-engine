@@ -10,17 +10,15 @@
    See docs/workpsych/ASSETS-WORKPSYCH.md and FACTS-WORKPSYCH.md. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,P=EX.parts,C=F.C,H={};
-  H.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
+  const K=window.EXPLAIN.kit,F=window.FLAT,EX=window.EXPLAIN,P=EX.parts,C=F.C,H={};
   H.on=(s,id)=>typeof s.highlight==='string'?+(s.highlight===id):
     Array.isArray(s.highlight)?+s.highlight.includes(id):
-    s.highlight&&typeof s.highlight==='object'?H.unit(s.highlight[id],0):H.unit(s.highlight,0);
+    s.highlight&&typeof s.highlight==='object'?K.unit(s.highlight[id],0):K.unit(s.highlight,0);
   H.group=(ctx,id,kind,fn,label)=>P.part(ctx,id,kind,fn,label);
   // Resolve build before easing; never resolve it above a semantic group.
   H.paint=function(ctx,s,id,kind,fn,label){
     return P.part(ctx,id,kind,()=>{
-      const q=H.unit(P.progress(s.p)),hot=H.unit(P.hot(id,H.on(s,id)),0);
+      const q=K.unit(P.progress(s.p)),hot=K.unit(P.hot(id,H.on(s,id)),0);
       ctx.save();
       try {ctx.globalAlpha*=F.ease.out(q);fn(q,hot);}
       finally{ctx.restore();}
@@ -29,7 +27,7 @@
   H.text=function(ctx,s,id,words,x,y,o={}){
     
     H.paint(ctx,s,id,o.kind||'label',(q,hot)=>{
-      F.text(ctx,words,x,y,{size:Math.max(36,H.num(o.size,36)),weight:o.weight||600,
+      F.text(ctx,words,x,y,{size:Math.max(36,K.num(o.size,36)),weight:o.weight||600,
         align:o.align||'left',color:hot?C.coral:o.color||C.text});
     },words);
   };
@@ -105,11 +103,11 @@
   H.register=function(name,body,extra={}){
     const api=Object.assign({},extra,{draw(ctx,V,o={}){
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
-      const s=Object.assign({},o,{p:H.unit(o.p),t:H.num(o.t),labels:o.labels!==false});
+      const s=Object.assign({},o,{p:K.unit(o.p),t:K.num(o.t),labels:o.labels!==false});
       H.mechanismState(name,s);
       ctx.save();
-      try{ctx.translate(H.num(V.ox),H.num(V.oy));const scale=H.num(V.s,1);
-        ctx.scale(scale>0?scale:1,scale>0?scale:1);ctx.globalAlpha*=H.unit(o.alpha);
+      try{ctx.translate(K.num(V.ox),K.num(V.oy));const scale=K.num(V.s,1);
+        ctx.scale(scale>0?scale:1,scale>0?scale:1);ctx.globalAlpha*=K.unit(o.alpha);
         ctx.lineJoin='round';ctx.lineCap='round';body(ctx,s);
       }finally{ctx.restore();}
     }});

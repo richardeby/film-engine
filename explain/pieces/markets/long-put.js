@@ -5,6 +5,7 @@
    Max loss $5; max profit $45 at S=0. 100-share contract example.
    Parts: axes, profit-curve, strike, breakeven, example, worked/row-0..5,
    title, notes. t pulses the marker, not a price forecast. Expiry-only. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit;
-  H.register('marketsLongPut',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'put'),model:(o={})=>H.payoff('put',o)});
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit, K=EXPLAIN.kit;
+  K.register('marketsLongPut',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'put'),model:(o={})=>H.payoff('put',o)});
 })();

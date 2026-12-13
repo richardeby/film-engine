@@ -6,7 +6,7 @@
    scale = {bodyMicrometres,bodyPixels,barMicrometres,barPixels}. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const scale = Object.freeze({ bodyMicrometres: 2, bodyPixels: 480, barMicrometres: 1, barPixels: 240 });
   const P=window.EXPLAIN.parts;
   function shell(ctx,x,y,w,h,r,inner,fill,stroke){
@@ -58,5 +58,5 @@ const _scopeA1413 = window.EXPLAIN.parts.begin(ctx, "ribosomes", 'region', undef
       window.EXPLAIN.parts.leaf(ctx, "label-parts-enlarged-envelope-types-vary-colours-are-symbolic", 'label', () => (H.note(ctx, o, 'Parts enlarged; envelope types vary. Colours are symbolic.')));
     });
   }
-  H.register('bacterium', { draw, scale });
+  K.register('bacterium', { draw, scale });
 })();

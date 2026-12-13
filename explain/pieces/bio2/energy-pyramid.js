@@ -6,16 +6,16 @@
    id string ('0'..'3') or 'transfer'. All values are production per area/time. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const LEVELS = ['Producers', 'Primary consumers', 'Secondary consumers', 'Tertiary consumers'];
   function values(o = {}) {
-    const base = Math.max(0, H.num(o.base, 10000)), e = H.unit(o.efficiency, 0.1);
-    return Array.from({ length: Math.max(1, Math.min(4, Math.floor(H.num(o.count, 4)))) }, (_, i) => base * Math.pow(e, i));
+    const base = Math.max(0, K.num(o.base, 10000)), e = K.unit(o.efficiency, 0.1);
+    return Array.from({ length: Math.max(1, Math.min(4, Math.floor(K.num(o.count, 4)))) }, (_, i) => base * Math.pow(e, i));
   }
   function draw(ctx, V, options = {}) {
     H.draw(ctx, V, options, (o) => {
       const levels = Array.isArray(o.levels) && o.levels.length ? o.levels.slice(0, 4).map(String) : LEVELS;
-      const e = H.unit(o.efficiency, 0.1), data = values(Object.assign({}, o, { count: levels.length }));
+      const e = K.unit(o.efficiency, 0.1), data = values(Object.assign({}, o, { count: levels.length }));
       window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Energy available declines up the food chain', 'Example production: ' + (o.unit || 'kJ / m² / year'))));
       window.EXPLAIN.parts.leaf(ctx, "label-band-widths-are-schematic", 'label', () => (H.text(ctx, o, 'Band widths are schematic', 48, 168, { color: C.textDim })));
       levels.forEach((label, i) => { return window.EXPLAIN.parts.part(ctx, 'level-' + label.toLowerCase().replace(/[^a-z0-9]+/g,'-'), 'bar', () => {
@@ -36,5 +36,5 @@
       window.EXPLAIN.parts.leaf(ctx, "label-efficiency-varies-heat-and-uneaten-material-leave-this-feeding-p", 'label', () => (H.note(ctx, o, 'Efficiency varies; heat and uneaten material leave this feeding path.', 701)));
     });
   }
-  H.register('energyPyramid', { draw, values });
+  K.register('energyPyramid', { draw, values });
 })();

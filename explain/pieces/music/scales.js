@@ -5,7 +5,7 @@
    t pulses selected degree, default 1. Parts: title, ruler/tick-0..12,
    degree-1..8/{tone,name,number}, step-1..7/{line,name}, legend, note. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   const model=(o={})=>H.scale(o.tonic===undefined?'C':o.tonic,o.mode===undefined?'major':o.mode);
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
     const m=model(o);if(m.error)return H.error(ctx,o,m.error);
@@ -25,5 +25,5 @@
     H.annotation(ctx,o,'legend','W = whole step = 2 semitones     H = half step = 1',640,600,{align:'center'});
     H.note(ctx,o,'Natural minor only • harmonic and melodic minor differ.');
   });}
-  H.register('musicScales',{draw,model});
+  K.register('musicScales',{draw,model});
 })();

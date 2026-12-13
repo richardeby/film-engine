@@ -5,7 +5,7 @@
    TYPES is exposed for reuse in other layouts. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   const TYPES = [
     { key: 'competition', title: 'Perfect competition', lines: ['Many; identical product', 'Price takers; free entry'], n: 7 },
     { key: 'monopolistic', title: 'Monopolistic competition', lines: ['Many; differentiated', 'Some price-setting power'], n: 7 },
@@ -16,7 +16,7 @@
     if (!H.begin(ctx, V, o, 'Market structures', 'Textbook categories within a defined market')) return;
     TYPES.forEach((a, i) => window.EXPLAIN.parts.part(ctx,String(a.key),'group',()=> (H.item(ctx, o, i, 4, () => {
       const x = 56 + (i % 2) * 596, y = 174 + Math.floor(i / 2) * 235;
-      H.box(ctx, x, y, 572, 211, i % 2 ? C.blue : C.teal, H.on(o, a.key), H.num(o.t, 0) + i);
+      H.box(ctx, x, y, 572, 211, i % 2 ? C.blue : C.teal, H.on(o, a.key), K.num(o.t, 0) + i);
       for (let j = 0; j < a.n; j++) {
         const xx = x + 34 + j * 36;
         ctx.fillStyle = i === 1 && j % 2 ? C.blueLt : C.tealLt;
@@ -27,5 +27,5 @@
     }))));
     H.end(ctx, o, 'Simplified ideal types; market power also depends on demand.');
   }
-  H.register('marketStructures', { draw, TYPES });
+  K.register('marketStructures', { draw, TYPES });
 })();

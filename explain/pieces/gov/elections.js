@@ -10,7 +10,7 @@
    transfer animates one elimination, conserving integer ballot counts. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,K=EX.govKit,F=window.FLAT,C=F.C;
+  const {kit:K,govKit:H,parts:P}=window.EXPLAIN,F=window.FLAT,C=F.C;
   const candidates=['A','B','C'];
   const ballots=[{n:42,rank:['A','B','C']},{n:33,rank:['B','C','A']},{n:25,rank:['C','B','A']}];
   const sum=a=>a.reduce((v,n)=>v+n,0);
@@ -55,78 +55,127 @@
     return {total,first,fptp:{winners,votes:highest},pr:{seats:allocated,quota:total/seats,remainders,tieOrder:ids.slice()},irv:{rounds,winner,status}};
   }
   function draw(ctx,V,o={}) {
-    const s=K.begin(ctx,V,o),ids=o.candidates||candidates,profile=o.ballots||ballots,nSeats=o.seats===undefined?10:o.seats;
+    const s=K.state(o,{labels:'boolean'}),ids=o.candidates||candidates,profile=o.ballots||ballots,nSeats=o.seats===undefined?10:o.seats;
+    s.highlight=H.selection(s.highlight);
+    return K.view(ctx,{view:V},()=>{
     let result,error='';
     try {
       result=count(profile,ids,nSeats);
       if(ids.length!==3||ids.some(id=>id.length>3)||profile.length>4||nSeats>20) error='Display: 3 short IDs, up to 4 groups and 20 seats.';
       if(!result.total)error='Add at least one ballot to display a result.';
     } catch(e) {error=e.message;}
-    if(error) {window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.title(ctx,s,'Election data needs attention',error)));K.end(ctx);return {error};}
+    if(error) {P.leaf(ctx,"title",'title',() => { if(s.labels) [
+      ['Election data needs attention',62,44,C.text],
+      [error,112,36,C.textDim]
+    ].forEach(([text,y,size,color],i)=>K.scope(ctx,{...H.row,label:text},()=>
+      K.text(ctx,{text,x:48,y,size,color,p:K.progress(s.p,{i:i,n:8})}))); });return {error};}
     const method=['fptp','pr','irv'].includes(o.method)?o.method:'compare',col=[C.teal,C.blue,C.blueLt];
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.title(ctx,s,'One ballot set, three counting rules','Toy election: '+ids.join(', ')+' denote candidates or their parties.')));
-    window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,48,147,360,478,window.EXPLAIN.parts.progress(K.part(s,1)),C.blue)));
-     if (s.labels) window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,result.total+' ballots',76,196,window.EXPLAIN.parts.progress(K.part(s,1)),{size:40})));
-    profile.forEach((b,i)=>{ return window.EXPLAIN.parts.part(ctx, String('ballot-profile-' + i), 'card', () => {
-      const p=window.EXPLAIN.parts.progress(K.part(s,i+2)),y=223+i*95;
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,66,y,324,85,p,C.teal)));
-      {window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,b.n+' voters',85,y+34,p)));window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,b.rank.join(' > '),85,y+73,p,{color:C.textDim})));}
+    P.leaf(ctx,"title",'title',() => { if(s.labels) [
+      ['One ballot set, three counting rules',62,44,C.text],
+      ['Toy election: '+ids.join(', ')+' denote candidates or their parties.',112,36,C.textDim]
+    ].forEach(([text,y,size,color],i)=>K.scope(ctx,{...H.row,label:text},()=>
+      K.text(ctx,{text,x:48,y,size,color,p:K.progress(s.p,{i:i,n:8})}))); });
+    P.leaf(ctx,"box",'card',() => K.paint(ctx,{p:K.progress(s.p,{i:1,n:8}),anchor:[228,386],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.blue][0],x:-180,y:-239,w:360,h:478})));
+     if (s.labels) P.leaf(ctx,"label-text",'label',() => K.scope(ctx,{...H.row,label:result.total+' ballots'},()=>
+        K.text(ctx,{text:result.total+' ballots',x:76,y:196,p:K.progress(s.p,{i:1,n:8}),size:40})));
+    profile.forEach((b,i)=>{ return P.part(ctx,'ballot-profile-' + i,'card',() => {
+      const p=K.progress(s.p,{i:i+2,n:8}),y=223+i*95;
+      K.paint(ctx,{p,anchor:[228,y+42.5],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.teal][0],x:-162,y:-42.5,w:324,h:85}));
+      {[
+        ["label-text",b.n+' voters',85,y+34,p,{}],
+        ["label-text",b.rank.join(' > '),85,y+73,p,{...H.dim}]
+      ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
+        K.scope(ctx,{...H.row,label:text},()=>
+          K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
     }); });
     if(method==='compare'||method==='fptp') {
-      const p=window.EXPLAIN.parts.progress(K.part(s,3));
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,440,147,792,252,p,C.blue,K.hot(s,'fptp'))));
-      window.EXPLAIN.parts.leaf(ctx, "label-first-past-the-post-1-seat", 'label', () => (K.text(ctx,'First-past-the-post · 1 seat',468,195,p)));
-      ids.forEach((id,i)=>{ return window.EXPLAIN.parts.part(ctx, 'vote-'+id, 'group', () => {
-        const y=246+i*56,q=window.EXPLAIN.parts.progress(K.part(s,i+3)),w=300*result.first[id]/result.total;
-        window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.rect(ctx,534,y-24,w*F.ease.out(q),24,10,col[i])));
-        {window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,id,474,y,q)));window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,String(result.first[id]),850,y,q,{align:'right'})));}
+      const p=K.progress(s.p,{i:3,n:8});
+      P.leaf(ctx,"box",'card',() => K.paint(ctx,{p,anchor:[836,273],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.blue][(K.hot(s.highlight,{id:'fptp'}))?1:0],x:-396,y:-126,w:792,h:252})));
+      P.leaf(ctx,"label-first-past-the-post-1-seat",'label',() => K.scope(ctx,{...H.row,label:'First-past-the-post · 1 seat'},()=>
+        K.text(ctx,{text:'First-past-the-post · 1 seat',x:468,y:195,p:P.progress(p)})));
+      ids.forEach((id,i)=>{ return P.part(ctx,'vote-'+id,'group',() => {
+        const y=246+i*56,q=K.progress(s.p,{i:i+3,n:8}),w=300*result.first[id]/result.total;
+        K.box(ctx,{x:534,y:y-24,w:w*F.ease.out(q),h:24,radius:10,fill:col[i],isolate:false});
+        {[
+        ["label-text",id,474,y,q,{}],
+        ["label-text",String(result.first[id]),850,y,q,{align:'right'}]
+      ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
+        K.scope(ctx,{...H.row,label:text},()=>
+          K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
       }); });
       const winner=result.fptp.winners.length===1?result.fptp.winners[0]+' wins':'Tied';
-      window.EXPLAIN.parts.leaf(ctx, "label-callout", 'label', () => (K.call(ctx,s,863,246,938,273,winner,result.fptp.votes+' votes',window.EXPLAIN.parts.progress(K.part(s,6)))));
+      P.leaf(ctx,"label-callout",'label',() => K.callout(ctx,{x:863,y:246,lx:938,ly:273,text:winner,sub:result.fptp.votes+' votes',p:K.progress(s.p,{i:6,n:8}),t:s.t,labels:s.labels}));
     }
     if(method==='compare'||method==='pr') {
-      const p=window.EXPLAIN.parts.progress(K.part(s,4)),y=method==='pr'?164:423;
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,440,y,792,202,p,C.teal,K.hot(s,'pr'))));
-      window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,'List PR · '+nSeats+' seats',468,y+45,p)));
-      let seat=0;ids.forEach((id,i)=>{ return window.EXPLAIN.parts.part(ctx, 'seats-'+id, 'group', () => {for(let j=0;j<result.pr.seats[id];j++){ const _partToken19 = window.EXPLAIN.parts.begin(ctx, 'seat-' + j, 'group'); try {
-        const q=window.EXPLAIN.parts.progress(F.stagger(window.EXPLAIN.parts.progress(K.part(s,5)),seat,nSeats,0.35));
-        if(q>0){ctx.save();ctx.globalAlpha*=F.ease.out(q);window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (K.dot(ctx,482+seat*700/Math.max(1,nSeats-1),y+100,Math.min(15,280/nSeats)*(0.9+0.1*F.ease.back(q)),col[i])));ctx.restore();}seat++;
-      } finally { window.EXPLAIN.parts.end(_partToken19); } }}); });
-      if (s.labels) {window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,ids.map(id=>id+' '+result.pr.seats[id]).join('   ·   '),468,y+162,window.EXPLAIN.parts.progress(K.part(s,6)))));window.EXPLAIN.parts.leaf(ctx, "label-hare-quota", 'label', () => (K.text(ctx,'Hare quota',1204,y+162,window.EXPLAIN.parts.progress(K.part(s,6)),{align:'right',color:C.textDim})));}
+      const p=K.progress(s.p,{i:4,n:8}),y=method==='pr'?164:423;
+      P.leaf(ctx,"box",'card',() => K.paint(ctx,{p,anchor:[836,y+101],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.teal][(K.hot(s.highlight,{id:'pr'}))?1:0],x:-396,y:-101,w:792,h:202})));
+      P.leaf(ctx,"label-text",'label',() => K.scope(ctx,{...H.row,label:'List PR · '+nSeats+' seats'},()=>
+        K.text(ctx,{text:'List PR · '+nSeats+' seats',x:468,y:y+45,p:P.progress(p)})));
+      let seat=0;ids.forEach((id,i)=>{ return P.part(ctx,'seats-'+id,'group',() => {for(let j=0;j<result.pr.seats[id];j++){ K.scope(ctx,{id:'seat-' + j},()=>{
+        const q=P.progress(F.stagger(K.progress(s.p,{i:5,n:8}),seat,nSeats,0.35));
+        if(q>0){ctx.save();ctx.globalAlpha*=F.ease.out(q);K.marker(ctx,{x:482+seat*700/Math.max(1,nSeats-1),y:y+100,rx:Math.min(15,280/nSeats)*(0.9+0.1*F.ease.back(q)),fill:col[i],isolate:false});ctx.restore();}seat++;
+      }); }}); });
+      if (s.labels) {[
+        ["label-text",ids.map(id=>id+' '+result.pr.seats[id]).join('   ·   '),468,y+162,K.progress(s.p,{i:6,n:8}),{}],
+        ["label-hare-quota",'Hare quota',1204,y+162,K.progress(s.p,{i:6,n:8}),{align:'right',...H.dim}]
+      ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
+        K.scope(ctx,{...H.row,label:text},()=>
+          K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
     }
     if(method==='irv') {
-      const rounds=result.irv.rounds,ri=F.clamp(Math.floor(K.num(o.round,0)),0,rounds.length-1),a=rounds[ri],b=rounds[ri+1]||a;
-      const u=F.ease.inOut(F.clamp(K.num(o.transfer,1))),moving={...a.votes};let exhausted=a.exhausted,moved=0;
+      const rounds=result.irv.rounds,ri=F.clamp(Math.floor(K.number(o.round,{fallback:0})),0,rounds.length-1),a=rounds[ri],b=rounds[ri+1]||a;
+      const u=F.ease.inOut(F.clamp(K.number(o.transfer,{fallback:1}))),moving={...a.votes};let exhausted=a.exhausted,moved=0;
       if(a.eliminated&&a!==b) Object.entries(a.transfers).forEach(([id,n])=>{
         const k=Math.floor(n*u);moved+=k;if(id==='__exhausted')exhausted+=k;else moving[id]+=k;
       });
       if(a.eliminated&&a!==b)moving[a.eliminated]-=moved;
-      const p=window.EXPLAIN.parts.progress(K.part(s,3));window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,440,147,792,478,p,C.blue,K.hot(s,'irv'))));
-      {window.EXPLAIN.parts.leaf(ctx, "label-instant-runoff-irv-1-seat", 'label', () => (K.text(ctx,'Instant runoff (IRV) · 1 seat',468,196,p)));window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,'Round '+(ri+1),494,254,p)));window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,u<1?'Transfer':'Round '+(a===b?ri+1:ri+2),929,254,p)));}
-      ids.forEach((id,i)=>{ return window.EXPLAIN.parts.part(ctx, 'vote-'+id, 'group', () => {
-        const y=315+i*57,q=window.EXPLAIN.parts.progress(K.part(s,i+3));
-        if(q>0){ctx.save();ctx.globalAlpha*=F.ease.out(q);window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (K.dot(ctx,480,y-13,7*F.ease.back(q),col[i])));window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (K.dot(ctx,916,y-13,7*F.ease.back(q),col[i])));ctx.restore();}
-        {window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,id+'  '+a.votes[id],501,y,q)));window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,id+'  '+moving[id],938,y,q)));}
+      const p=K.progress(s.p,{i:3,n:8});P.leaf(ctx,"box",'card',() => K.paint(ctx,{p,anchor:[836,386],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.blue][(K.hot(s.highlight,{id:'irv'}))?1:0],x:-396,y:-239,w:792,h:478})));
+      {[
+        ["label-instant-runoff-irv-1-seat",'Instant runoff (IRV) · 1 seat',468,196,p,{}],
+        ["label-text",'Round '+(ri+1),494,254,p,{}],
+        ["label-text",u<1?'Transfer':'Round '+(a===b?ri+1:ri+2),929,254,p,{}]
+      ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
+        K.scope(ctx,{...H.row,label:text},()=>
+          K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
+      ids.forEach((id,i)=>{ return P.part(ctx,'vote-'+id,'group',() => {
+        const y=315+i*57,q=K.progress(s.p,{i:i+3,n:8});
+        if(q>0){ctx.save();ctx.globalAlpha*=F.ease.out(q);K.marker(ctx,{x:480,y:y-13,rx:7*F.ease.back(q),fill:col[i],isolate:false});K.marker(ctx,{x:916,y:y-13,rx:7*F.ease.back(q),fill:col[i],isolate:false});ctx.restore();}
+        {[
+        ["label-text",id+'  '+a.votes[id],501,y,q,{}],
+        ["label-text",id+'  '+moving[id],938,y,q,{}]
+      ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
+        K.scope(ctx,{...H.row,label:text},()=>
+          K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
       }); });
       const destinations=Object.keys(a.transfers).filter(id=>id!=='__exhausted');
       if(a.eliminated&&destinations.length===1){
         const from=ids.indexOf(a.eliminated),to=ids.indexOf(destinations[0]);
         const pts=[[685,302+from*57],[785,302+from*57],[785,302+to*57],[889,302+to*57]];
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (K.edge(ctx,pts,window.EXPLAIN.parts.progress(K.part(s,6)),s.t,K.hot(s,a.eliminated))));
-        if(u>0&&u<1) {const q=F.at(F.poly(pts),u);window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (F.glow(ctx,q[0],q[1],24,C.amber,0.7)));window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (K.dot(ctx,q[0],q[1],6,C.amberCore)));}
+        P.leaf(ctx,"line",'edge',() => H.edge(ctx,pts,K.progress(s.p,{i:6,n:8}),s.t,K.hot(s.highlight,{id:a.eliminated})));
+        if(u>0&&u<1) {const q=F.at(F.poly(pts),u);P.leaf(ctx,"detail",'mark',() => F.glow(ctx,q[0],q[1],24,C.amber,0.7));P.leaf(ctx,"dot",'mark',() => K.marker(ctx,{x:q[0],y:q[1],rx:6,fill:C.amberCore,isolate:false}));}
       }
       {
         const transfer=a.eliminated?'Eliminate '+a.eliminated+'; reassign next choices.':'No elimination needed in this round.';
-        if(s.labels) window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,transfer,468,491,window.EXPLAIN.parts.progress(K.part(s,6)))));
+        if(s.labels) P.leaf(ctx,"label-text",'label',() => K.scope(ctx,{...H.row,label:transfer},()=>
+        K.text(ctx,{text:transfer,x:468,y:491,p:K.progress(s.p,{i:6,n:8})})));
         const final=u===1&&b===rounds[rounds.length-1];
         const message=final&&result.irv.winner?result.irv.winner+' wins: '+b.votes[result.irv.winner]+' of '+b.active+' active votes':final&&result.irv.status==='tie'?'Elimination tie: rule needed':final&&result.irv.status==='exhausted'?'All remaining ballots exhausted':'Transfers completed: '+moved;
-        if (s.labels) window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,message,468,545,window.EXPLAIN.parts.progress(K.part(s,7)),{color:C.amber})));
-        if (s.labels) window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (K.text(ctx,'Exhausted ballots: '+exhausted,468,596,window.EXPLAIN.parts.progress(K.part(s,7)),{color:C.textDim})));
+        if (s.labels) P.leaf(ctx,"label-text",'label',() => K.scope(ctx,{...H.row,label:message},()=>
+        K.text(ctx,{text:message,x:468,y:545,p:K.progress(s.p,{i:7,n:8}),color:C.amber})));
+        if (s.labels) P.leaf(ctx,"label-text",'label',() => { const text='Exhausted ballots: '+exhausted; return K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:468,y:596,p:K.progress(s.p,{i:7,n:8}),...H.dim})); });
       }
     }
-    if(s.labels) window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,['FPTP / list PR use first choices; IRV uses the full rankings.',
-      'Simplified: 1 seat for FPTP / IRV; multiple seats for list PR.'],48,656,window.EXPLAIN.parts.progress(K.part(s,7)),{leading:42,color:C.textDim})));
-    K.end(ctx);return result;
+    if(s.labels) P.leaf(ctx,"label",'label',() => (['FPTP / list PR use first choices; IRV uses the full rankings.',
+      'Simplified: 1 seat for FPTP / IRV; multiple seats for list PR.']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:48,y:656+i*42,p:K.progress(s.p,{i:7,n:8}),...H.dim}))));
+    return result;
+    });
   }
   K.register('govElections',{draw,count,ballots,candidates});
 })();

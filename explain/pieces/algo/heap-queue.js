@@ -6,7 +6,8 @@
    Parts: heap > item-<identity> > label, edge-slot-1; array > item-<identity>;
    output > removed; status, detail. This is not a BST or a sorted array. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C,F=FLAT;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C,F=FLAT;
   function make(o={}){
     const values=o.values===undefined?[2,5,4,9,7]:o.values,insert=o.insert===undefined?1:o.insert;
     if(!H.ints(values,0,99,1,5)||!Number.isInteger(insert)||insert<0||insert>99)return {error:'Use 1–5 priorities and an insert value, all integers 0–99.'};
@@ -24,27 +25,28 @@
       snap('Compare with smaller child',heap[i].value+' > '+heap[j].value+' ?', [heap[i].id,heap[j].id]);if(heap[i].value<=heap[j].value)break;const ids=[heap[i].id,heap[j].id];swap(i,j);snap('Sift down: swap','Restore parent ≤ child.',ids);i=j;}
     snap('Queue ready again','Only the minimum must be at the root.');return {trace,removed};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const sample=H.sample(m.trace,o),s=sample.state,b=sample.next;
       const moving=b.action.startsWith('Sift ')&&b.heap.length===s.heap.length,u=moving?sample.u:0;
       H.title(ctx,o,'Min-heap as a priority queue','Lower number = higher priority. Fill the tree left to right.');
       const pos=[[510,206],[300,310],[720,310],[195,414],[405,414],[615,414]];
-      H.group(ctx,'heap',()=>{
+      K.scope(ctx,{id:'heap'},()=>{
         s.heap.forEach((v,i)=>{if(i)H.edge(ctx,o,'edge-slot-'+i,pos[Math.floor((i-1)/2)],pos[i]);});
         s.heap.forEach((v,i)=>{const j=b.heap.findIndex(x=>x.id===v.id),to=pos[j<0?i:j];H.node(ctx,o,'item-'+v.id,F.lerp(pos[i][0],to[0],u),F.lerp(pos[i][1],to[1],u),v.value,C.tealDk,s.active.includes(v.id));});
       });
-      H.group(ctx,'array',()=>{
+      K.scope(ctx,{id:'array'},()=>{
         H.text(ctx,o,'heading','Array order',48,501);
         s.heap.forEach((v,i)=>{const j=b.heap.findIndex(x=>x.id===v.id);H.card(ctx,o,'item-'+v.id,360+F.lerp(i,j<0?i:j,u)*96,493,84,60,[v.value],C.blue,s.active.includes(v.id));});
       });
-      H.group(ctx,'output',()=>{
+      K.scope(ctx,{id:'output'},()=>{
         H.text(ctx,o,'heading','Removed',965,240);
         if(s.removed)H.node(ctx,o,'removed',1050,320,s.removed.value,C.blue,false,42);
       });
       H.annotation(ctx,o,'status',s.action,48,576,{color:C.amberCore});H.annotation(ctx,o,'detail',s.detail,48,625);
       H.note(ctx,o,'Same heap in both views; siblings need not be sorted.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoHeap',{make,draw});
+  K.register('algoHeap',{make,draw});
 })();

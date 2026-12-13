@@ -9,7 +9,7 @@
    layout(o) returns validated data, domain and plotting coordinates. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.oceanHelpers, C = F.C;
+  const {oceanHelpers:H,kit:K,parts:P}=window.EXPLAIN, F = window.FLAT, C = F.C;
   function layout(o = {}) {
     const data = (Array.isArray(o.data) ? o.data : []).filter(d => d && Number.isFinite(d.value)).map(d => ({label:String(d.label === undefined ? '' : d.label), value:d.value}));
     const b = Array.isArray(o.box) && o.box.length === 4 && o.box.every(Number.isFinite) && o.box[2] > 0 && o.box[3] > 0 ? o.box : [180,200,900,350];
@@ -20,27 +20,30 @@
     return {data,box:b,domain:[lo,hi],at};
   }
   function draw(ctx, V, options = {}) {
-    const o = H.options(options), L = layout(o), [x,y,w,h] = L.box, [lo,hi] = L.domain;
-    if (!H.begin(ctx,V,o)) return;
-    window.EXPLAIN.parts.part(ctx,String("axes"),'region',()=> (H.item(ctx,o,0,1,x,y,()=> {
+    const o = K.state(options,{labels:'boolean'}), L = layout(o), [x,y,w,h] = L.box, [lo,hi] = L.domain;
+    return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    P.part(ctx,String("axes"),'region',()=> (H.item(ctx,o,0,1,x,y,()=> {
       H.path(ctx,[[x,y],[x,y+h],[x+w,y+h]],C.blueLt,3);
       const ticks = Array.isArray(o.ticks) ? o.ticks.filter(Number.isFinite) : [lo,(lo+hi)/2,hi];
-      ticks.filter(v=>v>=lo && v<=hi).forEach(v=> { return window.EXPLAIN.parts.part(ctx,String(v),'axis',()=>{
+      ticks.filter(v=>v>=lo && v<=hi).forEach(v=> { return P.part(ctx,String(v),'axis',()=>{
         const yy=L.at(0,v)[1]; H.path(ctx,[[x,yy],[x+w,yy]],F.rgba(C.blueLt,0.18),2);
-        H.content(ctx,o,String(+v.toFixed(3)),x-18,yy+12,{align:'right'});
+        K.scope(ctx,{id:'label',kind:'label',label:String(String(+v.toFixed(3)))},()=>K.text(ctx,
+      {text:String(+v.toFixed(3)),x:x-18,y:yy+12,p:P.progress(o.p),shadow:true,align:'right'}));
       }); });
     })));
-    L.data.forEach((d,i)=>window.EXPLAIN.parts.part(ctx,String(d.label),'group',()=> (H.item(ctx,o,i,L.data.length,...L.at(i,d.value),p=> {
+    L.data.forEach((d,i)=>P.part(ctx,String(d.label),'group',()=> (H.item(ctx,o,i,L.data.length,...L.at(i,d.value),p=> {
       if (d.value < lo || d.value > hi) return;
       const a=L.at(i,d.value), c=H.color(o,d.label,C.tealLt);
       if(o.connect && i>0 && L.data[i-1].value>=lo && L.data[i-1].value<=hi) H.path(ctx,[L.at(i-1,L.data[i-1].value),a],C.teal,4);
       H.dot(ctx,a[0],a[1],10*F.ease.back(p),c);
-      if(H.highlight(o,d.label)>0)H.ellipse(ctx,a[0],a[1],16+Math.sin(o.t*2),16+Math.sin(o.t*2),F.rgba(C.coral,0.6),false,2);
-      H.content(ctx,o,String(d.value)+(o.unit || ''),a[0],a[1]-22,{align:'center'});
-      H.content(ctx,o,d.label,a[0],y+h+54,{align:'center'});
+      if(H.highlight(o,d.label)>0)K.marker(ctx,{...H.ellipseInk,x:a[0],y:a[1],rx:16+Math.sin(o.t*2),ry:16+Math.sin(o.t*2),
+      fill:null,stroke:F.rgba(C.coral,0.6),width:2});
+      K.scope(ctx,{id:'label',kind:'label',label:String(String(d.value)+(o.unit || ''))},()=>K.text(ctx,
+      {text:String(d.value)+(o.unit || ''),x:a[0],y:a[1]-22,p:P.progress(o.p),shadow:true,align:'center'}));
+      K.scope(ctx,{id:'label',kind:'label',label:String(d.label)},()=>K.text(ctx,{text:d.label,x:a[0],y:y+h+54,p:P.progress(o.p),shadow:true,align:'center'}));
     }))));
     if(o.title) H.text(ctx,o,o.title,x,y-48);
-    ctx.restore();
+    });
   }
-  H.register('oceanChart',{draw,layout});
+  K.register('oceanChart',{draw,layout});
 })();

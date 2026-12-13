@@ -7,18 +7,23 @@
    All pathways overlap; no hard 10 s or 2 min cutoffs. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, H = EX.muscleKit;
+  const {muscleKit:H,kit:K,parts:P}=window.EXPLAIN, F = window.FLAT, C = F.C;
   const DATA = [
     { id: 'pcr', color: C.amber, points: [[0, 1], [2, 0.96], [5, 0.7], [10, 0.35], [20, 0.12], [30, 0.06], [60, 0.03], [120, 0.02], [300, 0.01]] },
     { id: 'glycolytic', color: C.coral, points: [[0, 0.08], [2, 0.25], [5, 0.55], [10, 0.74], [20, 0.82], [30, 0.78], [60, 0.59], [120, 0.35], [180, 0.23], [300, 0.16]] },
     { id: 'oxidative', color: C.tealLt, points: [[0, 0.09], [2, 0.15], [5, 0.24], [10, 0.37], [20, 0.55], [30, 0.65], [60, 0.78], [120, 0.85], [300, 0.89]] }
   ];
-  const plotTime = s => Math.log1p(Math.max(0, H.num(s)));
+  const plotTime = s => Math.log1p(Math.max(0, K.number(s)));
   const series = () => DATA.map(s => ({ id: s.id, color: s.color, points: s.points.map(q => q.slice()) }));
   function draw(ctx, V, o = {}) {
-    if (!H.begin(ctx, V, o)) return;
-    const p = H.progress(o), sec = F.clamp(H.num(o.seconds, H.time(o)), 0, 300);
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.header(ctx, 'Overlapping energy systems', 'Relative ATP supply rate • schematic, overlapping pathways', o)));
+    o=K.state(o,{labels:'boolean'});
+    return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    const p = o.p, sec = F.clamp(K.number(o.seconds,{fallback:o.t}), 0, 300);
+    K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
+    if (o.labels===false) return;
+    K.text(ctx,{...H.titleInk,text:'Overlapping energy systems',p:P.progress(o.p)});
+    K.text(ctx,{...H.subInk,text:'Relative ATP supply rate • schematic, overlapping pathways',p:K.progress(o.p,{i:1,n:3})});
+})));
     const source = Array.isArray(o.series) ? o.series : series();
     const data = source.filter(s => s && typeof s === 'object').map(s => Object.assign({}, s,
       { points: H.cleanPoints(s.points).map(q => [plotTime(q[0]), q[1]]) }));
@@ -27,12 +32,18 @@
       cursor: plotTime(sec), xTicks: [0, 10, 30, 120, 300].map(s => ({ value: plotTime(s), label: s < 60 ? s + ' s' : s / 60 + ' min' })),
       xLabel: 'Time since effort began • nonlinear axis'
     }));
-    window.EXPLAIN.parts.link(ctx, "label", 'label', "pcr", () => (H.call(ctx, o, plot.X(plotTime(4)), plot.Y(0.8), 60, 166, 'Phosphocreatine', 'High early (~10 s)', C.amber, 0, 3)));
-    window.EXPLAIN.parts.link(ctx, "label", 'label', "glycolytic", () => (H.call(ctx, o, plot.X(plotTime(20)), plot.Y(0.82), 472, 166, 'Glycolytic', 'Up to ~2 min*', C.coral, 1, 3)));
-    window.EXPLAIN.parts.link(ctx, "label", 'label', "oxidative", () => (H.call(ctx, o, plot.X(plotTime(180)), plot.Y(0.87), 912, 166, 'Oxidative', 'Builds; continues', C.tealLt, 2, 3)));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, ['*Rough guides for hard efforts, not switch-over times.', 'Simplified curves; effort, fitness and task change the balance.'], o)));
-    H.end(ctx);
+    P.link(ctx, "label", 'label', "pcr", () => (K.scope(ctx,H.labelPart,()=>
+      K.callout(ctx,{x:plot.X(plotTime(4)),y:plot.Y(0.8),lx:60,ly:166,text:'Phosphocreatine',sub:'High early (~10 s)',color:C.amber,p:K.progress(o.p,{n:3}),t:o.t,labels:o.labels}))));
+    P.link(ctx, "label", 'label', "glycolytic", () => (K.scope(ctx,H.labelPart,()=>
+      K.callout(ctx,{x:plot.X(plotTime(20)),y:plot.Y(0.82),lx:472,ly:166,text:'Glycolytic',sub:'Up to ~2 min*',color:C.coral,p:K.progress(o.p,{i:1,n:3}),t:o.t,labels:o.labels}))));
+    P.link(ctx, "label", 'label', "oxidative", () => (K.scope(ctx,H.labelPart,()=>
+      K.callout(ctx,{...H.callInk,x:plot.X(plotTime(180)),y:plot.Y(0.87),lx:912,ly:166,text:'Oxidative',sub:'Builds; continues',p:K.progress(o.p,{i:2,n:3}),t:o.t,labels:o.labels}))));
+    P.leaf(ctx, "note", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (o.labels===false) return;
+(['*Rough guides for hard efforts, not switch-over times.', 'Simplified curves; effort, fitness and task change the balance.']).slice(0,
+      2).forEach((s,i)=>K.text(ctx,{...H.ink,text:s,x:48,y:648+i*43,p:K.progress(o.p,{i:i+1,n:3}),color:C.textDim}));
+})));
+    });
   }
-  EX.energySystems = { draw, series, plotTime };
-  window.EXPLAIN.parts.attach(EX.energySystems,'energySystems',2); EX.pieces.energySystems = EX.energySystems;
+  K.register('energySystems',{draw,series,plotTime});
 })();

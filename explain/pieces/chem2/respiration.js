@@ -4,7 +4,7 @@
    Electron carriers feed oxidative phosphorylation, NOT a direct carbon arrow.
    No detailed pathway, transport stoichiometry or prokaryotic location model. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C,K=EX.kit;
   const stages=[{id:'glycolysis',lines:['glycolysis'],loc:'cytosol',out:'2 pyruvate',atp:'2 ATP net'},
     {id:'oxidation',lines:['pyruvate','oxidation'],loc:'matrix',out:'2 acetyl-CoA',atp:'0 ATP'},
     {id:'krebs',lines:['Krebs cycle'],loc:'matrix',out:'4 CO₂',atp:'2 ATP equiv.'},
@@ -26,5 +26,5 @@
     {H.reference(ctx, "NADH / FADH₂ carry electrons to the ETC", 'label', () => ((o.labels && H.text(ctx,'NADH / FADH₂ carry electrons to the ETC',640,125,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'}))));H.leaf(ctx, "+ 2 CO₂", 'label', () => (H.text(ctx,'+ 2 CO₂',500,599,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));}
     H.reference(ctx, "call", 'label', () => (H.call(ctx,o,1100,490,820,605,'≈ 30–32 ATP total')));
     H.leaf(ctx, "Simplified aerobic eukaryotic model; ATP yield varies.", 'label', () => (H.note(ctx,'Simplified aerobic eukaryotic model; ATP yield varies.',o)));
-  });}H.register('respiration',{draw,stages});
+  });}K.register('respiration',{draw,stages});
 })();

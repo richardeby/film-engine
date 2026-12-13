@@ -6,7 +6,7 @@
    hypotheses. No claim that scales literally stretched into flight feathers. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   const kinds=['filament','tuft','vaned','flight'];
   function feather(ctx,x,y,size,o={}){ return window.EXPLAIN.parts.part(ctx, "feather", 'region', () => {
     if(!Number.isFinite(size)||size<=0)return;
@@ -96,6 +96,6 @@ const _scopeA1811 = window.EXPLAIN.parts.begin(ctx, "vane", 'region', undefined)
     }
     ctx.restore();
   }
-  H.register('feathers',{draw,feather,kinds});
+  K.register('feathers',{draw,feather,kinds});
 window.EXPLAIN.parts.attach(window.EXPLAIN.feathers, 'feathers', 4, ['feather']);
 })();

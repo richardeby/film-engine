@@ -4,7 +4,7 @@
    Branch positions represent detector channels, not calibrated field trajectories
    or spinning balls. t moves symbolic ensemble markers only along allowed channels. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
   function model(o={}){const input=o.input==='z-plus'?'z-plus':'unpolarized',axis=o.axis==='x'?'x':'z',plus=input==='z-plus'&&axis==='z'?1:.5;return {input,axis,plus,minus:1-plus};}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,s=>{const m=model(o);
     H.title(ctx,s,'Spin: Stern–Gerlach splitting','Spin ½: two projections along the chosen axis');
@@ -29,5 +29,5 @@
     H.label(ctx,s,'spin','Intrinsic angular momentum; no spinning ball model.',60,620);
     H.note(ctx,s,'Neutral atoms; channel paths and speeds are schematic.');
   });}
-  H.register('quantumSternGerlach',{draw,model});
+  K.register('quantumSternGerlach',{draw,model});
 })();

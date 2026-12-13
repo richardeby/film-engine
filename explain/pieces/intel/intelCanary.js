@@ -4,10 +4,10 @@
    Matching a copy narrows its circulation history; it does not prove who leaked it. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers;
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,K=EX.kit;
   H.register('intelCanary',(ctx,o)=>{
     const variants=Array.isArray(o.variants)&&o.variants.length===3?o.variants:['Version A','Version B','Version C'];
-    const match=F.clamp(Math.round(H.num(o.match,1)),0,2);
+    const match=F.clamp(Math.round(K.num(o.match,1)),0,2);
     H.heading(ctx,o,'Canary trap: compare document variants','Hypothetical copies carry small differences');
     variants.forEach((s,i)=>window.EXPLAIN.parts.part(ctx,String('copy-'+(i+1)),'group',()=> (H.item(ctx,225+i*415,305,window.EXPLAIN.parts.progress(H.part(o,i,3)),()=>{
       H.box(ctx,-145,-122,290,244,C.ink,H.on(o,i)||i===match?C.coral:C.tealDk);

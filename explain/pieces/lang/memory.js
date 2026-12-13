@@ -6,7 +6,7 @@
    object placement is a language/runtime choice, not a universal physical map. */
 (function () {
   'use strict';
-  const F = FLAT, C = F.C, H = EXPLAIN.langHelpers;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C, H = EXPLAIN.langHelpers;
   function make(o = {}) {
     const defaults = [{ id: 'A', refs: ['B'] }, { id: 'B', refs: ['A'] }, { id: 'C', refs: ['D'] }, { id: 'D', refs: ['C'] }];
     const source = Array.isArray(o.objects) ? o.objects : defaults, objects = [], ids = new Set();
@@ -22,35 +22,37 @@
     return { objects, roots, transientRoots, live: reachable(roots.concat(transientRoots)), marked: reachable(roots) };
   }
   function draw(ctx, V, options = {}) {
-    const o = H.begin(ctx, V, options), m = make(o), phase = ['live', 'release', 'mark', 'sweep'].includes(o.phase) ? o.phase : o.t < 2 ? 'live' : o.t < 3 ? 'release' : o.t < 5 ? 'mark' : 'sweep';
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Memory: stack, heap and references', 'Schematic tracing collector; stack frames hold roots into the heap.', o)));
-    window.EXPLAIN.parts.fragment(ctx, "stack", 'card', null, () => (H.text(ctx, 'Call stack', 70, 190, o))); window.EXPLAIN.parts.fragment(ctx, "heap", 'card', null, () => (H.text(ctx, 'Heap', 725, 190, o)));
-    window.EXPLAIN.parts.fragment(ctx, "stack", 'card', null, () => (H.pop(ctx, 55, 225, window.EXPLAIN.parts.progress(o.p), () => window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx, 0, 0, 350, 335, C.ink, C.tealDk))))));
-    window.EXPLAIN.parts.fragment(ctx, "heap", 'card', null, () => (H.pop(ctx, 680, 225, window.EXPLAIN.parts.progress(o.p), () => window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx, 0, 0, 535, 335, C.ink, C.tealDk))))));
+    const o = K.state(options), m = make(o), phase = ['live', 'release', 'mark', 'sweep'].includes(o.phase) ? o.phase : o.t < 2 ? 'live' : o.t < 3 ? 'release' : o.t < 5 ? 'mark' : 'sweep';
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
+    P.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Memory: stack, heap and references', 'Schematic tracing collector; stack frames hold roots into the heap.', o)));
+    P.fragment(ctx, "stack", 'card', null, () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Call stack',x:70,y:190,p:P.progress(o.p),shadow:true}))));
+    P.fragment(ctx, "heap", 'card', null, () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Heap',x:725,y:190,p:P.progress(o.p),shadow:true}))));
+    P.fragment(ctx, "stack", 'card', null, () => (H.pop(ctx, 55, 225, P.progress(o.p), () => P.leaf(ctx, "box", 'card', () => (H.box(ctx, 0, 0, 350, 335, C.ink, C.tealDk))))));
+    P.fragment(ctx, "heap", 'card', null, () => (H.pop(ctx, 680, 225, P.progress(o.p), () => P.leaf(ctx, "box", 'card', () => (H.box(ctx, 0, 0, 535, 335, C.ink, C.tealDk))))));
     const pos = [[790, 310], [1090, 310], [790, 475], [1090, 475]], point = (id) => pos[m.objects.findIndex((q) => q.id === id)];
-    window.EXPLAIN.parts.link(ctx, 'main-frame', 'card', 'stack', () => (H.card(ctx, 230, 480, 290, 100, ['main frame'], window.EXPLAIN.parts.progress(H.part(o, 0, 4)), C.blue)));
-    if (phase === 'live') window.EXPLAIN.parts.link(ctx, 'helper-frame', 'card', 'stack', () => (H.card(ctx, 230, 310, 290, 100, ['helper frame'], window.EXPLAIN.parts.progress(H.part(o, 1, 4)), C.tealDk)));
-    else window.EXPLAIN.parts.link(ctx, 'returned', 'label', 'stack', () => ((H.annotationEnabled(o, "return-status") ? H.text(ctx, 'helper returned', 75, 315, o, { color: C.textDim }) : undefined)));
+    P.link(ctx, 'main-frame', 'card', 'stack', () => (H.card(ctx, 230, 480, 290, 100, ['main frame'], K.progress(o.p,{n:4,spread:.48}), C.blue)));
+    if (phase === 'live') P.link(ctx, 'helper-frame', 'card', 'stack', () => (H.card(ctx, 230, 310, 290, 100, ['helper frame'], K.progress(o.p,{i:1,n:4,spread:.48}), C.tealDk)));
+    else P.link(ctx, 'returned', 'label', 'stack', () => ((H.annotationEnabled(o, "return-status") ? K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'helper returned',x:75,y:315,p:P.progress(o.p),shadow:true, color: C.textDim })) : undefined)));
     const isFree = (id) => phase === 'sweep' && !m.marked.includes(id);
     m.objects.forEach((q, i) => {
       if (isFree(q.id)) return;
-      q.refs.forEach((id) => { const _partC3042 = window.EXPLAIN.parts.begin(ctx, 'reference-'+q.id+'-to-'+id, 'edge', undefined, 'heap'); try {
+      q.refs.forEach((id) => { const _partC3042 = P.begin(ctx, 'reference-'+q.id+'-to-'+id, 'edge', undefined, 'heap'); try {
         if (isFree(id)) return;
         const a = pos[i], b = point(id), dir = b[0] >= a[0] ? 1 : -1, y = a[1] + dir * 18;
-        window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[a[0] + dir * 62, y], [b[0] - dir * 62, b[1] + dir * 18]], window.EXPLAIN.parts.progress(H.part(o, i, 4)), C.blueLt)));
-      } finally { window.EXPLAIN.parts.end(_partC3042); } });
+        P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[a[0] + dir * 62, y], [b[0] - dir * 62, b[1] + dir * 18]], K.progress(o.p,{i,n:4,spread:.48}), C.blueLt)));
+      } finally { P.end(_partC3042); } });
     });
-    m.roots.forEach((id) => { const _partC3327 = window.EXPLAIN.parts.begin(ctx, 'root-'+id, 'edge', undefined); try { const b = point(id); window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[378, 480], [540, 480], [610, b[1]], [b[0] - 65, b[1]]], window.EXPLAIN.parts.progress(o.p), C.amber))); } finally { window.EXPLAIN.parts.end(_partC3327); } });
-    if (phase === 'live') m.transientRoots.forEach((id) => { const _partC3499 = window.EXPLAIN.parts.begin(ctx, 'transient-root-'+id, 'edge', undefined); try { const b = point(id); window.EXPLAIN.parts.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[378, 310], [510, 310], [610, b[1]], [b[0] - 65, b[1]]], window.EXPLAIN.parts.progress(o.p), C.amber))); } finally { window.EXPLAIN.parts.end(_partC3499); } });
-    m.objects.forEach((q, i) => { const _partC3644 = window.EXPLAIN.parts.begin(ctx, 'object-'+q.id, 'node', undefined, 'heap'); try {
-      const p = window.EXPLAIN.parts.progress(H.part(o, i, 4)), [x, y] = pos[i], marked = m.marked.includes(q.id);
-      if (isFree(q.id)) window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, 128, 90, ['free'], p, C.navy)));
-      else window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, 128, 90, [q.id], p, (phase === 'mark' || phase === 'sweep') && !marked ? C.dusk : C.tealDk, window.EXPLAIN.parts.hot(null, o.highlight === q.id) || ((phase === 'mark' || phase === 'sweep') && marked))));
-    } finally { window.EXPLAIN.parts.end(_partC3644); } });
+    m.roots.forEach((id) => { const _partC3327 = P.begin(ctx, 'root-'+id, 'edge', undefined); try { const b = point(id); P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[378, 480], [540, 480], [610, b[1]], [b[0] - 65, b[1]]], P.progress(o.p), C.amber))); } finally { P.end(_partC3327); } });
+    if (phase === 'live') m.transientRoots.forEach((id) => { const _partC3499 = P.begin(ctx, 'transient-root-'+id, 'edge', undefined); try { const b = point(id); P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[378, 310], [510, 310], [610, b[1]], [b[0] - 65, b[1]]], P.progress(o.p), C.amber))); } finally { P.end(_partC3499); } });
+    m.objects.forEach((q, i) => { const _partC3644 = P.begin(ctx, 'object-'+q.id, 'node', undefined, 'heap'); try {
+      const p = K.progress(o.p,{i,n:4,spread:.48}), [x, y] = pos[i], marked = m.marked.includes(q.id);
+      if (isFree(q.id)) P.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, 128, 90, ['free'], p, C.navy)));
+      else P.leaf(ctx, "card", 'card', () => (H.card(ctx, x, y, 128, 90, [q.id], p, (phase === 'mark' || phase === 'sweep') && !marked ? C.dusk : C.tealDk, P.hot(null, o.highlight === q.id) || ((phase === 'mark' || phase === 'sweep') && marked))));
+    } finally { P.end(_partC3644); } });
     const captions = { live: 'Roots keep reachable objects alive.', release: 'Returning removes the helper frame and its root.', mark: 'Trace from roots; unreachable objects are collectible.', sweep: 'Reclaim unmarked objects; reachable objects remain.' };
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, 550, 480, 65, 620, 'Reference / root')));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, captions[phase], o)));
-    H.end(ctx);
+    P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:550,y:480,lx:65,ly:620,text:'Reference / root',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false}))));
+    P.leaf(ctx, "note", 'label', () => (H.footer(ctx, captions[phase], o)));
+    });
   }
-  H.register('langMemory', { draw, make });
+  K.register('langMemory',{ draw, make });
 })();

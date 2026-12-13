@@ -5,7 +5,7 @@
    eyes/{eye-left/pupil,eye-right/pupil,label}, muscle/{trace,label},
    dream-label, rem-label, nrem-note, breathing-note. No pack dependencies. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){o=H.options(o);H.view(ctx,V,o,()=>{
     H.sleeper(ctx,'sleeper',100,340,450,o);
     H.part(ctx,'dream','group',o,q=>{
@@ -34,5 +34,5 @@
     H.annotation(ctx,'nrem-note','Dreaming also occurs in NREM sleep.',640,639,o,{align:'center'});
     H.annotation(ctx,'breathing-note','Breathing continues. All motion is schematic.',640,688,o,{align:'center',color:C.textDim});
   });}
-  H.register('dreamsREM',{draw});
+  K.register('dreamsREM',{draw});
 })();

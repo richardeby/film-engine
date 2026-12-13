@@ -5,7 +5,8 @@
    labels <=12 chars. highlight: row ID or column ID (heading), values via
    parts['row-id/column-id']. Unknown never means absent. Fictional examples
    only. No totals, score weights, current competitors or winner implied. */
-(function(){'use strict';const H=EXPLAIN.mresearchKit,C=FLAT.C;
+(function(){'use strict';
+const H=EXPLAIN.mresearchKit,C=FLAT.C, K=EXPLAIN.kit;
  const DEFAULT={columns:[{id:'a',label:'Product A'},{id:'b',label:'Product B'},{id:'c',label:'Product C'}],rows:[{id:'offline',label:'Offline use',values:['yes','no','unknown']},{id:'export',label:'Data export',values:['yes','yes','no']},{id:'teams',label:'Team sharing',values:['no','yes','yes']},{id:'support',label:'Live support',values:['unknown','no','yes']}]};
  function model(o={}){
   const D=o.data===undefined?DEFAULT:o.data,key=v=>v&&typeof v.id==='string'&&/^[a-z][a-z0-9-]{0,23}$/.test(v.id)&&typeof v.label==='string'&&v.label.trim()&&v.label.length<=12&&!/[\r\n]/.test(v.label);
@@ -16,10 +17,10 @@
   if(!D.rows.every(r=>Array.isArray(r.values)&&r.values.length===D.columns.length&&r.values.every(v=>['yes','no','unknown'].includes(v))))return H.bad('Each cell must be yes, no or unknown.');
   return {ok:true,columns:D.columns.map(c=>({...c})),rows:D.rows.map(r=>({...r,values:r.values.slice()}))};
  }
- H.register('mresearchCompetitors',(ctx,S)=>{
+ K.register('mresearchCompetitors',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
   const M=model(S);if(!M.ok)return H.problem(ctx,S,M.error);
   H.heading(ctx,S,'Competitor feature matrix','Fictional products; use consistent feature definitions.');
-  H.text(ctx,S,'feature-heading','Feature',76,213,{color:C.amberCore});
+  H.text(ctx,S,'feature-heading','Feature',76,213,H.amber);
   const w=850/M.columns.length;
   M.columns.forEach((c,j)=>H.text(ctx,S,c.id,c.label,378+w*(j+.5),213,{align:'center',size:38}));
   M.rows.forEach((r,i)=>H.scope(ctx,S,r.id,'row',T=>{
@@ -30,7 +31,7 @@
     H.text(ctx,U,'value',{yes:'Yes',no:'No',unknown:'?'}[value],x,y+12,{align:'center',color:value==='unknown'?C.amberCore:C.text});
    }));
   },i,M.rows.length));
-  H.text(ctx,S,'legend','Yes = present    No = absent    ? = not verified',52,604,{color:C.amberCore});
+  H.text(ctx,S,'legend','Yes = present    No = absent    ? = not verified',52,604,H.amber);
   H.note(ctx,S,'Check evidence dates, plans, versions and conditions.\nFeature counts alone do not establish customer fit.');
- },{model});
+ }),model});
 })();

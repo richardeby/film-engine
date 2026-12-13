@@ -8,7 +8,7 @@
    Shapes are identifying schematics, never measured architectural elevations. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const library = {
     pyramid: { title: 'Pyramid', sub: 'Egyptian true-pyramid type', features: [
       { id: 'apex', text: 'Apex', point: [0, -100], side: 'left' },
@@ -45,7 +45,7 @@
   function draw(ctx, V, o = {}) {
     if (!H.begin(ctx, V, o)) return;
     const S = H.state(o), kind = kinds.includes(o.kind) ? o.kind : 'pyramid', spec = library[kind];
-    const x = H.num(o.x, 640), y = H.num(o.y, 380), s = Math.max(0.01, H.num(o.size, 340) / 220);
+    const x = K.num(o.x, 640), y = K.num(o.y, 380), s = Math.max(0.01, K.num(o.size, 340) / 220);
     if (S.labels) H.title(ctx, spec.title, spec.sub, S.p);
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     // A small ground shadow fixes each object in place; no unsupported floating.
@@ -182,7 +182,7 @@
       rect('bed', -99, 63, 198, 14, C.teal, 3);
       rect('type', -48, 53, 96, 10, C.blue, 1);
       for (let i = 0; i < 12; i++) rect('type', -45 + i * 8, 47, 5, 6, C.blueLt, 1);
-      const phase = o.phase === undefined ? 0.5 + 0.5 * Math.sin(S.t * 1.5) : H.unit(o.phase, 0);
+      const phase = o.phase === undefined ? 0.5 + 0.5 * Math.sin(S.t * 1.5) : K.unit(o.phase, 0);
       rect('platen', -51, 12 + phase * 19, 102, 15, C.tealLt, 3);
       rect('connector', -6, 0, 12, 15 + phase * 19, C.blue, 2);
       for (const xx of [-76, 72]) for (const yy of [-91, 86]) dot('fasteners', xx, yy, 3, C.blueLt);
@@ -199,5 +199,5 @@
     }
     ctx.restore();
   }
-  H.register('histIcons', { draw, library, kinds });
+  K.register('histIcons', { draw, library, kinds });
 })();

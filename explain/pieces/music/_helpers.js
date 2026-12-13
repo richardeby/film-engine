@@ -7,21 +7,20 @@
    See docs/music/ASSETS-MUSIC.md and FACTS-MUSIC.md. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={};
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={},K=EX.kit;
   // Explicit annotation selectors; content does not consult this gate.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v:d;
-  H.clamp=(v,d=0,lo=0,hi=1)=>F.clamp(H.num(v,d),lo,hi);
+  H.clamp=(v,d=0,lo=0,hi=1)=>F.clamp(K.num(v,d),lo,hi);
   H.int=(v,d,lo,hi)=>Math.round(H.clamp(v,d,lo,hi));
   H.fmt=(v,d=2)=>Number(v.toFixed(d)).toString();
-  H.time=o=>H.num(o.t);
+  H.time=o=>K.num(o.t);
   H.high=(o,id)=>typeof o.highlight==='string'?+(o.highlight===id):
     Array.isArray(o.highlight)?+o.highlight.includes(id):H.clamp(o.highlight&&o.highlight[id]);
   H.color=(base,hot)=>F.mixHex(base,C.coral,H.clamp(hot));
   H.stage=(ctx,V,o,fn)=>{
     V=V||{};ctx.save();
-    try {ctx.translate(H.num(V.ox),H.num(V.oy));const s=H.clamp(V.s,1,.01,100);
+    try {ctx.translate(K.num(V.ox),K.num(V.oy));const s=H.clamp(V.s,1,.01,100);
       ctx.scale(s,s);ctx.globalAlpha*=H.clamp(o.alpha,1);ctx.lineCap='round';ctx.lineJoin='round';fn();
     } finally {ctx.restore();}
   };
@@ -50,10 +49,6 @@
   H.error=(ctx,o,message)=>{H.title(ctx,o,'Music asset: check options','Unsupported musical state.');H.annotation(ctx,o,'error',message,56,300,{color:C.coral});return {error:message};};
   H.pulse=o=>.5+.5*Math.sin(F.TAU*H.time(o)/2);
   H.display=s=>String(s).replaceAll('#','♯').replaceAll('b','♭');
-  H.register=(name,api)=>{
-    if(!name.startsWith('music')||EX[name]||EX.pieces[name])throw Error('Music registration collision: '+name);
-    P.attach(api,name);EX[name]=api;EX.pieces[name]=api;
-  };
   const naturals={C:0,D:2,E:4,F:5,G:7,A:9,B:11},letters='CDEFGAB';
   H.parseNote=name=>{
     const m=typeof name==='string'&&/^([A-G])([#b]?)$/.exec(name);

@@ -6,16 +6,15 @@
    No canvas creation, browser dependencies, random state, or external assets. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (x, d = 0) => Number.isFinite(x) ? x : d;
-  H.bound = (x, d, a, b) => F.clamp(H.num(x, d), a, b);
-  H.fixed = (x, n = 2) => H.num(x).toFixed(n);
+  H.bound = (x, d, a, b) => F.clamp(K.num(x, d), a, b);
+  H.fixed = (x, n = 2) => K.num(x).toFixed(n);
   H.begin = (ctx, V, o = {}) => {
     o = o || {}; V = V || { ox: 0, oy: 0, s: 1 };
-    const s = { p: H.bound(window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)), 1, 0, 1), t: H.num(o.t),
+    const s = { p: H.bound(window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)), 1, 0, 1), t: K.num(o.t),
       alpha: H.bound(o.alpha, 1, 0, 1), labels: o.labels !== false, highlight: o.highlight || {} };
-    ctx.save(); ctx.translate(H.num(V.ox), H.num(V.oy));
+    ctx.save(); ctx.translate(K.num(V.ox), K.num(V.oy));
     const z = H.bound(V.s, 1, 0.001, 100); ctx.scale(z, z);
     ctx.globalAlpha *= s.alpha * F.ease.out(window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)));
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';

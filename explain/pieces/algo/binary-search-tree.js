@@ -6,7 +6,8 @@
    then attach one leaf. No AVL/red-black rotations or automatic balancing.
    Parts: balanced/chain > node-<key> > label, edge-<parent>-<child>, count. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     const source=o.values===undefined?[1,2,3,4,5]:o.values,insert=o.insert===undefined?6:o.insert;
     if(!H.ints(source,0,99,3,5)||new Set(source).size!==source.length||!Number.isInteger(insert)||insert<0||insert>99||source.includes(insert))return {error:'Use 3–5 distinct keys 0–99 and a different insert key.'};
@@ -19,11 +20,12 @@
     for(let step=0;step<=Math.max(balanced.path.length,chain.path.length);step++)trace.push({step,balancedInserted:step>=balanced.path.length,chainInserted:step>=chain.path.length});
     return {values,keys,insert,balanced,chain,trace};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,'Binary search trees: shape changes the work','Insert '+m.insert+'. Left subtree < node < right subtree; unique keys.');
-      ['balanced','chain'].forEach((kind,k)=>H.group(ctx,kind,()=>{
+      ['balanced','chain'].forEach((kind,k)=>K.scope(ctx,{id:kind},()=>{
         const tree=m[kind],inserted=s[kind+'Inserted'],base=k*620,pos={};
         tree.nodes.forEach(n=>pos[n.key]=[base+80+m.keys.indexOf(n.key)*480/(m.keys.length-1),228+n.depth*(k?65:105)]);
         H.text(ctx,o,'heading',k?'Unbalanced starting tree':'Balanced starting tree',base+48,174,{color:k?C.tealLt:C.blueLt});
@@ -33,7 +35,7 @@
         H.annotation(ctx,o,'decision',inserted?'Attach '+m.insert+' as a leaf':m.insert+(m.insert<tree.path[s.step]?' < ':' > ')+tree.path[s.step]+'; go '+(m.insert<tree.path[s.step]?'left':'right'),base+48,649,{color:C.amberCore});
       }));
       H.note(ctx,o,'Same starting keys; insertion shown without any rebalancing.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoBST',{make,draw});
+  K.register('algoBST',{make,draw});
 })();

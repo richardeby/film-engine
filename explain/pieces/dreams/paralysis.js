@@ -5,7 +5,7 @@
    Parts: overlap/{label}, awareness/{label,bar}, atonia/{label,bar}, cursor,
    timing-note, experience, breathing-note, sensations-note, onset-note. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){o=H.options(o);H.view(ctx,V,o,()=>{
     H.annotation(ctx,'timing-note','Waking example · timing is schematic',640,139,o,{align:'center',color:C.textDim});
     H.part(ctx,'overlap','region',o,q=>{
@@ -30,7 +30,7 @@
       H.lines(ctx,'recovery',['Movement','returns'],1010,369,o,{align:'center',leading:43});
     });
     H.part(ctx,'cursor','mark',o,q=>{
-      const u=H.unit(o.u,F.mod(H.time(o),12)/12),xx=290+900*u;
+      const u=K.unit(o.u,F.mod(H.time(o),12)/12),xx=290+900*u;
       H.line(ctx,[[xx,177],[xx,424]],C.amberCore,2,q,[4,8]);
     });
     H.annotation(ctx,'experience','Aware, but temporarily unable to move',640,531,o,{align:'center',size:40});
@@ -38,5 +38,5 @@
     H.annotation(ctx,'sensations-note','Dreamlike sensations can occur.',640,636,o,{align:'center'});
     H.annotation(ctx,'onset-note','Can also happen while falling asleep.',640,687,o,{align:'center',color:C.textDim});
   });}
-  H.register('dreamsParalysis',{draw});
+  K.register('dreamsParalysis',{draw});
 })();

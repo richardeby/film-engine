@@ -7,7 +7,10 @@
    Inflation is shown before the hot plasma era, as a proposed precursor. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, A = EX.astro2;
+  
+  const F = window.FLAT, EX = window.EXPLAIN,K=EX.kit,Q=EX.parts, C = F.C, A = EX.astro2;
+  const {progress:pr,build:bd}=Q;
+  const O=A.optionsData;
   const events = [
     {key: 'inflation', label: 'Inflation', sub: 'Proposed early era', kind: 'inflation'},
     {key: 'plasma', label: 'Hot Big Bang', sub: 'Hot, dense plasma', kind: 'plasma'},
@@ -16,62 +19,64 @@
     {key: 'galaxies', label: 'Early galaxies', sub: 'In first billion yr', kind: 'galaxies'},
     {key: 'today', label: 'Today', sub: '≈13.8 billion yr', kind: 'today'}
   ];
-  function icon(ctx, x, y, kind, s, i) { return A.scope(ctx, kind, 'region', () => {
+  function icon(ctx, x, y, kind, s, i) { return K.scope(ctx,{...O.region,id:kind},() => {
     const R = F.rng(320 + i);
-    A.leaf(ctx, "box", 'region', () => (A.box(ctx, x - 155, y - 112, 310, 224, F.rgba(C.navy, 0.6), A.light(s, kind) ? C.coral : C.tealDk)));
+    K.box(ctx,{x:x - 155,y:y - 112,w:Math.max(0,310),h:Math.max(0,224),fill:F.rgba(C.navy, 0.6),radius:22,isolate:false,width:3,stroke:K.hot(s.highlight,{id:kind,arrays:'map'}) ? C.coral : C.tealDk});
     if (kind === 'inflation') {
       const spread = F.lerp(0.65, 1.15, A.phase(s));
-      for (let j = -2; j <= 2; j++) { A.scope(ctx, "detail-" + j, 'region', () => {
-        A.leaf(ctx, "line", 'edge', () => (A.line(ctx, [[x - 110, y + j * 32 * spread], [x + 110, y + j * 32 * spread]], C.tealDk, 2)));
-        A.leaf(ctx, "line", 'edge', () => (A.line(ctx, [[x + j * 45 * spread, y - 80], [x + j * 45 * spread, y + 80]], C.tealDk, 2)));
+      for (let j = -2; j <= 2; j++) { K.scope(ctx,{...O.region,id:"detail-" + j},() => {
+        A.line(ctx, [[x - 110, y + j * 32 * spread], [x + 110, y + j * 32 * spread]], C.tealDk, 2);
+        A.line(ctx, [[x + j * 45 * spread, y - 80], [x + j * 45 * spread, y + 80]], C.tealDk, 2);
       }); }
-      for (const sg of [-1, 1]) A.leaf(ctx, "arrow", 'mark', () => (F.arrow(ctx, [[x + sg * 24, y], [x + sg * 110, y]], 1, {color: C.tealLt})));
+      for (const sg of [-1, 1]) F.arrow(ctx, [[x + sg * 24, y], [x + sg * 110, y]], 1, {color: C.tealLt});
     } else if (kind === 'plasma') {
-      for (let j = 0; j < 40; j++) { A.scope(ctx, "ring-" + j, 'region', () => {
+      for (let j = 0; j < 40; j++) { K.scope(ctx,{...O.region,id:"ring-" + j},() => {
         const px = x - 125 + R() * 250, py = y - 85 + R() * 170;
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px + Math.sin(s.t + j) * 3, py, 3 + j % 3, 3 + j % 3, j % 2 ? C.amber : C.coral)));
-        if (j % 9 === 0) A.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, px, py, 24, C.amber, 0.18)));
+        K.marker(ctx,{...O.marker2,x:px + Math.sin(s.t + j) * 3,y:py,rx:3 + j % 3,ry:3 + j % 3,fill:j % 2 ? C.amber : C.coral});
+        if (j % 9 === 0) F.glow(ctx, px, py, 24, C.amber, 0.18);
       }); }
     } else if (kind === 'atoms') {
       // Symbolic neutral hydrogen; diffuse electron cloud, not a classical orbit.
-      A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, x - 28, y, 55, 55, F.rgba(C.blue, 0.2), F.rgba(C.blueLt, 0.5))));
-      A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, x - 28, y, 11, 11, C.coral)));
-      for (let j = 0; j < 34; j++) { A.scope(ctx, "ring-" + j, 'region', () => {
+      K.marker(ctx,{...O.disk,x:x - 28,y,rx:55,ry:55,fill:F.rgba(C.blue, 0.2),stroke:F.rgba(C.blueLt, 0.5),part:O.ellipse});
+      K.marker(ctx,{...O.disk,x:x - 28,y,rx:11,ry:11,fill:C.coral,part:O.ellipse});
+      for (let j = 0; j < 34; j++) { K.scope(ctx,{...O.region,id:"ring-" + j},() => {
         const a = R() * F.TAU, r = Math.sqrt(R()) * 49;
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, x - 28 + Math.cos(a) * r, y + Math.sin(a) * r, 1.7, 1.7, C.blueLt)));
+        K.marker(ctx,{...O.disk,x:x - 28 + Math.cos(a) * r,y:y + Math.sin(a) * r,rx:1.7,ry:1.7,fill:C.blueLt,part:O.ellipse});
       }); }
-      for (let j = -1; j <= 1; j++) A.scope(ctx, "ray-" + j, 'region', () => (F.arrow(ctx, [[x + 45, y + j * 45], [x + 124, y + j * 45]], 1, {color: C.amber, width: 3})));
+      for (let j = -1; j <= 1; j++) K.scope(ctx,{...O.region,id:"ray-" + j},() => (F.arrow(ctx, [[x + 45, y + j * 45], [x + 124, y + j * 45]], 1, {color: C.amber, width: 3})));
     } else if (kind === 'stars') {
-      A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, x, y, 112, 73, F.rgba(C.teal, 0.17))));
-      for (let j = 0; j < 18; j++) { A.scope(ctx, "ring-" + j, 'region', () => {
+      K.marker(ctx,{...O.disk,x,y,rx:112,ry:73,fill:F.rgba(C.teal, 0.17),part:O.ellipse});
+      for (let j = 0; j < 18; j++) { K.scope(ctx,{...O.region,id:"ring-" + j},() => {
         const px = x - 100 + R() * 200, py = y - 60 + R() * 120;
-        A.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, px, py, 10 + j % 4 * 3, C.amber, 0.2 + 0.05 * Math.sin(s.t + j))));
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px, py, 2.5, 2.5, C.amberCore)));
+        F.glow(ctx, px, py, 10 + j % 4 * 3, C.amber, 0.2 + 0.05 * Math.sin(s.t + j));
+        K.marker(ctx,{...O.disk,x:px,y:py,rx:2.5,ry:2.5,fill:C.amberCore,part:O.ellipse});
       }); }
     } else if (kind === 'galaxies') {
       // Irregular clumps, not a claim that first galaxies were modern spirals.
-      for (let j = 0; j < 5; j++) { A.scope(ctx, "ring-" + j, 'region', () => {
+      for (let j = 0; j < 5; j++) { K.scope(ctx,{...O.region,id:"ring-" + j},() => {
         const px = x + (R() - 0.5) * 185, py = y + (R() - 0.5) * 110;
-        A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, px, py, 30, 20, F.rgba(C.teal, 0.35))));
-        for (let k = 0; k < 10; k++) A.scope(ctx, "ring-" + k, 'region', () => (A.ellipse(ctx, px + (R() - 0.5) * 40, py + (R() - 0.5) * 25, 2, 2, C.amberCore)));
+        K.marker(ctx,{...O.disk,x:px,y:py,rx:30,ry:20,fill:F.rgba(C.teal, 0.35),part:O.ellipse});
+        for (let k = 0; k < 10; k++) K.marker(ctx,{...O.disk,x:px + (R() - 0.5) * 40,y:py + (R() - 0.5) * 25,rx:2,ry:2,fill:C.amberCore,part:{...O.region,id:"ring-" + k}});
       }); }
-    } else A.leaf(ctx, "galaxy", 'region', () => (A.galaxy(ctx, x, y, 110, C.tealLt, s.t)));
+    } else A.galaxy(ctx, x, y, 110, C.tealLt, s.t);
   }); }
   function draw(ctx, V, o = {}) {
-    A.stage(ctx, V, o, s => {
+    const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
+      skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{
       const custom = Array.isArray(s.events) && s.events.length > 0;
       const ev = custom ? s.events.filter(e => e && typeof e.label === 'string').slice(0, 3) : events.slice(s.mode === 'late' ? 3 : 0, s.mode === 'late' ? 6 : 3);
-      A.leaf(ctx, "title", 'title', () => (A.title(ctx, s, s.heading || 'History of the universe', s.subtitle || (custom ? 'Schematic sequence' : s.mode === 'late' ? 'Approximate ages since the hot Big Bang' : 'Early hot state ≈13.8 billion years ago'))));
-      A.leaf(ctx, "line", 'edge', () => (A.line(ctx, [[100, 415], [1180, 415]], C.tealDk, 6, window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)))));
-      ev.forEach((e, i) => { return A.scope(ctx, e.key, 'region', () => {
-        const x = ev.length === 1 ? 640 : 230 + i * 820 / (ev.length - 1), b = window.EXPLAIN.parts.progress(A.build(s, i, ev.length));
-        A.scope(ctx, "event-icon", 'region', () => (A.pop(ctx, x, 292, b, () => icon(ctx, x, 292, e.kind || e.key, s, i))));
-        A.scope(ctx, "timeline-marker", 'region', () => (A.pop(ctx, x, 415, b, () => A.leaf(ctx, "ellipse", 'region', () => (A.ellipse(ctx, x, 415, 9, 9, A.light(s, e.key) ? C.coral : C.tealLt))))));
-        A.reference(ctx, "callout", 'label', () => (A.nameCall(ctx, s, e.label, e.sub || '', x, 415, x - 160, 480, {i, n: ev.length})));
+      K.scope(ctx,O.heading,() => (A.title(ctx, s, s.heading || 'History of the universe', s.subtitle || (custom ? 'Schematic sequence' : s.mode === 'late' ? 'Approximate ages since the hot Big Bang' : 'Early hot state ≈13.8 billion years ago'))));
+      K.scope(ctx,O.line,() => (A.line(ctx, [[100, 415], [1180, 415]], C.tealDk, 6, pr(s.p || bd(s.p)))));
+      ev.forEach((e, i) => { return K.scope(ctx,{...O.region,id:e.key},() => {
+        const x = ev.length === 1 ? 640 : 230 + i * 820 / (ev.length - 1), b = K.progress(s.p || bd(s.p),{...O.progress,i:i,n:ev.length});
+        K.scope(ctx,{...O.region,id:"event-icon"},() => (A.pop(ctx, x, 292, b, () => icon(ctx, x, 292, e.kind || e.key, s, i))));
+        K.scope(ctx,{...O.region,id:"timeline-marker"},() => (A.pop(ctx, x, 415, b, () => K.marker(ctx,{...O.disk,x,y:415,rx:9,ry:9,fill:K.hot(s.highlight,{id:e.key,arrays:'map'}) ? C.coral : C.tealLt}))));
+        K.scope(ctx,O.callout,() => (A.nameCall(ctx, s, e.label, e.sub || '', x, 415, x - 160, 480, {i, n: ev.length})));
       }); });
-      A.leaf(ctx, "Sequence schematic; spacing is not elapsed time.", 'label', () => (A.note(ctx, s, 'Sequence schematic; spacing is not elapsed time.', 638)));
-      A.leaf(ctx, "note", 'label', () => (A.note(ctx, s, s.note || (custom ? 'Symbols are illustrative.' : s.mode === 'late' ? 'First-star timing is estimated; symbols are illustrative.' : 'Inflation is proposed; atoms let CMB light travel freely.'))));
+      K.scope(ctx,{...O.label,id:"Sequence schematic; spacing is not elapsed time."},() => (A.note(ctx, s, 'Sequence schematic; spacing is not elapsed time.', 638)));
+      K.scope(ctx,{...O.label,id:"note"},() => (A.note(ctx, s, s.note || (custom ? 'Symbols are illustrative.' : s.mode === 'late' ? 'First-star timing is estimated; symbols are illustrative.' : 'Inflation is proposed; atoms let CMB light travel freely.'))));
     });
   }
-  EX.cosmicHistory = {draw, events}; EX.parts.attach(EX.cosmicHistory, "cosmicHistory"); EX.pieces.cosmicHistory = EX.cosmicHistory;
+  K.register('cosmicHistory',{draw, events});
 })();

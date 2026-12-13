@@ -7,9 +7,9 @@
    eog/{trace,label}; or researcher/{label,question}, dreamer/{sleeper,label},
    question-path, answer-path/{signal-1,signal-2,label}. Shared notes are roots. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){o=H.options(o);H.view(ctx,V,o,()=>{
-    const u=H.unit(o.u,F.mod(H.time(o),8)/8);
+    const u=K.unit(o.u,F.mod(H.time(o),8)/8);
     if(o.mode==='communication'){
       H.part(ctx,'researcher','group',o,q=>{
         H.box(ctx,65,180,355,300,H.color(o,'researcher',C.indigo),q,30);
@@ -59,5 +59,5 @@
       H.annotation(ctx,'source-note','Lab evidence · LaBerge et al., 1981 · not raw data',640,687,o,{align:'center',color:C.textDim});
     }
   });}
-  H.register('dreamsLabEvidence',{draw});
+  K.register('dreamsLabEvidence',{draw});
 })();

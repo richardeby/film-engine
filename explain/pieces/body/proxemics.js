@@ -5,7 +5,7 @@
    Parts: intimate,personal,social,public (band,leader,caption),distance-axis.
    t animates highlight only; p builds bands. No preferred-distance estimate. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C,K=EX.kit;
   const zones=Object.freeze([
     {id:'intimate',label:'Intimate',lo:0,hi:1.5,feet:'0–1.5 ft',metres:'0–0.46 m',color:C.tealLt},
     {id:'personal',label:'Personal',lo:1.5,hi:4,feet:'1.5–4 ft',metres:'0.46–1.22 m',color:C.teal},
@@ -28,5 +28,5 @@
       H.text(ctx,T,'units','feet',1213,180,{align:'center'});
     });
     H.footer(ctx,S,'Relationships, setting and culture change comfortable space.');
-  },{zones,feetToMetres:feet=>H.num(feet)*.3048});
+  },{zones,feetToMetres:feet=>K.num(feet)*.3048});
 })();

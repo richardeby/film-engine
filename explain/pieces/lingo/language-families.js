@@ -7,6 +7,8 @@
    Geometry is a schematic classification, not a time/depth/speaker-size scale. */
 (function () {
   'use strict';
+  const K=window.EXPLAIN.kit;
+  const R=window.EXPLAIN.parts;
   const F = window.FLAT, H = window.EXPLAIN.lingo, C = F.C;
   const families = [
     { id: 'indoEuropean', label: 'Indo-European', examples: ['English', 'Hindi'] },
@@ -37,30 +39,32 @@
     { id: 'tocharian', label: 'Tocharian †', examples: ['Tocharian B †'] },
   ];
   function draw(ctx, V, options) {
-    H.scope(ctx, V, H.mechanism(options, 'build', !options || (options.mode !== 'indoEuropean' && !options.page)), (o) => {
+    const o=K.state(H.mechanism(options, 'build', !options || (options.mode !== 'indoEuropean' && !options.page)));
+    o.p=R.build(o.p);
+    K.view(ctx,{view:V,alpha:o.alpha*F.ease.out(o.p),scaleMin:0,
+      skip:o.p<=0||o.alpha<=0||K.number(V?.s,{fallback:1})<=0},()=>{
       const ie = o.mode === 'indoEuropean', source = Array.isArray(o.data) ? o.data : ie ? indoEuropean : families;
       const clean = source.filter((d) => d && typeof d.label === 'string' && Array.isArray(d.examples));
       const lastPage = Math.max(0, Math.ceil(clean.length / 10) - 1);
-      const page = F.clamp(Math.floor(H.num(o.page, 0)), 0, lastPage), rows = clean.slice(page * 10, page * 10 + 10);
+      const page = F.clamp(Math.floor(K.number(o.page)), 0, lastPage), rows = clean.slice(page * 10, page * 10 + 10);
       H.heading(ctx, o, ie ? 'Indo-European: major branches' : 'Language families: a forest of trees',
         ie ? 'Selected examples; intermediate branches compressed' : 'Selected families and examples; no common root asserted');
       if (ie) {
-        H.path(ctx, [[640, 132], [640, 147], [42, 147], [42, 566]], o.p, C.blueLt);
-        H.path(ctx, [[640, 147], [650, 147], [650, 566]], o.p, C.blueLt);
+        K.path(ctx,{points:[[640, 132], [640, 147], [42, 147], [42, 566]],p:F.ease.out(o.p),trim:true,part:H.pathPart});
+        K.path(ctx,{points:[[640, 147], [650, 147], [650, 566]],p:F.ease.out(o.p),trim:true,part:H.pathPart});
         H.dot(ctx, 640, 132, 5 * F.ease.back(o.p), C.blueLt);
       }
-      rows.forEach((d, i) => { return window.EXPLAIN.parts.part(ctx,String(d.id),'group',()=>{
+      rows.forEach((d, i) => { return R.part(ctx,String(d.id),'group',()=>{
         const col = Math.floor(i / 5), row = i % 5, x = 62 + col * 608, y = 158 + row * 92;
-        const q = window.EXPLAIN.parts.progress(F.stagger(o.p, i, rows.length)), hi = H.highlight(o, d.id);
+        const q = R.progress(F.stagger(o.p, i, rows.length)), hi = K.hot(o.highlight,{id:d.id});
         // Independent descents: no route is drawn between unrelated families.
         const round=[0,2,7].indexOf(i), start=1.2+round*4.4;
-        if (ie) H.path(ctx, [[x - 20, y + 24], [x + 14, y + 24]], q, C.blueLt);
+        if (ie) K.path(ctx,{points:[[x - 20, y + 24], [x + 14, y + 24]],p:F.ease.out(q),trim:true,part:H.pathPart});
         H.item(ctx, o, i, rows.length, x, y, () => {
           H.box(ctx, 0, 0, 548, 84, col ? C.blue : C.teal, hi);
-          H.path(ctx, [[16, 24], [16, 63], [40, 63]], q, C.tealLt, 2);
+          K.path(ctx,{points:[[16, 24], [16, 63], [40, 63]],p:F.ease.out(q),trim:true,stroke:C.tealLt,width:2,part:H.pathPart});
           H.dot(ctx, 16, 24, 5, hi ? C.coral : C.tealLt);
-          H.nameCall(ctx, Object.assign({}, o, { p: q }), (o.labels === false ? d.label.replace(/\s*†/g, '') : d.label), 16, 24, 42, 28,
-            { color: hi ? C.coral : C.tealLt });
+          K.callout(ctx,{text:o.labels === false ? d.label.replace(/\s*†/g, '') : d.label,x:16,y:24,lx:42,ly:28,p:(Object.assign({}, o, { p: q })).p,t:(Object.assign({}, o, { p: q })).t,labels:(Object.assign({}, o, { p: q })).labels,color:C.tealLt,role:'name',part:{id:'callout',kind:'label',mode:'leaf'}, color: hi ? C.coral : C.tealLt });
           const examples=d.examples.slice(0,2).map(text => H.annotationEnabled(o, 'extinction-footnote') ? text : text.replace(/ †/g, ''));
           const active=round>=0 && Number.isFinite(o.clock);
           const complete=!active || o.clock>=start+(examples.length-1)*2.2+2.15;
@@ -90,5 +94,5 @@
         : 'Not exhaustive. Internal subgrouping can be disputed.', 680);
     });
   }
-  H.register('languageFamilies', { draw, families, indoEuropean });
+  K.register('languageFamilies',{ draw, families, indoEuropean });
 })();

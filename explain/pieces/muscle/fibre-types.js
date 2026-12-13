@@ -5,47 +5,62 @@
    Mitochondrial icon counts are symbolic, not measured densities. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, H = EX.muscleKit;
+  const {muscleKit:H,kit:K,parts:P}=window.EXPLAIN, F = window.FLAT, C = F.C;
   const TYPES = [
     { id: 'I', title: 'Type I', speed: 'Slow shortening', fatigue: 'High resistance', fuel: 'More oxidative', mito: 7, col: C.teal },
     { id: 'IIa', title: 'Type IIa', speed: 'Fast shortening', fatigue: 'Intermediate', fuel: 'Mixed capacity', mito: 4, col: C.blue },
     { id: 'IIx', title: 'Type IIx', speed: 'Fastest shortening', fatigue: 'Low resistance', fuel: 'More glycolytic', mito: 2, col: C.tealDk }
   ];
   function draw(ctx, V, o = {}) {
-    if (!H.begin(ctx, V, o)) return;
-    const p = H.progress(o), t = H.time(o), metabolism = o.view === 'metabolism';
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.header(ctx, 'Muscle fibre types', metabolism ? 'Typical energy-making capacity; all types use several pathways' : 'Shortening speed and fatigue resistance: relative tendencies', o)));
-    TYPES.forEach((type, i) => { return window.EXPLAIN.parts.part(ctx, type.id, 'group', () => {
-      const x = 48 + i * 408, q = H.selected(o, type.id);
-      window.EXPLAIN.parts.leaf(ctx, "panel", 'group', () => (H.part(ctx, p, i, 3, x + 184, 360, () => {
-        window.EXPLAIN.parts.leaf(ctx, "box", 'mark', () => (H.box(ctx, x, 144, 368, 445, C.ink, 26, 0.55)));
-        const shortening = H.unit(o.shorten, 0.5 + 0.5 * Math.sin(t * (0.7 + i * 0.35)));
+    o=K.state(o,{labels:'boolean'});
+    return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    const p = o.p, t = o.t, metabolism = o.view === 'metabolism';
+    K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
+    if (o.labels===false) return;
+    K.text(ctx,{...H.titleInk,text:'Muscle fibre types',p:P.progress(o.p)});
+    if (metabolism ? 'Typical energy-making capacity; all types use several pathways' : 'Shortening speed and fatigue resistance: relative tendencies') K.text(ctx,{...H.subInk,
+      text:metabolism ? 'Typical energy-making capacity; all types use several pathways' : 'Shortening speed and fatigue resistance: relative tendencies',p:K.progress(o.p,{i:1,n:3})});
+})));
+    TYPES.forEach((type, i) => { return P.part(ctx, type.id, 'group', () => {
+      const x = 48 + i * 408, q = K.hot(o.highlight,{id:type.id,arrays:'map'});
+      H.part(ctx, p, i, 3, x + 184, 360, () => {
+        H.box(ctx, x, 144, 368, 445, C.ink, 26, 0.55);
+        const shortening = K.number(o.shorten,{fallback:0.5 + 0.5 * Math.sin(t * (0.7 + i * 0.35)),min:0,max:1});
         const w = 298 - shortening * 25;
         H.fibre(ctx, x + (368 - w) / 2, 293, w, 77, { color: q ? C.coral : type.col });
         if (metabolism) {
           for (let k = 0; k < type.mito; k++) {
             const mx = x + 63 + (k % 4) * 78, my = 389 + Math.floor(k / 4) * 50;
-            window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (H.ellipse(ctx, mx, my, 27, 15, C.tealLt)));
-            window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[mx - 16, my], [mx - 8, my - 6], [mx, my + 6], [mx + 8, my - 6], [mx + 16, my]], C.tealDk, 2)));
+            H.ellipse(ctx, mx, my, 27, 15, C.tealLt);
+            H.line(ctx, [[mx - 16, my], [mx - 8, my - 6], [mx, my + 6], [mx + 8, my - 6], [mx + 16, my]], C.tealDk, 2);
           }
         }
         {
           if (metabolism) {
-            window.EXPLAIN.parts.leaf(ctx, "label-fuel", 'label', () => (H.text(ctx, type.fuel, x + 184, 508, 1, { align: 'center' })));
-            window.EXPLAIN.parts.leaf(ctx, "label-mitochondria", 'label', () => (H.text(ctx, (o.labels === false ? 'Mitochondria' : 'Mitochondria*'), x + 184, 558, 1, { align: 'center', color: C.textDim })));
+            [
+      {id:"label-fuel",text:type.fuel,y:508},
+      {id:"label-mitochondria",text:o.labels === false ? 'Mitochondria' : 'Mitochondria*',y:558,color:C.textDim}
+    ].forEach(({id,...caption})=>P.leaf(ctx,id,'label',()=>
+      K.text(ctx,{...H.ink,x:x + 184,p:P.progress(1),align:'center',...caption})));
           } else {
-            window.EXPLAIN.parts.leaf(ctx, "label-speed", 'label', () => (H.text(ctx, type.speed, x + 184, 404, 1, { align: 'center' })));
-            window.EXPLAIN.parts.leaf(ctx, "label-fatigue-resistance", 'label', () => (H.text(ctx, 'Fatigue resistance', x + 184, 468, 1, { align: 'center', color: C.textDim })));
-            window.EXPLAIN.parts.leaf(ctx, "label-fatigue", 'label', () => (H.text(ctx, type.fatigue, x + 184, 520, 1, { align: 'center' })));
+            [
+      {id:"label-speed",text:type.speed,y:404},
+      {id:"label-fatigue-resistance",text:'Fatigue resistance',y:468,color:C.textDim},
+      {id:"label-fatigue",text:type.fatigue,y:520}
+    ].forEach(({id,...caption})=>P.leaf(ctx,id,'label',()=>
+      K.text(ctx,{...H.ink,x:x + 184,p:P.progress(1),align:'center',...caption})));
           }
         }
-      })));
-      window.EXPLAIN.parts.leaf(ctx, "label-title", 'label', () => (H.cardName(ctx, o, x + 155, 268, x + 32, 205, type.title, null, q ? C.coral : C.tealLt, i, 3)));
+      });
+      P.leaf(ctx, "label-title", 'label', () => (H.cardName(ctx, o, x + 155, 268, x + 32, 205, type.title, null, q ? C.coral : C.tealLt, i, 3)));
     }); });
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, metabolism ? ['*Icon counts are schematic; they are not density measurements.', 'Hybrid fibres exist; training can change metabolic properties.']
-      : ['Simplified categories; hybrid fibres and individual variation exist.', 'Human limb fast fibres: IIa and IIx (not a Type IIb category).'], o)));
-    H.end(ctx);
+    P.leaf(ctx, "note", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (o.labels===false) return;
+(metabolism ? ['*Icon counts are schematic; they are not density measurements.', 'Hybrid fibres exist; training can change metabolic properties.']
+      : ['Simplified categories; hybrid fibres and individual variation exist.', 'Human limb fast fibres: IIa and IIx (not a Type IIb category).']).slice(0,
+      2).forEach((s,i)=>K.text(ctx,{...H.ink,text:s,x:48,y:648+i*43,p:K.progress(o.p,{i:i+1,n:3}),color:C.textDim}));
+})));
+    });
   }
-  EX.fibreTypes = { draw, types: TYPES.map(a => Object.assign({}, a)) };
-  window.EXPLAIN.parts.attach(EX.fibreTypes,'fibreTypes',2); EX.pieces.fibreTypes = EX.fibreTypes;
+  K.register('fibreTypes',{draw,types: TYPES.map(a => Object.assign({}, a))});
 })();

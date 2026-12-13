@@ -5,7 +5,7 @@
    Piecewise-linear data, clipped to the plot; no invented scientific values.
    EXPLAIN.chemChart.point(x,y,o) gives chart-local coordinates. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   function bounds(o){
     const pair=(a,def)=>Array.isArray(a)&&a.length===2&&a.every(Number.isFinite)&&a[1]>a[0]?a:def;
     return {d:pair(o.domain,[0,1]),r:pair(o.range,[0,1]),b:Array.isArray(o.box)&&o.box.length===4&&o.box.every(Number.isFinite)&&o.box[2]>0&&o.box[3]>0?o.box:[170,180,950,370]};
@@ -26,5 +26,5 @@
     if(Number.isFinite(o.cursor)){const q=point(F.clamp(o.cursor,d[0],d[1]),r[0],o);H.leaf(ctx, "line", 'edge', () => (H.line(ctx,[[q[0],y],[q[0],y+h]],window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),F.rgba(C.amber,0.75+0.2*Math.sin(o.t*2)),2,[7,9])));}
     ctx.restore();
     {H.leaf(ctx, "text", 'label', () => (H.text(ctx,o.xLabel||'',x+w/2,y+h+102,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));H.leaf(ctx, "text", 'label', () => (H.text(ctx,(o.labels === false ? String(o.yLabel||'').replace(/\s*\(schematic\)/g, '') : o.yLabel||''),x,y-33,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));}
-  });}H.register('chemChart',{draw,point});
+  });}K.register('chemChart',{draw,point});
 })();

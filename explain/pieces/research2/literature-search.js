@@ -4,10 +4,11 @@
    Generic Boolean example, no live search/counts or vendor-specific syntax.
    Parts: database-*, query/{concept-sleep,operator-and,concept-memory}, log. */
 (function(){
-  'use strict';const H=EXPLAIN.research2Kit,F=FLAT,C=F.C;
-  H.register('research2LiteratureSearch',(ctx,S)=>{
+  'use strict';
+const H=EXPLAIN.research2Kit,F=FLAT,C=F.C, K=EXPLAIN.kit;
+  K.register('research2LiteratureSearch',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
     S=H.mechanism(S);
-    const step=H.int(S.step,3,0,3);
+    const step=Math.round(K.number(S.step,{fallback:3,min:0,max:3}));
     const time=S.clock, query='(sleep OR insomnia) AND (memory OR recall)';
     const sleep=F.smooth(F.seg(time,1.2,3)),and=F.smooth(F.seg(time,3.4,4.2)),memory=F.smooth(F.seg(time,4.6,6.6));
     // All destinations and the complete Boolean expression are present at rest.
@@ -35,15 +36,15 @@
     });
     H.title(ctx,S,'Build a literature search','Choose databases for the question; keep a search log');
     ['PubMed','PsycINFO','Crossref'].forEach((v,i)=>H.card(ctx,S,'database-'+v.toLowerCase(),52+i*402,155,372,78,v,{i,n:7,fill:C.indigo}));
-    H.group(ctx,'query','group',()=>{
-      H.paint(ctx,S,'surface','region',(q,hot)=>H.box(ctx,52,245,1176,124,C.ink,hot?H.accent(S,hot):undefined),2,7,'query');
+    K.scope(ctx,{id:'query',kind:'group'},()=>{
+      H.paint(ctx,S,'surface','region',(q,hot)=>K.box(ctx,{x:52,y:245,w:1176,h:124,fill:C.ink,stroke:hot?H.accent(S,hot):undefined,radius:18,width:3,isolate:false}),2,7,'query');
       term('concept-sleep',step<1?'sleep':'(sleep OR insomnia)',90,455,sleep);
       term('operator-and',step>=2?'AND':'',590,100,step>=2?and:0,C.amber);
       term('concept-memory',step>=2?'(memory OR recall)':'',720,455,step>=2?memory:0);
       H.annotation(ctx,S,'meaning',step<1?'Start with a concept':step<2?'OR includes either term':'OR includes either; AND requires both groups',90,382,{color:C.tealLt,i:4,n:7});
     });
-    if(S.labels)H.group(ctx,'log','card',()=>{
-      H.paint(ctx,S,'surface','region',(q,hot)=>H.box(ctx,52,403,1176,240,C.indigo,hot?H.accent(S,hot):undefined),0,1,'log');
+    if(S.labels)K.scope(ctx,{id:'log',kind:'card'},()=>{
+      H.paint(ctx,S,'surface','region',(q,hot)=>K.box(ctx,{x:52,y:403,w:1176,h:240,fill:C.indigo,stroke:hot?H.accent(S,hot):undefined,radius:18,width:3,isolate:false}),0,1,'log');
       H.text(ctx,S,'caption',step>=3?'Log: database + date + exact query + filters':'Next: record the query and filters',640,438,{align:'center',key:'log'});
       if(step>=3)['PubMed','PsycINFO'].forEach((database,i)=>{
         const y=451+i*92,rowHeight=88,at=i?12.1:8.6,u=F.smooth(F.seg(time,at+.3,at+1.1));
@@ -80,5 +81,5 @@
         EXPLAIN.motion.arrival(ctx,FLAT.seg(time,12.1,(12.1)+.3),[454,155,372,78]);
       }
     });
-  });
+  })});
 })();

@@ -4,11 +4,11 @@
    highlight ids: messages, pad, reading. Unique mode forces recovery to zero. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C,K=EX.kit;
   function draw(ctx, V, o) {
     H.scene(ctx, V, H.mechanism(o), s => {
       const time = s.clock;
-      const reused = s.mode !== 'unique', reveal = reused ? H.unit(s.reveal, 0.75) : 0;
+      const reused = s.mode !== 'unique', reveal = reused ? K.unit(s.reveal, 0.75) : 0;
       H.heading(ctx, s, s.title || 'Venona · why pad reuse mattered',
         s.subtitle || 'Soviet messages · schematic symbols, not real ciphertext');
       for (let i = 0; i < 2; i++) { const _part717=window.EXPLAIN.parts.begin(ctx,String('message-'+(i+1)),'group');try{

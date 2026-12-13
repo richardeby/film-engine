@@ -7,19 +7,17 @@
    t moves reading cues / emphasis only, never counts or causal simulation time. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,P=EX.parts,C=F.C,H={};
-  H.num=(v,d)=>typeof v==='number'&&Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
-  H.amount=v=>v===true?1:v===false?0:H.unit(v,0);
+  const K=window.EXPLAIN.kit,F=window.FLAT,EX=window.EXPLAIN,P=EX.parts,C=F.C,H={};
+  H.amount=v=>v===true?1:v===false?0:K.unit(v,0);
   H.on=(s,id)=>typeof s.highlight==='string'?+(s.highlight===id):
     Array.isArray(s.highlight)?+s.highlight.includes(id):
-    s.highlight&&typeof s.highlight==='object'?H.unit(s.highlight[id],0):0;
+    s.highlight&&typeof s.highlight==='object'?K.unit(s.highlight[id],0):0;
   H.group=(ctx,id,kind,fn)=>P.part(ctx,id,kind,fn);
   H.paint=function(ctx,s,id,kind,fn,i=0,n=1){
     return P.part(ctx,id,kind,()=>{
       // NaN asks for an explicit scoped override without the legacy zero-build
       // fallback that would also reveal unselected siblings at piece p=0.
-      const scoped=P.progress(NaN),q=H.unit(Number.isFinite(scoped)?scoped:F.stagger(s.p,i,n,.45));
+      const scoped=P.progress(NaN),q=K.unit(Number.isFinite(scoped)?scoped:F.stagger(s.p,i,n,.45));
       const hi=H.amount(P.hot(id,H.on(s,id)));
       ctx.save();try{ctx.globalAlpha*=F.ease.out(q);fn(q,hi);}finally{ctx.restore();}
     });
@@ -72,11 +70,11 @@
     if(!/^models[A-Z]/.test(name)||EX[name])throw Error('Invalid or occupied models name: '+name);
     const api=Object.assign({},extra,{draw(ctx,V,o={}){
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
-      const s=Object.assign({},o,{p:H.unit(o.p),t:H.num(o.t,0),labels:o.labels!==false});
-      const scale=H.num(V.s,1);
+      const s=Object.assign({},o,{p:K.unit(o.p),t:K.num(o.t,0),labels:o.labels!==false});
+      const scale=K.num(V.s,1);
       ctx.save();try{
-        ctx.translate(H.num(V.ox,0),H.num(V.oy,0));ctx.scale(scale>0?scale:1,scale>0?scale:1);
-        ctx.globalAlpha*=H.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';
+        ctx.translate(K.num(V.ox,0),K.num(V.oy,0));ctx.scale(scale>0?scale:1,scale>0?scale:1);
+        ctx.globalAlpha*=K.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';
         return body(ctx,s);
       }finally{ctx.restore();}
     }});

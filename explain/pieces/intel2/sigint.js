@@ -8,7 +8,7 @@
    Highlight uses receiver/node ids, 'source', or edge 'from:to'. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C,K=EX.kit;
   const RECEIVERS = [
     { id: 'a', x: 220, y: 500, lx: 70, ly: 588, text: 'Receiver A' },
     { id: 'b', x: 1060, y: 500, lx: 940, ly: 588, text: 'Receiver B' },
@@ -33,7 +33,7 @@
   function direction(ctx, s) {
     const time=s.clock;
     H.heading(ctx, s, s.title || 'SIGINT · direction finding', s.subtitle || 'Intersecting bearings estimate a transmitter’s location');
-    const source = Array.isArray(s.source) && s.source.length >= 2 ? [H.num(s.source[0],640),H.num(s.source[1],330)] : [640,330];
+    const source = Array.isArray(s.source) && s.source.length >= 2 ? [K.num(s.source[0],640),K.num(s.source[1],330)] : [640,330];
     const receivers = (Array.isArray(s.receivers) ? s.receivers : RECEIVERS).filter(r => r && Number.isFinite(r.x) && Number.isFinite(r.y)).slice(0,3);
     const fixes=receivers.map((r,i)=>H.effect(time,5+i*4,6+i*4)).reduce((a,b)=>a+b,0);
     const uncertainty=1+(receivers.length-fixes)*.36;
@@ -53,7 +53,7 @@
       EX.motion.mover(ctx,time,{start:2+i*4,end:arrival,path:[[r.x,r.y],source]});
       EX.motion.arrival(ctx,F.seg(time,arrival,(arrival)+.3),[source[0]-68,source[1]-44,136,88]);
       H.part(ctx,s.p,i+1,4,r.x,r.y,() => H.radio(ctx,r.x,r.y));
-      H.nameCall(ctx,s,r.id,r.x,r.y,H.num(r.lx,r.x-80),H.num(r.ly,r.y+80),r.text || r.id,'','right',q);
+      H.nameCall(ctx,s,r.id,r.x,r.y,K.num(r.lx,r.x-80),K.num(r.ly,r.y+80),r.text || r.id,'','right',q);
     }); });
     window.EXPLAIN.parts.part(ctx,String("source"),'region',()=> (H.part(ctx,s.p,0,4,source[0],source[1],() => {
       H.dot(ctx,source[0],source[1],12,H.hit(s.highlight,'source') ? C.coral : C.amber);
@@ -72,7 +72,7 @@
       const a=byId.get(e.from), b=byId.get(e.to), dx=b.x-a.x, dy=b.y-a.y, dist=Math.hypot(dx,dy);
       if (dist < 90) return;
       const path=[[a.x+dx/dist*45,a.y+dy/dist*45],[b.x-dx/dist*52,b.y-dy/dist*52]],
-        q=window.EXPLAIN.parts.progress(F.stagger(s.p,i,edges.length)), count=F.clamp(H.num(e.count,1),1,12), hi=H.hit(s.highlight,e.from+':'+e.to);
+        q=window.EXPLAIN.parts.progress(F.stagger(s.p,i,edges.length)), count=F.clamp(K.num(e.count,1),1,12), hi=H.hit(s.highlight,e.from+':'+e.to);
       window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx,path,F.ease.out(q),{color:hi?C.coral:C.blueLt,width:2+count*0.65,head:12,alpha:0.65})));
       H.packet(ctx,path,s.t*count/3,q,i*0.17);
     }); });

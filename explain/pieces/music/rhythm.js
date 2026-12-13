@@ -8,7 +8,7 @@
    group-1..2 for 6/8, tempo, note; or value-whole etc. with symbol/name/duration/bar.
    No audio, rests, swing, tuplets, ties, tempo changes, or staff notation. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   function model(o={}){const meter=o.meter===undefined?'4/4':o.meter;
     if(!['2/4','3/4','4/4','6/8'].includes(meter))return {error:'Supported meters: 2/4, 3/4, 4/4, 6/8.'};
     const compound=meter==='6/8',pulsesPerBar=Number(meter[0]),beatsPerBar=compound?2:pulsesPerBar,bpm=H.clamp(o.bpm,60,20,240),secondsPerBar=beatsPerBar*60/bpm;
@@ -48,5 +48,5 @@
     (H.annotationEnabled(o, "tempo-caption") ? H.text(ctx,o,'tempo',H.fmt(m.bpm)+' BPM • '+m.beatUnit+' beat',640,618,{align:'center',color:C.amber}) : undefined);
     H.note(ctx,o,m.compound?'6/8: two main beats • three subdivisions per beat.':'Top: beats per bar • bottom 4: quarter-note unit.');
   });}
-  H.register('musicRhythm',{draw,model});
+  K.register('musicRhythm',{draw,model});
 })();

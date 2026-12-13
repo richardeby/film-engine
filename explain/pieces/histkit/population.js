@@ -8,7 +8,7 @@
    Straight joins are schematic interpolation. No implied annual measurements. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const data = [
     { id: 'early', year: 1, value: 0.25, low: 0.2, high: 0.3, approx: true },
     { id: 'one', year: 1804, value: 1 }, { id: 'two', year: 1927, value: 2 },
@@ -29,8 +29,8 @@
     ctx.restore();
   }
   function history(ctx, rows, o, S) {
-    const d = H.domain(o.domain, [1, 2022]), max = Math.max(0.01, H.num(o.max, 8));
-    rows = rows.filter(r => H.year(r.year) >= H.year(d[0]) && H.year(r.year) <= H.year(d[1]) && H.num(r.high, r.value) <= max).slice().sort((a, b) => H.year(a.year) - H.year(b.year));
+    const d = H.domain(o.domain, [1, 2022]), max = Math.max(0.01, K.num(o.max, 8));
+    rows = rows.filter(r => H.year(r.year) >= H.year(d[0]) && H.year(r.year) <= H.year(d[1]) && K.num(r.high, r.value) <= max).slice().sort((a, b) => H.year(a.year) - H.year(b.year));
     const x = 155, y = 570, w = 1030, h = 320;
     if (S.labels) H.title(ctx, o.title || 'World population over two millennia', 'Billions of people • selected estimates and milestones', S.p);
     const pos = r => [H.yearX(r.year, d, x, w), y - r.value / max * h];
@@ -66,9 +66,9 @@
     if (!rows.length) H.empty(ctx, S.p, S.labels);
   }
   function range(ctx, rows, o, S) {
-    const r = rows[Math.max(0, Math.floor(H.num(o.index)))];
+    const r = rows[Math.max(0, Math.floor(K.num(o.index)))];
     if (!r || r.low === undefined) { H.empty(ctx, S.p, S.labels); return; }
-    const max = Math.max(r.high, H.num(o.rangeMax, 0.4), 0.001), y = 565, h = 330;
+    const max = Math.max(r.high, K.num(o.rangeMax, 0.4), 0.001), y = 565, h = 330;
     if (S.labels) H.title(ctx, o.title || 'Early population is an estimate', H.date(r.year) + ' • a magnified range, in billions', S.p);
     for (const v of [0, max / 2, max]) {
       const yy = y - v / max * h;
@@ -88,5 +88,5 @@
       H.text(ctx, o.footer || 'This is not a statistical confidence interval', 56, 682, S.p, { color: C.textDim });
     }
   }
-  H.register('histPopulation', { draw, data });
+  K.register('histPopulation', { draw, data });
 })();

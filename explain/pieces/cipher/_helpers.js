@@ -5,21 +5,19 @@
    No network, browser crypto, random state, timers, or asynchronous work. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,Kit=EX.kit;
   const H = {};
   // Explicit annotation selectors; content does not consult this gate.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num = (x, fallback = 0) => typeof x === 'number' && Number.isFinite(x) ? x : fallback;
-  H.unit = (x, fallback = 1) => F.clamp(H.num(x, fallback));
   H.letters = (s) => String(s == null ? '' : s).toUpperCase().replace(/[^A-Z]/g, '');
   H.AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  H.index = (x, n, fallback = 0) => Math.max(0, Math.min(n - 1, Math.floor(H.num(x, fallback))));
-  H.state = (o) => ({ p: H.unit(o.p), t: H.num(o.t), labels: Array.isArray(o.labels) ? o.labels : o.labels !== false });
+  H.index = (x, n, fallback = 0) => Math.max(0, Math.min(n - 1, Math.floor(Kit.num(x, fallback))));
+  H.state = (o) => ({ p: Kit.unit(o.p), t: Kit.num(o.t), labels: Array.isArray(o.labels) ? o.labels : o.labels !== false });
   // Opt in only on the six approved playback pages. Their plate is complete
   // at frame zero; only the carrier and its receiving result use the clock.
   H.playback = (o, control = 'time') => Object.assign({}, o, {
-    clock: control === 'build' ? H.unit(o.p) * 16 : F.clamp(H.num(o.t),0,16),
+    clock: control === 'build' ? Kit.unit(o.p) * 16 : F.clamp(Kit.num(o.t),0,16),
     p: 1, t: 0, mechanism: true
   });
   H.easeAt = (time, at, duration = .7) => F.smooth(F.seg(time,at,at+duration));
@@ -34,14 +32,13 @@
     ctx.save();ctx.beginPath();ctx.rect(x,y+h*u,w,h*(1-u));ctx.clip();before();ctx.restore();
     ctx.save();ctx.beginPath();ctx.rect(x,y,w,h*u);ctx.clip();after();ctx.restore();
   };
-  H.build = (o, i, n) => F.stagger(H.unit(o.p), i, n, 0.45);
-  H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name); EX[name] = api; EX.pieces[name] = api; };
+  H.build = (o, i, n) => F.stagger(Kit.unit(o.p), i, n, 0.45);
   H.begin = (ctx, V, o) => {
-    const p = window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))), a = H.unit(o.alpha);
+    const p = window.EXPLAIN.parts.progress(Kit.unit(window.EXPLAIN.parts.progress(o.p))), a = Kit.unit(o.alpha);
     if (window.EXPLAIN.parts.build(p) <= 0 || a <= 0) return false;
     V = V || {};
-    ctx.save(); ctx.translate(H.num(V.ox), H.num(V.oy));
-    const s = Math.max(0.001, H.num(V.s, 1)); ctx.scale(s, s);
+    ctx.save(); ctx.translate(Kit.num(V.ox), Kit.num(V.oy));
+    const s = Math.max(0.001, Kit.num(V.s, 1)); ctx.scale(s, s);
     ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     return true;
   };
@@ -49,14 +46,14 @@
   // labels:false hides annotation; values, axes and diagram names are content.
   H.annotation = (...args) => { if (args[1].labels === false) return; return H.label(...args); };
   H.label = (ctx, o, text, x, y, extra = {}) => {
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx, String(text), x, y, window.EXPLAIN.parts.progress(window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p)))), Object.assign({size:36}, extra))));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx, String(text), x, y, window.EXPLAIN.parts.progress(window.EXPLAIN.parts.progress(Kit.unit(window.EXPLAIN.parts.progress(o.p)))), Object.assign({size:36}, extra))));
   };
   H.title = (ctx, o, title, sub) => {
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, o, title, 60, 67, {size:46})));
     if (sub) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, o, sub, 60, 117, {color:C.textDim})));
   };
   H.callout = (ctx, o, data) => {
-    if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.callout(ctx, Object.assign({p:window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))), t:H.num(o.t), size:36, subSize:36}, data))));
+    if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.callout(ctx, Object.assign({p:window.EXPLAIN.parts.progress(Kit.unit(window.EXPLAIN.parts.progress(o.p))), t:Kit.num(o.t), size:36, subSize:36}, data))));
   };
   H.rect = (ctx, x, y, w, h, color, p = 1, accent) => { p=window.EXPLAIN.parts.progress(p);
     if (p <= 0) return;
@@ -76,7 +73,7 @@
   H.arrow = (ctx, pts, o, i = 0, n = 1, color = C.amber) => {
     if(o.mechanism){window.EXPLAIN.parts.leaf(ctx,"arrow",'edge',()=>H.rail(ctx,pts,color));return;}
     const p = window.EXPLAIN.parts.progress(H.build(o,i,n)); window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,pts,window.EXPLAIN.parts.progress(F.ease.out(p)),{color,width:3,head:9})));
-    if (p > 0.8) window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => (F.spark(ctx,F.poly(pts),F.mod(H.num(o.t)*0.28 + i*0.17,1),0.12,color,1.8,0.45*p)));
+    if (p > 0.8) window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => (F.spark(ctx,F.poly(pts),F.mod(Kit.num(o.t)*0.28 + i*0.17,1),0.12,color,1.8,0.45*p)));
   };
   H.error = (ctx, o, error) => {
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Input needs attention',60,245,{color:C.coral})));

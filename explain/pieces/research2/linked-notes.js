@@ -4,8 +4,9 @@
    Parts: note-question/source/claim/limit with owned captions; link-* edges.
    Content is an invented research example, not a sleep/memory finding. */
 (function(){
-  'use strict';const H=EXPLAIN.research2Kit,C=FLAT.C;
-  H.register('research2LinkedNotes',(ctx,S)=>{
+  'use strict';
+const H=EXPLAIN.research2Kit,C=FLAT.C, K=EXPLAIN.kit;
+  K.register('research2LinkedNotes',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
     H.title(ctx,S,'Notes that link','Keep the source, interpretation and open question distinct');
     H.edge(ctx,S,'link-question-source',[[560,240],[720,240]],{i:1,n:6});
     H.edge(ctx,S,'link-source-claim',[[975,305],[975,405]],{i:3,n:6});
@@ -15,5 +16,5 @@
     cards.forEach(([id,x,y,label],i)=>H.card(ctx,S,'note-'+id,x,y,508,130,label,{i,n:6,fill:i%2?C.indigo:C.tealDk,stroke:S.focus===id?C.amber:undefined}));
     H.annotation(ctx,S,'link-key','Arrows: links to related notes',52,599,{color:C.tealLt});
     H.note(ctx,S,'Invented example; links do not establish a causal effect.\nKeep quotations separate from your own interpretation.');
-  });
+  })});
 })();

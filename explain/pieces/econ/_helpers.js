@@ -5,26 +5,24 @@
    Quantitative positions never overshoot; only decorative entrances do. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (v, d) => typeof v === 'number' && Number.isFinite(v) ? v : d;
-  H.unit = (v, d = 1) => F.clamp(H.num(v, d));
   H.fmt = (n, d = 0) => Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : 'undefined';
   H.pct = (n, d = 1) => H.fmt(n * 100, d) + '%';
   H.on = (o, key) => o.highlight === key || (Array.isArray(o.highlight) && o.highlight.includes(key));
-  H.part = (o, i = 0, n = 1) => window.EXPLAIN.parts.progress(F.stagger(H.unit(o.p), i, n, 0.45));
+  H.part = (o, i = 0, n = 1) => window.EXPLAIN.parts.progress(F.stagger(K.unit(o.p), i, n, 0.45));
   H.text = (ctx, s, x, y, o, extra = {}) => {
     
-    F.label(ctx, String(s), x, y, H.unit(o.p), Object.assign({ size: 36 }, extra));
+    F.label(ctx, String(s), x, y, K.unit(o.p), Object.assign({ size: 36 }, extra));
   };
   H.lines = (ctx, lines, x, y, o, extra = {}) => lines.forEach((s, i) => H.text(ctx, s, x, y + i * 46, o, extra));
   H.callout = (ctx, point, x, y, text, sub, o, color = C.amber) => {
     if (o.labels === false) return;
     F.callout(ctx, { x: point[0], y: point[1], lx: x, ly: y, text, sub,
-      p: H.part(o, 2, 3), t: H.num(o.t, 0), size: 36, subSize: 36, color });
+      p: H.part(o, 2, 3), t: K.num(o.t, 0), size: 36, subSize: 36, color });
   };
   H.begin = (ctx, V, o, title, sub) => {
-    if (window.EXPLAIN.parts.build(H.unit(o.p)) <= 0) return false;
+    if (window.EXPLAIN.parts.build(K.unit(o.p)) <= 0) return false;
     V = V || { ox: 0, oy: 0, s: 1 };
     if (![V.ox, V.oy, V.s].every(Number.isFinite) || V.s <= 0) return false;
     ctx.save(); ctx.translate(V.ox, V.oy); ctx.scale(V.s, V.s);
@@ -57,13 +55,13 @@
   H.dot = (ctx, point, color, o, active = false) => {
     const p = H.part(o, 1, 2); if (p <= 0) return;
     ctx.save(); ctx.globalAlpha *= F.ease.out(p);
-    if (active) F.glow(ctx, point[0], point[1], 28, color, 0.25 + 0.08 * Math.sin(H.num(o.t, 0) * 3));
+    if (active) F.glow(ctx, point[0], point[1], 28, color, 0.25 + 0.08 * Math.sin(K.num(o.t, 0) * 3));
     ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(point[0], point[1], 9, 0, F.TAU); ctx.fill();
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(point[0], point[1], 6, 0, F.TAU); ctx.fill(); ctx.restore();
   };
   H.arrow = (ctx, pts, o, color = C.amber, signal = false) => {
     const p = H.part(o, 1, 3); F.arrow(ctx, pts, F.ease.out(p), { color, width: 4, head: 11, smooth: false });
-    if (signal && p > 0.99) F.spark(ctx, F.poly(pts), F.mod(H.num(o.t, 0) * 0.18, 1), 0.12, color, 2, 0.65);
+    if (signal && p > 0.99) F.spark(ctx, F.poly(pts), F.mod(K.num(o.t, 0) * 0.18, 1), 0.12, color, 2, 0.65);
   };
   // Fixed linear axes. Series are clipped, so user-supplied data cannot escape
   // the plot. Callers must choose ranges containing values they wish to teach.
@@ -91,7 +89,6 @@
     H.lines(ctx, [reason, 'No quantitative diagram drawn.'], 80, 310, o);
     H.end(ctx, o, 'See ASSETS-ECON.md for the supported input ranges.');
   };
-  H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name,2,['draw','chart']); EX[name] = api; EX.pieces[name] = api; };
   EX.econHelpers = H;
 
   // Movable semantic parts. Decorators are dormant on ordinary draws.

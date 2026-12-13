@@ -6,13 +6,13 @@
    calculate(o) exposes endpoint Q and percent changes. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function calculate(o = {}) {
-    const p0 = H.num(o.price0, 10), p1 = H.num(o.price1, 12), q0 = H.num(o.quantity0, 100);
+    const p0 = K.num(o.price0, 10), p1 = K.num(o.price1, 12), q0 = K.num(o.quantity0, 100);
     const es = o.elasticities === undefined ? [2, 0.5] : o.elasticities;
     if (!(p0 > 0 && p1 > 0 && q0 > 0) || !Array.isArray(es) || es.length !== 2 || !es.every((e) => Number.isFinite(e) && e > 0))
       return { valid: false, reason: 'Use positive prices, quantities and two elasticities.' };
-    const p = F.lerp(p0, p1, H.unit(o.u));
+    const p = F.lerp(p0, p1, K.unit(o.u));
     const cases = es.map((e) => ({ e, q: q0 * Math.pow(p / p0, -e),
       priceChange: p / p0 - 1, quantityChange: Math.pow(p / p0, -e) - 1 }));
     if (!cases.every((z) => Number.isFinite(z.q) && Number.isFinite(z.quantityChange))) return { valid: false, reason: 'The quantity response exceeds the numeric range.' };
@@ -43,5 +43,5 @@
     }))));
     H.end(ctx, o, 'Illustrative coefficients; substitutes and time horizon matter.');
   }
-  H.register('elasticity', { draw, calculate });
+  K.register('elasticity', { draw, calculate });
 })();

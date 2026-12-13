@@ -7,9 +7,9 @@
    t rotates complex phase; density is stationary. Line view crops at +/-4 sigma.
    Curves are amplitudes/density, never particle tracks or energy heights. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
-  function model(o={}){return {box:o.mode==='box',n:Math.round(H.bound(o.n,2,1,4)),t:H.num(o.t)};}
-  function sample(x,o={}){const m=model(o);x=H.num(x);const a=m.box?(x<0||x>1?0:Math.SQRT2*Math.sin(m.n*Math.PI*x)):Math.pow(2*Math.PI,-.25)*Math.exp(-x*x/4);
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
+  function model(o={}){return {box:o.mode==='box',n:Math.round(H.bound(o.n,2,1,4)),t:K.num(o.t)};}
+  function sample(x,o={}){const m=model(o);x=K.num(x);const a=m.box?(x<0||x>1?0:Math.SQRT2*Math.sin(m.n*Math.PI*x)):Math.pow(2*Math.PI,-.25)*Math.exp(-x*x/4);
     const phase=(m.box?m.n*m.n:1)*m.t;return {re:a*Math.cos(phase),im:-a*Math.sin(phase),density:a*a};}
   // Bounded Simpson quadrature for the Gaussian; exact box antiderivative.
   function probability(a,b,o={}){const m=model(o);a=H.bound(a,0,m.box?0:-12,m.box?1:12);b=H.bound(b,1,m.box?0:-12,m.box?1:12);if(b<a)[a,b]=[b,a];
@@ -42,5 +42,5 @@
     if(m.box)H.part(ctx,s,'walls','group',()=>{for(const [id,xx] of [['left',240],['right',1180]])H.part(ctx,s,id,'region',q=>H.ink(ctx,q,()=>H.line(ctx,[[xx,210],[xx,555]],C.blueLt,6)));});
     H.note(ctx,s,m.box?'Area gives chance; ψ = 0 at both infinite walls.':'Stationary density; total area = 1; tails extend off-screen.');
   });}
-  H.register('quantumWavefunction',{draw,model,sample,probability});
+  K.register('quantumWavefunction',{draw,model,sample,probability});
 })();

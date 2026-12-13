@@ -5,7 +5,7 @@
    one bar; t supplies a slowly moving selection if highlight is omitted. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   const ENGLISH=[8.167,1.492,2.782,4.253,12.702,2.228,2.015,6.094,6.966,0.153,0.772,4.025,2.406,
     6.749,7.507,1.929,0.095,5.987,6.327,9.056,2.758,0.978,2.360,0.150,1.974,0.074];
   function chart(o={}) { return H.result(()=>{
@@ -32,7 +32,7 @@
     const active=H.index(o.highlight,n,Math.min(4,n-1));
     for(const v of [0,max/2,max]){ const _partC2219 = window.EXPLAIN.parts.begin(ctx, 'tick-'+v, 'axis', undefined); try {
       const yy=base-v/max*300;
-      ctx.save();ctx.globalAlpha*=F.ease.out(window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))));ctx.strokeStyle=F.rgba(C.blueLt,0.15);ctx.lineWidth=1;
+      ctx.save();ctx.globalAlpha*=F.ease.out(window.EXPLAIN.parts.progress(K.unit(window.EXPLAIN.parts.progress(o.p))));ctx.strokeStyle=F.rgba(C.blueLt,0.15);ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(x,yy);ctx.lineTo(1220,yy);window.EXPLAIN.parts.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));ctx.restore();
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,String(v),96,yy+12,{size:36,align:'right',color:C.textDim})));
     } finally { window.EXPLAIN.parts.end(_partC2219); } }
@@ -53,5 +53,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Counts suggest substitutions; they do not prove them.',60,680)));
     H.end(ctx);
   }
-  H.register('frequency',{draw,chart,ENGLISH});
+  K.register('frequency',{draw,chart,ENGLISH});
 })();

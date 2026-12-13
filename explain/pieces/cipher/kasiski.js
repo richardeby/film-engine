@@ -6,7 +6,7 @@
    This proposes key-length candidates, not a unique or guaranteed answer. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   const SAMPLE='ATTACKATDAWNATTACKATNOONXXXXXXATTACK';
   function examine(ciphertext,gram='LXF'){return H.result(()=>{
     const text=H.letters(ciphertext),g=H.letters(gram);
@@ -20,7 +20,7 @@
   });}
   function make(o={}){return examine(o.ciphertext===undefined?EX.vigenere.encrypt(SAMPLE,'LEM'):o.ciphertext,o.gram===undefined?'LXF':o.gram);}
   function draw(ctx,V,o={}){
-    if(!H.begin(ctx,V,o))return;const m=make(o),t=H.num(o.t);
+    if(!H.begin(ctx,V,o))return;const m=make(o),t=K.num(o.t);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Kasiski examination',o.ciphertext===undefined?'Constructed Vigenere sample; repeated group LXF':'Repeated ciphertext groups suggest key periods')));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
     const count=Math.min(3,m.positions.length),active=H.index(o.highlight,count,Math.floor(t*0.6)%count),xs=count===2?[230,850]:[100,500,900];
@@ -40,5 +40,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Chance repeats occur; confirm with more evidence.',60,679)));
     H.end(ctx);
   }
-  H.register('kasiski',{draw,make,examine,SAMPLE});
+  K.register('kasiski',{draw,make,examine,SAMPLE});
 })();

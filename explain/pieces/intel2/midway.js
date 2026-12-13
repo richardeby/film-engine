@@ -5,7 +5,7 @@
    This is not a decoding tool or a geographic map. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C,K=EX.kit;
   const STEPS = [
     { id: 'partial', lines: ['Partial JN-25', 'recovery'], sub: 'U.S. Navy analysts' },
     { id: 'ruse', lines: ['Midway sends', 'water-shortage story'], sub: 'An unencrypted report' },
@@ -17,7 +17,7 @@
   function draw(ctx, V, o) {
     H.scene(ctx, V, H.mechanism(o), s => {
       const steps = (Array.isArray(s.steps) ? s.steps : STEPS).filter(Boolean).slice(0, 4);
-      const step = F.clamp(H.num(s.step, 3), 0, Math.max(0, steps.length - 1));
+      const step = F.clamp(K.num(s.step, 3), 0, Math.max(0, steps.length - 1));
       H.heading(ctx, s, s.title || 'Midway · 1942', s.subtitle || 'Before the June battle: partial decrypts + a confirming ruse');
       PATHS.forEach((path, i) => { return window.EXPLAIN.parts.part(ctx,String('step-'+(i+1)+'-to-step-'+(i+2)),'edge',()=>{
         if (i >= steps.length - 1) return;

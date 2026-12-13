@@ -4,6 +4,7 @@
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
   'use strict';
+  const K=window.EXPLAIN.kit;
   const EX=window.EXPLAIN,H=EX.aihiring,C=window.FLAT.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // Counts travel into rates; the lower rate then feeds the impact ratio.
@@ -13,34 +14,34 @@
       {key:'female',owner:'audit-table',start:6,end:8.4,route:[[350,332],[630,332],[865,332]],target:[804,282,360,52]},
       {key:'ratio',owner:'impact-ratio',start:10,end:12.9,route:[[865,330],[865,356],[370,356]],label:'0.25',target:[64,350,960,58]}
     ];
-    H.title(ctx,o,'New York City: AI bias audit');
-    H.part(ctx,o,'tool','label',hot=>H.text(ctx,'ScreenRank (fictional)',64,128,hot||C.tealLt),0);
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'New York City: AI bias audit',x:64,y:72,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'})):undefined);
+    H.part(ctx,o,'tool','label',hot=>K.text(ctx,{text:'ScreenRank (fictional)',x:64,y:128,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'}),0);
     H.part(ctx,o,'audit-table','table',hot=>{
-      H.box(ctx,64,152,1150,190,hot||C.blueLt);
+      K.box(ctx,{x:64,y:152,w:1150,h:190,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
       const xs=[84,340,580,820,1040];
-      ['Category','Applicants','Advanced','Rate','Ratio'].forEach((s,i)=>H.reveal(ctx,o,i<3?.53:i===3?.64:.74,()=>H.text(ctx,s,xs[i],198,hot||C.textDim)));
+      ['Category','Applicants','Advanced','Rate','Ratio'].forEach((s,i)=>(()=>K.text(ctx,{text:s,x:xs[i],y:198,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'}))());
       [['Male',400,120,Math.round(30*H.effect(o,'male'))+'%',H.effect(o,'male').toFixed(2)],
-       ['Female',300,75,Math.round(25*H.effect(o,'female'))+'%',(.83*H.effect(o,'ratio')).toFixed(2)]].forEach((row,j)=>row.forEach((s,i)=>H.text(ctx,s,xs[i],256+j*62,hot||C.text)));
-      H.line(ctx,[[84,214],[1194,214]],hot||C.blueLt);
+       ['Female',300,75,Math.round(25*H.effect(o,'female'))+'%',(.83*H.effect(o,'ratio')).toFixed(2)]].forEach((row,j)=>row.forEach((s,i)=>K.text(ctx,{text:s,x:xs[i],y:256+j*62,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'})));
+      K.path(ctx,{points:[[84,214],[1194,214]],stroke:hot||C.blueLt,width:3,isolate:false});
     },1);
     H.part(ctx,o,'impact-ratio','calculation',hot=>{
       const ratio=H.effect(o,'ratio'),result=ratio>0?(75/300/(120/400)*ratio).toFixed(2):'—';
-      H.text(ctx,'Impact ratio: 0.25 / 0.30 = '+result,64,394,hot||C.amber,40);
+      K.text(ctx,{text:'Impact ratio: 0.25 / 0.30 = '+result,x:64,y:394,color:hot||C.amber,size:40,align:'left',weight:500,enter:'direct'});
     },2);
     H.part(ctx,o,'excluded-note','label',hot=>{
-      if(o.labels)H.text(ctx,'15 applicants in an unknown category, not included',64,446,hot||C.textDim);
+      if(o.labels)K.text(ctx,{text:'15 applicants in an unknown category, not included',x:64,y:446,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
     },3);
     H.part(ctx,o,'cycle','cycle',hot=>{
-      H.text(ctx,'Audit',84,510,hot||C.tealLt);H.reveal(ctx,o,.23,()=>H.arrow(ctx,[[190,498],[270,498]],hot||C.amber));
-      H.reveal(ctx,o,.23,()=>H.text(ctx,'Post summary',295,510,hot||C.text));H.reveal(ctx,o,.34,()=>H.arrow(ctx,[[555,498],[645,498]],hot||C.amber));
-      H.reveal(ctx,o,.34,()=>{
-      H.text(ctx,'Notify 10 business days ahead',670,510,hot||C.text);
-      H.arrow(ctx,[[1185,526],[1185,566],[1020,566]],hot||C.amber);H.text(ctx,'Use',925,580,hot||C.tealLt);
-      H.arrow(ctx,[[900,566],[640,566]],hot||C.amber);H.text(ctx,'Re-audit within 1 year',150,580,hot||C.text);
-      H.arrow(ctx,[[130,566],[84,566],[84,526]],hot||C.amber);
-      });
+      K.text(ctx,{text:'Audit',x:84,y:510,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});(()=>K.path(ctx,{points:[[190,498],[270,498]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true}))();
+      (()=>K.text(ctx,{text:'Post summary',x:295,y:510,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'}))();(()=>K.path(ctx,{points:[[555,498],[645,498]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true}))();
+      (()=>{
+      K.text(ctx,{text:'Notify 10 business days ahead',x:670,y:510,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[1185,526],[1185,566],[1020,566]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});K.text(ctx,{text:'Use',x:925,y:580,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[900,566],[640,566]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});K.text(ctx,{text:'Re-audit within 1 year',x:150,y:580,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[130,566],[84,566],[84,526]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
+      })();
     },4);
-    H.note(ctx,o,['Two sex categories only; no minimum ratio in Local Law 144.']);
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['Two sex categories only; no minimum ratio in Local Law 144.'],x:64,y:660,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:44})):undefined);
   });}
-  H.register('aihBiasAudit',{draw});
+  K.register('aihBiasAudit',{draw});
 })();

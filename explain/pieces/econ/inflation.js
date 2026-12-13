@@ -8,18 +8,18 @@
    Basket and annual-rate views are INDEPENDENT illustrative examples. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   const DEFAULT = [
     { name: 'Bread', quantity: 2, basePrice: 2, price: 2.2 },
     { name: 'Milk', quantity: 1, basePrice: 4, price: 4.4 },
     { name: 'Bus rides', quantity: 2, basePrice: 1, price: 1.1 }
   ];
   function calculate(o = {}) {
-    const basket = o.basket === undefined ? DEFAULT : o.basket, u = H.unit(o.u);
+    const basket = o.basket === undefined ? DEFAULT : o.basket, u = K.unit(o.u);
     if (!Array.isArray(basket) || basket.length < 1 || basket.length > 4 || !basket.every((b) => b &&
       typeof b.name === 'string' && [b.quantity, b.basePrice, b.price].every((v) => Number.isFinite(v) && v > 0)))
       return { valid: false, reason: 'Use 1–4 named items with positive quantities and prices.' };
-    const rate = H.num(o.rate, 0.03), years = H.num(o.years, 10), nominal = H.num(o.nominal, 1000), growth = H.num(o.nominalGrowth, 0.05);
+    const rate = K.num(o.rate, 0.03), years = K.num(o.years, 10), nominal = K.num(o.nominal, 1000), growth = K.num(o.nominalGrowth, 0.05);
     if (!(rate > -1 && growth > -1 && years >= 0 && years <= 100 && nominal > 0)) return { valid: false, reason: 'Use rates above −100%, 0–100 years and positive money.' };
     const items = basket.map((b) => Object.assign({}, b, { current: F.lerp(b.basePrice, b.price, u) }));
     const base = items.reduce((s, b) => s + b.quantity * b.basePrice, 0), cost = items.reduce((s, b) => s + b.quantity * b.current, 0);
@@ -38,7 +38,7 @@
       const gap = 20, w = (1168 - gap * (m.items.length - 1)) / m.items.length;
       m.items.forEach((b, i) => window.EXPLAIN.parts.part(ctx,String('basket-'+b.name),'group',()=> (H.item(ctx, o, i, m.items.length, () => {
         const x = 56 + i * (w + gap);
-        H.box(ctx, x, 192, w, 244, i % 2 ? C.blue : C.teal, H.on(o, 'basket'), H.num(o.t, 0) + i);
+        H.box(ctx, x, 192, w, 244, i % 2 ? C.blue : C.teal, H.on(o, 'basket'), K.num(o.t, 0) + i);
         // Stylized basket: its three vertical slats are decorative, not units.
         H.line(ctx, [[x + w / 2 - 35, 229], [x + w / 2 - 25, 274], [x + w / 2 + 25, 274], [x + w / 2 + 35, 229]], C.tealLt, window.EXPLAIN.parts.progress(H.part(o, i, m.items.length)), 4);
         for (let j = -1; j <= 1; j++) H.line(ctx, [[x + w / 2 + j * 15, 235], [x + w / 2 + j * 12, 267]], C.blueLt, window.EXPLAIN.parts.progress(H.part(o, i, m.items.length)), 2);
@@ -51,7 +51,7 @@
     } else {
       const max = Math.max(m.nominal, m.nominalValue, m.realValue) * 1.1;
       if(o.labels !== false) window.EXPLAIN.parts.part(ctx,String("purchasingPower"),'region',()=> (H.item(ctx, o, 0, 2, () => {
-        H.box(ctx, 56, 190, 520, 400, C.teal, H.on(o, 'purchasingPower'), H.num(o.t, 0));
+        H.box(ctx, 56, 190, 520, 400, C.teal, H.on(o, 'purchasingPower'), K.num(o.t, 0));
         H.text(ctx, 'A fixed $100 buys', 86, 255, o);
         H.text(ctx, '$' + H.fmt(m.purchasingPower, 2), 86, 340, o, { size: 64, color: C.amber });
         H.lines(ctx, ['of base-year goods', 'after ' + H.fmt(m.year, 1) + ' years.'], 86, 410, o);
@@ -64,12 +64,12 @@
         rows.forEach(([label, value, col, key], i) => { return window.EXPLAIN.parts.part(ctx,String(key),'group',()=>{
           const y = 330 + i * 155;
           H.text(ctx, label + ': $' + H.fmt(value, 2), 650, y, o);
-          H.box(ctx, 650, y + 20, 550 * value / max, 40, col, H.on(o, key), H.num(o.t, 0));
+          H.box(ctx, 650, y + 20, 550 * value / max, 40, col, H.on(o, key), K.num(o.t, 0));
         }); });
         H.callout(ctx, [900, 525], 760, 600, 'Base-year dollars', null, o, C.tealLt);
       })));
     }
     H.end(ctx, o, values ? 'Real = nominal ÷ price index × 100. Constant rates assumed.' : 'Fixed basket illustration; official CPI methods are more detailed.');
   }
-  H.register('inflation', { draw, calculate, DEFAULT });
+  K.register('inflation', { draw, calculate, DEFAULT });
 })();

@@ -4,7 +4,7 @@
    ventral-root,mixed-nerve,orientation. One side's roots shown. Shapes and root
    sizes vary by level; no particular spinal segment or tract map is claimed. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   const grey=[[450,355],[431,323],[406,274],[388,263],[390,308],[407,359],[404,390],[372,431],[382,465],[415,467],[442,422],[450,410],[458,422],[485,467],[518,465],[528,431],[496,390],[493,359],[510,308],[512,263],[494,274],[469,323],[450,355]];
   function greyPath(ctx){F.line(ctx,grey);ctx.closePath();}
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
@@ -36,5 +36,5 @@
     H.group(ctx,'orientation','legend',()=>{H.content(ctx,'dorsal','Dorsal / back',450,145,o,{align:'center'});H.content(ctx,'ventral','Ventral / front',430,596,o,{align:'center'});});
     H.note(ctx,['Schematic section; one side\u2019s roots shown, not to scale.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesSpinalCord',{draw});
+  K.register('nervesSpinalCord',{draw});
 })();

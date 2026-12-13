@@ -4,7 +4,7 @@
    Each nerve is its own row, with children number/name/function. Bilateral pairs
    are represented by one named row each, not drawn as single unpaired nerves. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   const nerves=[
     ['I','Olfactory','Smell'],['II','Optic','Vision'],['III','Oculomotor','Eye movement; pupil'],
     ['IV','Trochlear','Superior oblique muscle'],['V','Trigeminal','Face sensation; chewing'],['VI','Abducens','Lateral rectus muscle'],
@@ -12,7 +12,7 @@
     ['X','Vagus','Viscera; voice; swallowing'],['XI','Accessory','Head turn; shoulder shrug'],['XII','Hypoglossal','Tongue movement']
   ];
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
-    const page=H.num(o.page)===1?1:0;
+    const page=K.num(o.page)===1?1:0;
     H.text(ctx,'scope','12 pairs \u00b7 selected function cues',65,139,o,{color:C.textDim});
     nerves.slice(page*6,page*6+6).forEach((n,i)=>H.group(ctx,'nerve-'+n[0],'row',()=>{
       const y=168+i*75;
@@ -24,5 +24,5 @@
     }));
     H.note(ctx,['Names and selected functions; not an intracranial route map.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesCranial',{draw,nerves});
+  K.register('nervesCranial',{draw,nerves});
 })();

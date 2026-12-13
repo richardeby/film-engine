@@ -5,7 +5,7 @@
    Key chooses row, plaintext chooses column. highlight selects a text index. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function transform(text,key,direction) {
     text=H.letters(text);key=H.letters(key);H.require(key.length>0,'Key needs at least one A-Z letter.');
     return Array.from(text,(c,i)=>H.AZ[F.mod(H.AZ.indexOf(c)+direction*H.AZ.indexOf(key[i%key.length]),26)]).join('');
@@ -17,7 +17,7 @@
     const cipher=encrypt(text,key);return {text,key,cipher,repeated:Array.from(text,(_,i)=>key[i%key.length]).join('')};
   }); }
   function draw(ctx,V,o={}) {
-    if(!H.begin(ctx,V,o))return;const m=make(o),t=H.num(o.t);
+    if(!H.begin(ctx,V,o))return;const m=make(o),t=K.num(o.t);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Vigenere cipher','Tabula recta: key row + plaintext column')));
     if(m.error||m.text.length>18||m.key.length>12){H.error(ctx,o,m.error||'View: text <= 18 letters; key <= 12.');H.end(ctx);return;}
     if(![m.text,m.repeated,m.cipher].every(s=>H.fits(ctx,s,550))){H.error(ctx,o,'Use a shorter text for this view.');H.end(ctx);return;}
@@ -47,5 +47,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'A = 0 ... Z = 25; addition modulo 26.',60,687)));
     H.end(ctx);
   }
-  H.register('vigenere',{draw,make,encrypt,decrypt});
+  K.register('vigenere',{draw,make,encrypt,decrypt});
 })();

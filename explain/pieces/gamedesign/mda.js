@@ -3,8 +3,9 @@
    toy jumping example. Aesthetics means felt experience, not visual style alone.
    Parts: mechanics,dynamics,aesthetics; perspective; mechanics-to-dynamics,
    dynamics-to-aesthetics (IDs denote relation, direction follows perspective). */
-(function(){'use strict';const E=window.EXPLAIN,H=E.gamedesignKit,C=window.FLAT.C;
-  function draw(ctx,V,o={}){return H.run(ctx,V,o,s=>{
+(function(){'use strict';
+  const {kit:K,gamedesignKit:H}=EXPLAIN,C=FLAT.C;
+  function draw(ctx,V,s={}){s=K.state(H.options(s));return K.view(ctx,{...H.V,view:V,alpha:s.alpha},()=>{
     const player=s.perspective==='player';
     H.heading(ctx,s,'MDA: rules, play and experience','Aesthetics = felt experience; example, not a guarantee.');
     H.subtitle(ctx,s,'Mechanics, dynamics and aesthetics');
@@ -15,5 +16,5 @@
     H.card(ctx,s,'dynamics',464,292,352,240,'Dynamics','Patterns in play\nTime a leap',C.blue);
     H.card(ctx,s,'aesthetics',872,292,352,240,'Aesthetics','Experience\nTension / mastery');
     H.annotation(ctx,s,'qualification','MDA is an analysis and design framework.',640,598,36,'center',C.textDim);
-  });}H.register('gamedesignMDA',{draw});
+  });}K.register('gamedesignMDA',{draw},{prefix:'gamedesign'});
 })();

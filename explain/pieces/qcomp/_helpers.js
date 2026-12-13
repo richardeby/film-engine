@@ -9,9 +9,8 @@
 */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, K={};
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, K={},R=EX.kit;
   K.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  K.unit=(v,d=0)=>F.clamp(K.num(v,d));
   K.int=(v,d,a,b)=>Math.floor(F.clamp(K.num(v,d),a,b));
   K.percent=v=>(100*v).toFixed(1)+'%';
   K.fixed=(v,d=3)=>(Math.abs(v)<1e-12?0:v).toFixed(d);
@@ -20,8 +19,8 @@
     o=o||{};V=V||{};
     ctx.save();ctx.translate(K.num(V.ox),K.num(V.oy));
     const scale=F.clamp(K.num(V.s,1),.001,100);ctx.scale(scale,scale);
-    ctx.globalAlpha*=K.unit(o.alpha,1);ctx.lineCap='round';ctx.lineJoin='round';
-    return {p:K.unit(o.p,1),t:K.num(o.t),labels:o.labels!==false,raw:o,path:'',hot:0,explicit:false};
+    ctx.globalAlpha*=R.unit(o.alpha,1);ctx.lineCap='round';ctx.lineJoin='round';
+    return {p:R.unit(o.p,1),t:K.num(o.t),labels:o.labels!==false,raw:o,path:'',hot:0,explicit:false};
   };
   K.part=(ctx,s,id,kind,fn)=>P.part(ctx,id,kind,()=>{
     const path=s.path?s.path+'/'+id:id, v=(s.raw.parts||{})[path]||{};
@@ -31,8 +30,8 @@
     // traverses, so keep unrelated scopes invisible when only a child builds.
     if(s.p===0&&!explicit)p=0;
     const h=s.raw.highlight;
-    let hot=typeof h==='string'?(h===id||h===path?1:s.hot):h&&typeof h==='object'?K.unit(h[path],K.unit(h[id],s.hot)):K.unit(h,s.hot);
-    const nativeHot=P.hot(path,hot);hot=nativeHot===true?1:K.unit(nativeHot);
+    let hot=typeof h==='string'?(h===id||h===path?1:s.hot):h&&typeof h==='object'?R.unit(h[path],R.unit(h[id],s.hot)):R.unit(h,s.hot);
+    const nativeHot=P.hot(path,hot);hot=nativeHot===true?1:R.unit(nativeHot,0);
     return fn({...s,path,p,hot,explicit});
   });
   K.paint=(ctx,s,color,fn)=>{
@@ -88,10 +87,6 @@
       K.line(ctx,r,[[x,y1-16],[x,y1+16]],C.tealLt,4);
     });
   });
-  K.register=(name,api)=>{
-    if(!/^qcomp[A-Z]/.test(name)||EX[name])throw Error('qcomp export collision: '+name);
-    P.attach(api,name);EX[name]=api;EX.pieces[name]=api;
-  };
   EX.qcompKit=K;
 
   // Diagram content survives labels:false; annotation helpers keep their guards.

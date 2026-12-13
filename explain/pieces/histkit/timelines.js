@@ -5,7 +5,7 @@
    chronological conventions are documented in FACTS-HISTKIT.md. API: data. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const data = [
     { id: 'egypt', name: 'Egypt', scope: 'dynastic period', start: -3100, end: -30, approx: true },
     { id: 'mesopotamia', name: 'Mesopotamia', scope: 'cities to Babylon', start: -3500, end: -539, approx: true },
@@ -22,8 +22,8 @@
     if (!H.begin(ctx, V, o)) return;
     const S = H.state(o), d = H.domain(o.domain, [-3500, 1600]);
     const valid = H.list(o.data, data).filter(r => H.validYear(r.start) && H.validYear(r.end) && H.year(r.end) >= H.year(r.start));
-    const count = Math.max(1, Math.min(5, Math.floor(H.num(o.pageSize, 5))));
-    const page = Math.max(0, Math.floor(H.num(o.page))), rows = valid.slice(page * count, (page + 1) * count);
+    const count = Math.max(1, Math.min(5, Math.floor(K.num(o.pageSize, 5))));
+    const page = Math.max(0, Math.floor(K.num(o.page))), rows = valid.slice(page * count, (page + 1) * count);
     if (S.labels) H.title(ctx, o.title || 'Civilisations in parallel', 'Selected periods; cultures continued beyond these bars', S.p);
     const x = 540, w = 650, axisY = 205;
     H.axis(ctx, d, Array.isArray(o.ticks) ? o.ticks : [-3000, -1500, 1, 1500], x, axisY, w, S.p, S.labels);
@@ -55,5 +55,5 @@
     if (S.labels) H.text(ctx, 'Approximate boundaries • no year zero', 56, 666, S.p, { color: C.textDim });
     ctx.restore();
   }
-  H.register('histTimeline', { draw, data });
+  K.register('histTimeline', { draw, data });
 })();

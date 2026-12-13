@@ -8,13 +8,13 @@
    t scans a frequency marker; parts: axes, range-ID, or curve/center/probe.
    No measured instrument spectra or hardware EQ transfer function claimed. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,C=window.FLAT.C;
   const hz=n=>440*2**((n-69)/12);
   const ranges=[{id:'piano',name:'Piano',notes:'A0–C8',lo:hz(21),hi:hz(108)},
     {id:'bass',name:'Bass',notes:'E1–G4',lo:hz(28),hi:hz(67)},
     {id:'guitar',name:'Guitar',notes:'E2–E6',lo:hz(40),hi:hz(88)},
     {id:'flute',name:'Flute',notes:'C4–C7',lo:hz(60),hi:hz(96)}];
-  function eqGain(f,o={}){const center=H.clamp(o.center,1000,100,8000),gain=H.clamp(o.gain,6,-12,12),width=H.clamp(o.width,1,.25,2);return gain*Math.exp(-.5*(Math.log2(Math.max(1,H.num(f,20))/center)/width)**2);}
+  function eqGain(f,o={}){const center=H.clamp(o.center,1000,100,8000),gain=H.clamp(o.gain,6,-12,12),width=H.clamp(o.width,1,.25,2);return gain*Math.exp(-.5*(Math.log2(Math.max(1,K.num(f,20))/center)/width)**2);}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     const eq=o.mode==='eq',probe=H.clamp(o.probe,20*1000**H.phase(o,8),20,20000);
     H.title(ctx,o,eq?'EQ: change a frequency region':'Where instrument fundamentals sit',eq?'Illustrative bell • gain varies smoothly across log frequency':'Fundamentals • A4 = 440 Hz • frequency in Hz (log)');
@@ -39,5 +39,5 @@
       H.note(ctx,o,'Example fundamentals; harmonics extend higher.');
     }
   });}
-  H.register('audioEQ',{draw,eqGain,ranges});
+  K.register('audioEQ',{draw,eqGain,ranges});
 })();

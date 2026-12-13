@@ -8,7 +8,7 @@
    measurement, title, note. A phase dial is abstract, not a physical orbit.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function model(o={}){
     o=o||{};
     const theta=Math.max(0,Math.min(Math.PI,K.num(o.theta,Math.PI/3))),phi=window.FLAT.mod(K.num(o.phi),Math.PI*2);
@@ -47,5 +47,5 @@
       K.note(ctx,s,'A superposition carries phase, as well as probabilities.');return m;
     }finally{ctx.restore();}
   }
-  K.register('qcompBitQubit',{draw,model});
+  R.register('qcompBitQubit',{draw,model});
 })();

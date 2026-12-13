@@ -5,45 +5,59 @@
    states, 38 accented. No counting animation changes a legal threshold. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,K=EX.govKit,F=window.FLAT,C=F.C;
+  const {kit:K,govKit:H,parts:P}=window.EXPLAIN,F=window.FLAT,C=F.C;
   function draw(ctx,V,o={}) {
-    const s=K.begin(ctx,V,o),amend=o.view==='amendment',conv=o.route==='convention';
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.title(ctx,s,amend?'Changing the US Constitution':'Constitutions: powers and rights',amend?'Article V: proposal and ratification are separate stages.':'Simplified: constitutional rules and actual practice can differ.')));
+    const s=K.state(o,{labels:'boolean'}),amend=o.view==='amendment',conv=o.route==='convention';
+    s.highlight=H.selection(s.highlight);
+    return K.view(ctx,{view:V},()=>{
+    P.leaf(ctx,"title",'title',() => { if(s.labels) [
+      [amend?'Changing the US Constitution':'Constitutions: powers and rights',62,44,C.text],
+      [amend?'Article V: proposal and ratification are separate stages.':'Simplified: constitutional rules and actual practice can differ.',112,36,C.textDim]
+    ].forEach(([text,y,size,color],i)=>K.scope(ctx,{...H.row,label:text},()=>
+      K.text(ctx,{text,x:48,y,size,color,p:K.progress(s.p,{i:i,n:8})}))); });
     if(!amend) {
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,65,160,1150,433,window.EXPLAIN.parts.progress(K.part(s,1)),C.blue)));
-      window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.icon(ctx,'charter',230,312,180,window.EXPLAIN.parts.progress(K.part(s,2)),s.t)));
-      window.EXPLAIN.parts.leaf(ctx, "label-constitution", 'label', () => (K.nameCall(ctx,s,265,298,95,475,'Constitution',null,window.EXPLAIN.parts.progress(K.part(s,3)))));
-      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (K.edge(ctx,[[360,284],[495,284]],window.EXPLAIN.parts.progress(K.part(s,4)),s.t,false,0.2)));
-      ['building','leader','scales'].forEach((icon,i)=>window.EXPLAIN.parts.part(ctx, String('powers'), 'group', () => (window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.icon(ctx,icon,615+i*230,266,92,window.EXPLAIN.parts.progress(K.part(s,i+3)),s.t,K.hot(s,'powers')))))));
-      window.EXPLAIN.parts.leaf(ctx, "label-assigns-and-limits-powers", 'label', () => (K.call(ctx,s,845,250,630,371,'Assigns and limits powers',null,window.EXPLAIN.parts.progress(K.part(s,5)))));
-      window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.icon(ctx,'shield',654,488,93,window.EXPLAIN.parts.progress(K.part(s,5)),s.t,K.hot(s,'rights'))));
-      window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.icon(ctx,'people',1045,493,93,window.EXPLAIN.parts.progress(K.part(s,6)),s.t)));
-      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (K.edge(ctx,[[723,492],[960,492]],window.EXPLAIN.parts.progress(K.part(s,6)),s.t,K.hot(s,'rights'),0.6)));
-      window.EXPLAIN.parts.leaf(ctx, "label-protects-rights", 'label', () => (K.call(ctx,s,650,503,738,559,'Protects rights',null,window.EXPLAIN.parts.progress(K.part(s,7)))));
-      if(s.labels) window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,['Institutions, procedures and rights form a governing framework.',
-        'Constitutions can include written and unwritten rules.'],48,651,window.EXPLAIN.parts.progress(K.part(s,7)),{color:C.textDim,leading:42})));
+      P.leaf(ctx,"box",'card',() => K.paint(ctx,{p:K.progress(s.p,{i:1,n:8}),anchor:[640,376.5],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.blue][0],x:-575,y:-216.5,w:1150,h:433})));
+      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'charter',230,312,180,K.progress(s.p,{i:2,n:8}),s.t));
+      P.leaf(ctx,"label-constitution",'label',() => H.nameCall(ctx,s,265,298,95,475,'Constitution',K.progress(s.p,{i:3,n:8})));
+      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[360,284],[495,284]],K.progress(s.p,{i:4,n:8}),s.t,false,0.2));
+      ['building','leader','scales'].forEach((icon,i)=>P.part(ctx,'powers','group',() => H.icon(ctx,icon,615+i*230,266,92,K.progress(s.p,{i:i+3,n:8}),s.t,K.hot(s.highlight,{id:'powers'}))));
+      P.leaf(ctx,"label-assigns-and-limits-powers",'label',() => K.callout(ctx,{x:845,y:250,lx:630,ly:371,text:'Assigns and limits powers',p:K.progress(s.p,{i:5,n:8}),t:s.t,labels:s.labels}));
+      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'shield',654,488,93,K.progress(s.p,{i:5,n:8}),s.t,K.hot(s.highlight,{id:'rights'})));
+      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'people',1045,493,93,K.progress(s.p,{i:6,n:8}),s.t));
+      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[723,492],[960,492]],K.progress(s.p,{i:6,n:8}),s.t,K.hot(s.highlight,{id:'rights'}),0.6));
+      P.leaf(ctx,"label-protects-rights",'label',() => K.callout(ctx,{x:650,y:503,lx:738,ly:559,text:'Protects rights',p:K.progress(s.p,{i:7,n:8}),t:s.t,labels:s.labels}));
+      if(s.labels) P.leaf(ctx,"label",'label',() => (['Institutions, procedures and rights form a governing framework.',
+        'Constitutions can include written and unwritten rules.']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:48,y:651+i*42,p:K.progress(s.p,{i:7,n:8}),...H.dim}))));
     } else {
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,58,164,492,408,window.EXPLAIN.parts.progress(K.part(s,1)),C.teal,K.hot(s,'propose'))));
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (K.box(ctx,730,164,492,408,window.EXPLAIN.parts.progress(K.part(s,2)),C.blue,K.hot(s,'ratify'))));
-      window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (K.icon(ctx,conv?'people':'building',304,241,92,window.EXPLAIN.parts.progress(K.part(s,2)),s.t,K.hot(s,'propose'))));
-      window.EXPLAIN.parts.leaf(ctx, "label-propose", 'label', () => (K.nameCall(ctx,s,335,242,92,333,'Propose',null,window.EXPLAIN.parts.progress(K.part(s,3)))));
-      window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,conv?['Convention called on','applications from','2/3 of state legislatures']:['2/3 in each house','of Congress'],92,410,window.EXPLAIN.parts.progress(K.part(s,4)),{leading:44})));
-      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (K.edge(ctx,[[570,363],[708,363]],window.EXPLAIN.parts.progress(K.part(s,5)),s.t,false,0.2)));
+      P.leaf(ctx,"box",'card',() => K.paint(ctx,{p:K.progress(s.p,{i:1,n:8}),anchor:[304,368],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.teal][(K.hot(s.highlight,{id:'propose'}))?1:0],x:-246,y:-204,w:492,h:408})));
+      P.leaf(ctx,"box",'card',() => K.paint(ctx,{p:K.progress(s.p,{i:2,n:8}),anchor:[976,368],...H.pop},()=>
+        K.box(ctx,{...H.cards[C.blue][(K.hot(s.highlight,{id:'ratify'}))?1:0],x:-246,y:-204,w:492,h:408})));
+      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,conv?'people':'building',304,241,92,K.progress(s.p,{i:2,n:8}),s.t,K.hot(s.highlight,{id:'propose'})));
+      P.leaf(ctx,"label-propose",'label',() => H.nameCall(ctx,s,335,242,92,333,'Propose',K.progress(s.p,{i:3,n:8})));
+      P.leaf(ctx,"label",'label',() => (conv?['Convention called on','applications from','2/3 of state legislatures']:['2/3 in each house','of Congress']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:92,y:410+i*44,p:K.progress(s.p,{i:4,n:8})}))));
+      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[570,363],[708,363]],K.progress(s.p,{i:5,n:8}),s.t,false,0.2));
       // The 38/50 model is exact, though not a geographic map.
-      for(let i=0;i<50;i++) { const _partToken19 = window.EXPLAIN.parts.begin(ctx, 'state-' + i, 'group'); try {
-        const p=window.EXPLAIN.parts.progress(F.stagger(window.EXPLAIN.parts.progress(K.part(s,4)),i,50,0.35));
-        if(p>0) { ctx.save();ctx.globalAlpha*=F.ease.out(p);window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (K.dot(ctx,782+(i%10)*42,200+Math.floor(i/10)*24,7*(0.9+0.1*F.ease.back(p)),i<38?C.amber:C.dusk)));ctx.restore(); }
-      } finally { window.EXPLAIN.parts.end(_partToken19); } }
-      window.EXPLAIN.parts.leaf(ctx, "label-ratify", 'label', () => (K.nameCall(ctx,s,1215,308,766,333,'Ratify',null,window.EXPLAIN.parts.progress(K.part(s,5)))));
+      for(let i=0;i<50;i++) { K.scope(ctx,{id:'state-' + i},()=>{
+        const p=P.progress(F.stagger(K.progress(s.p,{i:4,n:8}),i,50,0.35));
+        if(p>0) { ctx.save();ctx.globalAlpha*=F.ease.out(p);P.leaf(ctx,"dot",'mark',() => K.marker(ctx,{x:782+(i%10)*42,y:200+Math.floor(i/10)*24,rx:7*(0.9+0.1*F.ease.back(p)),fill:i<38?C.amber:C.dusk,isolate:false}));ctx.restore(); }
+      }); }
+      P.leaf(ctx,"label-ratify",'label',() => H.nameCall(ctx,s,1215,308,766,333,'Ratify',K.progress(s.p,{i:5,n:8})));
       {
-        window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,['3/4 of the states','38 of 50 states'],766,410,window.EXPLAIN.parts.progress(K.part(s,6)),{leading:44})));
-        window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,['State legislatures OR','state conventions'],766,505,window.EXPLAIN.parts.progress(K.part(s,6)),{leading:43,color:C.textDim})));
-        if(s.labels) window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (K.lines(ctx,[conv?'Congress calls the convention; the convention proposes.':'Also possible: a convention called on applications from',
+        P.leaf(ctx,"label",'label',() => (['3/4 of the states','38 of 50 states']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:766,y:410+i*44,p:K.progress(s.p,{i:6,n:8})}))));
+        P.leaf(ctx,"label",'label',() => (['State legislatures OR','state conventions']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:766,y:505+i*43,p:K.progress(s.p,{i:6,n:8}),...H.dim}))));
+        if(s.labels) P.leaf(ctx,"label",'label',() => ([conv?'Congress calls the convention; the convention proposes.':'Also possible: a convention called on applications from',
           conv?'Congress specifies the ratification method.':'2/3 of state legislatures; the convention then proposes.',
-          'The president does not sign or veto amendments.'],48,609,window.EXPLAIN.parts.progress(K.part(s,7)),{leading:43,color:C.textDim})));
+          'The president does not sign or veto amendments.']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
+        K.text(ctx,{text,x:48,y:609+i*43,p:K.progress(s.p,{i:7,n:8}),...H.dim}))));
       }
     }
-    K.end(ctx);
+    });
   }
   K.register('govConstitution',{draw});
 })();

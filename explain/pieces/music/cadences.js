@@ -7,7 +7,7 @@
    progression/{arrow,label}, note. No claim of perfect authentic cadence,
    prescribed voicing, actual sound, or cadence without phrase context. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   const chords={I:{roman:'I',name:'C major',notes:['C','E','G'],function:'tonic'},V:{roman:'V',name:'G major',notes:['G','B','D'],function:'dominant'},IV:{roman:'IV',name:'F major',notes:['F','A','C'],function:'subdominant'},vi:{roman:'vi',name:'A minor',notes:['A','C','E'],function:'submediant'}};
   const kinds={authentic:['Authentic','V','I'],plagal:['Plagal','IV','I'],half:['Half','I','V'],deceptive:['Deceptive','V','vi']};
   function model(kind='authentic'){if(!Object.hasOwn(kinds,kind))return {error:'kind: authentic, plagal, half, or deceptive.'};const [name,a,b]=kinds[kind];return {kind,name,source:{...chords[a],notes:[...chords[a].notes]},destination:{...chords[b],notes:[...chords[b].notes]}};}
@@ -31,5 +31,5 @@
     });
     H.note(ctx,o,'Voicing and melody unspecified • no audio is generated.');
   });}
-  H.register('musicCadences',{draw,model,kinds:Object.keys(kinds)});
+  K.register('musicCadences',{draw,model,kinds:Object.keys(kinds)});
 })();

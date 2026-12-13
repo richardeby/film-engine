@@ -6,7 +6,7 @@
    deliberately insecure small numbers. Never use this as encryption software. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function calculate(o={}){return H.result(()=>{
     const p=o.primeP===undefined?61:o.primeP,q=o.primeQ===undefined?53:o.primeQ,e=o.e===undefined?17:o.e,m=o.message===undefined?65:o.message;
     H.require([p,q].every(n=>H.prime(n)&&n>2&&n<=997)&&p!==q,'Use distinct odd primes up to 997.');
@@ -17,7 +17,7 @@
     return {p,q,n,phi,e,d,m,c,decrypted};
   });}
   function draw(ctx,V,o={}){
-    if(!H.begin(ctx,V,o))return;const m=calculate(o),t=H.num(o.t),dec=o.mode==='decrypt';
+    if(!H.begin(ctx,V,o))return;const m=calculate(o),t=K.num(o.t),dec=o.mode==='decrypt';
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'RSA with small numbers','Textbook arithmetic only; insecure without real encoding / padding')));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,'p = '+m.p+'; q = '+m.q,60,194)));
@@ -34,5 +34,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Public key: (n, e). Private exponent: d. Both use modulus n.',60,680)));
     H.end(ctx);
   }
-  H.register('rsa',{draw,calculate});
+  K.register('rsa',{draw,calculate});
 })();

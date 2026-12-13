@@ -6,7 +6,7 @@
    Parts: title, ring/link-0..11, key-C etc. (key-Fs, key-Db, key-B are fixed slots),
    signature/{surface,major,minor,count,altered-1..7}, direction, note. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   const keys={C:['A',0,0],G:['E',1,1],D:['B',2,2],A:['F#',3,3],E:['C#',4,4],B:['G#',5,5],'F#':['D#',6,6],'C#':['A#',7,7],F:['D',-1,11],Bb:['G',-2,10],Eb:['C',-3,9],Ab:['F',-4,8],Db:['Bb',-5,7],Gb:['Eb',-6,6],Cb:['Ab',-7,5]};
   const ring=['C','G','D','A','E','B','F#','Db','Ab','Eb','Bb','F'];
   function model(key='D'){if(!Object.hasOwn(keys,key))return {error:'Choose a conventional major key, Cb through C#.'};const [relativeMinor,count,slot]=keys[key],order=count>=0?['F#','C#','G#','D#','A#','E#','B#']:['Bb','Eb','Ab','Db','Gb','Cb','Fb'];return {major:key,relativeMinor,count,slot,altered:order.slice(0,Math.abs(count))};}
@@ -38,5 +38,5 @@
     });
     H.note(ctx,o,'Pitch classes • enharmonic respelling at the join.');
   });}
-  H.register('musicCircle',{draw,model,keys:Object.keys(keys)});
+  K.register('musicCircle',{draw,model,keys:Object.keys(keys)});
 })();

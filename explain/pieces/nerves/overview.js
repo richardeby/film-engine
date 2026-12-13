@@ -3,7 +3,7 @@
    Not a nerve atlas: branches, root levels and tissue colours are illustrative.
    CNS cord stops in the torso; lower peripheral roots continue toward the legs. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
     H.body(ctx,o);
     H.group(ctx,'cns','group',()=>{
@@ -35,5 +35,5 @@
     });
     H.note(ctx,['Schematic branches and colours; not a nerve-location atlas.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesOverview',{draw});
+  K.register('nervesOverview',{draw});
 })();

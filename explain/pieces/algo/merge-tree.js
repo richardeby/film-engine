@@ -6,7 +6,8 @@
    Parts: ranges > range-root/range-L/... > item-<original-index> > line-0;
    edges > edge-L/...; status, detail. Values are never interpolated. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     const values=o.values===undefined?[7,2,5,1]:o.values;
     if(!H.ints(values,0,99,2,4))return {error:'Use 2–4 integer values from 0 to 99.'};
@@ -25,23 +26,24 @@
     }
     const result=sort(root);snap('Sorted result',result.map(x=>x.value).join(', '),root.id);return {values:values.slice(),nodes,trace,result};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,'Merge sort: split, solve, combine','Input: '+m.values.join(', ')+'; equal values keep their original order.');
-      H.group(ctx,'edges',()=>m.nodes.forEach(n=>{
+      K.scope(ctx,{id:'edges'},()=>m.nodes.forEach(n=>{
         if(n.parent&&s.shown[n.id]){const parent=m.nodes.find(x=>x.id===n.parent),up=s.merging&&s.active===parent.id;
           const a=[parent.x,parent.y+33],b=[n.x,n.y-33];H.edge(ctx,o,'edge-'+n.path,up?b:a,up?a:b,{pad:0,arrow:true,color:up?C.amber:C.blueLt});}
       }));
-      H.group(ctx,'ranges',()=>m.nodes.forEach(n=>{
+      K.scope(ctx,{id:'ranges'},()=>m.nodes.forEach(n=>{
         if(!s.shown[n.id])return;
-        H.group(ctx,n.id,()=>{
+        K.scope(ctx,{id:n.id},()=>{
           s.shown[n.id].forEach((item,i)=>H.card(ctx,o,'item-'+item.id,n.x+(i-(n.items.length-1)/2)*82,n.y,74,64,[item.value],s.finished.includes(n.id)?C.blue:C.tealDk,s.active===n.id));
         });
       }));
       H.annotation(ctx,o,'status',s.action,48,581,{color:C.amberCore});(s.merging&&!s.finished.includes(s.active)?H.annotation:H.text)(ctx,o,'detail',s.detail,48,629);
       H.note(ctx,o,'Simplified layout: merged buffers replace their input ranges.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoMergeSort',{make,draw});
+  K.register('algoMergeSort',{make,draw});
 })();

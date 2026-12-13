@@ -4,6 +4,7 @@
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
   'use strict';
+  const K=window.EXPLAIN.kit;
   const EX=window.EXPLAIN,H=EX.aihiring,C=window.FLAT.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // One application batch passes through reading, matching and ranking.
@@ -13,41 +14,41 @@
       {key:'match',owner:'scores',start:6,end:8.7,route:[[640,574],[694,574],[694,374],[730,374]],target:[730,330,170,300]},
       {key:'rank',owner:'shortlist',start:10.4,end:13.2,route:[[890,440],[960,440],[960,552],[995,552]],label:'A B C',target:[975,360,240,230]}
     ];
-    H.title(ctx,o,'AI resume screening');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'AI resume screening',x:64,y:72,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'})):undefined);
     H.part(ctx,o,'requirements','card',hot=>{
-      H.box(ctx,64,108,600,195,hot||C.blueLt);
-      ['Warehouse shift lead (fictional)','forklift license','scheduling experience','inventory software'].forEach((s,i)=>H.text(ctx,s,84,150+i*44,hot||(i?C.text:C.tealLt)));
+      K.box(ctx,{x:64,y:108,w:600,h:195,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      ['Warehouse shift lead (fictional)','forklift license','scheduling experience','inventory software'].forEach((s,i)=>K.text(ctx,{text:s,x:84,y:150+i*44,color:hot||(i?C.text:C.tealLt),size:36,align:'left',weight:500,enter:'direct'}));
     },0);
     H.part(ctx,o,'training-box','card',hot=>{
-      H.box(ctx,720,108,495,150,hot||C.blueLt);
-      ['Past hiring decisions','(fictional)','Bias can enter here'].forEach((s,i)=>H.text(ctx,s,740,150+i*43,hot||(i===2?C.amber:C.text)));
-      H.arrow(ctx,[[965,268],[965,305],[790,305],[790,332]],hot||C.amber);
+      K.box(ctx,{x:720,y:108,w:495,h:150,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      ['Past hiring decisions','(fictional)','Bias can enter here'].forEach((s,i)=>K.text(ctx,{text:s,x:740,y:150+i*43,color:hot||(i===2?C.amber:C.text),size:36,align:'left',weight:500,enter:'direct'}));
+      K.path(ctx,{points:[[965,268],[965,305],[790,305],[790,332]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
     },1);
     H.part(ctx,o,'applications','cards',hot=>{
-      H.text(ctx,'Applications',64,348,hot||C.tealLt);
-      ['A','B','C','D','E','F'].forEach((s,i)=>{const x=64+(i%3)*90,y=370+Math.floor(i/3)*80;H.box(ctx,x,y,70,60,hot||C.blueLt);H.text(ctx,s,x+35,y+42,hot||C.text,36,'center');});
-      H.text(ctx,'(fictional)',64,565,hot||C.textDim);
-      H.arrow(ctx,[[340,440],[390,440]],hot||C.amber);
+      K.text(ctx,{text:'Applications',x:64,y:348,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      ['A','B','C','D','E','F'].forEach((s,i)=>{const x=64+(i%3)*90,y=370+Math.floor(i/3)*80;K.box(ctx,{x:x,y:y,w:70,h:60,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.text(ctx,{text:s,x:x+35,y:y+42,color:hot||C.text,size:36,align:'center',weight:500,enter:'direct'});});
+      K.text(ctx,{text:'(fictional)',x:64,y:565,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[340,440],[390,440]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
     },2);
     H.part(ctx,o,'fields','card',hot=>{
-      H.box(ctx,410,360,250,230,hot||C.tealLt);
-      ['Read','Skills','Experience','Licenses'].forEach((s,i)=>H.text(ctx,s,430,404+i*52,hot||(i?C.text:C.tealLt)));
-      H.growLine(ctx,[[430,575],[636,575]],H.effect(o,'read'),hot||C.tealLt);
-      H.arrow(ctx,[[670,440],[712,440]],hot||C.amber);
+      K.box(ctx,{x:410,y:360,w:250,h:230,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      ['Read','Skills','Experience','Licenses'].forEach((s,i)=>K.text(ctx,{text:s,x:430,y:404+i*52,color:hot||(i?C.text:C.tealLt),size:36,align:'left',weight:500,enter:'direct'}));
+      K.path(ctx,{points:[[430,575],[636,575]],stroke:hot||C.tealLt,width:3,p:H.effect(o,'read'),trim:true,isolate:false});
+      K.path(ctx,{points:[[670,440],[712,440]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
     },3);
     H.part(ctx,o,'scores','table',hot=>{
-      H.text(ctx,'Match',740,360,hot||C.tealLt);
-      [.82,.77,.74,.61,.58,.40].forEach((s,i)=>H.text(ctx,'ABCDEF'[i]+'  '+(s*H.effect(o,'match')).toFixed(2),740,404+i*42,hot||C.text));
-      H.arrow(ctx,[[905,440],[950,440]],hot||C.amber);
+      K.text(ctx,{text:'Match',x:740,y:360,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      [.82,.77,.74,.61,.58,.40].forEach((s,i)=>K.text(ctx,{text:'ABCDEF'[i]+'  '+(s*H.effect(o,'match')).toFixed(2),x:740,y:404+i*42,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'}));
+      K.path(ctx,{points:[[905,440],[950,440]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
     },4);
     H.part(ctx,o,'shortlist','selection',hot=>{
-      H.box(ctx,975,360,240,230,hot||C.tealLt);
-      H.text(ctx,'Rank',995,404,hot||C.tealLt);
-      H.text(ctx,'Shortlist',995,451,hot||C.text);
-      H.text(ctx,'A  B  C',995,518,hot||C.amber);
-      H.growLine(ctx,[[995,552],[1188,552]],H.effect(o,'rank'),hot||C.amber,5);
+      K.box(ctx,{x:975,y:360,w:240,h:230,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:'Rank',x:995,y:404,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'Shortlist',x:995,y:451,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'A  B  C',x:995,y:518,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[995,552],[1188,552]],stroke:hot||C.amber,width:5,p:H.effect(o,'rank'),trim:true,isolate:false});
     },5);
-    H.note(ctx,o,['One invented job; match scores do not measure accuracy.']);
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['One invented job; match scores do not measure accuracy.'],x:64,y:660,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:44})):undefined);
   });}
-  H.register('aihResumeScreening',{draw});
+  K.register('aihResumeScreening',{draw});
 })();

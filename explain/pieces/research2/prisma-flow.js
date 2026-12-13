@@ -6,7 +6,8 @@
    Parts: identified, duplicates, screened, screen-excluded, sought, not-retrieved,
    assessed, report-excluded, included, link-*. Reports != studies; no live review. */
 (function(){
-  'use strict';const H=EXPLAIN.research2Kit,C=FLAT.C;
+  'use strict';
+const H=EXPLAIN.research2Kit,C=FLAT.C, K=EXPLAIN.kit;
   const example=()=>({identified:1000,duplicates:200,screenExcluded:700,notRetrieved:10,wrongDesign:40,wrongTopic:20,studies:25});
   function flow(input){
     const c=Object.assign(example(),input&&typeof input==='object'?input:{});
@@ -15,7 +16,7 @@
     if(Math.min(screened,sought,assessed,included)<0||c.studies>included||(included===0)!==(c.studies===0))return {ok:false,error:'Counts do not reconcile along the flow.'};
     return {...c,screened,sought,assessed,excluded,included,ok:true};
   }
-  H.register('research2PrismaFlow',(ctx,S)=>{
+  K.register('research2PrismaFlow',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
     const c=flow(S.counts),fmt=v=>v.toLocaleString('en-US');
     H.title(ctx,S,'A systematic review: follow the counts','Simplified PRISMA 2020; database-search route only');
     if(!c.ok){(S.labels !== false && H.card(ctx,S,'invalid-counts',52,250,1176,160,'Check review counts\n'+c.error,{fill:C.indigo}));H.note(ctx,S,'No flow is drawn for inconsistent input.');return;}
@@ -31,5 +32,5 @@
       H.card(ctx,S,id,850,y,378,h,label,{i,n:6,fill:C.tealDk});
     });
     H.note(ctx,S,'Invented example: '+fmt(c.included)+' reports describe '+fmt(c.studies)+' studies.\nRecords, reports and studies are different counting units.');
-  },{flow,example});
+  }),flow,example});
 })();

@@ -3,12 +3,11 @@
    px; V={ox,oy,s} maps those units to the canvas. No DOM, timers or random state. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const B = {};
   B.number = (v, fallback) => typeof v === 'number' && Number.isFinite(v) ? v : fallback;
-  B.unit = (v, fallback = 0) => F.clamp(B.number(v, fallback));
   B.state = (o) => Object.assign({}, o || {}, {
-    p: B.unit(o && o.p, 1), t: B.number(o && o.t, 0), alpha: B.unit(o && o.alpha, 1),
+    p: K.unit(o && o.p, 1), t: B.number(o && o.t, 0), alpha: K.unit(o && o.alpha, 1),
   });
   B.view = (V) => ({ ox: B.number(V && V.ox, 640), oy: B.number(V && V.oy, 360),
     s: Math.max(0.001, B.number(V && V.s, 1)) });
@@ -26,7 +25,7 @@
   B.hot = (o, id) => {
     const h = o.highlight;
     return typeof h === 'string' ? +(h === id) : Array.isArray(h) ? +h.includes(id)
-      : h && typeof h === 'object' ? B.unit(h[id]) : 0;
+      : h && typeof h === 'object' ? K.unit(h[id],0) : 0;
   };
   B.color = (o, id, base) => F.mixHex(base, C.coral, 0.8 * B.hot(o, id));
   B.ellipse = (ctx, x, y, rx, ry, fill, stroke, width = 3, rotation = 0) => {
@@ -107,7 +106,6 @@
       B.ellipse(ctx, q[0], q[1], 5, 5, color);
     }
   };
-  B.register = (name, api) => { EX.parts.attach(api, name, 2); EX[name] = api; EX.pieces[name] = api; };
   EX.bio = B;
 
   // Semantic helper hooks: dormant on the ordinary draw path.

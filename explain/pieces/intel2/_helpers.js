@@ -5,29 +5,27 @@
    Helpers intentionally use only the existing FLAT and Canvas 2D contracts. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (v, fallback) => Number.isFinite(v) ? v : fallback;
-  H.unit = (v, fallback = 1) => F.clamp(H.num(v, fallback));
   // Opt-in for the five build-controlled pages. Full plate from p=0;
   // p remains the authoritative clock. Freeze incidental decoration at the
   // authored final time, so only the explanatory carrier/effect can move.
   H.mechanism = (o = {}) => Object.assign({}, o, {
-    clock: H.unit(o.p) * 16, p: 1, t: 16
+    clock: K.unit(o.p) * 16, p: 1, t: 16
   });
   H.effect = (time, start, end) => F.smooth(F.seg(time, start, end));
   H.hit = (value, id) => typeof value === 'string' ? +(value === id)
     : Array.isArray(value) ? +value.includes(id)
-      : value && typeof value === 'object' ? H.unit(value[id], 0) : 0;
+      : value && typeof value === 'object' ? K.unit(value[id], 0) : 0;
   H.scene = (ctx, V, o, paint) => {
     o = o || {}; V = V || {};
-    const s = Object.assign({}, o, { p: H.unit(o.p), t: H.num(o.t, 0),
-      alpha: H.unit(o.alpha), labels: o.labels !== false });
+    const s = Object.assign({}, o, { p: K.unit(o.p), t: K.num(o.t, 0),
+      alpha: K.unit(o.alpha), labels: o.labels !== false });
     if (window.EXPLAIN.parts.build(s.p) <= 0 || s.alpha <= 0) return;
     ctx.save();
     try {
-      ctx.translate(H.num(V.ox, 0), H.num(V.oy, 0));
-      const scale = Math.max(0.001, H.num(V.s, 1)); ctx.scale(scale, scale);
+      ctx.translate(K.num(V.ox, 0), K.num(V.oy, 0));
+      const scale = Math.max(0.001, K.num(V.s, 1)); ctx.scale(scale, scale);
       ctx.globalAlpha *= s.alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       paint(s);
     } finally { ctx.restore(); }
@@ -95,7 +93,7 @@
   /* Actual year positions, with separately authored label slots to prevent crowds.
      events: [{id,year,text,sub,lx,ly,side}], max 6; no connecting information sparks. */
   H.timeline = (ctx, s, start, end, events) => {
-    start = H.num(start, 1945); end = Math.max(start + 1, H.num(end, 1991));
+    start = K.num(start, 1945); end = Math.max(start + 1, K.num(end, 1991));
     const xAt = (year) => 100 + 1080 * F.clamp((year - start) / (end - start));
     H.line(ctx, [[100, 355], [1180, 355]], C.blue, 8, F.ease.out(window.EXPLAIN.parts.build(s.p)));
     const tickStep = Math.max(1, Math.ceil((end - start) / 10));
@@ -113,7 +111,7 @@
         ctx.strokeStyle = F.rgba(hi ? C.coral : C.tealLt, 0.45 + 0.12 * Math.sin(s.t * 2 + i)); ctx.lineWidth = 2;
         ctx.beginPath(); ctx.arc(x, y, 22, 0, F.TAU); ctx.stroke();
       });
-      H.call(ctx, s, e.id, x, y, H.num(e.lx, 60 + i * 185), H.num(e.ly, i % 2 ? 490 : 215),
+      H.call(ctx, s, e.id, x, y, K.num(e.lx, 60 + i * 185), K.num(e.ly, i % 2 ? 490 : 215),
         String(e.text || e.year), e.sub ? String(e.sub) : '', e.side || 'right', q);
     }); });
     return xAt;

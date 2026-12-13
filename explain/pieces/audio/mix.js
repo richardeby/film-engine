@@ -8,7 +8,7 @@
    Parts: stage, channel-ID own source, routes/left/right, fader, pan and captions.
    No stereo bus summation/headroom calculation, meters, phase or playback engine. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,F=window.FLAT,C=F.C;
   const defaults=[{id:'bass',name:'Bass',level:-6,pan:-.6},{id:'voice',name:'Voice',level:-3,pan:0},{id:'keys',name:'Keys',level:-9,pan:.65}];
   function gains(level=0,pan=0){const a=H.gain(H.clamp(level,0,-36,0)),theta=(H.clamp(pan,0,-1,1)+1)*Math.PI/4;return {left:a*Math.cos(theta),right:a*Math.sin(theta)};}
   function tracks(o={}){const seen=new Set(),input=Array.isArray(o.tracks)&&o.tracks.length?o.tracks.slice(0,3):defaults;
@@ -49,5 +49,5 @@
     });
     H.note(ctx,o,'Center: L = R ≈ 0.707× gain • stereo image, not distance.');
   });}
-  H.register('audioMix',{draw,gains,tracks,defaults});
+  K.register('audioMix',{draw,gains,tracks,defaults});
 })();

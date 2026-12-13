@@ -4,8 +4,8 @@
    state(o) returns kind,C,voltage,energy (SI). t gently emphasizes stored energy.
    Ratings are illustrative part markings, never an instruction to charge to them. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,C=window.FLAT.C;
-  function state(o={}){const ceramic=o.kind==='ceramic',charge=H.unit(o.charge);const capacitance=ceramic?1e-7:1e-4,voltage=5*charge;return {kind:ceramic?'ceramic':'electrolytic',capacitance,voltage,energy:.5*capacitance*voltage*voltage};}
+  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,C=window.FLAT.C,K=EX.kit;
+  function state(o={}){const ceramic=o.kind==='ceramic',charge=K.unit(o.charge);const capacitance=ceramic?1e-7:1e-4,voltage=5*charge;return {kind:ceramic?'ceramic':'electrolytic',capacitance,voltage,energy:.5*capacitance*voltage*voltage};}
   function draw(ctx,V,options={}){return H.stage(ctx,V,options,o=>{
     const s=state(o),ceramic=s.kind==='ceramic';
     H.title(ctx,o,'Capacitors store electrical energy',ceramic?'Ceramic • nonpolar • 100 nF, 50 V rating':'Aluminium electrolytic • polarized • 100 μF, 16 V rating');

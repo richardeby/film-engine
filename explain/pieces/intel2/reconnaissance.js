@@ -8,7 +8,7 @@
    Silhouettes and terrain are symbolic; no route, altitude or speed data. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C,K=EX.kit;
   function airplane(ctx, x, y, scale, longWings, film=1) {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale * 0.62, scale);
     const span = longWings ? 172 : 132;
@@ -43,7 +43,7 @@
     H.heading(ctx, s, s.title || 'Reconnaissance · U-2', s.subtitle || 'Photographic reconnaissance aircraft · schematic plan view');
     window.EXPLAIN.parts.part(ctx,String("aircraft"),'region',()=> (H.part(ctx, s.p, 0, 4, 415, 365, () => airplane(ctx, 415, 365, 1, true))));
     window.EXPLAIN.parts.part(ctx,String("exposure"),'region',()=> (H.part(ctx, s.p, 1, 4, 430, 520, () => {
-      const e = H.unit(s.exposure);
+      const e = K.unit(s.exposure);
       ctx.fillStyle = F.rgba(C.amber, 0.09 * e); ctx.beginPath(); F.line(ctx, [[cameraX,365],[290,600],[615,600]]); ctx.closePath(); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.fill()));
       H.box(ctx, 285, 555, 340, 65, C.tealDk);
       for (let i = 0; i < 7; i++) H.box(ctx, 302 + i * 44, 572, 28, 23 + i % 2 * 8, C.blue);
@@ -77,7 +77,7 @@
       H.line(ctx, [[120,410],[90,450]], C.blueLt, 3);
       H.dot(ctx, 185, 365, 20, C.amber); H.dot(ctx, 185, 365, 7, C.ink);
     })));
-    const q = H.unit(s.returnProgress), cx = F.lerp(392, 635, F.ease.inOut(q)), cy = F.lerp(365, 405, F.ease.inOut(q));
+    const q = K.unit(s.returnProgress), cx = F.lerp(392, 635, F.ease.inOut(q)), cy = F.lerp(365, 405, F.ease.inOut(q));
     window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[370,365],[505,380],[580,399]], window.EXPLAIN.parts.progress(F.stagger(s.p, 1, 3)), { color: C.amber, width: 3 })));
     window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[695,405],[780,405],[875,405]], window.EXPLAIN.parts.progress(F.stagger(s.p, 2, 3)), { color: C.amber, width: 3 })));
     window.EXPLAIN.parts.part(ctx,String("capsule"),'region',()=> (H.part(ctx, s.p, 1, 3, cx, cy, () => {capsule(ctx, cx, cy, 1,H.effect(s.clock,5,6));EX.motion.arrival(ctx,F.seg(s.clock,5,(5)+.3),[cx-40,cy-29,80,77]);})));

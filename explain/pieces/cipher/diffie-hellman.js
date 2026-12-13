@@ -6,7 +6,7 @@
    Paint is explicitly an analogy. Neither paint nor these toy numbers are secure. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function exchange(o={}){return H.result(()=>{
     const p=o.modulus===undefined?23:o.modulus,g=o.base===undefined?5:o.base,a=o.a===undefined?6:o.a,b=o.b===undefined?15:o.b;
     H.require(H.prime(p)&&p>=5&&p<=997,'Use a prime modulus from 5 to 997.');
@@ -99,5 +99,5 @@
     EX.motion.arrival(ctx,F.seg(clock,14.1,(14.1)+.3),[118,535,84,66]);
     H.end(ctx);
   }
-  H.register('diffieHellman',{draw,exchange});
+  K.register('diffieHellman',{draw,exchange});
 })();

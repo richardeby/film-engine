@@ -7,20 +7,19 @@
    No sound is produced. No dependency on any other subject pack. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={};
+  const EX=window.EXPLAIN,K=EX.kit,F=window.FLAT,P=EX.parts,C=F.C,H={};
   // Explicit annotation selectors; content does not consult this gate.
   H.annotationEnabled = (o, id) => o.labels !== false &&
     (!Array.isArray(o.labels) || o.labels.some(key => key === id || id.startsWith(key + '/')));
-  H.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  H.clamp=(v,d,a,b)=>F.clamp(H.num(v,d),a,b);
+  H.clamp=(v,d,a,b)=>F.clamp(K.num(v,d),a,b);
   H.fmt=(v,d=1)=>String(Number(v.toFixed(d)));
-  H.time=o=>H.num(o.t);
+  H.time=o=>K.num(o.t);
   H.phase=(o,period=6)=>F.mod(H.time(o),period)/period;
   H.pick=(v,choices,d)=>choices.includes(v)?v:d;
   H.hi=(o,id)=>typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):H.clamp(o.highlight&&o.highlight[id],0,0,1);
   H.stage=(ctx,V,o,fn)=>{
     V=V||{};ctx.save();
-    try{ctx.translate(H.num(V.ox),H.num(V.oy));const s=H.clamp(V.s,1,.001,100);ctx.scale(s,s);
+    try{ctx.translate(K.num(V.ox),K.num(V.oy));const s=H.clamp(V.s,1,.001,100);ctx.scale(s,s);
       ctx.globalAlpha*=H.clamp(o.alpha,1,0,1);ctx.lineCap='round';ctx.lineJoin='round';fn();
     }finally{ctx.restore();}
   };
@@ -71,9 +70,8 @@
   H.db=ratio=>20*Math.log10(ratio);
   H.gain=db=>10**(db/20);
   H.lowpass=(hz,f0=1000,Q=Math.SQRT1_2)=>{
-    const r=Math.max(0,H.num(hz))/H.clamp(f0,1000,20,20000),q=H.clamp(Q,Math.SQRT1_2,.5,3);
+    const r=Math.max(0,K.num(hz))/H.clamp(f0,1000,20,20000),q=H.clamp(Q,Math.SQRT1_2,.5,3);
     return {magnitude:1/Math.hypot(1-r*r,r/q),phase:-Math.atan2(r/q,1-r*r)};
   };
-  H.register=(name,api)=>{P.attach(api,name);EX[name]=api;EX.pieces[name]=api;};
   EX.audioKit=H;
 })();

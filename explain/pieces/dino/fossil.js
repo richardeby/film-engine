@@ -6,7 +6,7 @@
    Pore filling and replacement are distinct; neither is universal fossilization. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   const stages=['Death','Burial','Minerals','Uplift','Discovery'];
   function bone(ctx,x,y,s,color=C.blueLt){
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
@@ -15,7 +15,7 @@
   }
   function draw(ctx,V,o={}){
     if(!H.begin(ctx,V,o))return;
-    const p=H.progress(o),t=H.time(o),stage=F.clamp(H.num(o.stage,2),0,4);
+    const p=H.progress(o),t=H.time(o),stage=F.clamp(K.num(o.stage,2),0,4);
     const burial=F.seg(stage,0,1),mineral=F.seg(stage,1,2),lift=F.seg(stage,2,3),expose=F.seg(stage,3,4);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'How a body fossil can form','One possible pathway · cutaway, not a time scale',o)));
     stages.forEach((name,i)=>{ return window.EXPLAIN.parts.part(ctx, name.toLowerCase(), 'node', () => {
@@ -98,5 +98,5 @@ const _scopeA4019 = window.EXPLAIN.parts.begin(ctx, "description", 'card', undef
     window.EXPLAIN.parts.link(ctx, "highlight", 'mark', "cutaway", () => (H.emphasis(ctx,60,260,710,330,H.hi(o,stages[Math.floor(stage)].toLowerCase()),t)));
     ctx.restore();
   }
-  H.register('fossil',{draw,bone,stages});
+  K.register('fossil',{draw,bone,stages});
 })();

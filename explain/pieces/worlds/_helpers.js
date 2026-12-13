@@ -8,16 +8,14 @@
    NOT a tectonic/erosion model. See docs/worlds/FACTS-WORLDS.md. */
 (function () {
   'use strict';
-  const F=window.FLAT, E=window.EXPLAIN, P=E.parts, C=F.C, H={};
-  H.num=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v:d;
-  H.unit=(v,d=0)=>F.clamp(H.num(v,d));
+  const K=window.EXPLAIN.kit,F=window.FLAT, E=window.EXPLAIN, P=E.parts, C=F.C, H={};
   H.str=(v,d='')=>typeof v==='string'?v:d;
-  H.state=o=>Object.assign({},o&&typeof o==='object'?o:{},{p:H.unit(o&&o.p,1),t:H.num(o&&o.t),alpha:H.unit(o&&o.alpha,1),labels:!o||o.labels!==false});
-  H.selected=(o,id)=>typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):H.unit(o.highlight&&o.highlight[id]);
-  H.run=(ctx,V,o,fn)=>{const s=H.state(o);V=V||{};ctx.save();try{ctx.translate(H.num(V.ox),H.num(V.oy));const k=Math.max(.001,H.num(V.s,1));ctx.scale(k,k);ctx.globalAlpha*=s.alpha;ctx.lineCap='round';ctx.lineJoin='round';fn(s);}finally{ctx.restore();}};
+  H.state=o=>Object.assign({},o&&typeof o==='object'?o:{},{p:K.unit(o&&o.p,1),t:K.num(o&&o.t),alpha:K.unit(o&&o.alpha,1),labels:!o||o.labels!==false});
+  H.selected=(o,id)=>typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):K.unit(o.highlight&&o.highlight[id],0);
+  H.run=(ctx,V,o,fn)=>{const s=H.state(o);V=V||{};ctx.save();try{ctx.translate(K.num(V.ox),K.num(V.oy));const k=Math.max(.001,K.num(V.s,1));ctx.scale(k,k);ctx.globalAlpha*=s.alpha;ctx.lineCap='round';ctx.lineJoin='round';fn(s);}finally{ctx.restore();}};
   H.scope=(ctx,o,id,kind,fn,i=0,n=1)=>P.part(ctx,id,kind,()=>{
     const q=F.ease.out(P.progress(F.stagger(o.p,i,n,.35)));
-    const hot=H.unit(P.hot(id,H.selected(o,id)));
+    const hot=K.unit(P.hot(id,H.selected(o,id)),0);
     fn(q,hot);
   });
   H.paint=(ctx,q,fn)=>{ctx.save();try{ctx.globalAlpha*=q;if(q>0)fn();}finally{ctx.restore();}};
@@ -27,7 +25,7 @@
   H.dot=(ctx,x,y,r,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,Math.max(0,r),0,F.TAU);ctx.fill();};
   H.box=(ctx,x,y,w,h,color=C.teal,hot=0)=>{ctx.fillStyle=F.mix(color,C.coral,hot,.18);ctx.strokeStyle=H.color(color,hot);ctx.lineWidth=2;ctx.beginPath();F.rrect(ctx,x,y,w,h,20);ctx.fill();ctx.stroke();};
   H.text=(ctx,o,id,value,x,y,opt={})=>{H.scope(ctx,o,id,'label',(q,hot)=>H.paint(ctx,q,()=>{
-    const size=Math.max(36,H.num(opt.size,36)),weight=opt.weight||400,width=H.num(opt.width,1160);
+    const size=Math.max(36,K.num(opt.size,36)),weight=opt.weight||400,width=K.num(opt.width,1160);
     ctx.font=F.font(size,weight);
     String(value).split('\n').slice(0,opt.lines||5).forEach((raw,j)=>{
       let text=raw;if(ctx.measureText(text).width>width){while(text&&ctx.measureText(text+'…').width>width)text=text.slice(0,-1);text+='…';}
@@ -51,12 +49,12 @@
       const color=H.color(opt.color||C.amber,hot);
       if(opt.arrow!==false)F.arrow(ctx,points,q,{color,width:3,head:10,smooth:false,dash:opt.dash});
       else H.line(ctx,points,color,3,q,opt.dash);
-      if(opt.motion!==false&&q>0){const d=F.at(F.poly(points),F.mod(o.t*.12+H.num(opt.phase),1)*q);H.dot(ctx,d[0],d[1],6,C.amberCore);}
+      if(opt.motion!==false&&q>0){const d=F.at(F.poly(points),F.mod(o.t*.12+K.num(opt.phase),1)*q);H.dot(ctx,d[0],d[1],6,C.amberCore);}
     });
     if(opt.label)H.text(ctx,o,'label',opt.label,opt.x,opt.y,{width:opt.width||430,align:opt.align||'center',color:opt.color||C.textDim});
   });
   H.register=(name,api)=>{if(!/^worlds[A-Z]/.test(name)||E[name]||E.pieces[name])throw Error('worlds: duplicate/invalid export '+name);P.attach(api,name);E[name]=api;E.pieces[name]=api;};
-  H.seed=v=>H.num(v,731)>>>0;
+  H.seed=v=>K.num(v,731)>>>0;
   // Periodic one-dimensional value noise, sampled on an elliptical coastline.
   H.terrain=seed=>{
     seed=H.seed(seed);const random=F.rng(seed),layers=[12,28,64].map(n=>Array.from({length:n},()=>random()*2-1));

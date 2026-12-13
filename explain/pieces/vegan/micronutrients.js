@@ -5,7 +5,7 @@
    Source rows <=27 characters recommended, at 36px. See FACTS-VEGAN.md. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, H = EX.veganKit, C = window.FLAT.C;
+  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, C = window.FLAT.C;
   const ITEMS = [
     { id: 'calcium', name: 'Calcium', icon: 'tofu', sources: ['Fortified plant milk', 'Calcium-set tofu', 'Kale / bok choy'], caution: ['Check fortification', 'and tofu coagulant.'] },
     { id: 'vitaminD', name: 'Vitamin D', icon: 'bottle', sources: ['Fortified foods', 'Vegan D2 or lichen D3', 'Check product labels'], caution: ['Sun exposure is variable;', 'food alone may fall short.'] },
@@ -13,21 +13,32 @@
     { id: 'zinc', name: 'Zinc', icon: 'seeds', sources: ['Beans, tofu, tempeh', 'Nuts, seeds, whole grains', 'Fortified cereals'], caution: ['Phytate can reduce', 'zinc absorption.'] },
   ];
   function draw(ctx, V, o = {}) {
-    H.begin(ctx, V, o, () => {
-      window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, o, 'Build reliable nutrient sources', 'Examples to plan around; fortification varies by product.')));
+    o=K.state(o,{labels:'boolean'});
+    const {title='Build reliable nutrient sources',
+      subtitle='Examples to plan around; fortification varies by product.',
+      note='Source choices, not a personal supplement prescription.'}=o;
+    K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+      K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
+    if (!o.labels) return;
+    K.text(ctx,{...H.titleInk,text:title,p:K.progress(o.p,H.timing[8][0])});
+    if (subtitle) K.text(ctx,{...H.subInk,text:subtitle,p:K.progress(o.p,H.timing[8][1])});
+})));
       const data = Array.isArray(o.items) ? o.items.filter(Boolean).slice(0, 2) : ITEMS.slice(o.page === 1 ? 2 : 0, o.page === 1 ? 4 : 2);
-      data.forEach((d, i) => { return window.EXPLAIN.parts.part(ctx, d.id, 'group', () => {
-        const x = 48 + i * 616, p = H.step(o, i + 1, 7), light = H.highlight(o, d.id);
-        window.EXPLAIN.parts.leaf(ctx, "panel", 'mark', () => (H.panel(ctx, x, 156, 568, 460, p, light)));
-        window.EXPLAIN.parts.leaf(ctx, "icon-symbol", 'mark', () => (H.icon(ctx, d.icon, x + 90, 238, 118, p, H.num(o.t) + i, light)));
-        window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.nameCall(ctx, o, { x: x + 129, y: 254, lx: x + 180, ly: 224, text: d.name || d.id, size: 42, p })));
+      data.forEach((d, i) => { return P.part(ctx, d.id, 'group', () => {
+        const x = 48 + i * 616, p = K.progress(o.p,H.timing[7][i + 1]), light = K.hot(o.highlight,{id:d.id});
+        H.panel(ctx, x, 156, 568, 460, p, light);
+        H.icon(ctx, d.icon, x + 90, 238, 118, p, o.t + i, light);
+        K.scope(ctx,H.labelPart,()=> (H.nameCall(ctx, o, { x: x + 129, y: 254, lx: x + 180, ly: 224, text: d.name || d.id, size: 42, p })));
         {
-          (Array.isArray(d.sources) ? d.sources : []).slice(0, 3).forEach((s, j) => window.EXPLAIN.parts.part(ctx, 'row-' + "array-is-array-d-sources-d-sources-slice-0-3" + '-' + j, 'group', () => (H.label(ctx, s, x + 36, 342 + j * 54, H.step(o, j + 2, 7)))));
-          (H.visible(o) && Array.isArray(d.caution) ? d.caution : []).slice(0, 2).forEach((s, j) => window.EXPLAIN.parts.part(ctx, 'row-' + "array-is-array-d-caution-d-caution-slice-0-2" + '-' + j, 'group', () => (H.label(ctx, s, x + 36, 538 + j * 46, H.step(o, j + 5, 7), { color: C.textDim, weight: 400 }))));
+          (Array.isArray(d.sources) ? d.sources : []).slice(0, 3).forEach((s, j) => P.part(ctx, 'row-array-is-array-d-sources-d-sources-slice-0-3-' + j, 'group', () => (K.text(ctx,{...H.ink,text:s,x:x + 36,y:342 + j * 54,p:K.progress(o.p,H.timing[7][j + 2])}))));
+          (o.labels && Array.isArray(d.caution) ? d.caution : []).slice(0, 2).forEach((s, j) => P.part(ctx, 'row-array-is-array-d-caution-d-caution-slice-0-2-' + j, 'group', () => (K.text(ctx,{...H.dimInk,text:s,x:x + 36,y:538 + j * 46,p:K.progress(o.p,H.timing[7][j + 5])}))));
         }
       }); });
-      window.EXPLAIN.parts.leaf(ctx, "label-source-choices-not-a-personal-supplement-prescription", 'label', () => (H.note(ctx, o, 'Source choices, not a personal supplement prescription.')));
+      P.leaf(ctx, "label-source-choices-not-a-personal-supplement-prescription", 'label', () => (K.scope(ctx,H.labelPart,()=>{
+    if (!o.labels) return;
+    K.text(ctx,{...H.noteInk,text:note,p:K.progress(o.p,H.timing[8][7])});
+})));
     });
   }
-  EX.veganMicronutrients = { draw, ITEMS }; window.EXPLAIN.parts.attach(EX.veganMicronutrients,'veganMicronutrients',2); EX.pieces.veganMicronutrients = EX.veganMicronutrients;
+  K.register('veganMicronutrients',{draw,ITEMS});
 })();

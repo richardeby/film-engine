@@ -3,8 +3,9 @@
    t advances 1 trace step / 0.9 seconds; step overrides t. */
 (function () {
   'use strict';
+  const K=EXPLAIN.kit;
   const S = EXPLAIN.langSorting;
-  EXPLAIN.langHelpers.register('langQuicksort', {
+  K.register('langQuicksort',{
     draw: (ctx,V,o = {}) => S.draw('quick',ctx,V,o),
     make: (values) => S.make('quick',values),
   });

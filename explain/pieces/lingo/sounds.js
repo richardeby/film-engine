@@ -9,6 +9,8 @@
    Symbols need a local IPA-capable fallback font; no audio is synthesized. */
 (function () {
   'use strict';
+  const K=window.EXPLAIN.kit;
+  const R=window.EXPLAIN.parts;
   const F = window.FLAT, H = window.EXPLAIN.lingo, C = F.C;
   const vowels = [];
   const pair = (a, b, x, y) => {
@@ -32,23 +34,26 @@
     { id: 'fricative', label: 'Fricative', cells: ['', 'f v', 's z', 'x ɣ', 'h'] },
   ];
   function draw(ctx, V, options) {
-    H.scope(ctx, V, H.mechanism(options, 'build', !options || options.mode !== 'consonants'), (o) => {
+    const o=K.state(H.mechanism(options, 'build', !options || options.mode !== 'consonants'));
+    o.p=R.build(o.p);
+    K.view(ctx,{view:V,alpha:o.alpha*F.ease.out(o.p),scaleMin:0,
+      skip:o.p<=0||o.alpha<=0||K.number(V?.s,{fallback:1})<=0},()=>{
       if (o.mode === 'consonants') {
         H.heading(ctx, o, 'Consonants: place × manner', 'Selected pulmonic consonants; not the complete IPA chart');
         const cols = (Array.isArray(o.columns) ? o.columns : columns).filter((d) => d && Array.isArray(d.lines)).slice(0, 5);
         const rs = (Array.isArray(o.rows) ? o.rows : rows).filter((d) => d && Array.isArray(d.cells)).slice(0, 3);
-        cols.forEach((c, i) => { return window.EXPLAIN.parts.part(ctx,String(c.id),'group',()=>{
-          c.lines.slice(0, 2).forEach((s, j) => window.EXPLAIN.parts.part(ctx,String(s),'group',()=> (H.text(ctx, s, 350 + i * 188, 180 + 42 * j, o.p, { align: 'center' }))));
+        cols.forEach((c, i) => { return R.part(ctx,String(c.id),'group',()=>{
+          c.lines.slice(0, 2).forEach((s, j) => R.part(ctx,String(s),'group',()=> (H.text(ctx, s, 350 + i * 188, 180 + 42 * j, o.p, { align: 'center' }))));
         }); });
-        rs.forEach((r, j) => { return window.EXPLAIN.parts.part(ctx,String(r.id),'group',()=>{
+        rs.forEach((r, j) => { return R.part(ctx,String(r.id),'group',()=>{
           H.text(ctx, r.label, 56, 306 + j * 104, o.p);
-          cols.forEach((c, i) => window.EXPLAIN.parts.part(ctx,String(c.id),'group',()=> (H.item(ctx, o, j * cols.length + i, rs.length * cols.length, 350 + i * 188, 292 + j * 104, (q) => {
-            const symbol = r.cells[i] || '', hi = H.highlight(o, r.id + ':' + c.id);
+          cols.forEach((c, i) => R.part(ctx,String(c.id),'group',()=> (H.item(ctx, o, j * cols.length + i, rs.length * cols.length, 350 + i * 188, 292 + j * 104, (q) => {
+            const symbol = r.cells[i] || '', hi = K.hot(o.highlight,{id:r.id + ':' + c.id});
             H.box(ctx, -84, -41, 168, 82, j % 2 ? C.blue : C.teal, hi);
             if (symbol) H.text(ctx, symbol, 0, 19, q, { size: 48, align: 'center', color: hi ? C.amberCore : C.text });
           }))));
         }); });
-        H.callout(ctx, o, 'Pairs: voiceless → voiced', 350, 552, 300, 609);
+        K.callout(ctx,{text:'Pairs: voiceless → voiced',x:350,y:552,lx:300,ly:609,p:o.p,t:o.t,labels:o.labels,color:C.tealLt,part:{id:'callout',kind:'label',mode:'leaf'}});
         H.note(ctx, o, 'Singles: see facts. Blank cells = omitted from this selection.');
       } else {
         H.heading(ctx, o, 'IPA vowels: a phonetic reference map', 'Front → back; close → open. Positions are schematic.');
@@ -67,34 +72,34 @@
         const stop=stops.find(s=>o.clock>=s.end&&o.clock<s.until), reading=stop?strength(stop):0;
         for (let i = 0; i < 7; i++) {
           const y = top + i * 55, x = F.lerp(360, 540, i / 6);
-          H.path(ctx, [[x, y], [1040, y]], o.p, F.rgba(C.blueLt, i % 2 ? 0.15 : 0.3), 2, [5, 10]);
+          K.path(ctx,{points:[[x, y], [1040, y]],p:F.ease.out(o.p),trim:true,stroke:F.rgba(C.blueLt, i % 2 ? 0.15 : 0.3),width:2,dash:[5, 10],part:H.pathPart});
           H.text(ctx, heights[i], 56, y + 12, o.p, { weight: 400 });
         }
-        H.path(ctx, [[360, top], [540, bottom], [1040, bottom], [1040, top], [360, top]], o.p, C.tealLt, 3);
-        H.path(ctx, [[680, top], [790, bottom]], o.p, F.rgba(C.blueLt, 0.35), 2);
-        ['Front', 'Central', 'Back'].forEach((s, i) => window.EXPLAIN.parts.part(ctx,String(s),'group',()=> (H.text(ctx, s, [360, 710, 1040][i], 165, o.p, { align: 'center' }))));
-        if(reading>0)window.EXPLAIN.parts.part(ctx,stop.id,'group',()=>{
+        K.path(ctx,{points:[[360, top], [540, bottom], [1040, bottom], [1040, top], [360, top]],p:F.ease.out(o.p),trim:true,stroke:C.tealLt,part:H.pathPart});
+        K.path(ctx,{points:[[680, top], [790, bottom]],p:F.ease.out(o.p),trim:true,stroke:F.rgba(C.blueLt, 0.35),width:2,part:H.pathPart});
+        ['Front', 'Central', 'Back'].forEach((s, i) => R.part(ctx,String(s),'group',()=> (H.text(ctx, s, [360, 710, 1040][i], 165, o.p, { align: 'center' }))));
+        if(reading>0)R.part(ctx,stop.id,'group',()=>{
           // Paint behind the symbols: the lit row and side intersect at the
           // reference position, shared by the unrounded/rounded pair.
           const y=stop.point[1], left=F.lerp(360,540,(y-top)/(bottom-top));
           ctx.save();ctx.globalAlpha*=reading;
-          H.path(ctx,[[left,y],[1040,y]],1,C.amberCore,4);
-          H.path(ctx,stop.front?[[360,top],[540,bottom]]:[[1040,top],[1040,bottom]],1,C.amberCore,4);
+          K.path(ctx,{points:[[left,y],[1040,y]],p:F.ease.out(1),trim:true,stroke:C.amberCore,width:4,part:H.pathPart});
+          K.path(ctx,{points:stop.front?[[360,top],[540,bottom]]:[[1040,top],[1040,bottom]],p:F.ease.out(1),trim:true,stroke:C.amberCore,width:4,part:H.pathPart});
           ctx.restore();
         });
         const data = (Array.isArray(o.vowels) ? o.vowels : vowels).filter((v) => v && Number.isFinite(v.x) && Number.isFinite(v.y) && typeof v.symbol === 'string');
-        data.forEach((v, i) => window.EXPLAIN.parts.part(ctx,String(v.id),'group',()=> (H.item(ctx, o, i, data.length, v.x, v.y, (q) => {
-          const hi = H.highlight(o, v.id);
+        data.forEach((v, i) => R.part(ctx,String(v.id),'group',()=> (H.item(ctx, o, i, data.length, v.x, v.y, (q) => {
+          const hi = K.hot(o.highlight,{id:v.id});
           H.dot(ctx, 0, 0, 24, C.navy);
           if (hi) {
-            window.EXPLAIN.parts.leaf(ctx,String("glow"),'mark',()=> (F.glow(ctx, 0, 0, 38, C.amber, hi * (0.22 + 0.05 * Math.sin(o.t * 3)))));
-            ctx.strokeStyle = C.coral; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 25, 0, F.TAU); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.stroke()));
+            R.leaf(ctx,String("glow"),'mark',()=> (F.glow(ctx, 0, 0, 38, C.amber, hi * (0.22 + 0.05 * Math.sin(o.t * 3)))));
+            ctx.strokeStyle = C.coral; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, 0, 25, 0, F.TAU); R.leaf(ctx,String("shape"),'region',()=> (ctx.stroke()));
           }
           H.text(ctx, v.symbol, 0, 14, q, { size: 42, align: 'center', color: hi ? C.amberCore : stop&&stop.id===v.id?F.mixHex(C.text,C.amberCore,reading):C.text });
         }))));
         // Coordinate lookup: rounding, frontness, then height. This cursor is
         // a reference-map lookup, not a measured tongue trajectory.
-        stops.forEach(s=>window.EXPLAIN.parts.part(ctx,s.id,'group',()=>{
+        stops.forEach(s=>R.part(ctx,s.id,'group',()=>{
           (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:s.start,end:s.end,sample:H.deliverySample(ctx,s.start,s.end,[s.from,s.point],undefined)}));
           (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,s.end,(s.end)+.3),[s.point[0]-29,s.point[1]-29,58,58]));
           H.receipt(ctx,o.clock,s.end,s.point[0]-20,s.point[1]+25,40);
@@ -102,9 +107,9 @@
         // Reuse the annotation band; no pill obscures the complete vowel map.
         // The pair explanation returns smoothly, exactly as authored, at rest.
         ctx.save();ctx.globalAlpha*=1-reading;
-        H.callout(ctx, o, 'In pairs: unrounded left · rounded right', 540, 568, 260, 621);
+        K.callout(ctx,{text:'In pairs: unrounded left · rounded right',x:540,y:568,lx:260,ly:621,p:o.p,t:o.t,labels:o.labels,color:C.tealLt,part:{id:'callout',kind:'label',mode:'leaf'}});
         ctx.restore();
-        if(reading>0 && o.labels)window.EXPLAIN.parts.part(ctx,stop.id,'group',()=>{
+        if(reading>0 && o.labels)R.part(ctx,stop.id,'group',()=>{
           ctx.save();ctx.font=F.font(36);
           const width=ctx.measureText(stop.reading).width+32, x=640, y=605;
           ctx.fillStyle=C.amber;ctx.strokeStyle=C.amberCore;ctx.lineWidth=1.5;
@@ -117,5 +122,5 @@
       }
     });
   }
-  H.register('sounds', { draw, vowels, columns, rows });
+  K.register('sounds',{ draw, vowels, columns, rows });
 })();

@@ -4,7 +4,7 @@
    Parts binary/{primary,secondary,remnant}, waves, event, chirp/{axis,signal,cursor,labels}.
    .wave(u) returns a synthetic continuous chirp, NOT detector data or a GR template.
    GW150914 original rounded source-frame masses; no fitted remnant-spin claim. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   function wave(u){u=K.unit(u);const turn=.72,theta=F.TAU*(3*u+12*u*u+18*u**4),theta0=F.TAU*(3*turn+12*turn**2+18*turn**4);
     const omega=F.TAU*(3+24*turn+72*turn**3);
     return u<=turn?(.12+.88*(u/turn)**2)*Math.sin(theta):Math.exp(-15*(u-turn))*Math.sin(theta0+omega*(u-turn));}
@@ -31,5 +31,5 @@
     });
     K.note(ctx,s,'Chirp MODEL: rising frequency and amplitude; then damping.',634);
     K.note(ctx,s,'Synthetic strain vs display time; not sound in space.');
-  });}K.register('blackholesMerger',{draw,wave});
+  });}R.register('blackholesMerger',{draw,wave});
 })();

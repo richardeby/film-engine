@@ -4,7 +4,7 @@
    from astrophysical black holes. Log-log graph; cursor is exact for chosen mass.
    Parts temperature-plot/{axes,law,cursor,labels}, prediction, formula, model-note.
    t pulses cursor only; no literal pair creation, radiation particles or evaporation movie. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   const temperatureK=m=>6.17e-8/K.num(m,10,1,1e9);
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>{const mass=K.num(s.massSolar,10,1,1e9),temp=temperatureK(mass),x=n=>240+Math.log10(n)/9*855,y=T=>230+(Math.log10(6.17e-8)-Math.log10(T))/9*290;
     K.heading(ctx,s,'Hawking radiation','THEORETICAL · not observed from black holes');
@@ -22,5 +22,5 @@
       K.text(ctx,a,'temperature','T ≈ '+temp.toExponential(2)+' K',620,224,{color:C.amber});});
     K.group(ctx,s,'formula',a=>{K.text(ctx,a,'inverse','T ∝ 1/M',790,320,{size:44});K.text(ctx,a,'comparison','More mass → colder',790,367,{color:C.textDim});});
     K.note(ctx,s,'Non-spinning, uncharged MODEL; no particle-pair cartoon.');
-  });}K.register('blackholesHawking',{draw,temperatureK});
+  });}R.register('blackholesHawking',{draw,temperatureK});
 })();

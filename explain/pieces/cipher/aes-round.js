@@ -7,7 +7,7 @@
    No key schedule, initial AddRoundKey, final-round variant, or full cipher. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function mul(a,b){let r=0;for(let i=0;i<8;i++){if(b&1)r^=a;a=((a<<1)^((a&128)?0x11b:0))&255;b>>=1;}return r;}
   function power(a,n){let r=1;while(n){if(n&1)r=mul(r,a);a=mul(a,a);n>>=1;}return r;}
   const rot=(v,n)=>((v<<n)|(v>>(8-n)))&255;
@@ -50,5 +50,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Initial key XOR omitted here; final round omits MixColumns.',60,675)));
     H.end(ctx);
   }
-  H.register('aesRound',{draw,round,SBOX,mul});
+  K.register('aesRound',{draw,round,SBOX,mul});
 })();

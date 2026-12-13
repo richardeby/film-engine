@@ -11,6 +11,14 @@ const packOf = f => (f && f.startsWith('explain/pieces/') && f.split('/').length
 const crossPack = overwrites.filter(o => packOf(o.previous) !== packOf(o.file));
 if (errors.length || crossPack.length) throw Error('Resolve load errors/collisions before generating the index');
 const EX = sandbox.EXPLAIN;
+// An explicitly supplied, source-pinned before-state may retain an existing
+// capture warning while indexing. New/different diagnostics still fail closed.
+const baselineArg=process.argv.indexOf('--capture-baseline');
+const captureBaseline=baselineArg<0?null:JSON.parse(fs.readFileSync(process.argv[baselineArg+1],'utf8'));
+if(captureBaseline)for(const [file,digest] of Object.entries(captureBaseline.sources))
+  if(require('node:crypto').createHash('sha256').update(fs.readFileSync(path.join(ROOT,file))).digest('hex')!==digest)
+    throw Error('Capture baseline source changed: '+file);
+const captureWarnings=[];
 const captured=require('./library_parts.cjs').collect();
 if(captured.missing.some(n=>n!=='mapProject'))throw Error('Missing showcase captures: '+captured.missing.join(','));
 const partStates=new Map(captured.captured.map(item=>{
@@ -18,7 +26,11 @@ const partStates=new Map(captured.captured.map(item=>{
  const top=item.parts.filter(p=>p.parent===null).map(p=>({id:p.id,kind:p.kind,
    children:item.parts.filter(c=>c.parent===p.id).length,
    descendants:item.parts.filter(c=>{for(let n=byId.get(c.parent);n;n=byId.get(n.parent))if(n.id===p.id)return true;return false;}).length}));
- if(item.diagnostics.openParts||item.diagnostics.unownedPaints||item.diagnostics.unresolvedParents.length)throw Error('Invalid capture '+item.name);
+ if(item.diagnostics.openParts||item.diagnostics.unownedPaints||item.diagnostics.unresolvedParents.length){
+   const warning={name:item.name,scene:item.scene,frame:item.frame,diagnostics:item.diagnostics};
+   if(!captureBaseline?.bad.some(old=>JSON.stringify(old)===JSON.stringify(warning)))throw Error('Invalid capture '+item.name);
+   captureWarnings.push(warning);console.warn('Retained pre-existing capture diagnostic: '+JSON.stringify(warning));
+ }
  return [item.name,{scene:item.scene,frame:item.frame,method:item.method,total:item.parts.length,top}];
 }));
 partStates.set('mapProject',{utility:true,total:0,top:[],note:'Projection/data utility; no paint or showcase drawing call.'});
@@ -79,6 +91,8 @@ let lines = [
   `The index captures ${showcaseFrames} pack showcase frames using Node command mocks. `+
   'Mocked text metrics do not establish rendered pixels, watched playback or artistic acceptance.', '',
   'Parts column: top-level IDs and kinds from the first call in each piece’s own pack showcase, followed by direct child / total descendant counts. Base pieces use their parts-review showcase. IDs depend on the shown data/state; omitted optional parts require a fresh capture.', '',
+  '## Shared helper kit', '', 'Use [KIT.md](KIT.md) for the frozen 14-function `EXPLAIN.kit` API in [kit.js](explain/kit.js): shared setup, ownership, text and primitives. It loads after motion and before packs; it is infrastructure, not a drawable piece.', '',
+  ...(captureWarnings.length?['Capture warnings retained from the explicitly supplied, source-pinned before-state: '+captureWarnings.map(w=>`\`${w.name}\` (${w.scene}, frame ${w.frame}): ${w.diagnostics.unownedPaints} unowned paint(s), ${w.diagnostics.openParts} open part(s), ${w.diagnostics.unresolvedParents.length} unresolved parent(s).`).join(' ')+' These are not passing capture proofs. See the [job111 report](tools/motion/reviews/job111/REPORT.md).','']:[]),
   '## Parts kit', '', `Use [PARTS.md](PARTS.md) for capture, only/except, independent build, transforms, hierarchy, diagnostics and the ${pieceCount}-entry survey.`, '',
   '## Motion kit', '', 'Use [MOTION.md](MOTION.md) for transitions, morphs, unfold/fold, pull-out/put-back and native part adapters. [Review stills](scenes/_assets-motion.js), [reel](scenes/_motion-reel.js), [proof](scenes/_motion-proof.js).', '',
   'Shared mechanism mover: `EXPLAIN.motion.mover(ctx,time,options)` draws a token/result pill with seekable echoes; `moverPoint(points,p,options)` samples an eased route; `arrival(ctx,p,target,options)` emphasizes a receiving rect/circle. [Contract, options and limits](MOTION.md#mechanism-mover). Included in the motion stills, reel and proof above.', '',
@@ -123,8 +137,15 @@ if(coverage.filter(r=>r.kind==='piece').length!==Object.keys(EX.pieces).length)t
    _helpers.js) register nothing, so they need no row */
 const infra=f=>{const b=f.split('/').pop();return b.startsWith('_')&&b!=='_helpers.js';};
 const miss=want.filter(f=>!have.has(f)&&!infra(f));if(miss.length){console.error('NO COVERAGE ROW:',miss.join(', '));throw Error('Incomplete source coverage');}}
-require('./closeout_utils.cjs').write('LIBRARY.md',lines.join('\n'));
-require('./closeout_utils.cjs').preserve('review/library-index.json');
-fs.writeFileSync(path.join(ROOT,'review/library-index.json'),JSON.stringify({pieces:pieceCount,helpers:helperCount,rows:coverage},null,2)+'\n');
+// With an explicit baseline, preserve generated inputs beside that evidence;
+// ordinary regenerations retain the existing closeout preservation behavior.
+const closeout=require('./closeout_utils.cjs');closeout.guard();
+for(const file of ['LIBRARY.md','review/library-index.json']){
+  if(!captureBaseline){closeout.preserve(file);continue;}
+  const dest=path.join(path.dirname(path.resolve(process.argv[baselineArg+1])),'source-before',file);
+  if(!fs.existsSync(dest)){fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(ROOT,file),dest);}
+}
+fs.writeFileSync(path.join(ROOT,'LIBRARY.md'),lines.join('\n'));
+fs.writeFileSync(path.join(ROOT,'review/library-index.json'),JSON.stringify({pieces:pieceCount,helpers:helperCount,captureWarnings,rows:coverage},null,2)+'\n');
 console.log(JSON.stringify({rows:coverage.length,pieces:coverage.filter(r=>r.kind==='piece').length,
   files:new Set(coverage.map(r=>r.file)).size,bytes:fs.statSync(path.join(ROOT,'LIBRARY.md')).size}));

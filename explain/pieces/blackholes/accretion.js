@@ -4,7 +4,7 @@
    jets/{upper,lower,plasma,caption}, quasar, model-note.
    t moves orbiting gas and outward jet markers; arbitrary display speeds.
    No ray tracing, magnetic-field calculation, ISCO or emission spectrum. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>{
     K.heading(ctx,s,'Accretion powers an active nucleus','Quasar: a very luminous active galactic nucleus');
     K.group(ctx,s,'disk',a=>{
@@ -25,5 +25,5 @@
     });
     K.text(ctx,s,'quasar',s.jets===false?'A bright disk can shine without strong jets.':'Only some accreting black holes launch strong jets.',56,628);
     K.note(ctx,s,'MODEL · jets launch outside; no escape from inside.');
-  });}K.register('blackholesAccretion',{draw});
+  });}R.register('blackholesAccretion',{draw});
 })();

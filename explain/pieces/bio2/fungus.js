@@ -6,7 +6,7 @@
    t moves small cytoplasmic granules; bud is explicitly timeline-driven. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const scales = Object.freeze({
     yeast: Object.freeze({ bodyMicrometres: 6, bodyPixels: 240, barMicrometres: 2, barPixels: 80 }),
     hypha: Object.freeze({ widthMicrometres: 5, widthPixels: 100, barMicrometres: 5, barPixels: 100 }),
@@ -35,7 +35,7 @@
         window.EXPLAIN.parts.link(ctx, "label", 'label', hypha ? ('wall' === 'hypha' ? 'hypha' : 'hypha/' + ('wall' === 'nucleus' ? 'nuclei' : 'wall')) : 'yeast/' + 'wall', () => (H.call(ctx, o, 'wall', 900, 382, 929, 485, 'Cell wall')));
         window.EXPLAIN.parts.leaf(ctx, "label-example-width-5-m-septa-and-nuclear-organization-vary-by-fungus", 'label', () => (H.note(ctx, o, 'Example width 5 µm; septa and nuclear organization vary by fungus.')));
       } else {
-        const b = H.unit(o.bud, 0.65), budR = 32 + b * 34, bx = 625 + 102 + budR * 0.55, by = 378 - 75;
+        const b = K.unit(o.bud, 0.65), budR = 32 + b * 34, bx = 625 + 102 + budR * 0.55, by = 378 - 75;
         window.EXPLAIN.parts.leaf(ctx, "yeast", 'cell', () => (H.pop(ctx, 625, 378, H.build(o), () => {
           window.EXPLAIN.parts.part(ctx, "bud", 'region', () => (H.oval(ctx, bx - 625, by - 378, budR, budR, C.tealDk, C.tealLt)));
           window.EXPLAIN.parts.part(ctx, "wall", 'region', () => (H.oval(ctx, 0, 0, 120, 120, C.teal, C.tealLt)));
@@ -56,5 +56,5 @@
       }
     });
   }
-  H.register('fungus', { draw, scales });
+  K.register('fungus', { draw, scales });
 })();

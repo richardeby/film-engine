@@ -7,7 +7,7 @@
    scaleBuild:false preserves physical scale during build. See FACTS-DINO.md. */
 (function () {
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   const library={
     trex:{name:'T. rex',fullName:'Tyrannosaurus rex',period:'Late Cretaceous',length:12,height:4.2,color:C.teal,
       eye:[879,-306],nostril:[977,-294],belly:[562,-160,185,45],legs:[[548,-209,599,-110,562,70]],arm:[[747,-222],[765,-192],[796,-194]],
@@ -179,7 +179,7 @@
   }
   function gallery(ctx,V,o={}){
     if(!H.begin(ctx,V,o))return;
-    const page=Math.round(H.unit(o.page)),p=H.progress(o),t=H.time(o);
+    const page=Math.round(K.unit(o.page,0)),p=H.progress(o),t=H.time(o);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Dinosaur gallery · '+(page+1)+' / 2','Simplified reconstructions · individual sizes vary',o)));
     ids.slice(page*4,page*4+4).forEach((id,i)=>{ return window.EXPLAIN.parts.part(ctx, id, 'group', () => {
       const d=library[id],x=60+(i%2)*620,y=145+Math.floor(i/2)*265,q=window.EXPLAIN.parts.progress(F.stagger(p,i,4));
@@ -197,6 +197,6 @@
     if(o.labels!==false)window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.label(ctx,page?'Velociraptor: feathered, turkey-sized body; long tail.':'Gallery portraits are not at a common scale.',60,692,p,{color:C.textDim})));
     ctx.restore();
   }
-  H.register('dinosaur',{draw,gallery,library,ids});
+  K.register('dinosaur',{draw,gallery,library,ids});
 window.EXPLAIN.parts.attach(window.EXPLAIN.dinosaur, 'dinosaur', 2, ['gallery']);
 })();

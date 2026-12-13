@@ -4,7 +4,7 @@
    custom events (max 6) use {id,year,text,sub,lx,ly,side}. See FACTS-INTEL2.md. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, H = EX.intel2;
+  const EX = window.EXPLAIN, H = EX.intel2,K=EX.kit;
   const EVENTS = [
     { id: 'wwii', year: 1945, text: '1945', sub: 'WWII ends', lx: 60, ly: 215 },
     { id: 'venona', year: 1946, text: '1946 · Venona', sub: 'First breaks', lx: 220, ly: 490 },
@@ -16,7 +16,7 @@
     H.scene(ctx, V, o, s => {
       H.heading(ctx, s, s.title || 'Cold War intelligence', s.subtitle || 'Selected events · 1945–1991');
       // 1992 is the boundary immediately after the full 1991 calendar year.
-      H.timeline(ctx, s, H.num(s.start, 1945), H.num(s.end, 1992), Array.isArray(s.events) ? s.events : EVENTS);
+      H.timeline(ctx, s, K.num(s.start, 1945), K.num(s.end, 1992), Array.isArray(s.events) ? s.events : EVENTS);
       H.note(ctx, s, s.note || 'Venona began in 1943; its first breaks came in 1946.');
     });
   }

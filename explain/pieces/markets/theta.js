@@ -5,20 +5,21 @@
    the decorative clock hand; days is explicit, never wall-clock time.
    A negative-theta long-option example, not a universal sign or decay curve.
    No claim that all options lose value every day or decay linearly to zero. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit,F=window.FLAT,C=F.C;
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit,F=window.FLAT,C=F.C, K=EXPLAIN.kit;
   function model(o={}){
     const theta=H.value(o.theta,-.05),days=H.value(o.days,1),premium=H.value(o.premium,5);
     if(!H.valid(theta,-.5,0)||!H.valid(days,0,3)||!H.valid(premium,2,20))return H.bad('Use theta -0.5..0, days 0..3 and premium 2..20.');
     return {ok:true,theta,days,premium,change:theta*days,estimate:premium+theta*days};
   }
-  function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
-    const m=model(o);if(!m.ok)return H.problem(ctx,S,m);
+  function draw(ctx,V,o={}){H.stage(ctx,V,o,(S,m)=>{
+    
     H.header(ctx,S,'Theta: sensitivity to passing time','Local dollars per elapsed day; other inputs held fixed');
     H.part(ctx,S,'clock','group',T=>{
-      H.paint(ctx,T,()=>{ctx.strokeStyle=H.color(T,C.blueLt);ctx.lineWidth=5;ctx.beginPath();ctx.arc(240,331,98,0,F.TAU);ctx.stroke();});
+      K.paint(ctx,{p:K.progress(T.p,{spread:0})},()=>{ctx.strokeStyle=H.color(T,C.blueLt);ctx.lineWidth=5;ctx.beginPath();ctx.arc(240,331,98,0,F.TAU);ctx.stroke();});
       H.part(ctx,T,'hand','mark',U=>{const a=U.t*.25-Math.PI/2;H.line(ctx,U,[[240,331],[240+64*Math.cos(a),331+64*Math.sin(a)]],C.amber,5);});
-      H.text(ctx,T,'elapsed',H.num(m.days)+' day'+(m.days===1?'':'s'),240,492,{align:'center',size:42});
-      H.annotation(ctx,T,'caption','Elapsed time',240,550,{align:'center',color:C.textDim});
+      H.text(ctx,T,'elapsed',K.format(m.days,H.locale)+' day'+(m.days===1?'':'s'),240,492,{align:'center',size:42});
+      H.annotation(ctx,T,'caption','Elapsed time',240,550,H.centerDim);
     });
     H.part(ctx,S,'premium','group',T=>{
       [['before','Before',m.premium,470],['after','Local estimate',m.estimate,870]].forEach(([id,label,value,x])=>H.part(ctx,T,id,'card',U=>{
@@ -31,6 +32,6 @@
       H.annotation(ctx,T,'change','Estimated change: '+H.signed(m.change),480,573,{size:40,color:C.amber});
     });
     H.footer(ctx,S,['Example of negative theta; its size and sign can vary.','No fixed daily decay rule. Hypothetical; no advice.']);
-  });}
-  H.register('marketsTheta',{draw,model});
+  },model);}
+  K.register('marketsTheta',{draw,model});
 })();

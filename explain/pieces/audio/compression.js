@@ -8,10 +8,10 @@
    Parts: axes, unity, transfer, threshold, ratio-example; or input, reduction,
    attack, release, playhead. t/cursor moves an operating point. No detector model. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,F=window.FLAT,C=F.C;
   function params(o={}){return {threshold:H.clamp(o.threshold,-18,-30,-6),ratio:H.clamp(o.ratio,4,1,12),attack:H.clamp(o.attack,.1,.02,.6),release:H.clamp(o.release,.5,.05,1.2)};}
-  function transfer(inputDB,o={}){const q=params(o),x=H.num(inputDB,-48);return x<=q.threshold?x:q.threshold+(x-q.threshold)/q.ratio;}
-  function timing(time,o={}){const q=params(o),t=H.num(time),target=12*(1-1/q.ratio),peak=target*(1-Math.exp(-2/q.attack));
+  function transfer(inputDB,o={}){const q=params(o),x=K.num(inputDB,-48);return x<=q.threshold?x:q.threshold+(x-q.threshold)/q.ratio;}
+  function timing(time,o={}){const q=params(o),t=K.num(time),target=12*(1-1/q.ratio),peak=target*(1-Math.exp(-2/q.attack));
     const reduction=t<1?0:t<3?target*(1-Math.exp(-(t-1)/q.attack)):peak*Math.exp(-(t-3)/q.release);
     const input=q.threshold+(t>=1&&t<3?12:-12);return {input,target:t>=1&&t<3?target:0,reduction,output:input-reduction};}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
@@ -40,5 +40,5 @@
       H.note(ctx,o,'τ: 63% of the change • simplified dB-domain response.');
     }
   });}
-  H.register('audioCompression',{draw,params,transfer,timing});
+  K.register('audioCompression',{draw,params,transfer,timing});
 })();

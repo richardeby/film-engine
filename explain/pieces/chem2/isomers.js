@@ -2,7 +2,7 @@
    highlight:'left'|'right',alpha}). Fixed paired structures: no misleading
    rotation about C=C. Flat connectivity, hydrogens condensed into CH groups. */
 (function(){
-  'use strict'; const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C;
+  'use strict'; const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C,K=EX.kit;
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
     const geo=o.mode==='geometric',names=geo?['cis2butene','trans2butene']:['butane','isobutane'];
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,geo?'Geometric isomers · cis / trans':'Structural isomers · C₄H₁₀',o)));
@@ -14,5 +14,5 @@
     H.leaf(ctx, "note", 'label', () => (H.note(ctx,geo?'C₄H₈ · Restricted C=C rotation; flat structural diagrams.':'Same molecular formula; different atom connectivity.',o,625)));
     if(geo) H.reference(ctx, "The CH₃ groups define cis / trans here.", 'label', () => (H.note(ctx,'The CH₃ groups define cis / trans here.',o)));
     else H.leaf(ctx, "Simplified: CH groups include their attached hydrogens.", 'label', () => (H.note(ctx,'Simplified: CH groups include their attached hydrogens.',o)));
-  });} H.register('isomers',{draw});
+  });} K.register('isomers',{draw});
 })();

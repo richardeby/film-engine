@@ -6,7 +6,7 @@
    API: data. Use short name/detail strings that fit the documented row widths. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const data = [
     { id: 'wheel', year: -3500, approx: true, name: 'Wheeled transport', detail: 'Eurasia; origins remain debated' },
     { id: 'writing', year: -3200, approx: true, name: 'Early writing', detail: 'Mesopotamia; other traditions also arose' },
@@ -21,7 +21,7 @@
   ];
   function draw(ctx, V, o = {}) {
     if (!H.begin(ctx, V, o)) return;
-    const S = H.state(o), size = Math.max(1, Math.min(5, Math.floor(H.num(o.pageSize, 5)))), page = Math.max(0, Math.floor(H.num(o.page)));
+    const S = H.state(o), size = Math.max(1, Math.min(5, Math.floor(K.num(o.pageSize, 5)))), page = Math.max(0, Math.floor(K.num(o.page)));
     const rows = H.list(o.data, data).filter(r => H.validYear(r.year) && (r.end === undefined || H.validYear(r.end) && H.year(r.end) >= H.year(r.year))).slice().sort((a, b) => H.year(a.year) - H.year(b.year)).slice(page * size, (page + 1) * size);
     if (S.labels) H.title(ctx, o.title || 'Inventions and their milestones', 'Chronological order • spacing is not to scale', S.p);
     H.line(ctx, [[365, 202], [365, 202 + Math.max(0, rows.length - 1) * 98]], F.rgba(C.tealLt, 0.65), 4, F.ease.out(S.p));
@@ -39,5 +39,5 @@
     if (!rows.length) H.empty(ctx, S.p, S.labels);
     ctx.restore();
   }
-  H.register('histInventions', { draw, data });
+  K.register('histInventions', { draw, data });
 })();

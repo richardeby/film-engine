@@ -7,11 +7,11 @@
    amplifier own wave/captions; route-0/1 own signal markers; envelope is an
    illustrative control block. Static gain shown; ADSR is a separate asset. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,F=window.FLAT,C=F.C;
   function signal(cycles,o={},stage='oscillator'){
     const f=H.clamp(o.fundamental,220,80,440),f0=H.clamp(o.cutoff,700,100,4000),gain=H.clamp(o.gain,.55,0,1);let v=0;
     for(let n=1;n<=9;n++){const a=2/Math.PI*(n%2?1:-1)/n,z=H.lowpass(n*f,f0);
-      v+=a*(stage==='oscillator'?1:z.magnitude)*Math.sin(F.TAU*n*H.num(cycles)+(stage==='oscillator'?0:z.phase));}
+      v+=a*(stage==='oscillator'?1:z.magnitude)*Math.sin(F.TAU*n*K.num(cycles)+(stage==='oscillator'?0:z.phase));}
     return v*(stage==='amplifier'?gain:1);
   }
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
@@ -35,5 +35,5 @@
     },C.amber);
     H.note(ctx,o,'Shared scale • steady-state model • symbolic control.');
   });}
-  H.register('audioSynthesis',{draw,signal});
+  K.register('audioSynthesis',{draw,signal});
 })();

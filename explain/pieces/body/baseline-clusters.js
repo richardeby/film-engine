@@ -5,7 +5,7 @@
    their figure/features and card labels are children. t affects emphasis only.
    Baselines/clusters organize observations; they are NOT validated lie tests. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,C=window.FLAT.C,K=EX.kit;
   H.register('bodyBaseline',(ctx,S)=>{
     H.header(ctx,S,'Baseline and clusters','Compare within a person; consider the situation');
     if(S.mode==='clusters') {
@@ -16,7 +16,7 @@
       (S.labels !== false && H.card(ctx,S,'context',918,245,305,240,'Cold?\nTask demand?\nAsk them.\nDo not guess.',C.tealDk));
       H.footer(ctx,S,'Several cues can share one cause; a cluster is not proof.');
     } else {
-      [['usual',255,.55,'Usual pattern'],['change',655,.55-.5*H.unit(S.change),'Change noticed']].forEach(([id,x,open,text])=>{
+      [['usual',255,.55,'Usual pattern'],['change',655,.55-.5*K.unit(S.change),'Change noticed']].forEach(([id,x,open,text])=>{
         H.group(ctx,S,id,'group',T=>{
           H.text(ctx,T,'caption',text,x,192,{align:'center'});
           H.person(ctx,T,'person',x,518,1.04,{openness:open});

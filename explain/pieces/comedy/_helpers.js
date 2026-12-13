@@ -6,17 +6,16 @@
    All motion is a deterministic reading cue, not measured scientific data. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={};
-  H.num=(v,f)=>Number.isFinite(v)?v:f;
-  H.unit=(v,f=0)=>F.clamp(H.num(v,f));
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={},K=EX.kit;
+  H.unit=(v,f=0)=>F.clamp(K.num(v,f));
   H.options=o=>o&&typeof o==='object'&&!Array.isArray(o)?o:{};
-  H.state=o=>{o=H.options(o);return Object.assign({},o,{p:H.unit(o.p,1),t:H.num(o.t,0),alpha:H.unit(o.alpha,1),labels:o.labels!==false});};
+  H.state=o=>{o=H.options(o);return Object.assign({},o,{p:H.unit(o.p,1),t:K.num(o.t,0),alpha:H.unit(o.alpha,1),labels:o.labels!==false});};
   H.run=(ctx,V,o,draw)=>{
     const s=H.state(o); V=H.options(V);
     ctx.save();
     try {
-      ctx.translate(H.num(V.ox,0),H.num(V.oy,0));
-      const scale=Math.max(.001,H.num(V.s,1)); ctx.scale(scale,scale);
+      ctx.translate(K.num(V.ox,0),K.num(V.oy,0));
+      const scale=Math.max(.001,K.num(V.s,1)); ctx.scale(scale,scale);
       ctx.globalAlpha*=s.alpha;ctx.lineCap='round';ctx.lineJoin='round';draw(s);
     } finally {ctx.restore();}
   };

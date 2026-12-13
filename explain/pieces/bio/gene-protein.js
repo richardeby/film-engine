@@ -7,13 +7,13 @@
    processing/export between the two views is omitted, not simultaneous. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   const examples={short:{rna:'AUGGCUUUUUGA',amino:['Met','Ala','Phe']},
     glycine:{rna:'AUGGGUUCUUAA',amino:['Met','Gly','Ser']}};
   const rnaComplement={A:'U',U:'A',G:'C',C:'G'};
   function model(o={}) {
     const ex=examples[o.example]||examples.short;
-    const q=B.unit(o.progress,F.clamp(B.number(o.t,0)/8));
+    const q=K.unit(o.progress,F.clamp(B.number(o.t,0)/8));
     const coding=ex.rna.replace(/U/g,'T');
     const template=Array.from(coding,b=>EX.dna.complement[b]).join('');
     const active=Math.min(3,Math.floor(q*4));
@@ -121,5 +121,5 @@
     const m=model(o);
     if(o.mode==='translation') translation(ctx,V,o,m); else transcription(ctx,V,o,m);
   }
-  B.register('geneProtein',{draw,model,examples});
+  K.register('geneProtein',{draw,model,examples});
 })();

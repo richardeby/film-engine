@@ -4,7 +4,7 @@
    2019/2022 are publication years; both observing campaigns here were April 2017.
    t gently pulses an annotation marker, never animates purported observation data.
    The ring's brightness pattern, orientation and size are invented schematic design. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>{const sgr=s.target==='sgrA';
     K.heading(ctx,s,'Event Horizon Telescope',sgr?'Sgr A* · first image published 2022':'M87* · first image published 2019');
     K.group(ctx,s,'observation',a=>{
@@ -21,5 +21,5 @@
       K.text(ctx,a,'shadow-label','Dark centre: a shadow',650,464);K.text(ctx,a,'boundary','Not the horizon’s surface',650,509,{color:C.textDim});
       K.part(ctx,a,'pointer','mark',(q,h)=>{K.line(ctx,[[620,327],[525,327]],h?C.coral:C.amber,3,q);K.ellipse(ctx,525,327,4+Math.sin(s.t*2)*.7,4+Math.sin(s.t*2)*.7,C.amber);});});
     K.note(ctx,s,'SCHEMATIC · no measured size, spin or brightness.');
-  });}K.register('blackholesEHT',{draw});
+  });}R.register('blackholesEHT',{draw});
 })();

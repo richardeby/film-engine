@@ -3,13 +3,12 @@
    No DOM, assets, timers, randomness or retained animation state. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (v, fallback) => Number.isFinite(v) ? v : fallback;
   H.options = (o) => {
     o = o && typeof o === 'object' ? o : {};
-    return Object.assign({}, o, {p: F.clamp(H.num(o.p, 1)), t: H.num(o.t, 0),
-      alpha: F.clamp(H.num(o.alpha, 1)), labels: o.labels !== false});
+    return Object.assign({}, o, {p: F.clamp(K.num(o.p, 1)), t: K.num(o.t),
+      alpha: F.clamp(K.num(o.alpha, 1)), labels: o.labels !== false});
   };
   H.on = (o, id) => Array.isArray(o.highlight) ? o.highlight.includes(id) : o.highlight === id;
   H.part = (o, i, n) => window.EXPLAIN.parts.progress(F.stagger(o.p, i, n, 0.5));
@@ -28,10 +27,10 @@
       if(mechanisms[name]){o.clock=mechanisms[name]==='build'?o.p*16:F.clamp(o.t,0,16);o.p=1;o.t=16;}
       if (window.EXPLAIN.parts.build(o.p) <= 0 || o.alpha <= 0) return;
       V = V || {ox: 0, oy: 0, s: 1};
-      const s = H.num(V.s, 1); if (s <= 0) return;
+      const s = K.num(V.s, 1); if (s <= 0) return;
       ctx.save();
       try {
-        ctx.translate(H.num(V.ox, 0), H.num(V.oy, 0)); ctx.scale(s, s);
+        ctx.translate(K.num(V.ox), K.num(V.oy)); ctx.scale(s, s);
         ctx.globalAlpha *= o.alpha * F.ease.out(window.EXPLAIN.parts.build(o.p));
         ctx.lineCap = 'round'; ctx.lineJoin = 'round';
         painter(ctx, o);
@@ -43,7 +42,7 @@
   // The fifth argument may be progress or a text-options object.
   H.text = (ctx, s, x, y, p = 1, opt = {}) => {
     if(p && typeof p === 'object'){opt=p;p=1;}
-    F.label(ctx, String(s), x, y, F.clamp(H.num(p,1)), Object.assign({size: 36, shadow: false}, opt));
+    F.label(ctx, String(s), x, y, F.clamp(K.num(p,1)), Object.assign({size: 36, shadow: false}, opt));
   };
   H.lines = (ctx, lines, x, y, p = 1, opt = {}) => {
     const a = Array.isArray(lines) ? lines : String(lines).split('\n');

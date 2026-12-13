@@ -5,8 +5,8 @@
    Parts: title, a4/{axis,wave,cursor,name,frequency}, a5/{...}, time-axis, ratio, note.
    sample(seconds) returns the two unit-amplitude sine values and frequencies. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
-  function sample(seconds=0){const t=H.num(seconds);return {a4:Math.sin(F.TAU*440*t),a5:Math.sin(F.TAU*880*t),f4:440,f5:880};}
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
+  function sample(seconds=0){const t=K.num(seconds);return {a4:Math.sin(F.TAU*440*t),a5:Math.sin(F.TAU*880*t),f4:440,f5:880};}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
     H.title(ctx,o,'Pitch and frequency','Standard reference: A4 = 440 Hz • A5 is one octave above.');
     const x=360,w=820,duration=4/440,u=F.mod(H.time(o),4)/4;
@@ -25,5 +25,5 @@
     (H.annotationEnabled(o, "octave-calculation") ? H.text(ctx,o,'ratio','880 / 440 = 2',770,185,{align:'center',color:C.amber}) : undefined);
     H.note(ctx,o,'Pressure vs time • schematic sine waves • cursor slowed ×440');
   });}
-  H.register('musicPitch',{draw,sample});
+  K.register('musicPitch',{draw,sample});
 })();

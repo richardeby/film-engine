@@ -6,11 +6,11 @@
    trace(letter,positions) -> {input,output,forward,backward,positions}; symbols remain with labels=false. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',K=EX.kit;
   const rotors=['EKMFLGDQVZNTOWYHXUSPAIBRCJ','AJDKSIRUXBLHWTMCQGZNPYFVOE','BDFHJLCPRTXVZNYEIWGAKMUSQO'];
   const reflector='YRUHQSLDPXNGOKMIEBFZCWVJAT';
   function trace(letter='A',positions=[0,0,0]){
-    const pos=[0,1,2].map(i=>F.mod(Math.round(H.num(Array.isArray(positions)?positions[i]:0,0)),26));
+    const pos=[0,1,2].map(i=>F.mod(Math.round(K.num(Array.isArray(positions)?positions[i]:0)),26));
     let n=A.indexOf(String(letter).toUpperCase()[0]);if(n<0)n=0;
     const input=A[n],forward=[n];
     for(const i of [2,1,0]){n=F.mod(A.indexOf(rotors[i][F.mod(n+pos[i],26)])-pos[i],26);forward.push(n);}

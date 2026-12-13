@@ -7,7 +7,7 @@
    conventional 2D structures, not electron distributions or molecular scale. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.oceanHelpers, C = F.C;
+  const {oceanHelpers:H,kit:K,parts:P}=window.EXPLAIN, F = window.FLAT, C = F.C;
   const library = {
     CO2: { formula: 'CO₂', atoms: [['O',-78,0],['C',0,0],['O',78,0]], bonds: [[0,1,2],[1,2,2]] },
     H2O: { formula: 'H₂O', atoms: [['O',0,-15],['H',-59,31],['H',59,31]], bonds: [[0,1,1],[0,2,1]] },
@@ -21,23 +21,25 @@
   };
   const colors = { C: C.tealDk, O: C.blue, H: C.teal, Ca: C.blue, S: C.tealDk };
   function draw(ctx, V, options = {}) {
-    const o = H.options(options), M = Object.prototype.hasOwnProperty.call(library,o.kind) ? library[o.kind] : library.H2O;
-    if (!H.begin(ctx, V, o)) return;
+    const o = K.state(options,{labels:'boolean'}), M = Object.prototype.hasOwnProperty.call(library,o.kind) ? library[o.kind] : library.H2O;
+    return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     ctx.translate(0, Math.sin(o.t * 1.2) * 2);
-    M.bonds.forEach(([a,b,order], i) => window.EXPLAIN.parts.part(ctx,String('bond-'+(a+1)+'-'+(b+1)),'edge',()=> (H.item(ctx, o, 0, 1, 0, 0, (p) => {
+    M.bonds.forEach(([a,b,order], i) => P.part(ctx,String('bond-'+(a+1)+'-'+(b+1)),'edge',()=> (H.item(ctx, o, 0, 1, 0, 0, (p) => {
       const A = M.atoms[a], B = M.atoms[b], dx = B[1]-A[1], dy = B[2]-A[2], d = Math.hypot(dx,dy) || 1;
       for (let k = 0; k < order; k++) {
         const off = order === 2 ? (k-0.5)*9 : 0;
         H.path(ctx, [[A[1]-dy/d*off,A[2]+dx/d*off], [F.lerp(A[1],B[1],F.ease.out(p))-dy/d*off,F.lerp(A[2],B[2],F.ease.out(p))+dx/d*off]], C.blueLt, 4);
       }
     }))));
-    M.atoms.forEach(([element,x,y], i) => window.EXPLAIN.parts.part(ctx,String(element+'-'+(i+1)),'node',()=> (H.item(ctx, o, i, M.atoms.length, x, y, () => {
+    M.atoms.forEach(([element,x,y], i) => P.part(ctx,String(element+'-'+(i+1)),'node',()=> (H.item(ctx, o, i, M.atoms.length, x, y, () => {
       H.dot(ctx, x, y, element === 'H' ? 26 : 31, H.color(o, element, colors[element]));
-      H.ellipse(ctx, x, y, element === 'H' ? 26 : 31, element === 'H' ? 26 : 31, C.tealLt, false, 2);
-      H.content(ctx, o, element, x, y+12, { align:'center', size:36 });
+      K.marker(ctx,{...H.ellipseInk,x:x,y:y,rx:element === 'H' ? 26 : 31,ry:element === 'H' ? 26 : 31,
+      fill:null,stroke:C.tealLt,width:2});
+      K.scope(ctx,{id:'label',kind:'label',label:String(element)},()=>K.text(ctx,{text:element,x,y:y+12,p:P.progress(o.p),shadow:true,align:'center'}));
     }))));
-    if (o.formula !== false) H.content(ctx, o, M.formula, 0, 120, {align:'center', size:42});
-    ctx.restore();
+    if (o.formula !== false) K.scope(ctx,{id:'label',kind:'label',label:String(M.formula)},
+      ()=>K.text(ctx,{text:M.formula,x:0,y:120,p:P.progress(o.p),shadow:true,align:'center',size:42}));
+    });
   }
-  H.register('oceanMolecule', {draw, library});
+  K.register('oceanMolecule',{draw,library});
 })();

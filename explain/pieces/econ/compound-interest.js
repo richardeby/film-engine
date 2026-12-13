@@ -5,12 +5,12 @@
    calculate(o) returns nominal balances. No deposits, fees, taxes or inflation. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function calculate(o = {}) {
-    const principal = H.num(o.principal, 1000), rate = H.num(o.rate, 0.05), years = H.num(o.years, 10), periods = H.num(o.periods, 1);
+    const principal = K.num(o.principal, 1000), rate = K.num(o.rate, 0.05), years = K.num(o.years, 10), periods = K.num(o.periods, 1);
     if (!(principal > 0 && rate >= 0 && rate <= 1 && Number.isInteger(years) && years >= 1 && years <= 100 &&
       Number.isInteger(periods) && periods >= 1 && periods <= 365)) return { valid: false, reason: 'Use positive principal, 0–100% rate, and whole periods.' };
-    const steps = Math.floor(years * periods * H.unit(o.u) + 1e-9), year = steps / periods;
+    const steps = Math.floor(years * periods * K.unit(o.u) + 1e-9), year = steps / periods;
     const balance = (k) => principal * Math.pow(1 + rate / periods, k);
     const compound = balance(steps), simple = principal * (1 + rate * year), final = balance(years * periods);
     if (!Number.isFinite(final)) return { valid: false, reason: 'The final balance exceeds the numeric range.' };
@@ -41,5 +41,5 @@
     H.annotation(ctx, 'Interest earns interest.', 820, 578, o, { color: C.tealLt });
     H.end(ctx, o, 'Fixed rate; no contributions, withdrawals, taxes, fees or inflation.');
   }
-  H.register('econCompoundInterest', { draw, calculate });
+  K.register('econCompoundInterest', { draw, calculate });
 })();

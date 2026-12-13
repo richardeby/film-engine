@@ -6,7 +6,7 @@
    not organisms or measured rates. sample() returns independent data copies. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const NODES = [
     { id: 'grass', label: 'Grass', x: 170, y: 522, kind: 'plant' },
     { id: 'grasshopper', label: 'Grasshopper', x: 487, y: 522, kind: 'herbivore' },
@@ -85,5 +85,5 @@
       window.EXPLAIN.parts.leaf(ctx, "label-selected-links-only-decomposers-and-many-other-feeding-paths-omi", 'label', () => (H.note(ctx, o, 'Selected links only; decomposers and many other feeding paths omitted.')));
     });
   }
-  H.register('foodWeb', { draw, sample });
+  K.register('foodWeb', { draw, sample });
 })();

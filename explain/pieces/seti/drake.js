@@ -8,7 +8,10 @@
    Log dials R,L; linear others. R lower bound .1 is a UI bound, not a claim. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = EX.seti;
+  
+  const F = window.FLAT, EX = window.EXPLAIN,K=EX.kit,Q=EX.parts, C = F.C, H = EX.seti;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
   const FACTORS = [
     { id: 'R', symbol: 'R*', lines: ['New stars', 'per year'], min: 0.1, max: 10, log: true, value: 1 },
     { id: 'fp', symbol: 'fₚ', lines: ['Fraction with', 'planets'], min: 0, max: 1, value: 0.5 },
@@ -21,44 +24,44 @@
   const centers = FACTORS.map((d, i) => i < 4 ? [190 + i * 300, 245] : [340 + (i - 4) * 300, 490]);
   const find = id => FACTORS.find(d => d.id === id);
   function normalize(values = {}) {
-    const result = {}; FACTORS.forEach(d => { result[d.id] = F.clamp(H.num(values[d.id], d.value), d.min, d.max); }); return result;
+    const result = {}; FACTORS.forEach(d => { result[d.id] = F.clamp(K.number(values[d.id],{fallback:d.value}), d.min, d.max); }); return result;
   }
   function product(values) { const v = normalize(values); return FACTORS.reduce((n, d) => n * v[d.id], 1); }
   function fromUnit(id, u) {
-    const d = find(id); if (!d) return 0; u = H.unit(u, 0);
+    const d = find(id); if (!d) return 0; u = K.number(u,O.n1);
     return d.log ? Math.exp(F.lerp(Math.log(d.min), Math.log(d.max), u)) : F.lerp(d.min, d.max, u);
   }
   function toUnit(id, value) {
     const d = find(id); if (!d) return 0;
-    const v = F.clamp(H.num(value, d.value), d.min, d.max);
+    const v = F.clamp(K.number(value,{fallback:d.value}), d.min, d.max);
     return d.log ? Math.log(v / d.min) / Math.log(d.max / d.min) : (v - d.min) / (d.max - d.min);
   }
   function draw(ctx, V, input = {}) {
-    const o = H.options(input); if (!H.begin(ctx, V, o)) return;
+    const o = K.state({...input,p:pr(input.p || bd(input.p))},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
     const values = normalize(o.values), N = product(values);
-    H.leaf(ctx, "title", 'title', () => (H.heading(ctx, o, 'Drake equation: explore assumptions', 'N = R* × fₚ × nₑ × fₗ × fᵢ × f_c × L')));
-    FACTORS.forEach((d, i) => { return H.scope(ctx, d.id, 'row', () => {
+    K.scope(ctx,O.heading,() => (H.heading(ctx, o, 'Drake equation: explore assumptions', 'N = R* × fₚ × nₑ × fₗ × fᵢ × f_c × L')));
+    FACTORS.forEach((d, i) => { return K.scope(ctx,{id:d.id,kind:'row',naming:'legacy'},() => {
       const [x, y] = centers[i], u = toUnit(d.id, values[d.id]);
-      H.scope(ctx, "dial", 'region', () => (H.item(ctx, o, i, 7, x, y, () => {
-        H.leaf(ctx, "circle", 'region', () => (H.circle(ctx, 0, 0, 52, C.ink, 0.8)));
+      K.scope(ctx,{...O.region,id:"dial"},() => (H.item(ctx, o, i, 7, x, y, () => {
+        K.marker(ctx,{x:0,y:0,rx:52,fill:F.rgba(C.ink,0.8),isolate:false,part:O.circle});
         ctx.strokeStyle = C.tealDk; ctx.lineWidth = 7;
-        ctx.beginPath(); ctx.arc(0, 0, 49, Math.PI * 0.75, Math.PI * 2.25); H.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));
+        ctx.beginPath(); ctx.arc(0, 0, 49, Math.PI * 0.75, Math.PI * 2.25); ctx.stroke();
         if (u > 0) {
-          ctx.strokeStyle = H.hot(o, d.id) ? C.coral : C.tealLt;
-          ctx.beginPath(); ctx.arc(0, 0, 49, Math.PI * 0.75, Math.PI * (0.75 + u * 1.5)); H.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));
+          ctx.strokeStyle = H.hot(o,d.id) ? C.coral : C.tealLt;
+          ctx.beginPath(); ctx.arc(0, 0, 49, Math.PI * 0.75, Math.PI * (0.75 + u * 1.5)); ctx.stroke();
         }
         const a = Math.PI * (0.75 + 1.5 * u);
-        H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[0, 0], [Math.cos(a) * 33, Math.sin(a) * 33]], C.amber, 4)));
-        H.leaf(ctx, "circle", 'region', () => (H.circle(ctx, 0, 0, 5, C.amberCore)));
-        if (H.hot(o, d.id)) H.leaf(ctx, "ring", 'region', () => (H.ring(ctx, 0, 0, 58, C.coral, 0.7 + 0.1 * Math.sin(o.t * 2))));
+        K.path(ctx,{points:[[0, 0], [Math.cos(a) * 33, Math.sin(a) * 33]],stroke:F.rgba(C.amber,1),width:4,part:O.line});
+        K.marker(ctx,{x:0,y:0,rx:5,fill:F.rgba(C.amberCore,1),isolate:false,part:O.circle});
+        if (H.hot(o,d.id)) K.marker(ctx,{x:0,y:0,rx:58,fill:null,isolate:false,stroke:F.rgba(C.coral,0.7 + 0.1 * Math.sin(o.t * 2)),part:O.ring});
       })));
-      H.leaf(ctx, "label", 'label', () => (H.content(ctx, o, d.symbol + ' = ' + H.number(values[d.id]) + ' ?', x, y - 74, { align: 'center', i, n: 7 })));
-      d.lines.forEach((line, j) => H.scope(ctx, "line-" + j, 'region', () => (H.content(ctx, o, line, x, y + 83 + j * 40, { align: 'center', i, n: 7 }))));
+      K.scope(ctx,O.partlabel5,() => (H.content(ctx, o, d.symbol + ' = ' + H.number(values[d.id]) + ' ?', x, y - 74, { align: 'center', i, n: 7 })));
+      d.lines.forEach((line, j) => K.scope(ctx,{...O.region,id:"line-" + j},() => (H.content(ctx, o, line, x, y + 83 + j * 40, { align: 'center', i, n: 7 }))));
     }); });
-    H.leaf(ctx, "label", 'label', () => (H.label(ctx, o, 'N = ' + H.number(N) + ' ?', 50, 540, { size: 36, color: C.amber })));
-    H.leaf(ctx, "Example", 'label', () => (H.label(ctx, o, 'Example', 50, 584))); H.leaf(ctx, "only", 'label', () => (H.label(ctx, o, 'only', 50, 625)));
-    H.leaf(ctx, "Every ? marks uncertainty • N: detectable civilizations in our galaxy", 'label', () => (H.note(ctx, o, 'Every ? marks uncertainty • N: detectable civilizations in our galaxy')));
-    ctx.restore();
+    K.scope(ctx,O.partlabel5,() => (H.label(ctx, o, 'N = ' + H.number(N) + ' ?', 50, 540, { size: 36, color: C.amber })));
+    K.scope(ctx,{...O.label,id:"Example"},() => (H.label(ctx, o, 'Example', 50, 584))); K.scope(ctx,{...O.label,id:"only"},() => (H.label(ctx, o, 'only', 50, 625)));
+    K.scope(ctx,{...O.label,id:"Every ? marks uncertainty • N: detectable civilizations in our galaxy"},() => (H.note(ctx, o, 'Every ? marks uncertainty • N: detectable civilizations in our galaxy')));
+    });
   }
   function bind(canvas, config = {}) {
     let values = normalize(config.values), selected = 0, dragging = false;
@@ -107,5 +110,5 @@
         canvas.style.touchAction = priorTouch;
       } };
   }
-  EX.drake = { draw, product, normalize, fromUnit, toUnit, bind, FACTORS, centers }; EX.parts.attach(EX.drake, "drake"); EX.pieces.drake = EX.drake;
+  K.register('drake',{ draw, product, normalize, fromUnit, toUnit, bind, FACTORS, centers });
 })();

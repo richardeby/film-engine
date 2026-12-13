@@ -7,7 +7,7 @@
    Flat connectivity diagrams; no orbital, size or 3D angle claim. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = EX.chem2;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = EX.chem2,K=EX.kit;
   const a = (e, h, x, y) => ({ e, h, x, y });
   const library = {
     methane: { name: 'methane', formula: 'CH₄', atoms: [a('C',0,0,0),a('H',0,-120,0),a('H',0,120,0),a('H',0,0,-120),a('H',0,0,120)], bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]], group:[0] },
@@ -42,7 +42,7 @@
   function draw(ctx, V, raw = {}) {
     const g = resolve(raw.molecule); if (validate(g).length) return; // custom malformed graph is a safe no-op
     H.panel(ctx,V,raw,o => {
-      const size = Math.max(24,H.num(o.atomSize,36));
+      const size = Math.max(24,K.num(o.atomSize,36));
       const dims = g.atoms.map(q => { ctx.font=F.font(size); return Math.max(54,ctx.measureText(symbol(q)).width+24); });
       g.bonds.forEach((b,i) => { return H.scope(ctx, "bond-" + b[0] + "-" + b[1], 'edge', () => {
         const q=g.atoms[b[0]],r=g.atoms[b[1]], dx=r.x-q.x,dy=r.y-q.y,d=Math.hypot(dx,dy); if(d<1)return;
@@ -63,5 +63,5 @@
     });
   }
   const anchor=(key,V,i=0)=>{const g=resolve(key),q=g.atoms[i]||g.atoms[0];return F.pt([q.x,q.y],V||{ox:0,oy:0,s:1});};
-  H.register('chem2Molecule',{draw,library,validate,anchor,symbol});
+  K.register('chem2Molecule',{draw,library,validate,anchor,symbol});
 })();

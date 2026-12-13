@@ -4,7 +4,7 @@
    circuit: conceptual local sensory-interneuron-motor pathways. Not precise
    GI-region anatomy or a peristaltic timing model. See facts for omissions. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.nervesKit,C=window.FLAT.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,H=EX.nervesKit,C=window.FLAT.C;
   function plexus(ctx,id,y,o,col){H.group(ctx,id,'group',()=>{
     for(let i=0;i<6;i++){
       const x=144+i*114;
@@ -41,5 +41,5 @@
       H.note(ctx,['Gut-wall cutaway; layer thickness and ganglia enlarged.','Illustrative network activity; not a digestive transit speed.'],o);
     }
   }finally{ctx.restore();}}
-  H.register('nervesEnteric',{draw});
+  K.register('nervesEnteric',{draw});
 })();

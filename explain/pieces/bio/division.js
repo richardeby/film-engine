@@ -7,13 +7,13 @@
    Highlights: chromosomes,spindle,nucleus,membrane. All five stages available. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   const stages=['prophase','metaphase','anaphase','telophase','cytokinesis'];
   const edges=[0,0.22,0.4,0.65,0.82,1];
   function model(o={}) {
     const si=stages.indexOf(o.stage);
-    const q=si>=0?F.lerp(edges[si],edges[si+1],B.unit(o.stageProgress,0.5)):
-      B.unit(o.progress,F.clamp(B.number(o.t,0)/12));
+    const q=si>=0?F.lerp(edges[si],edges[si+1],K.unit(o.stageProgress,0.5)):
+      K.unit(o.progress,F.clamp(B.number(o.t,0)/12));
     let index=si>=0?si:edges.slice(1).findIndex(e=>q<e); if(index<0) index=4;
     const align=F.smooth(F.seg(q,0.08,0.22)), split=F.smooth(F.seg(q,0.4,0.65));
     const start=[[-80,-85],[70,-60],[-60,65],[80,85]];
@@ -76,5 +76,5 @@
     else specs.push(['nucleus',m.daughterEnvelope>0?'New nuclei':'Nuclear envelope',m.daughterEnvelope>0?220:150,0,590,-185]);
     B.labels(ctx,V,o,specs);
   }
-  B.register('division',{draw,model,stages});
+  K.register('division',{draw,model,stages});
 })();

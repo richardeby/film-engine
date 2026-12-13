@@ -7,7 +7,7 @@
    Highlights: backbone,bases,unzip. Schematic projection, not molecular scale. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   const complement={A:'T',T:'A',C:'G',G:'C'};
   const colors={A:C.amber,T:C.blueLt,C:C.tealLt,G:C.coral};
   function sequence(value) {
@@ -15,7 +15,7 @@
     return /^[ACGT]{4,12}$/.test(s)?s:'ATGCCGTA';
   }
   function model(o={}) {
-    const seq=sequence(o.sequence), t=B.number(o.t,0), turn=B.number(o.turn,t*0.45), unzip=B.unit(o.unzip);
+    const seq=sequence(o.sequence), t=B.number(o.t,0), turn=B.number(o.turn,t*0.45), unzip=K.unit(o.unzip,0);
     return Array.from(seq,(base,i)=>{
       const u=i/(seq.length-1), a=u*Math.PI*3+turn;
       const open=F.smooth(F.clamp((unzip-(1-u)*0.8)/0.2));
@@ -65,12 +65,12 @@
       if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-c-pairs-with-g", 'label', () => (B.text(ctx,'C pairs with G',225,235,C.text,36)));
     }
     ctx.restore();
-    const opened=B.unit(o.unzip)>0, first=rows[0], last=rows[rows.length-1];
+    const opened=K.unit(o.unzip,0)>0, first=rows[0], last=rows[rows.length-1];
     const paired=rows.find(r=>r.open<0.05);
     B.labels(ctx,V,o,[['backbone','Sugar-phosphate',first.x,-Math.abs(first.y),-590,-205,'right','backbone'],
       ...(opened?(paired?[['bases','Paired bases',paired.x,0,-590,150,'right',null,[[-390,0],[-390,95],[-350,130],[-350,164]]]]:[]):
         [['bases','Paired bases',last.x,0,590,-205,'left',null,[[455,0],[455,-175]]]]),
       ...(opened?[['unzip','Strands separate',last.x,last.y,590,-205]]:[])]);
   }
-  B.register('dna',{draw,model,complement,sequence,colors});
+  K.register('dna',{draw,model,complement,sequence,colors});
 })();

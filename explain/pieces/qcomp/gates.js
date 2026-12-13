@@ -8,7 +8,7 @@
    These gates alone are NOT a universal gate set. Real examples, no noise.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function evaluate(gate,a){
     const n=gate==='CNOT'?4:2;
     if(!['X','H','Z','CNOT'].includes(gate)||!Array.isArray(a)||a.length!==n||a.some(v=>!Number.isFinite(v))||Math.abs(a.reduce((s,v)=>s+v*v,0)-1)>1e-9)return {error:'Use a normalized real state and X, H, Z or CNOT.'};
@@ -41,5 +41,5 @@
       K.note(ctx,s,'CNOT: top wire is the control; bottom wire is the target.');
     }finally{ctx.restore();}
   }
-  K.register('qcompGates',{draw,evaluate});
+  R.register('qcompGates',{draw,evaluate});
 })();

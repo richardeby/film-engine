@@ -6,9 +6,9 @@
    No mixed states, global phase, multi-qubit entanglement or physical spin path. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = window.EXPLAIN.physics2, C = F.C;
+  const F = window.FLAT, H = window.EXPLAIN.physics2, C = F.C,K=window.EXPLAIN.kit;
   function model(o = {}) {
-    const theta = H.bound(o.theta, Math.PI / 2, 0, Math.PI), phi = F.mod(H.num(o.phi), F.TAU);
+    const theta = H.bound(o.theta, Math.PI / 2, 0, Math.PI), phi = F.mod(K.num(o.phi), F.TAU);
     const P0 = Math.cos(theta / 2) ** 2, P1 = Math.sin(theta / 2) ** 2;
     const before = [Math.sin(theta) * Math.cos(phi), Math.sin(theta) * Math.sin(phi), Math.cos(theta)];
     // Impossible requested outcomes are mapped to the certain result at the poles.

@@ -4,7 +4,7 @@
    for reuse/inspection. Human/chimp split annotation is a broad ~6-7 Ma estimate. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const TREES = {
     primates: { root: 'ape', edges: [['ape', 'gorilla'], ['ape', 'hc'], ['hc', 'human'], ['hc', 'chimp']],
       nodes: { ape: [180, 425], gorilla: [750, 255], hc: [435, 495], human: [750, 430], chimp: [750, 565] },
@@ -45,5 +45,5 @@
       }
     });
   }
-  H.register('phylogeny', { draw, topology });
+  K.register('phylogeny', { draw, topology });
 })();

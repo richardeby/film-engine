@@ -6,7 +6,7 @@
    Frozen educational boundary convention: see FACTS-DINO.md; not a live ICS chart. */
 (function () {
   'use strict';
-  const F = window.FLAT, E = window.EXPLAIN, H = E.dinoHelpers, C = F.C;
+  const F = window.FLAT, E = window.EXPLAIN, H = E.dinoHelpers, C = F.C,K=E.kit;
   const row = (id, name, older, younger, color) => ({id, name, older, younger, color});
   const eons = [row('hadean','Hadean',4540,4000,C.dusk),row('archean','Archean',4000,2500,C.blue),row('proterozoic','Proterozoic',2500,538.8,C.teal),row('phanerozoic','Phanerozoic',538.8,0,C.blueLt)];
   const eras = [row('paleozoic','Paleozoic',538.8,251.9,C.blue),row('mesozoic','Mesozoic',251.9,66,C.teal),row('cenozoic','Cenozoic',66,0,C.dusk)];
@@ -44,7 +44,7 @@
   }
   function draw(ctx,V,o={}) {
     if (!H.begin(ctx,V,o)) return;
-    const p=H.progress(o),z=F.ease.inOut(H.unit(o.zoom)),t=H.time(o);
+    const p=H.progress(o),z=F.ease.inOut(K.unit(o.zoom,0)),t=H.time(o);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Earth: 4.54 billion years','Rounded boundary convention · older → younger',o)));
     band(ctx,eons,[90,220,1100,60],[4540,0],Object.assign({},o,{labels:false,bandText:false}));
     {
@@ -62,6 +62,6 @@
     }
     ctx.restore();
   }
-  H.register('geologicTime',{draw,band,eons,eras,periods,xAt});
+  K.register('geologicTime',{draw,band,eons,eras,periods,xAt});
 window.EXPLAIN.parts.attach(window.EXPLAIN.geologicTime, 'geologicTime', 4, ['band']);
 })();

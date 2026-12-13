@@ -6,10 +6,13 @@
    degree obliquity; precession/eccentricity omitted. Geometry is reusable. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.astro,C=F.C;
+  
+  const F=window.FLAT,EX=window.EXPLAIN,K=EX.kit,Q=EX.parts,H=EX.astro,C=F.C;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
   const tilt=23.4*Math.PI/180, north=[-Math.sin(tilt),-Math.cos(tilt)];
   const months=['June','September','December','March'];
-  const phaseAt=(o={})=>F.mod(H.num(o.phase,H.num(o.t,0)/Math.max(.1,H.num(o.period,20))),1);
+  const phaseAt=(o={})=>F.mod(K.number(o.phase,{fallback:K.number(o.t)/Math.max(.1,K.number(o.period,{fallback:20}))}),1);
   const noonAltitude=(latitude,declination)=>90-Math.abs(latitude-declination);
   function globe(ctx,x,y,r,p,lightSide) { return H.scope(ctx, "Earth", 'region', () => {
     H.reference(ctx, "Earth", 'region', () => (H.planet(ctx,x,y,r,C.blue,p,'earth',lightSide===undefined?undefined:[lightSide,0])));
@@ -26,33 +29,33 @@
   function orbit(ctx,s,o) {
     const u=phaseAt(o),cx=350,cy=363,rx=220,ry=135;
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,s,'Seasons come from axial tilt','The axis keeps its direction as Earth goes around the Sun.')));
-    H.leaf(ctx, "ellipse", 'region', () => (H.ellipse(ctx,cx,cy,rx,ry,C.blueLt,2,.5*F.ease.out(window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)))))); H.reference(ctx, "Sun", 'region', () => (H.sun(ctx,cx,cy,36,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),s.t)));
+    H.leaf(ctx, "ellipse", 'region', () => (H.ellipse(ctx,cx,cy,rx,ry,C.blueLt,2,.5*F.ease.out(pr(s.p || bd(s.p)))))); H.reference(ctx, "Sun", 'region', () => (H.sun(ctx,cx,cy,36,pr(s.p || bd(s.p)),s.t)));
     months.forEach((m,i)=>{ return H.scope(ctx, i ? "December" : "June", 'region', () => {
-      const a=i*F.TAU/4,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),p=window.EXPLAIN.parts.progress(H.part(s,i,4));
+      const a=i*F.TAU/4,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),p=K.progress(s.p || bd(s.p),{...O.progress,i:i,n:4});
       globe(ctx,x,y,33,p);
       if(i===0)H.reference(ctx, "callout", 'label', () => (H.callout(ctx,s,{route:[[x+37,y+20],[630,430]],lx:630,ly:485,text:m,size:36,p})));
       if(i===1)H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,m,x,590,p,{size:36,align:'center'})));
       if(i===2)H.reference(ctx, "callout", 'label', () => (H.callout(ctx,s,{route:[[x,y-41],[x,246]],lx:56,ly:218,text:m,size:40,p})));
       if(i===3)H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,m,x,174,p,{size:36,align:'center'})));
-      if(H.active(s,m))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,37,p,s.t)));
+      if(K.hot(typeof s.highlight==='object'&&!Array.isArray(s.highlight)?{[m]:+!!s.highlight?.[m]}:s.highlight,{id:m}))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,37,p,s.t)));
     }); });
     const a=u*F.TAU,x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a);
-    globe(ctx,x,y,33,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)));H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,38,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),s.t)));
-    ctx.save();ctx.setLineDash([5,5]);H.leaf(ctx, "line", 'edge', () => (H.line(ctx,[[570,cy],[570,cy-67]],C.blueLt,2,F.ease.out(window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p))))));ctx.restore();
-    ctx.strokeStyle=F.rgba(C.coral,F.ease.out(window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p))));ctx.lineWidth=3;ctx.beginPath();
+    globe(ctx,x,y,33,pr(s.p || bd(s.p)));H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,38,pr(s.p || bd(s.p)),s.t)));
+    ctx.save();ctx.setLineDash([5,5]);H.leaf(ctx, "line", 'edge', () => (H.line(ctx,[[570,cy],[570,cy-67]],C.blueLt,2,F.ease.out(pr(s.p || bd(s.p))))));ctx.restore();
+    ctx.strokeStyle=F.rgba(C.coral,F.ease.out(pr(s.p || bd(s.p))));ctx.lineWidth=3;ctx.beginPath();
     ctx.arc(570,cy,53,-Math.PI/2-tilt,-Math.PI/2);H.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));
     // Axial vector is exactly the same for all four Earths, independent of u.
     H.reference(ctx, "callout", 'label', () => (H.callout(ctx,s,{route:[[570,310],[645,310],[685,208],[706,208]],lx:730,ly:195,text:'23.4° tilt',sub:'From the orbit normal'})));
-    H.leaf(ctx, "June solstice", 'label', () => (H.text(ctx,s,'June solstice',730,343,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.coral})));
+    H.leaf(ctx, "June solstice", 'label', () => (H.text(ctx,s,'June solstice',730,343,pr(s.p || bd(s.p)),{color:C.coral})));
     H.leaf(ctx, "North: summer", 'label', () => (H.text(ctx,s,'North: summer',730,391))); H.leaf(ctx, "South: winter", 'label', () => (H.text(ctx,s,'South: winter',730,438)));
-    H.leaf(ctx, "December: reversed", 'label', () => (H.text(ctx,s,'December: reversed',730,514,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.tealLt})));
+    H.leaf(ctx, "December: reversed", 'label', () => (H.text(ctx,s,'December: reversed',730,514,pr(s.p || bd(s.p)),{color:C.tealLt})));
     H.leaf(ctx, "Same distance; tilt changes Sun height and daylight.", 'label', () => (H.text(ctx,s,'Same distance; tilt changes Sun height and daylight.',56,640)));
-    H.leaf(ctx, "Not to scale. Earth is nearest the Sun in January.", 'label', () => (H.text(ctx,s,'Not to scale. Earth is nearest the Sun in January.',56,687,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.textDim})));
+    H.leaf(ctx, "Not to scale. Earth is nearest the Sun in January.", 'label', () => (H.text(ctx,s,'Not to scale. Earth is nearest the Sun in January.',56,687,pr(s.p || bd(s.p)),{color:C.textDim})));
   }
   function sunlight(ctx,s) {
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,s,'Same latitude, different sunlight angle','Solstice noon at 45° N; axis direction stays fixed.')));
     [0,1].forEach(i=>{ return H.scope(ctx, i ? "December" : "June", 'region', () => {
-      const x=i?945:330,y=350,r=100,p=window.EXPLAIN.parts.progress(H.part(s,i,2)),side=i?1:-1;
+      const x=i?945:330,y=350,r=100,p=K.progress(s.p || bd(s.p),{...O.progress,i:i,n:2}),side=i?1:-1;
       const eq=[side*Math.cos(tilt),-side*Math.sin(tilt)];
       const q=[(north[0]+eq[0])/Math.SQRT2,(north[1]+eq[1])/Math.SQRT2];
       const hit=[x+r*q[0],y+r*q[1]],normal=[hit[0]+q[0]*68,hit[1]+q[1]*68];
@@ -71,15 +74,15 @@
       ctx.arc(hit[0],hit[1],28,Math.min(an,sunAngle),Math.max(an,sunAngle));H.leaf(ctx, "outline", 'mark', () => (ctx.stroke()));
       H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,i?'21.6° Sun height':'68.4° Sun height',x,535,p,{size:44,align:'center'})));
       H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,i?'More oblique sunlight':'More direct sunlight',x,587,p,{size:40,align:'center',color:C.textDim})));
-      if(H.active(s,i?'December':'June'))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,r,p,s.t)));
+      if(K.hot(typeof s.highlight==='object'&&!Array.isArray(s.highlight)?{[i?'December':'June']:+!!s.highlight?.[i?'December':'June']}:s.highlight,{id:i?'December':'June'}))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,y,r,p,s.t)));
     }); });
     H.leaf(ctx, "Coral arcs measure from the surface normal.", 'label', () => (H.text(ctx,s,'Coral arcs measure from the surface normal.',56,642)));
-    H.leaf(ctx, "Not to scale; opposite seasons in the Southern Hemisphere.", 'label', () => (H.text(ctx,s,'Not to scale; opposite seasons in the Southern Hemisphere.',56,692,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.textDim})));
+    H.leaf(ctx, "Not to scale; opposite seasons in the Southern Hemisphere.", 'label', () => (H.text(ctx,s,'Not to scale; opposite seasons in the Southern Hemisphere.',56,692,pr(s.p || bd(s.p)),{color:C.textDim})));
   }
   function draw(ctx,V,o={}) {
     const s=H.begin(ctx,V,o);if(!s)return;
     if(o.mode==='sunlight')sunlight(ctx,s);else orbit(ctx,s,o);
     H.end(ctx);
   }
-  EX.seasons={draw,north,tilt,phaseAt,noonAltitude};EX.parts.attach(EX.seasons, "seasons"); EX.pieces.seasons = EX.seasons;
+  K.register('seasons',{draw,north,tilt,phaseAt,noonAltitude});
 })();

@@ -4,7 +4,7 @@
    Defaults are illustrative weekly plans, not expected progress or prescriptions. */
 (function(){
   'use strict';
-  const E=window.EXPLAIN;
+  const E=window.EXPLAIN, K=E.kit;
   const examples={
     load:{values:[50,50,52.5,52.5,55,55],unit:'Load (kg)',sub:'Example: same exercise, sets and reps',max:60},
     reps:{values:[8,9,10,10,11,12],unit:'Reps per set',sub:'Example: same exercise, load and set count',max:15},
@@ -16,5 +16,5 @@
       title:'Progressive overload',subtitle:m.sub,yLabel:m.unit,xLabel:'Week',yMin:0,yMax:o.data===undefined?m.max:undefined,values:true,
       note:'Illustrative plan; progression need not rise every week.'}));
   }
-  E.strengthHelpers.register('progressiveOverload',{draw,examples});
+  K.register('progressiveOverload',{draw,examples});
 })();

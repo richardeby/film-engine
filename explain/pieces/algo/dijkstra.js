@@ -5,7 +5,8 @@
    Parts: graph > node-A > label, edge-A-B > weight; distances > row-A;
    status, detail, note. Final path shown only after goal is settled. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     const nodes=['A','B','C','D','E','F'],edges=[['A','B',4],['A','C',1],['B','C',2],['B','D',1],['C','D',5],['C','E',8],['D','F',3],['E','F',1]];
     const start=o.start===undefined?'A':o.start,goal=o.goal===undefined?'F':o.goal;
@@ -28,23 +29,24 @@
     snap('Shortest route to '+goal+': '+dist[goal],path.join(' → '));
     return {nodes,edges,start,goal,trace,path,dist,prev};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,"Dijkstra's shortest path",'Nonnegative weights; edge lengths do not encode cost.');
       const pos={A:[110,350],B:[320,215],C:[320,485],D:[560,215],E:[560,485],F:[745,350]};
       const done=s.settled.includes(m.goal),pathEdges=done?m.path.slice(1).map((v,i)=>[m.path[i],v]):[];
-      H.group(ctx,'graph',()=>{
+      K.scope(ctx,{id:'graph'},()=>{
         m.edges.forEach(([a,b,w])=>H.edge(ctx,o,'edge-'+a+'-'+b,pos[a],pos[b],{label:w,active:s.edge===a+'-'+b,color:pathEdges.some(e=>e.includes(a)&&e.includes(b))?C.amber:C.blueLt}));
         m.nodes.forEach(n=>H.node(ctx,o,'node-'+n,...pos[n],n,s.settled.includes(n)?C.teal:C.tealDk,s.current===n));
       });
-      H.group(ctx,'distances',()=>{
+      K.scope(ctx,{id:'distances'},()=>{
         H.text(ctx,o,'heading','Distance / via',865,180);
         m.nodes.forEach((n,i)=>H.card(ctx,o,'row-'+n,1030,231+i*58,330,50,[n+'   '+(Number.isFinite(s.dist[n])?s.dist[n]:'∞')+'   / '+(s.prev[n]||'—')],s.settled.includes(n)?C.tealDk:C.navy,s.current===n));
       });
       H.annotation(ctx,o,'status',s.action,48,594,{color:C.amberCore});(H.annotationEnabled(o, "relaxation-detail") ? H.text(ctx,o,'detail',s.detail,48,638) : undefined);
       H.note(ctx,o,'Teal nodes: settled. Amber edges: final route to the goal.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoDijkstra',{make,draw});
+  K.register('algoDijkstra',{make,draw});
 })();

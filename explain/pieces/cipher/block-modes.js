@@ -6,7 +6,7 @@
    CBC uses XOR with previous ciphertext, with C0=IV. No padding/authentication. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   const encrypt=x=>(197*x+123)&255;
   function model(o={}){return H.result(()=>{
     const blocks=o.blocks===undefined?[65,65,66,65,66,65]:o.blocks,iv=o.iv===undefined?23:o.iv;
@@ -54,6 +54,6 @@
     }
     H.end(ctx);
   }
-  H.register('blockModes',{draw,model,encrypt});
+  K.register('blockModes',{draw,model,encrypt});
 })();
 

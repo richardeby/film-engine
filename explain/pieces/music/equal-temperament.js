@@ -5,7 +5,7 @@
    Parts: title, frequency-axis/{tick-440,tick-660,tick-880}, curve,
    semitone-0..12/{point,number}, ratio, selected, note. Not just intonation. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,ratio=Math.pow(2,1/12);
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,ratio=Math.pow(2,1/12),K=window.EXPLAIN.kit;
   const frequency=(n=0)=>440*Math.pow(2,H.clamp(n,0,-120,120)/12);
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
     const n=H.int(o.n,7,0,12),X=i=>150+i*85,Y=f=>515-(f-440)*.62;
@@ -24,5 +24,5 @@
     (H.annotationEnabled(o, "selected-summary") ? H.text(ctx,o,'selected','n = '+n+'  →  '+H.fmt(frequency(n))+' Hz'+(n===0?' (A4)':n===12?' (A5)':''),640,627,{align:'center',color:C.amber,size:40}) : undefined);
     H.note(ctx,o,'Equal pitch steps: equal ratios, not equal Hz differences.');
   });}
-  H.register('musicTemperament',{draw,frequency,ratio});
+  K.register('musicTemperament',{draw,frequency,ratio});
 })();

@@ -5,7 +5,7 @@
    Birds nest inside Theropoda. Traditional basal split is explicitly qualified. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   const nodes=[
     {id:'dinosauria',x:110,y:340,label:'Dinosauria'},
     {id:'ornithischia',x:360,y:230,label:'Ornithischia'},
@@ -72,6 +72,6 @@
     }
     ctx.restore();
   }
-  H.register('dinoTree',{draw,drawTree,bird,nodes,edges});
+  K.register('dinoTree',{draw,drawTree,bird,nodes,edges});
 window.EXPLAIN.parts.attach(window.EXPLAIN.dinoTree, 'dinoTree', 3, ['drawTree']);
 })();

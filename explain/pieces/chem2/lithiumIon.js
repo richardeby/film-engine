@@ -4,7 +4,7 @@
    Charge reverses BOTH routes; negative/positive electrode labels stay fixed.
    No Li-metal plating, exact composition, capacity or voltage is depicted. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C,K=EX.kit;
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
     const charge=o.mode==='charge';
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,charge?'Lithium-ion · charging':'Lithium-ion · discharging',o)));
@@ -23,5 +23,5 @@
     H.reference(ctx, 'separator', 'label', () => (H.call(ctx,o,640,335,525,253,'separator',undefined,'right','separator')));
     if(o.labels){H.reference(ctx, "negative/label", 'label', () => (H.text(ctx,'negative · graphite',85,615,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));H.reference(ctx, "positive/label", 'label', () => (H.text(ctx,'positive · metal oxide',815,615,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));H.reference(ctx, "electrolyte/label", 'label', () => (H.text(ctx,'electrolyte',640,610,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center',color:C.textDim})));}
     H.leaf(ctx, "note", 'label', () => (H.note(ctx,charge?'Charging reverses Li⁺ and electron flow. Simplified host layers.':'Li⁺ moves between hosts; electrons power the load. Schematic.',o)));
-  });}H.register('lithiumIon',{draw});
+  });}K.register('lithiumIon',{draw});
 })();

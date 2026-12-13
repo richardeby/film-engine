@@ -3,9 +3,9 @@
    Both are explicitly simplified binding models. The induced-fit pocket
    closes as binding proceeds. No substrate conversion or real protein shape. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
-    const fit=o.model!=='lockKey',b=F.ease.inOut(H.unit(o.bind,F.seg(o.t,0,4))),wide=fit?F.lerp(115,72,b):72;
+    const fit=o.model!=='lockKey',b=F.ease.inOut(K.unit(o.bind,F.seg(o.t,0,4))),wide=fit?F.lerp(115,72,b):72;
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,fit?'Enzymes · induced fit':'Enzymes · lock-and-key model',o)));
     const cx=640,cy=405;
     H.scope(ctx, "enzyme", 'region', () => (H.pop(ctx,cx,cy,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),()=>{
@@ -30,5 +30,5 @@
     H.reference(ctx, "enzyme", 'label', () => (H.call(ctx,o,840,470,925,515,fit?'shape adjusts':'fixed pocket')));
     H.leaf(ctx, "note", 'label', () => (H.note(ctx,fit?'Simplified model: binding changes enzyme conformation.':'Simplified model: a pre-shaped, complementary active site.',o,630)));
     H.leaf(ctx, "Cartoon shapes; no molecular scale or reaction mechanism.", 'label', () => (H.note(ctx,'Cartoon shapes; no molecular scale or reaction mechanism.',o)));
-  });}H.register('enzyme',{draw});
+  });}K.register('enzyme',{draw});
 })();

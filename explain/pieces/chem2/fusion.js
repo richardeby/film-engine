@@ -4,10 +4,10 @@
    Intermediate deuterium/He3 steps, photon transport and annihilation omitted.
    u defaults to t/5 clamped; this is a state reveal, not a physical timescale. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   const net={inputProtons:4,outputA:4,outputZ:2,positrons:2,neutrinos:2};
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
-    const u=H.unit(o.u,F.seg(o.t,0,5));
+    const u=K.unit(o.u,F.seg(o.t,0,5));
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,'The Sun · hydrogen fusion in the core',o)));
     H.leaf(ctx, "glow", 'mark', () => (F.glow(ctx,255,355,210,C.amber,0.3*window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));
     H.leaf(ctx, "disc", 'region', () => (H.disc(ctx,255,355,150,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),C.amber)));H.reference(ctx, 'core', 'region', () => (H.disc(ctx,255,355,64,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),H.hot(o,'core')?C.coral:C.amberCore)));
@@ -22,5 +22,5 @@
     if(u>0)H.leaf(ctx, "glow", 'mark', () => (F.glow(ctx,1030,345,115,C.amber,0.18*u*window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));
     H.leaf(ctx, "Net: 4p → ⁴He + 2e⁺ + 2νₑ + energy", 'label', () => (H.text(ctx,'Net: 4p → ⁴He + 2e⁺ + 2νₑ + energy',640,624,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center',size:39})));
     H.leaf(ctx, "Simplified net process; not a single four-proton collision.", 'label', () => (H.note(ctx,'Simplified net process; not a single four-proton collision.',o)));
-  });}H.register('fusion',{draw,net});
+  });}K.register('fusion',{draw,net});
 })();

@@ -5,12 +5,13 @@
    Fixed illustrative votes/chances, not a fitted model. Pure and seekable. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, H=EX.aiHelpers, P=EX.parts, C=F.C;
+    const R=window.EXPLAIN.parts;
+  const F=window.FLAT, EX=window.EXPLAIN,K=EX.kit, H=EX.aiHelpers, P=EX.parts, C=F.C;
   const votes=['A','A','B','A','A','A'];
   const rounds=[{start:2,end:8,rater:0},{start:8,end:13.4,rater:3},{start:13.4,end:18.2,rater:5}];
   function state(o={}) {
-    const duration=F.clamp(H.num(o.duration,16),16,60);
-    const phase=Number.isFinite(o.phase)?H.unit(o.phase):F.clamp(H.num(o.t)/duration);
+    const duration=F.clamp(K.number(o.duration,{fallback:16}),16,60);
+    const phase=Number.isFinite(o.phase)?K.number(o.phase,{fallback:1,min:0,max:1}):F.clamp(K.number(o.t)/duration);
     const time=phase*20;
     const index=rounds.findIndex(r=>time>=r.start&&time<r.end);
     const completed=rounds.filter(r=>time>=r.end).length;
@@ -25,13 +26,12 @@
       rated:votes.length,votes:votes.slice(),before:[.5,.5],after:[a,1-a]};
   }
   function draw(ctx,V,o={}) {
-    const S=H.state(o),s=state(o);
-    const round=rounds[s.round],clockScale=20/F.clamp(H.num(o.duration,16),16,60);
+    const S=K.state({p:o.p,t:o.t,labels:o.labels}),s=state(o);
+    const round=rounds[s.round],clockScale=20/F.clamp(K.number(o.duration,{fallback:16}),16,60);
     const arrival=(fraction)=>round?F.seg(s.time,round.start+(round.end-round.start)*fraction,
       round.start+(round.end-round.start)*fraction+.3*clockScale):0;
     if(P.build(S.p)<=0)return s;
-    H.begin(ctx,V);
-    try {
+    return K.view(ctx,{view:V},()=>{
       const part=(id,kind,fn)=>P.part(ctx,id,kind,fn);
       const text=(value,x,y,color=C.text,size=36,align='left')=>F.label(ctx,value,x,y,1,{color,size,align,shadow:false});
       part('Title','title',()=>{if(S.labels){
@@ -69,7 +69,7 @@
       part('Reward','mark',()=>{
         text('Reward for A',64,495,C.amberCore);
         // A quiet return rail stays on screen; only the small reward moves.
-        H.path(ctx,[[350,479],[1216,479]],1,C.textDim,2,[],.18);
+        K.path(ctx,{points:[[350,479],[1216,479]],p:F.ease.out(R.progress(1)),trim:true,stroke:F.rgba(C.textDim,.18),width:2,dash:[]});
         if(s.stage==='reward'){
           const boundary=330+886*(.5+.1*s.completed);
           EX.motion.mover(ctx,s.time,{path:[[400+s.rater*146,456],[400+s.rater*146,479],[boundary,479],[boundary,569]],start:round.start+(round.end-round.start)*.48,end:round.start+(round.end-round.start)*.8,trail:.25*clockScale,label:'+1',minWidth:64,height:44});
@@ -94,8 +94,8 @@
         text('A 50% / B 50%',330,655,C.textDim);
       });
       part('Note','label',()=>{if(S.labels)text('Biased preferences can reward pleasing over candor.',64,702,C.textDim);});
-    } finally {H.end(ctx);}
+    });
     return s;
   }
-  H.register('aiPreference',{draw,state});
+  K.register('aiPreference',{draw,state});
 })();

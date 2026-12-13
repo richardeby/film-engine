@@ -4,9 +4,9 @@
    title/subtitle/limitation. Schematic design example, not a complete lamp plan.
    Numeric split is clamped; omitted=1. t animates reading cues on links. */
 (function(){
-  'use strict';const H=EXPLAIN.modelsKit,C=FLAT.C;
+  'use strict';const K=window.EXPLAIN.kit,H=EXPLAIN.modelsKit,C=FLAT.C;
   H.register('modelsFirstPrinciples',(ctx,s)=>{
-    const u=H.unit(s.split),xs=[FLAT.lerp(130,70,u),470,FLAT.lerp(810,870,u)];
+    const u=K.unit(s.split),xs=[FLAT.lerp(130,70,u),470,FLAT.lerp(810,870,u)];
     H.heading(ctx,s,'First principles','Break a problem into needs and constraints.');
     H.card(ctx,s,'problem',425,146,430,82,'Light a desk');
     H.group(ctx,'links','group',()=>xs.forEach((x,i)=>H.arrow(ctx,s,'to-'+['light','power','support'][i],[[640,232],[x+170,292]],{i:1,n:3})));

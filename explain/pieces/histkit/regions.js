@@ -8,7 +8,7 @@
    API: regions, routes. Defaults are fictional regions and invented routes. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const regions = [
     { id: 'a', name: 'Region A', points: [[100, 250], [210, 207], [339, 242], [392, 356], [325, 434], [165, 419], [91, 339]], label: [230, 355] },
     { id: 'b', name: 'Region B', points: [[720, 202], [876, 180], [1045, 230], [1074, 320], [965, 357], [809, 327], [706, 272]], label: [895, 278] },
@@ -46,11 +46,11 @@
       const paths = [H.points(r.points)]; if (r.kind === 'trade') paths.push(H.points(r.returnPoints));
       paths.forEach((pts, j) => { return window.EXPLAIN.parts.part(ctx,String('connection-'+(j+1)),'edge',()=>{
         if (pts.length < 2 || p <= 0) return;
-        const P = F.poly(F.sample(pts, false, 12)), reveal = F.ease.out(p) * H.unit(o.progress);
+        const P = F.poly(F.sample(pts, false, 12)), reveal = F.ease.out(p) * K.unit(o.progress);
         if (!P.len || reveal <= 0) return;
         window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, P.pts, reveal, { color, width: 4, head: 15, smooth: false, dash: r.kind === 'campaign' ? [10, 8] : undefined })));
         const u = F.mod(S.t * 0.18 + j * 0.5 + i * 0.29, 1) * reveal;
-        if (H.unit(o.flow) && p > 0.85) window.EXPLAIN.parts.leaf(ctx,String("spark"),'mark',()=> (F.spark(ctx, P, u, 0.1, color, 3, H.unit(o.flow) * 0.7)));
+        if (K.unit(o.flow) && p > 0.85) window.EXPLAIN.parts.leaf(ctx,String("spark"),'mark',()=> (F.spark(ctx, P, u, 0.1, color, 3, K.unit(o.flow) * 0.7)));
       }); });
     }); });
     if (S.labels) {
@@ -62,5 +62,5 @@
     if (S.labels) H.text(ctx, 'Schematic, not geography', 56, 647, S.p, { size: 40, color: C.textDim });
     ctx.restore();
   }
-  H.register('histRegions', { draw, regions, routes });
+  K.register('histRegions', { draw, regions, routes });
 })();

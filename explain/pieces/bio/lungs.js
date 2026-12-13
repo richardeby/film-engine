@@ -7,9 +7,9 @@
    Simplified human airways; inset is a greatly enlarged single alveolus. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   function airways(ctx,V,o) {
-    const breath=B.unit(o.breath,0.5-0.5*Math.cos(o.t*1.4));
+    const breath=K.unit(o.breath,0.5-0.5*Math.cos(o.t*1.4));
     B.begin(ctx,V,o);
     for(const side of [-1,1]) window.EXPLAIN.parts.items(ctx, String('region-1'), 'region', 0, () => (B.part(ctx,o,0,5,side*120,30,()=>{
       const e=1+breath*0.025;
@@ -41,7 +41,7 @@
       ['bronchioles','Bronchioles',-132,31,-590,165,'right',null,[[-165,25],[-260,140]]],['alveoli','Alveoli',221,170,590,165]]);
   }
   function exchange(ctx,V,o) {
-    const speed=B.unit(o.exchange,1);
+    const speed=K.unit(o.exchange,1);
     B.begin(ctx,V,o);
     window.EXPLAIN.parts.items(ctx, String('alveoli'), 'region', 0, () => (B.part(ctx,o,0,5,0,-25,()=>{
       // Alveolar air is above; its epithelial wall and the capillary wall are
@@ -83,5 +83,5 @@
     o=B.state(o); if (!window.EXPLAIN.parts.build(o.p) ||!o.alpha) return;
     if(o.mode==='exchange') exchange(ctx,V,o); else airways(ctx,V,o);
   }
-  B.register('lungs',{draw});
+  K.register('lungs',{draw});
 })();

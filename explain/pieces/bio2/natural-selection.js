@@ -5,7 +5,7 @@
    inheritance|time. snapshots() exposes exact illustrative counts. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const DATA = [
     { id: 'variation', label: '1  Variation', light: 6, dark: 6, caption: '6 light : 6 dark' },
     { id: 'selection', label: '2  Selection', light: 2, dark: 6, caption: '2 light : 6 dark' },
@@ -14,7 +14,7 @@
   ];
   function draw(ctx, V, options = {}) {
     H.draw(ctx, V, options, (o) => {
-      const stage = F.clamp(H.num(o.stage, 3), 0, 3);
+      const stage = F.clamp(K.num(o.stage, 3), 0, 3);
       window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Natural selection', 'Heritable colour variation in a hypothetical beetle population')));
       DATA.forEach((d, k) => { return window.EXPLAIN.parts.part(ctx, d.id, 'group', () => {
         const q = k === 0 ? 1 : F.clamp(stage - k + 1), p = H.build(o, k, 4) * q;
@@ -43,5 +43,5 @@
       window.EXPLAIN.parts.leaf(ctx, "label-illustrative-counts-generations-replace-one-another-no-recolouri", 'label', () => (H.note(ctx, o, 'Illustrative counts; generations replace one another. No recolouring.')));
     });
   }
-  H.register('naturalSelection', { draw, snapshots: () => DATA.map((d) => Object.assign({}, d)) });
+  K.register('naturalSelection', { draw, snapshots: () => DATA.map((d) => Object.assign({}, d)) });
 })();

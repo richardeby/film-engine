@@ -6,7 +6,7 @@
    repair defaults clamp(t/3). Crossfade is a teaching transition, not inpainting.
    Parts: inspect,repair,workflow; hands have palm/finger-1..4/thumb/extra-digit. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   function hand(ctx,o,id,x,y,p,extra,detail=1,glow=0){H.part(ctx,o,id,'group',p,(q)=>{
     H.part(ctx,o,'palm','region',q,(r,h)=>H.box(ctx,x-57,y-40,114,120,r,h?C.coral:C.teal,null));
     [-42,-14,14,42].forEach((dx,i)=>H.part(ctx,o,'finger-'+(i+1),'region',q*detail,(r,h)=>H.line(ctx,[[x+dx,y-30],[x+dx,y-135+[20,0,6,35][i]]],r,h?C.coral:C.tealLt,21)));
@@ -21,13 +21,13 @@
       H.line(ctx,points,r*(extra>0?1:0),h?C.amber:F.mixHex(C.coral,C.amberCore,glow),21*(extra||1));
     });
   });}
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    const text=o.mode==='text',time=H.clock(o);
-    if(!text)o.p=1;
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    const text=o.mode==='text';
+    
     // Full hands first; inspect the extra digit, carry the edit, then review.
-    const u=H.unit(o.repair,text?F.clamp(o.t/3):H.ease(time,6.65,8.2));
+    const u=K.number(o.repair,{fallback:text?F.clamp(o.t/3):H.ease(time,6.65,8.2),min:0,max:1});
     const defectGlow=H.ease(time,3.3,3.55)*(1-H.ease(time,4.2,4.55));
-    H.heading(ctx,Object.assign({},o,{p:text?o.p:1}),'Common failure modes: '+(text?'text':'hands'),'Inspect details; choose a repair, then check again');
+    H.heading(ctx,{...(o),p:text?o.p:1},'Common failure modes: '+(text?'text':'hands'),'Inspect details; choose a repair, then check again');
     H.part(ctx,o,'inspect','group',text?o.p:1,(q,h)=>{
       H.box(ctx,60,175,540,345,q,C.navy,h?C.coral:C.dusk);
       (H.annotationEnabled(o, "defect-qualification") ? H.text(ctx,o,'heading','Illustrative defect',330,226,q,38,C.tealLt,'center') : undefined);
@@ -74,15 +74,15 @@
         const opacity=H.ease(time,countStart,countStart+.15)*(1-H.ease(time,13.5,13.7));
         const count=Math.min(5,Math.max(1,Math.floor((time-countStart-.55)/step)+1));
         E.motion.mover(ctx,time,{start:countStart,end:13.7,position:at,label:String(count),
-          alpha:q*opacity,color:h?C.coral:C.amber,trail:.25*16/Math.max(14,H.num(o.duration,16))});
+          alpha:q*opacity,color:h?C.coral:C.amber,trail:.25*16/Math.max(14,K.number(o.duration,{fallback:16}))});
       });
       H.arrival(ctx,o,'review-arrival',[to[0]-22,to[1]-22,44,44],time,arrival);
     }
     // The complete review checklist is present from the opening frame.
     const limits=text?o.p:1;
     ctx.save();ctx.translate(0,text?0:-12*(1-F.ease.out(limits)));
-    H.note(ctx,Object.assign({},o,{p:limits}),'Schematic; no failure rate or automatic fix implied.');
+    H.note(ctx,{...(o),p:limits},'Schematic; no failure rate or automatic fix implied.');
     ctx.restore();
-  });}
-  H.register('promptingFailures',draw);
+  },options?.mode!=='text');}
+  K.register('promptingFailures',{draw});
 })();

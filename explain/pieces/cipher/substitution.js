@@ -5,10 +5,10 @@
    t visits the letters. A Caesar shift is the default, not the only substitution. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, C=F.C, H=EX.cipherKit;
+  const F=window.FLAT, EX=window.EXPLAIN, C=F.C, H=EX.cipherKit,K=EX.kit;
   function make(o={}) { return H.result(()=>{
     const text=H.letters(o.text===undefined?'ATTACK':o.text);
-    const shift=F.mod(Math.floor(H.num(o.shift,3)),26);
+    const shift=F.mod(Math.floor(K.num(o.shift,3)),26);
     const alphabet=o.alphabet===undefined?H.AZ.slice(shift)+H.AZ.slice(0,shift):H.letters(o.alphabet);
     H.require(alphabet.length===26 && new Set(alphabet).size===26,'Alphabet must be an A-Z permutation.');
     H.require(text.length>0,'Enter at least one A-Z letter.');
@@ -51,5 +51,5 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Same letter, same replacement; positions stay fixed.',60,674)));
     H.end(ctx);
   }
-  H.register('substitution',{draw,make});
+  K.register('substitution',{draw,make});
 })();

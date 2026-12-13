@@ -5,7 +5,7 @@
    Parts: customer, problem, solution (each owns labels/icon), problem-link,
    test-link, evidence, title, note. State is discrete; p is build only. */
 (function(){'use strict';
-  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit;
+  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit, K=E.kit;
   function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
     H.heading(ctx,S,'Problem–solution fit','A specific customer, a real problem, a testable response.');
     const supported=o.evidence==='supported';
@@ -29,5 +29,5 @@
     }));
     H.note(ctx,S,[supported?'Evidence supports this solution for this problem.':'Test with the intended users in their real workflow.','Fictional example; not proof of product–market fit.']);
   });}
-  H.register('startupProblemSolution',{draw});
+  K.register('startupProblemSolution',{draw});
 })();

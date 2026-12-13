@@ -10,7 +10,7 @@
    Query-model toy; oracle construction, data loading and hardware cost omitted.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function model(o={}){
     o=o||{};const step=K.stage(o,7),marked=K.int(o.marked,5,0,7);let a=Array(8).fill(1/Math.sqrt(8));
     for(let j=1;j<=step;j++){if(j%2)a=a.map((v,i)=>i===marked?-v:v);else{const mean=a.reduce((s,v)=>s+v,0)/8;a=a.map(v=>2*mean-v);}}
@@ -39,5 +39,5 @@
       K.note(ctx,s,'Signed amplitudes; chance = amplitude². Stop at the peak.');return m;
     }finally{ctx.restore();}
   }
-  K.register('qcompGrover',{draw,model});
+  R.register('qcompGrover',{draw,model});
 })();

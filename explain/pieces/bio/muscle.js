@@ -7,12 +7,12 @@
    one sarcomere, two thin filaments and two rows of unsynchronised heads. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   function model(o={}) {
-    const contraction=B.unit(o.contraction,F.clamp(B.number(o.t,0)/6));
+    const contraction=K.unit(o.contraction,F.clamp(B.number(o.t,0)/6));
     const half=F.lerp(380,285,contraction), actinLength=235, myosinLength=390;
     return {contraction,half,actinLength,myosinLength,overlap:myosinLength/2-(half-actinLength),
-      cycle:B.unit(o.cycle,F.mod(B.number(o.t,0)*0.7,1))};
+      cycle:K.unit(o.cycle,F.mod(B.number(o.t,0)*0.7,1))};
   }
   function draw(ctx,V,o) {
     o=B.state(o); if (!window.EXPLAIN.parts.build(o.p) ||!o.alpha) return; const m=model(o);
@@ -64,5 +64,5 @@
       ['heads','Myosin heads',headX-8,62,590,190,'left',null,[[20,62],[20,204]]],
       ['overlap','Overlap',-195,149,-590,181,'right',null,[[-m.half-25,180]]]]);
   }
-  B.register('muscle',{draw,model});
+  K.register('muscle',{draw,model});
 })();

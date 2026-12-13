@@ -8,7 +8,8 @@
    Parts: study-<id>/{label,interval,estimate,weight}, pooled/{diamond,label},
    axis/tick-*, null-line, headings, legend, note. Counts/CI positions never wobble. */
 (function(){
-  'use strict';const H=EXPLAIN.research2Kit,C=FLAT.C,Z=1.959963984540054;
+  'use strict';
+const H=EXPLAIN.research2Kit,C=FLAT.C,Z=1.959963984540054, K=EXPLAIN.kit;
   const example=()=>[
     {id:'a',label:'Study A',effect:.2,se:.15},{id:'b',label:'Study B',effect:.5,se:.2},
     {id:'c',label:'Study C',effect:-.1,se:.25},{id:'d',label:'Study D',effect:.35,se:.1}
@@ -29,7 +30,7 @@
     const power=10**Math.floor(Math.log10(extent)),limit=Math.ceil(extent/power*2)/2*power;
     return {ok:true,rows:out,pooled,totalWeight:total,limit};
   }
-  H.register('research2ForestPlot',(ctx,S)=>{
+  K.register('research2ForestPlot',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
     S=H.mechanism(S);
     const m=summarize(S.studies);
     H.title(ctx,S,'A meta-analysis forest plot','Invented data; common-effect, inverse-variance model');
@@ -56,11 +57,11 @@
     if(finished){pooled=m.pooled;weight=1;}
     const resultColor=S.clock>=beats[0].end+1?C.tealLt:FLAT.mixHex(C.ink,C.tealLt,
       .3+.7*FLAT.smooth(FLAT.seg(S.clock,beats[0].end+.3,beats[0].end+1)));
-    H.group(ctx,'headings','group',()=>{
+    K.scope(ctx,{id:'headings',kind:'group'},()=>{
       H.text(ctx,S,'study','Study',52,169);H.text(ctx,S,'estimate','Effect and 95% CI',780,169,{align:'center'});H.text(ctx,S,'weight','Weight',1228,169,{align:'right'});
     });
     H.paint(ctx,S,'null-line','axis',(q,hot)=>H.line(ctx,[[x(0),187],[x(0),512]],hot?H.accent(S,hot,C.amber):C.amber,2.5,[7,7]),0,7,'null-line');
-    m.rows.forEach((r,i)=>H.group(ctx,'study-'+r.id,'row',()=>{
+    m.rows.forEach((r,i)=>K.scope(ctx,{id:'study-'+r.id,kind:'row'},()=>{
       const y=221+i*(221/Math.max(3,m.rows.length-1)),size=30*Math.sqrt(r.weight/maxWeight);
       H.text(ctx,S,'label',r.label,52,y+12,{i:i+1,n:7,key:'study-'+r.id});
       H.paint(ctx,S,'interval','mark',(q,hot)=>{
@@ -70,7 +71,7 @@
       H.paint(ctx,S,'estimate','mark',(q,hot)=>{ctx.fillStyle=hot?H.accent(S,hot,C.tealLt):C.tealLt;ctx.fillRect(x(r.effect)-size/2,y-size/2,size,size);},i+1,7,'study-'+r.id);
       H.text(ctx,S,'weight',(r.weight*100).toFixed(1)+'%',1228,y+12,{align:'right',i:i+1,n:7,key:'study-'+r.id});
     }));
-    H.group(ctx,'pooled','row',()=>{
+    K.scope(ctx,{id:'pooled',kind:'row'},()=>{
       H.text(ctx,S,'label','Pooled',52,509,{i:6,n:7,key:'pooled'});
       H.paint(ctx,S,'diamond','mark',(q,hot)=>{
         const pts=[[x(pooled.lo),497],[x(pooled.effect),482],[x(pooled.hi),497],[x(pooled.effect),512]];
@@ -78,19 +79,19 @@
       },6,7,'pooled');
       H.text(ctx,S,'weight',Math.round(weight*100)+'%',1228,509,{align:'right',i:6,n:7,key:'pooled'});
     });
-    H.group(ctx,'axis','axis',()=>{
+    K.scope(ctx,{id:'axis',kind:'axis'},()=>{
       H.paint(ctx,S,'baseline','axis',(q,hot)=>H.line(ctx,[[505,545],[1055,545]],hot?H.accent(S,hot):C.blueLt,2));
-      [-1,0,1].forEach((v,i)=>H.group(ctx,'tick-'+i,'axis',()=>{
+      [-1,0,1].forEach((v,i)=>K.scope(ctx,{id:'tick-'+i,kind:'axis'},()=>{
         H.paint(ctx,S,'mark','mark',(q,hot)=>H.line(ctx,[[x(v*m.limit),540],[x(v*m.limit),552]],hot?H.accent(S,hot):C.blueLt,2));
         H.text(ctx,S,'value',fmt(v*m.limit),x(v*m.limit),590,{align:'center'});
       }));
     });
-    H.text(ctx,S,'legend','Difference scale\n0 = no difference',52,564,{color:C.textDim});
+    H.text(ctx,S,'legend','Difference scale\n0 = no difference',52,564,H.dim);
     H.note(ctx,S,'Square area = weight; diamond width = pooled 95% CI.\nAssumes a common effect; pooling does not remove bias.');
     m.rows.forEach((r,i)=>{
       const y=221+i*(221/Math.max(3,m.rows.length-1)),b=beats[i];
-      (S.clock>=(b.start)&&S.clock<(b.end)&&H.paint(ctx,S,'weight-carrier-'+r.id,'mark',()=>EXPLAIN.motion.mover(ctx,S.clock,{start:b.start,end:b.end,path:[[x(r.effect),y],[470,y],[470,497],[x(partial(i).effect),497]],label:(r.weight*100).toFixed(1)+'%'})));
+      H.carrier(ctx,S,'weight-carrier-'+r.id,{start:b.start,end:b.end,path:[[x(r.effect),y],[470,y],[470,497],[x(partial(i).effect),497]],label:(r.weight*100).toFixed(1)+'%'});
       H.paint(ctx,S,'pooled-arrival-'+r.id,'mark',()=>EXPLAIN.motion.arrival(ctx,FLAT.seg(S.clock,b.end,(b.end)+.3),[490,474,570,46]));
     });
-  },{example,summarize,critical:Z});
+  }),example,summarize,critical:Z});
 })();

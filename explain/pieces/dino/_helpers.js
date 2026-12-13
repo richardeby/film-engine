@@ -5,23 +5,21 @@
    highlight: a named part or {part: strength}. See ASSETS-DINO.md. */
 (function () {
   'use strict';
-  const F = window.FLAT, E = window.EXPLAIN, C = F.C;
-  const num = (v, d) => Number.isFinite(v) ? v : d;
-  const unit = (v, d = 0) => F.clamp(num(v, d));
-  const progress = (o) => unit(o.p, 1);
-  const time = (o) => num(o.t, 0);
-  const hi = (o, key) => window.EXPLAIN.parts.hot(key, typeof o.highlight === 'string' ? +(o.highlight === key) : unit(o.highlight && o.highlight[key]));
+  const F = window.FLAT, E = window.EXPLAIN, C = F.C,K=E.kit;
+  const progress = (o) => K.unit(o.p, 1);
+  const time = (o) => K.num(o.t, 0);
+  const hi = (o, key) => window.EXPLAIN.parts.hot(key, typeof o.highlight === 'string' ? +(o.highlight === key) : K.unit(o.highlight && o.highlight[key],0));
   function begin(ctx, V, o) {
-    if (!window.EXPLAIN.parts.build(progress(o)) || !unit(o.alpha, 1)) return false;
+    if (!window.EXPLAIN.parts.build(progress(o)) || !K.unit(o.alpha, 1)) return false;
     V = V || {};
-    const s = num(V.s, 1); if (s <= 0) return false;
-    ctx.save(); ctx.translate(num(V.ox, 0), num(V.oy, 0)); ctx.scale(s, s);
-    ctx.globalAlpha *= unit(o.alpha, 1);
+    const s = K.num(V.s, 1); if (s <= 0) return false;
+    ctx.save(); ctx.translate(K.num(V.ox, 0), K.num(V.oy, 0)); ctx.scale(s, s);
+    ctx.globalAlpha *= K.unit(o.alpha, 1);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     return true;
   }
   function pop(ctx, x, y, p, fn, scale = true) {p = window.EXPLAIN.parts.progress(p); 
-    p = unit(p); if (!p) return;
+    p = K.unit(p,0); if (!p) return;
     ctx.save(); ctx.globalAlpha *= F.ease.out(p);
     ctx.translate(x, y + (1 - F.ease.back(p, 1.1)) * 10);
     const s = scale ? 0.88 + 0.12 * F.ease.back(p, 1.1) : 1;
@@ -100,6 +98,5 @@
     line(ctx, F.sub(P, 0, F.ease.out(p)), F.rgba(color, 0.85), 2);
     ellipse(ctx, points[0][0], points[0][1], 3.5, 3.5, color);
   }); }
-  const register = (name, api) => { window.EXPLAIN.parts.attach(api,name,2); E[name] = api; E.pieces[name] = api; };
-  E.dinoHelpers = {num, unit, progress, time, hi, begin, pop, shape, line, ellipse, box, label, heading, call, emphasis, path, gradient, fillPath, strokePath, eye, leader, register};
+  E.dinoHelpers = {progress, time, hi, begin, pop, shape, line, ellipse, box, label, heading, call, emphasis, path, gradient, fillPath, strokePath, eye, leader};
 })();

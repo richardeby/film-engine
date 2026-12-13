@@ -6,7 +6,7 @@
    Complete dominance; two-locus view assumes independent assortment. */
 (function () {
   'use strict';
-  const C = window.FLAT.C, H = window.EXPLAIN.bio2;
+  const C = window.FLAT.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   function gametes(parent) {
     if (typeof parent !== 'string' || !/^[Aa]{2}([Bb]{2})?$/.test(parent)) throw new Error('bio2 genetics: use AA/Aa/aa, optionally followed by BB/Bb/bb');
     let g = [''];
@@ -72,5 +72,5 @@
       }
     });
   }
-  H.register('genetics', { draw, gametes, square });
+  K.register('genetics', { draw, gametes, square });
 })();

@@ -6,14 +6,15 @@
    Bull/bear labels are descriptive, not a 20%-threshold classification engine.
    Link econ businessCycle for real output; stock prices are a different series.
    No periodicity, duration, prediction or guaranteed recovery implied. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit,F=window.FLAT,C=F.C;
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit,F=window.FLAT,C=F.C, K=EXPLAIN.kit;
   function model(o={}){
     const u=H.value(o.u,1);if(!H.valid(u,0,1))return H.bad('Use marker progress u from 0 to 1.');
     const data=[100,120,150,135,105,120,144],time=u*6,i=Math.min(5,Math.floor(time));
     return {ok:true,data,peak:2,trough:4,time,value:F.lerp(data[i],data[i+1],time-i),drawdown:105/150-1,rebound:144/105-1};
   }
-  function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
-    const m=model(o);if(!m.ok)return H.problem(ctx,S,m);
+  function draw(ctx,V,o={}){H.stage(ctx,V,o,(S,m)=>{
+    
     H.header(ctx,S,'Bull & bear: an illustrative price path','Invented price index; start = 100, no dates or forecast');
     const g=H.axes(ctx,S,{box:[150,226,980,266],xmin:0,xmax:6,ymin:0,ymax:160,xticks:[],yticks:[0,100,150],
       xlabel:(S.labels === false ? 'Time' : 'Time (schematic)'),ylabel:'Price index'});
@@ -29,6 +30,6 @@
     });
     H.part(ctx,S,'cursor','mark',T=>H.dot(ctx,T,g.X(m.time),g.Y(m.value),9,C.amber,true));
     H.footer(ctx,S,['Market phases are irregular; recovery is not guaranteed.','Prices differ from real output. Labels are illustrative.']);
-  });}
-  H.register('marketsCycles',{draw,model});
+  },model);}
+  K.register('marketsCycles',{draw,model});
 })();

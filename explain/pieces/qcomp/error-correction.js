@@ -11,7 +11,7 @@
    logical/{physical-0..2},syndrome/{check-01,check-12},state,procedure.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function model(o={}){
     o=o||{};const tau=Math.max(0,Math.min(4,K.num(o.tau,Math.max(0,K.num(o.t))/3))),coherence=Math.exp(-tau),step=K.stage(o,4),errorQubit=K.int(o.errorQubit,1,-1,2);
     const hasError=step>=1&&step<3&&errorQubit>=0,mask=errorQubit<0?0:1<<(2-errorQubit);
@@ -66,5 +66,5 @@
       }return m;
     }finally{ctx.restore();}
   }
-  K.register('qcompErrorCorrection',{draw,model});
+  R.register('qcompErrorCorrection',{draw,model});
 })();

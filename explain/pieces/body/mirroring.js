@@ -5,9 +5,9 @@
    movement-a,movement-b,relationship. Similar movement is not a rapport meter.
    t drives smooth schematic gestures, with no audio or forced impersonation. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C,K=EX.kit;
   H.register('bodyMirroring',(ctx,S)=>{
-    const matched=S.matched!==false,lag=F.clamp(H.num(S.lag,.6),0,2);
+    const matched=S.matched!==false,lag=F.clamp(K.num(S.lag,.6),0,2);
     const a=.5+.35*Math.sin(S.t*1.6),b=matched?.5+.35*Math.sin((S.t-lag)*1.6):.5+.35*Math.sin(S.t*2.3+2);
     H.header(ctx,S,'Mirroring and rapport','Similar movements can accompany social connection');
     [a,b].forEach((q,i)=>{

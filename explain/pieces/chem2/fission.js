@@ -4,10 +4,10 @@
    neutrons cause two further U235 fissions, the third escapes. Branching is
    schematic; no criticality prediction, geometry or engineering model. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   const channel={parent:{A:235,Z:92},incoming:1,fragments:[{A:141,Z:56},{A:92,Z:36}],neutrons:3};
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
-    const u=H.unit(o.u,F.seg(o.t,0,6)),split=u>=0.35,q=F.ease.out(F.seg(u,0.35,0.65));
+    const u=K.unit(o.u,F.seg(o.t,0,6)),split=u>=0.35,q=F.ease.out(F.seg(u,0.35,0.65));
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,'Fission · a neutron-driven chain reaction',o)));
     H.leaf(ctx, "¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n + energy", 'label', () => (H.text(ctx,'¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n + energy',640,136,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center',size:36})));
     const center=[445,370];
@@ -32,5 +32,5 @@
     H.reference(ctx, 'neutrons', 'label', () => (H.call(ctx,o,735,325,560,235,'emitted neutrons',undefined,'right','neutrons')));
     if(o.labels)H.leaf(ctx, "can trigger further fissions", 'label', () => (H.text(ctx,'can trigger further fissions',885,625,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));
     H.leaf(ctx, "One possible channel; branching and nucleus sizes are schematic.", 'label', () => (H.note(ctx,'One possible channel; branching and nucleus sizes are schematic.',o)));
-  });}H.register('fission',{draw,channel});
+  });}K.register('fission',{draw,channel});
 })();

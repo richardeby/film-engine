@@ -3,7 +3,7 @@
    North-polar schematic based on approximate J2000 RA/declination (degrees).
    Sun is an equinox, 40 N, south-facing profile, NOT a real-time compass.
    day/t moves Sun through an illustrative daylight arc. No clock-time claim. */
-(function(){'use strict';const E=window.EXPLAIN,F=window.FLAT,H=E.survivalKit,C=F.C;
+(function(){'use strict';const K=window.EXPLAIN.kit,E=window.EXPLAIN,F=window.FLAT,H=E.survivalKit,C=F.C;
   const stars=[['dubhe',165.93,61.75],['merak',165.46,56.38],['phecda',178.46,53.69],
     ['megrez',183.86,57.03],['alioth',193.51,55.96],['mizar',200.98,54.93],['alkaid',206.89,49.31],['polaris',37.95,89.26]];
   const point=s=>{const a=(s[1]-170)*Math.PI/180,r=(90-s[2])*6.2;return [350+r*Math.sin(a),200+r*Math.cos(a)];};
@@ -15,7 +15,7 @@
       H.paint(ctx,q,'horizon',()=>H.line(ctx,[[91,480],[613,480]],C.tealLt,5),'axis');
       const path=Array.from({length:61},(_,i)=>{const a=Math.PI*i/60;return [112+480*i/60,480-250*Math.sin(a)];});
       H.paint(ctx,q,'sun-path',p=>H.arrow(ctx,path,F.ease.out(p),C.amber),'edge');
-      const u=o.day===undefined?F.mod(q.t/12,1):H.unit(o.day,0);
+      const u=o.day===undefined?F.mod(q.t/12,1):K.unit(o.day,0);
       H.sun(ctx,q,112+480*u,480-250*Math.sin(Math.PI*u));
       H.content(ctx,q,'east','East',96,542);H.content(ctx,q,'west','West',521,542);
       H.text(ctx,q,'noon','South at solar noon',169,603);

@@ -8,7 +8,7 @@
    to scale throughout. At p=1 all feet/wheels share ground. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   function human(ctx,x,y,s){
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
     window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (H.ellipse(ctx,0.25,-1.63,0.12,0.12,C.coral)));
@@ -67,5 +67,5 @@ const x=90+m*a.s;window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ct
     }
     ctx.restore();
   }
-  H.register('sizeComparison',{draw,layout,human,bus});
+  K.register('sizeComparison',{draw,layout,human,bus});
 })();

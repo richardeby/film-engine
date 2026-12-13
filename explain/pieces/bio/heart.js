@@ -9,7 +9,7 @@
    tricuspid,pulmonary,mitral,aortic,lungs,body. routes is exported for reuse. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   const routes=[
     {id:'venaCava',from:'body',to:'ra',oxygen:'poor',pts:[[-90,236],[-337,236],[-337,-75],[-160,-75]]},
     {id:'tricuspid',from:'ra',to:'rv',oxygen:'poor',pts:[[-110,-35],[-110,80]]},
@@ -21,7 +21,7 @@
   const valves={tricuspid:[-110,20,Math.PI/2],pulmonary:[-205,110,Math.PI],
     mitral:[110,20,Math.PI/2],aortic:[205,110,0]};
   function map(ctx,V,o) {
-    const loop=o.mode==='circulation', flow=B.unit(o.flow,1);
+    const loop=o.mode==='circulation', flow=K.unit(o.flow,1);
     B.begin(ctx,V,o);
     window.EXPLAIN.parts.items(ctx, String('region-1'), 'region', 0, () => (B.part(ctx,o,0,8,0,0,()=>{
       // Rounded shell and septum; left ventricle has the thicker symbolic wall.
@@ -103,7 +103,7 @@
     window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (B.line(ctx,pts.map(([x,y])=>[x-6,y-3]),F.rgba(C.blueLt,0.26),5,true)));
   }
   function anatomy(ctx,V,o) {
-    const flow=B.unit(o.flow,1), loop=o.mode==='circulation';
+    const flow=K.unit(o.flow,1), loop=o.mode==='circulation';
     // Emphasis stays within the oxygenation colour families for these vessels.
     const pulmonaryBlue=F.mixHex(C.blue,C.blueLt,0.35*B.hot(o,'pulmonaryArtery'));
     const pulmonaryRed=F.mixHex(C.coral,C.amberCore,0.12*B.hot(o,'pulmonaryVein'));
@@ -193,5 +193,5 @@
     o=B.state(o);if (!window.EXPLAIN.parts.build(o.p) ||!o.alpha)return;
     if(o.style==='anatomy')anatomy(ctx,V,o);else map(ctx,V,o);
   }
-  B.register('heart',{draw,routes,valves,anatomyRoutes,anatomyValves});
+  K.register('heart',{draw,routes,valves,anatomyRoutes,anatomyValves});
 })();

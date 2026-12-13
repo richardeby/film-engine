@@ -6,17 +6,17 @@
    translate for dolly/crane. No zoom or projection simulation. Parts: pan/tilt
    or dolly/crane, with camera/body,lens; subject,path,aim,caption children. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    const travel=o.mode==='travel',time=H.clock(o),u=H.unit(o.phase,F.mod(o.t/4,1));
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    const travel=o.mode==='travel',u=K.number(o.phase,{fallback:F.mod(o.t/4,1),min:0,max:1});
     // Four separate deliveries: pan, tilt, pan, tilt. Each resulting sweep is
     // 31.5 degrees, with a stationary optical centre and a short endpoint hold.
     const rounds=[{i:0,start:1},{i:1,start:4.3},{i:0,start:7.6},{i:1,start:10.9}];
     const angleAt=i=>-.55+.55*H.ease(time,rounds[i].start+1,rounds[i].start+2.6)
       -.55*H.ease(time,rounds[i+2].start+1,rounds[i+2].start+2.6);
-    if(!travel)o.p=1;
+    
     // Pan and tilt take turns; the complete scaffold stays visible.
-    H.heading(ctx,Object.assign({},o,{p:travel?o.p:1}),'Camera language for video',travel?'Dolly and crane move the camera through space':'Pan and tilt rotate from a fixed position');
+    H.heading(ctx,{...(o),p:travel?o.p:1},'Camera language for video',travel?'Dolly and crane move the camera through space':'Pan and tilt rotate from a fixed position');
     [0,1].forEach(i=>{
       const x=60+610*i,id=travel?(i?'crane':'dolly'):(i?'tilt':'pan');
       H.part(ctx,o,id,'group',travel?F.stagger(o.p,i,2,.35):1,(q,h)=>{
@@ -26,7 +26,7 @@
         const cx=x+(travel&&!i?125+140*u:150),cy=travel&&i?480-150*u:400,angle=travel?0:angleAt(i);
         H.part(ctx,o,'path','edge',q*(travel?1:1),(r,b)=>{
           if(travel){H.line(ctx,i?[[x+150,480],[x+150,330]]:[[x+125,400],[x+265,400]],r,C.blueLt,3,[7,8]);
-            H.ink(ctx,r,()=>F.arrow(ctx,i?[[x+76,480],[x+76,330]]:[[x+125,473],[x+265,473]],1,{color:b?C.coral:C.amber,width:4,head:10}));
+            K.paint(ctx,{p:r,skipZero:false},()=>F.arrow(ctx,i?[[x+76,480],[x+76,330]]:[[x+125,473],[x+265,473]],1,{color:b?C.coral:C.amber,width:4,head:10}));
           }else{
             const pts=[];for(let k=0;k<=30;k++){const a=-.55+k/30*1.1;pts.push([cx+105*Math.cos(a),cy+105*Math.sin(a)]);}
             H.line(ctx,pts,r,b?C.coral:C.dusk,2);
@@ -53,7 +53,7 @@
       H.arrival(ctx,o,'rotation-arrival-'+i,[x+100,350,100,100],time,start+.85);
       H.arrival(ctx,o,'subject-arrival-'+i,[x+424,371,58,58],time,rounds[i].start+2.6);
     });
-    H.note(ctx,Object.assign({},o,{p:travel?o.p:1}),'Schematic paths. Describe direction and pace.');
-  });}
-  H.register('promptingCamera',draw);
+    H.note(ctx,{...(o),p:travel?o.p:1},'Schematic paths. Describe direction and pace.');
+  },options?.mode!=='travel');}
+  K.register('promptingCamera',{draw});
 })();

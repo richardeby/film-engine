@@ -6,9 +6,9 @@
    reciprocal inhibition of hamstrings. L2-L4, chiefly L4; symbolic slowed timing.
    Fixed wire routes are a circuit diagram, NOT axons stretching with the leg. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
-    const phase=H.unit(o.phase,F.clamp(H.time(o)/4)),kick=F.smooth(F.seg(phase,.62,.88));
+    const phase=K.unit(o.phase,F.clamp(H.time(o)/4)),kick=F.smooth(F.seg(phase,.62,.88));
     H.group(ctx,'leg','group',()=>{
       H.group(ctx,'outline','region',()=>{H.stroke(ctx,[[102,290],[307,355]],C.dusk,58,o);});
       H.group(ctx,'lower-leg','region',()=>{
@@ -54,5 +54,5 @@
     H.group(ctx,'hamstrings-output','edge',()=>{H.stroke(ctx,[[1129,493],[1195,493],[1195,590],[555,590],[264,371]],C.blueLt,3,o,[8,8]);H.text(ctx,'label','Reduced drive',1050,562,o,{color:C.blueLt,align:'center'});});
     H.note(ctx,['Tap stretches muscle spindles; knee extension follows.','Slowed schematic. DRG = dorsal root ganglion.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesKneeReflex',{draw});
+  K.register('nervesKneeReflex',{draw});
 })();

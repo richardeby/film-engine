@@ -8,29 +8,26 @@
    for nonnegative data. It draws straight segments, never smoothed overshoot. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, K=EX.kit;
   const H = {};
-  H.finite = (x) => typeof x === 'number' && Number.isFinite(x);
-  H.number = (x, fallback) => H.finite(x) ? x : fallback;
-  H.unit = (x, fallback = 1) => F.clamp(H.number(x, fallback));
+  H.center={align:'center'};
+  H.dim={color:C.textDim};
+  // Shared formatting data; all callers use EXPLAIN.kit directly.
+  H.locale={style:'locale',digits:0};
+  H.percent={style:'locale',digits:1,scale:100,suffix:'%'};
+  H.moneyFixed={style:'locale',digits:0,minDigits:0,prefix:'$'};
+  // not in EXPLAIN.kit: model validity, label limits and cent rounding are domain rules.
   H.bad = (error) => ({ ok: false, error });
-  H.valid = (x, lo, hi) => H.finite(x) && x >= lo && x <= hi;
+  H.valid = (x, lo, hi) => Number.isFinite(x) && x >= lo && x <= hi;
   H.short = (s) => typeof s === 'string' && s.length > 0 && s.length <= 22;
-  H.money = (v, digits = 0) => '$' + v.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
-  H.num = (v, digits = 0) => v.toLocaleString('en-US', { maximumFractionDigits: digits });
-  H.pct = (v, digits = 1) => H.num(v * 100, digits) + '%';
   H.cents = (v) => Math.round((v + Number.EPSILON) * 100);
-  H.state = (o) => {
-    o = o || {};
-    return { p: H.unit(o.p), t: H.number(o.t, 0), alpha: H.unit(o.alpha), labels: o.labels !== false,
-      highlight: o.highlight, emphasis: H.unit(o.emphasis) };
-  };
-  H.view = (V) => ({ ox: H.number(V && V.ox, 0), oy: H.number(V && V.oy, 0), s: H.valid(V && V.s, 0.001, 100) ? V.s : 1 });
+  // not in EXPLAIN.kit: distinct alpha/back easing; exact entrance command order.
   H.stage = (ctx, V, S, fn) => {
+    S.emphasis=K.number(S.emphasis,{fallback:1,min:0,max:1});
     if (window.EXPLAIN.parts.build(S.p) <= 0 || S.alpha <= 0) return;
-    V = H.view(V); ctx.save();
+    V = V || {}; ctx.save();
     try {
-      ctx.translate(V.ox, V.oy); ctx.scale(V.s, V.s);
+      ctx.translate(K.number(V.ox), K.number(V.oy)); const s=H.valid(V.s,.001,100)?V.s:1; ctx.scale(s,s);
       ctx.globalAlpha *= S.alpha * F.ease.out(window.EXPLAIN.parts.build(S.p));
       ctx.translate(0, (1 - F.ease.back(window.EXPLAIN.parts.build(S.p), 1.1)) * 8);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -44,6 +41,7 @@
     try { ctx.globalAlpha *= F.ease.out(q); ctx.translate(0, (1 - F.ease.back(q, 1.1)) * 16); fn(q); }
     finally { ctx.restore(); }
   };
+  // not in EXPLAIN.kit: primitive style writes precede paths in the raw fingerprint.
   H.rect = (ctx, x, y, w, h, color, radius = 18, alpha = 1) => {
     if (w <= 0 || h <= 0) return;
     ctx.fillStyle = F.rgba(color, alpha); ctx.beginPath(); F.rrect(ctx, x, y, w, h, radius); ctx.fill();
@@ -54,6 +52,7 @@
   H.dot = (ctx, x, y, r, color) => {
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, F.TAU); ctx.fill();
   };
+  // not in EXPLAIN.kit: authored two-surface panel and emphasis border.
   H.panel = (ctx, x, y, w, h, color = C.teal, light = 0) => {
     H.rect(ctx, x, y, w, h, C.ink, 22, 0.76);
     H.rect(ctx, x, y, w, 8, color, 4);
@@ -62,9 +61,11 @@
       ctx.beginPath(); F.rrect(ctx, x, y, w, h, 22); ctx.stroke();
     }
   };
+  // not in EXPLAIN.kit: decorated label progress resolves inside its owner, including legacy shadow ink.
   H.text = (ctx, s, x, y, S, o = {}) => {
-    F.label(ctx, String(s), x, y, S.p, Object.assign({ size: 36 }, o));
+    K.text(ctx,{text:String(s),x,y,p:S.p,shadow:true,...o});
   };
+  // not in EXPLAIN.kit: paired headings and notes share decorated progress.
   H.heading = (ctx, title, subtitle, S) => { if (S.labels === false) return ; 
     H.text(ctx, title, 60, 66, S, { size: 46 });
     H.text(ctx, subtitle, 60, 118, S, { size: 36, color: C.textDim, weight: 400 });
@@ -77,18 +78,20 @@
     H.text(ctx, 'Example data needs correction', 60, 260, S, { size: 42, color: C.coral });
     H.text(ctx, model.error, 60, 330, S);
   };
+  // not in EXPLAIN.kit: arrow plus timed spark is authored motion.
   H.flow = (ctx, a, b, S, color = C.amber, phase = 0) => {
     F.arrow(ctx, [a, b], F.ease.out(window.EXPLAIN.parts.build(S.p)), { color, width: 3, head: 9 });
     if (S.p >= 1) F.spark(ctx, F.poly([a, b]), F.mod(S.t * 0.25 + phase, 1.25), 0.12, color, 2, 0.65);
   };
+  // not in EXPLAIN.kit: quantitative charts and symbolic icon artwork.
   H.chart = (ctx, o, S) => {
     const b = o.box, x = (v) => b[0] + v / o.xMax * b[2], y = (v) => b[1] + b[3] - v / o.yMax * b[3];
     H.line(ctx, [[b[0], b[1]], [b[0], b[1] + b[3]], [b[0] + b[2], b[1] + b[3]]], C.blueLt, 2, 0.5);
     for (const v of o.yTicks || []) {
       H.line(ctx, [[b[0], y(v)], [b[0] + b[2], y(v)]], C.blueLt, 1, 0.15);
-      H.text(ctx, o.yFormat ? o.yFormat(v) : H.num(v), b[0] - 14, y(v) + 12, S, { align: 'right', color: C.textDim });
+      H.text(ctx, o.yFormat ? o.yFormat(v) : K.format(v,H.locale), b[0] - 14, y(v) + 12, S, { align: 'right', color: C.textDim });
     }
-    for (const v of o.xTicks || []) H.text(ctx, o.xFormat ? o.xFormat(v) : H.num(v), x(v), b[1] + b[3] + 46, S, { align: 'center', color: C.textDim });
+    for (const v of o.xTicks || []) H.text(ctx, o.xFormat ? o.xFormat(v) : K.format(v,H.locale), x(v), b[1] + b[3] + 46, S, { align: 'center', color: C.textDim });
     o.series.forEach((line, i) => { return window.EXPLAIN.parts.fragment(ctx,String(line.id || 'series-'+(i+1)),'group',null,()=>{
       const q = F.ease.out(window.EXPLAIN.parts.progress(F.stagger(S.p, i + 1, o.series.length + 1, 0.5)));
       if (!q || line.points.length < 2) return;
@@ -125,37 +128,18 @@
 
   // Movable semantic parts. Decorators are dormant on ordinary draws.
   window.EXPLAIN.parts.decorate(H, 'text', a=>['label','label',String(a[1])],false,{state:4});
-  window.EXPLAIN.parts.decorate(H,'title',()=>['title','title'],true);
   window.EXPLAIN.parts.decorate(H,'heading',()=>['title','title'],true);
   window.EXPLAIN.parts.decorate(H,'note',()=>['note','label'],true);
-  window.EXPLAIN.parts.decorate(H,'footer',()=>['note','label'],true);
-  window.EXPLAIN.parts.decorate(H,'lines',()=>['lines','label'],true);
-  window.EXPLAIN.parts.decorate(H,'wrap',()=>['wrap','label'],true);
   window.EXPLAIN.parts.decorate(H,'call',()=>['call','label'],true);
-  window.EXPLAIN.parts.decorate(H,'callout',()=>['callout','label'],true);
-  window.EXPLAIN.parts.decorate(H,'axes',()=>['axes','axis'],true);
-  window.EXPLAIN.parts.decorate(H,'axis',()=>['axis','axis'],true);
-  window.EXPLAIN.parts.decorate(H,'box',()=>['box','card'],true);
   window.EXPLAIN.parts.decorate(H,'panel',()=>['panel','card'],true);
   window.EXPLAIN.parts.decorate(H,'rect',()=>['rect','region'],true);
-  window.EXPLAIN.parts.decorate(H,'round',()=>['round','region'],true);
-  window.EXPLAIN.parts.decorate(H,'circle',()=>['circle','mark'],true);
   window.EXPLAIN.parts.decorate(H,'dot',()=>['dot','mark'],true);
-  window.EXPLAIN.parts.decorate(H,'ellipse',()=>['ellipse','region'],true);
   window.EXPLAIN.parts.decorate(H,'line',()=>['line','edge'],true);
-  window.EXPLAIN.parts.decorate(H,'path',()=>['path','edge'],true);
   window.EXPLAIN.parts.decorate(H,'flow',()=>['flow','edge'],true);
-  window.EXPLAIN.parts.decorate(H,'arrow',()=>['arrow','edge'],true);
   window.EXPLAIN.parts.decorate(H,'icon',()=>['icon','region'],true);
-  window.EXPLAIN.parts.decorate(H,'person',()=>['person','region'],true);
-  window.EXPLAIN.parts.decorate(H,'paper',()=>['paper','region'],true);
-  window.EXPLAIN.parts.decorate(H,'radio',()=>['radio','region'],true);
-  window.EXPLAIN.parts.decorate(H,'packet',()=>['packet','mark'],true);
-  window.EXPLAIN.parts.decorate(H,'key',()=>['key','region'],true);
-  window.EXPLAIN.parts.decorate(H,'cross',()=>['cross','mark'],true);
-  window.EXPLAIN.parts.decorate(H,'energy',()=>['energy','mark'],true);
 
   // Text is diagram content. Annotations retain the existing labels switch.
+  // not in EXPLAIN.kit: bare names use a different label owner.
   H.nameCall=(ctx,S,o)=>{
     if(S.labels!==false)return H.call(ctx,S,o);
     return H.text(ctx,o.text,o.lx,o.ly,S,{color:o.color||C.amber,align:o.side==='left'?'right':'left'});

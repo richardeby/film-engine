@@ -8,10 +8,10 @@
    dry,echo-N or reflection-N,decay,rt60-marker,probe and captions.
    RT60 marker is elapsed from reverb onset. No room geometry or wet/dry mix. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,C=window.FLAT.C;
   function delayTaps(o={}){const d=H.clamp(o.delay,.4,.15,.7),f=H.clamp(o.feedback,.55,0,.8),out=[{time:0,gain:1}];
     for(let n=1;n<=6&&n*d<=3;n++)out.push({time:n*d,gain:f**n});return out;}
-  function reverbAmplitude(t,o={}){return t<0?0:10**(-3*H.num(t)/H.clamp(o.rt60,1.8,.5,3));}
+  function reverbAmplitude(t,o={}){return t<0?0:10**(-3*K.num(t)/H.clamp(o.rt60,1.8,.5,3));}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     H.title(ctx,o,'Delay and reverb','Delay: distinct repeats • reverb: a dense, decaying tail');
     const cursor=H.clamp(o.cursor,H.time(o),0,3.2),duration=3.2,rt=H.clamp(o.rt60,1.8,.5,3);
@@ -34,5 +34,5 @@
     }));
     H.note(ctx,o,'Synthetic magnitude sketch, not a measured room response.');
   });}
-  H.register('audioSpace',{draw,delayTaps,reverbAmplitude});
+  K.register('audioSpace',{draw,delayTaps,reverbAmplitude});
 })();

@@ -5,8 +5,8 @@
    mode:joints compares good wetting and a suspect lumpy/poor-wetting joint.
    Generic through-hole side view; no universal temperature or solder alloy. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,F=window.FLAT,C=F.C;
-  function state(o={}){const t=Math.max(0,H.num(o.t)),step=Number.isFinite(o.step)?Math.round(F.clamp(o.step,0,4)):Math.min(4,Math.floor(t/2)),phase=o.phase===undefined?(Number.isFinite(o.step)||step===4?1:F.mod(t,2)/2):H.unit(o.phase);return {step,phase};}
+  'use strict';const EX=window.EXPLAIN,H=EX.electronicsKit,F=window.FLAT,C=F.C,K=EX.kit;
+  function state(o={}){const t=Math.max(0,K.num(o.t)),step=Number.isFinite(o.step)?Math.round(F.clamp(o.step,0,4)):Math.min(4,Math.floor(t/2)),phase=o.phase===undefined?(Number.isFinite(o.step)||step===4?1:F.mod(t,2)/2):K.unit(o.phase);return {step,phase};}
   function joint(ctx,o,id,x,y,bad,built=true){H.part(ctx,o,id,'group',()=>{
     H.part(ctx,o,'board','region',(_,col)=>H.box(ctx,x-170,y,340,32,col(C.tealDk),3));
     H.part(ctx,o,'pad','region',()=>H.box(ctx,x-65,y-9,130,10,C.amber,2));

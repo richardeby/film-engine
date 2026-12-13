@@ -6,10 +6,10 @@
    Not a waveform, optimum pause measurement, or a prescription for performance. */
 (function () {
   'use strict';
-  const H=window.EXPLAIN.comedyKit,F=window.FLAT,C=F.C;
-  const timing=o=>{o=H.options(o);const pause=F.clamp(H.num(o.pause,.8),0,2);return {pause,punchAt:2+pause,total:3.2+pause};};
+  const H=window.EXPLAIN.comedyKit,F=window.FLAT,C=F.C,K=window.EXPLAIN.kit;
+  const timing=o=>{o=H.options(o);const pause=F.clamp(K.num(o.pause,.8),0,2);return {pause,punchAt:2+pause,total:3.2+pause};};
   function draw(ctx,V,o={}){H.run(ctx,V,o,s=>{
-    const d=timing(s),x=t=>96+1088*t/d.total,cur=F.clamp(H.num(s.cursor,s.t),0,d.total);
+    const d=timing(s),x=t=>96+1088*t/d.total,cur=F.clamp(K.num(s.cursor,s.t),0,d.total);
     H.heading(ctx,s,'Timing: space before the turn','Illustrative timing; pauses are optional, not a rule.');
     const rows=[['setup',0,2,C.teal,'Setup'],['pause',2,d.punchAt,C.blue,'Pause'],['punchline',d.punchAt,d.total,C.teal,'Punchline']];
     rows.forEach(([id,start,end,col,label])=>H.part(ctx,s,id,'group',a=>{

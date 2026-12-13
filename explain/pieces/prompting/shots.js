@@ -5,12 +5,12 @@
    marks. Parts: wide,medium,close-up; frame,view/subject,caption children.
    Viewport clips intentionally constrain independently moved subject children. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   const shots=[{id:'wide',title:'Wide',caption:'Body + setting',s:1.22,feet:520},
     {id:'medium',title:'Medium',caption:'About waist up',s:2.65,feet:698},
     {id:'close-up',title:'Close-up',caption:'Face detail',s:5.5,feet:1144}];
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
     // All cards, characters and labels are present before the mechanism starts.
     H.heading(ctx,o,'Shot sizes','Choose how much of the subject fills the frame');
     shots.forEach((a,i)=>{const x=80+400*i,beat=H.beat(time,1.5+i*4,2,1.2);
@@ -35,5 +35,5 @@
     });
     H.note(ctx,o,'Illustrative boundaries; shot-size terms vary.');
   });}
-  H.register('promptingShots',draw);
+  K.register('promptingShots',{draw});
 })();

@@ -6,7 +6,7 @@
    Defaults are illustrative orders of magnitude, not measured benchmarks. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = EX.hardwareHelpers;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C, H = EXPLAIN.hardwareHelpers;
   const DEFAULTS = [
     { id: 'registers', label: 'Registers', ns: 0.3, valueLabel: '~0.3 ns' },
     { id: 'l1', label: 'L1 cache', ns: 1, valueLabel: '~1 ns' },
@@ -31,35 +31,37 @@
   const x = (ns, D = [0.1, 1e7]) => 330 + (Math.log10(ns) - Math.log10(D[0])) / (Math.log10(D[1]) - Math.log10(D[0])) * 630;
   const superscript = n => String(n).split('').map(c => ({ '-': '\u207b', 0: '\u2070', 1: '\u00b9', 2: '\u00b2', 3: '\u00b3', 4: '\u2074', 5: '\u2075', 6: '\u2076', 7: '\u2077', 8: '\u2078', 9: '\u2079' })[c]).join('');
   function draw(ctx, V, options = {}) {
-    const o = H.options(options), data = normalize(o.data), D = domain(data, o.domain);
-    H.begin(ctx, V, o); window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Memory & storage latency', 'Illustrative access times; lower is faster')));
+    const o = K.state(options), data = normalize(o.data), D = domain(data, o.domain);
+    return K.view(ctx,{view:V,alpha:o.alpha},()=>{
+    P.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Memory & storage latency', 'Illustrative access times; lower is faster')));
     const lo = Math.round(Math.log10(D[0])), hi = Math.round(Math.log10(D[1])), step = Math.max(1, Math.ceil((hi - lo) / 8));
-    for (let e = lo; e <= hi; e += step) { const _partC2613 = window.EXPLAIN.parts.begin(ctx, 'decade-'+e, 'axis', undefined); try {
+    for (let e = lo; e <= hi; e += step) { const _partC2613 = P.begin(ctx, 'decade-'+e, 'axis', undefined); try {
       const xx = x(Math.pow(10, e), D);
-      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[xx, 160], [xx, 555]], F.rgba(C.blueLt, 0.16), 2, window.EXPLAIN.parts.progress(o.p))));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, '10' + superscript(e), xx, 598, window.EXPLAIN.parts.progress(o.p), { align: 'center' })));
-    } finally { window.EXPLAIN.parts.end(_partC2613); } }
-    data.forEach((d, i) => { const _partC2854 = window.EXPLAIN.parts.begin(ctx, d.id, 'row', undefined); try {
-      const y = 195 + i * (data.length > 5 ? 60 : 72), q = window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(o.p), i, data.length)), xx = x(d.ns, D);
+      P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[xx, 160], [xx, 555]], F.rgba(C.blueLt, 0.16), 2, P.progress(o.p))));
+      P.leaf(ctx, "caption", 'label', () => (H.text(ctx, '10' + superscript(e), xx, 598, P.progress(o.p), { align: 'center' })));
+    } finally { P.end(_partC2613); } }
+    data.forEach((d, i) => { const _partC2854 = P.begin(ctx, d.id, 'row', undefined); try {
+      const y = 195 + i * (data.length > 5 ? 60 : 72), q = K.progress(P.progress(o.p),{i,n:data.length,spread:.45}), xx = x(d.ns, D);
       H.item(ctx, q, xx, y, () => {
-        window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[330, y], [960, y]], F.rgba(C.tealLt, 0.23), 2)));
+        P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[330, y], [960, y]], F.rgba(C.tealLt, 0.23), 2)));
         // Markers pop in at their true position: build animation never lies about latency.
-        const col = window.EXPLAIN.parts.hot(d.id, H.hot(o, d.id)) ? C.coral : C.amber;
+        const col = P.hot(d.id, H.hot(o, d.id)) ? C.coral : C.amber;
         if (o.labels) {
-          window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, Object.assign({}, o, { p: 1 }), [xx, y], 50, y + 12, d.label, undefined, 'right', col)));
-          window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, d.valueLabel, 1230, y + 12, 1, { align: 'right', color: C.amberCore })));
+          P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:[xx, y][0],y:[xx, y][1],lx:50,ly:y + 12,text:d.label,sub:undefined,color:col,p:K.progress(P.progress(Object.assign({}, o, { p: 1 }).p),H.stagger),t:Object.assign({}, o, { p: 1 }).t,labels:Object.assign({}, o, { p: 1 }).labels!==false}))));
+          P.leaf(ctx, "caption", 'label', () => (H.text(ctx, d.valueLabel, 1230, y + 12, 1, { align: 'right', color: C.amberCore })));
         } else {
-          window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => H.text(ctx, d.valueLabel, 1230, y + 12, 1, { align: 'right', color: C.amberCore }));
-          window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, xx, y, 12, col)));
-          window.EXPLAIN.parts.leaf(ctx, "ring", 'mark', () => (F.ring(ctx, xx, y, 16, 28, F.mod(o.t * 0.3 + i * 0.15, 1), col, 2, 0.35)));
-          window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx, Object.assign({}, o, { p: 1 }), [xx, y], 50, y + 12, d.label, undefined, 'right', col)));
+          P.leaf(ctx, "caption", 'label', () => H.text(ctx, d.valueLabel, 1230, y + 12, 1, { align: 'right', color: C.amberCore }));
+          P.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, xx, y, 12, col)));
+          P.leaf(ctx, "ring", 'mark', () => (F.ring(ctx, xx, y, 16, 28, F.mod(o.t * 0.3 + i * 0.15, 1), col, 2, 0.35)));
+          P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:[xx, y][0],y:[xx, y][1],lx:50,ly:y + 12,text:d.label,sub:undefined,color:col,p:K.progress(P.progress(Object.assign({}, o, { p: 1 }).p),H.stagger),t:Object.assign({}, o, { p: 1 }).t,labels:Object.assign({}, o, { p: 1 }).labels!==false,role:'name'}))));
         }
       });
-    } finally { window.EXPLAIN.parts.end(_partC2854); } });
-    window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[330, 555], [960, 555]], C.blueLt, 3, window.EXPLAIN.parts.progress(o.p))));
-    window.EXPLAIN.parts.leaf(ctx, "latency-in-ns-logarithmic-axis-each-decade-10x", 'label', () => (H.text(ctx, (H.annotationEnabled(o, 'axis-explanation') ? 'Latency in ns | logarithmic axis | each decade = 10x' : 'Latency in ns'), 640, 640, window.EXPLAIN.parts.progress(o.p), { align: 'center' })));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx, o, 'Not a benchmark; hardware, access pattern and queueing matter.')));
-    ctx.restore(); return { data, domain: D };
+    } finally { P.end(_partC2854); } });
+    P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[330, 555], [960, 555]], C.blueLt, 3, P.progress(o.p))));
+    P.leaf(ctx, "latency-in-ns-logarithmic-axis-each-decade-10x", 'label', () => (H.text(ctx, (H.annotationEnabled(o, 'axis-explanation') ? 'Latency in ns | logarithmic axis | each decade = 10x' : 'Latency in ns'), 640, 640, P.progress(o.p), { align: 'center' })));
+    P.leaf(ctx, "note", 'label', () => (H.note(ctx, o, 'Not a benchmark; hardware, access pattern and queueing matter.')));
+    return { data, domain: D };
+    });
   }
-  H.register('memoryHierarchy', { draw, DEFAULTS, normalize, domain, x });
+  K.register('memoryHierarchy',{ draw, DEFAULTS, normalize, domain, x });
 })();

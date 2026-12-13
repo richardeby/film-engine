@@ -4,7 +4,7 @@
    Missing aircraft get no invented hit pattern. Counts, aircraft shape not historical. */
 (function () {
   'use strict';
-  const H = EXPLAIN.research, F = FLAT, C = F.C;
+  const H = EXPLAIN.research, F = FLAT, C = F.C, K=EXPLAIN.kit;
   function plane(ctx, x, y, s, ghost) { return EXPLAIN.parts.part(ctx,ghost?'missing-aircraft':'returning-aircraft','group',()=>{
     ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
     ctx.fillStyle = ghost ? F.rgba(C.blueLt, 0.08) : C.teal;
@@ -24,17 +24,17 @@
       H.line(ctx,[[-3,140],[-3,157]],C.blueLt,2);H.line(ctx,[[3,140],[3,157]],C.blueLt,2);
     });
     if (!ghost) {
-      [[-140, 4], [-99, -9], [-38, 10], [35, 5], [100, 8], [145, 13], [-5, 70], [8, 103], [-32, 115], [45, 117]].forEach(q => window.EXPLAIN.parts.part(ctx, 'damage-mark', 'group', () => (window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, q[0], q[1], 5, C.coral))))));
+      [[-140, 4], [-99, -9], [-38, 10], [35, 5], [100, 8], [145, 13], [-5, 70], [8, 103], [-32, 115], [45, 117]].forEach(q => K.scope(ctx,{id:'damage-mark',kind:'group'},() => (K.scope(ctx,H.scope8,() => (H.dot(ctx, q[0], q[1], 5, C.coral))))));
     } ctx.restore();
   }); }
-  H.register('survivorshipBias', function (ctx, S) {
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, S, 'Survivorship bias: Abraham Wald', 'Returning WWII aircraft were a selected sample')));
+  K.register('survivorshipBias',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
+    K.scope(ctx,H.scope1,() => (H.heading(ctx, S, 'Survivorship bias: Abraham Wald', 'Returning WWII aircraft were a selected sample')));
     H.item(ctx, S, 0, 2, 310, 350, () => plane(ctx, 310, 350, 1.1, false));
-    window.EXPLAIN.parts.part(ctx, 'label-' + String('returns'), 'label', () => (H.nameCall(ctx, S, 'returns', 420, 378, 65, 560, 'Observed returns')));
+    K.scope(ctx,{id:'label-' + String('returns'),kind:'label'},() => (H.nameCall(ctx, S, 'returns', 420, 378, 65, 560, 'Observed returns')));
     H.item(ctx, S, 1, 2, 940, 350, () => plane(ctx, 940, 350, 1.1, true));
-    window.EXPLAIN.parts.leaf(ctx, "label-text", 'label', () => (H.content(ctx, S, '?', 940, 385, { align: 'center', size: 72, color: C.blueLt })));
-    window.EXPLAIN.parts.part(ctx, 'label-' + String('missing'), 'label', () => (H.nameCall(ctx, S, 'missing', 940, 515, 815, 560, 'Missing aircraft')));
-    if (S.labels && S.mode !== 'observed') window.EXPLAIN.parts.part(ctx, String('inference'), 'card', () => (H.card(ctx, S, 'inference', 525, 225, 245, 170, 'Survivors\ncan hide\nvulnerability', 1, 2, C.indigo)));
-    window.EXPLAIN.parts.leaf(ctx, "label-note", 'label', () => (H.note(ctx, S, (S.mode === 'observed' ? 'Observed damage excludes aircraft that did not return.' : 'Low survivor damage can reflect failure to return.') + '\nSchematic plane and marks; not historical damage data.')));
-  });
+    K.scope(ctx,H.scope7,() => (H.content(ctx, S, '?', 940, 385, { align: 'center', size: 72, color: C.blueLt })));
+    K.scope(ctx,{id:'label-' + String('missing'),kind:'label'},() => (H.nameCall(ctx, S, 'missing', 940, 515, 815, 560, 'Missing aircraft')));
+    if (S.labels && S.mode !== 'observed') K.scope(ctx,{id:String('inference'),kind:'card'},() => (H.card(ctx, S, 'inference', 525, 225, 245, 170, 'Survivors\ncan hide\nvulnerability', 1, 2, C.indigo)));
+    K.scope(ctx,H.scope14,() => (H.note(ctx, S, (S.mode === 'observed' ? 'Observed damage excludes aircraft that did not return.' : 'Low survivor damage can reflect failure to return.') + '\nSchematic plane and marks; not historical damage data.')));
+  })});
 })();

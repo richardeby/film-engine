@@ -6,7 +6,7 @@
    cursor omitted: t moves a reading marker (not historical playback speed).
    Parts: axis/unit, event-id/{date,title,detail}, cursor, title,note.
    Default dates are authored lore, not Earth history or inferred causation. */
-(function(){'use strict';const E=window.EXPLAIN,H=E.worldsKit,F=window.FLAT,C=F.C;
+(function(){'use strict';const K=window.EXPLAIN.kit,E=window.EXPLAIN,H=E.worldsKit,F=window.FLAT,C=F.C;
   const events=[{id:'founding',year:0,title:'Wells founded',detail:'Shared water'},
     {id:'charter',year:28,title:'Pass charter',detail:'Toll bargain'},
     {id:'closure',year:73,title:'Pass closes',detail:'Coastal trade'},
@@ -28,7 +28,7 @@
       H.text(ctx,s,'title',H.str(e.title),lx,y+47,{align:'center',width:320});
       H.annotation(ctx,s,'detail',H.str(e.detail),lx,upper?194:582,{align:'center',width:330,color:C.textDim});
     },i,m.events.length));
-    H.scope(ctx,s,'cursor','mark',(q,h)=>H.paint(ctx,q,()=>{const x=140+1000*(s.cursor===undefined?F.mod(s.t*.09,1):H.unit(s.cursor));H.poly(ctx,[[x-9,356],[x+9,356],[x,372]],H.color(C.amber,h));}));
+    H.scope(ctx,s,'cursor','mark',(q,h)=>H.paint(ctx,q,()=>{const x=140+1000*(s.cursor===undefined?F.mod(s.t*.09,1):K.unit(s.cursor,0));H.poly(ctx,[[x-9,356],[x+9,356],[x,372]],H.color(C.amber,h));}));
   });}
   H.register('worldsHistory',{draw,model,events});
 })();

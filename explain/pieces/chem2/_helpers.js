@@ -5,22 +5,20 @@
    remain visible with labels:false. Nothing uses a browser API beyond Canvas2D. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (x, fallback) => Number.isFinite(x) ? x : fallback;
-  H.unit = (x, fallback = 0) => F.clamp(H.num(x, fallback));
-  H.state = (o = {}) => Object.assign({}, o, { p: H.unit(window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)), 1), t: H.num(o.t, 0), alpha: H.unit(o.alpha, 1), labels: o.labels !== false });
+  H.state = (o = {}) => Object.assign({}, o, { p: K.unit(window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)), 1), t: K.num(o.t, 0), alpha: K.unit(o.alpha, 1), labels: o.labels !== false });
   H.part = (o, i = 0, n = 1) => window.EXPLAIN.parts.progress(F.stagger(window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)), i, n, 0.4));
-  H.hot = (o, key) => typeof o.highlight === 'number' ? H.unit(o.highlight) : (o.highlight === key || (Array.isArray(o.highlight) && o.highlight.includes(key)) ? 1 : 0);
+  H.hot = (o, key) => typeof o.highlight === 'number' ? K.unit(o.highlight,0) : (o.highlight === key || (Array.isArray(o.highlight) && o.highlight.includes(key)) ? 1 : 0);
   H.panel = (ctx, V, o, fn) => {
     o = H.state(o); if (!window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)) || !o.alpha) return;
-    V = V || {}; const s = Math.max(0.001, H.num(V.s, 1));
+    V = V || {}; const s = Math.max(0.001, K.num(V.s, 1));
     ctx.save();
-    try { ctx.translate(H.num(V.ox, 0), H.num(V.oy, 0)); ctx.scale(s, s); ctx.globalAlpha *= o.alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; fn(o); }
+    try { ctx.translate(K.num(V.ox, 0), K.num(V.oy, 0)); ctx.scale(s, s); ctx.globalAlpha *= o.alpha; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; fn(o); }
     finally { ctx.restore(); }
   };
   H.pop = (ctx, x, y, p, fn) => {
-    p = H.unit(p); if (!p) return;
+    p = K.unit(p,0); if (!p) return;
     const k = 0.86 + 0.14 * F.ease.back(p, 1.2);
     ctx.save();
     try { ctx.globalAlpha *= F.ease.out(p); ctx.translate(x, y + 9 * (1 - F.ease.back(p))); ctx.scale(k, k); ctx.translate(-x, -y); fn(); }
@@ -53,7 +51,6 @@
     const P = F.poly(reverse ? pts.slice().reverse() : pts);
     if (P.len > 0 && window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)) > 0.65) for (let k = 0; k < 3; k++) F.spark(ctx, P, F.mod(o.t * 0.2 + k / 3, 1), 0.10, color, 2.4, H.part(o, 2, 3) * 0.65);
   };
-  H.register = (name, api) => { EX.parts.attach(api, name); EX[name] = api; EX.pieces[name] = api; };
   EX.chem2 = H;
 
   // Parts scopes retain authored geometry and painter order. Dormant by default.

@@ -7,34 +7,32 @@
    No wall clock, random state, downloads or external mutation. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, P = EX.parts, C = F.C, H = {};
-  H.num = (x, d = 0) => Number.isFinite(x) ? x : d;
-  H.unit = (x, d = 1) => F.clamp(H.num(x, d));
+  const K=window.EXPLAIN.kit,EX = window.EXPLAIN, F = window.FLAT, P = EX.parts, C = F.C, H = {};
   H.draw = (ctx, V, o, fn) => {
-    const q = Object.assign({}, o, {p:H.unit(o.p), t:H.num(o.t), labels:o.labels !== false});
-    const s = H.num(V && V.s, 1); if (s <= 0) return;
+    const q = Object.assign({}, o, {p:K.unit(o.p), t:K.num(o.t), labels:o.labels !== false});
+    const s = K.num(V && V.s, 1); if (s <= 0) return;
     ctx.save();
     try {
-      ctx.translate(H.num(V && V.ox), H.num(V && V.oy)); ctx.scale(s, s);
-      ctx.globalAlpha *= H.unit(o.alpha); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.translate(K.num(V && V.ox), K.num(V && V.oy)); ctx.scale(s, s);
+      ctx.globalAlpha *= K.unit(o.alpha); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       return fn(q);
     } finally { ctx.restore(); }
   };
   H.group = (ctx, id, fn, kind = 'group') => P.part(ctx, id, kind, fn);
   H.color = (o, id, base) => {
     const h = o.highlight;
-    const native = typeof h === 'string' ? +(h === id) : Array.isArray(h) ? +h.includes(id) : H.unit(h && h[id], 0);
-    return F.mixHex(base, C.coral, H.unit(P.hot(id, native), 0));
+    const native = typeof h === 'string' ? +(h === id) : Array.isArray(h) ? +h.includes(id) : K.unit(h && h[id], 0);
+    return F.mixHex(base, C.coral, K.unit(P.hot(id, native), 0));
   };
   H.paint = (ctx, o, id, fn, kind = 'region') => P.part(ctx, id, kind, () => {
-    const p = H.unit(P.progress(o.p));
+    const p = K.unit(P.progress(o.p));
     ctx.save();
     try { ctx.globalAlpha *= F.ease.out(p); fn(p); } finally { ctx.restore(); }
   });
   H.text = (ctx, o, id, value, x, y, extra = {}) => {
     if (!o.labels) return;
     P.part(ctx, id, extra.kind || 'label', () => F.label(ctx, String(value), x, y,
-      H.unit(P.progress(o.p)), Object.assign({size:36, shadow:false}, extra,
+      K.unit(P.progress(o.p)), Object.assign({size:36, shadow:false}, extra,
         {color:H.color(o, id, extra.color || C.text)})), String(value));
   };
   H.header = (ctx, o, title, sub) => {

@@ -8,7 +8,7 @@
    One photonic encoding is illustrated; encodings/control schemes vary.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,F=window.FLAT,C=F.C,R=EX.kit;
   function draw(ctx,V,o={}){
     const s=K.begin(ctx,V,o);try{
       K.header(ctx,s,'Four ways to build qubits','Representative encodings and controls • no ranking');
@@ -50,5 +50,5 @@
       K.note(ctx,s,'Symbols, not device blueprints. Controls and encodings vary.');
     }finally{ctx.restore();}
   }
-  K.register('qcompHardware',{draw});
+  R.register('qcompHardware',{draw});
 })();

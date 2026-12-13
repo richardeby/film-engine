@@ -7,7 +7,7 @@
    No attack procedures, code, targets or tooling. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.intel2,C=F.C;
+  const F=window.FLAT,EX=window.EXPLAIN,H=EX.intel2,C=F.C,K=EX.kit;
   const STAGES=[
     {id:'recon',lines:['Reconnaissance']},
     {id:'weapon',lines:['Weaponization']},
@@ -28,7 +28,7 @@
   function draw(ctx,V,o) {
     H.scene(ctx,V,o,s=>{
       const stages=(Array.isArray(s.stages)?s.stages:STAGES).filter(Boolean).slice(0,7);
-      const active=F.clamp(Math.floor(H.num(s.active,2)),0,Math.max(0,stages.length-1));
+      const active=F.clamp(Math.floor(K.num(s.active,2)),0,Math.max(0,stages.length-1));
       const blocked=Number.isInteger(s.blockedAt)&&s.blockedAt>=1&&s.blockedAt<stages.length?s.blockedAt:null;
       H.heading(ctx,s,s.title||'The cyber kill chain',s.subtitle||'Lockheed Martin’s seven-stage defensive model');
       PATHS.forEach((path,i)=>{ return window.EXPLAIN.parts.part(ctx,String('stage-'+(i+1)+'-to-stage-'+(i+2)),'edge',()=>{

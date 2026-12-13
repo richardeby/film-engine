@@ -8,12 +8,12 @@
    p is entrance only; u drives the economic change without overshoot. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function calculate(o = {}) {
-    const a = H.num(o.demandIntercept, 12), b = H.num(o.demandSlope, 0.1);
-    const c = H.num(o.supplyIntercept, 0), d = H.num(o.supplySlope, 0.1);
-    const da = H.num(o.demandShift, 2) * H.unit(o.u), dc = H.num(o.supplyShift, 0) * H.unit(o.u);
-    const qMax = H.num(o.qMax, 120), pMax = H.num(o.pMax, 14);
+    const a = K.num(o.demandIntercept, 12), b = K.num(o.demandSlope, 0.1);
+    const c = K.num(o.supplyIntercept, 0), d = K.num(o.supplySlope, 0.1);
+    const da = K.num(o.demandShift, 2) * K.unit(o.u), dc = K.num(o.supplyShift, 0) * K.unit(o.u);
+    const qMax = K.num(o.qMax, 120), pMax = K.num(o.pMax, 14);
     const equilibrium = (aa, cc) => { const q = (aa - cc) / (b + d); return { q, p: cc + d * q }; };
     if (!(b > 0 && d > 0 && qMax > 0 && pMax > 0)) return { valid: false, reason: 'Slopes and axis maxima must be positive.' };
     const base = equilibrium(a, c), shifted = equilibrium(a + da, c + dc);
@@ -48,14 +48,14 @@
         'Q: ' + H.fmt(m.base.q, 1) + ' → ' + H.fmt(m.shifted.q, 1)], 820, 380, o);
       H.text(ctx, 'Dashed: initial curves', 820, 574, o, { color: C.textDim });
     } else if (movement) {
-      const old = m.atPrice(H.num(o.fromPrice, 6));
-      const now = m.atPrice(F.lerp(old.p, H.num(o.toPrice, 8), H.unit(o.u)));
+      const old = m.atPrice(K.num(o.fromPrice, 6));
+      const now = m.atPrice(F.lerp(old.p, K.num(o.toPrice, 8), K.unit(o.u)));
       const a = g.point(old.qd, old.p), b = g.point(now.qd, now.p);
       H.dot(ctx, a, C.blueLt, o); H.dot(ctx, b, C.coral, o, true); H.arrow(ctx, [a, b], o, C.coral);
       H.callout(ctx, b, 820, 220, 'Along demand', 'Own price changes', o, C.coral);
       H.annotationLines(ctx, ['Same demand curve', 'P = ' + H.fmt(now.p, 1), 'Qd = ' + H.fmt(now.qd, 1), 'Supply shown for context'], 820, 380, o);
     } else if (['imbalance', 'shortage', 'surplus'].includes(mode)) {
-      const prices = mode === 'imbalance' ? [H.num(o.lowPrice, 4), H.num(o.highPrice, 8)] : [H.num(o.price, mode === 'shortage' ? 4 : 8)];
+      const prices = mode === 'imbalance' ? [K.num(o.lowPrice, 4), K.num(o.highPrice, 8)] : [K.num(o.price, mode === 'shortage' ? 4 : 8)];
       // Match callout vertical order to the price lines, avoiding crossed leaders.
       prices.slice().sort((a, b) => b - a).forEach((price, i) => { return window.EXPLAIN.parts.part(ctx,String('price-'+price),'group',()=>{
         const z = m.atPrice(price), a = g.point(z.qs, price), b = g.point(z.qd, price), col = z.surplus > 0 ? C.coral : C.amber;
@@ -74,5 +74,5 @@
     if (H.on(o, 'supply')) H.dot(ctx, g.point(m.base.q * 0.65, m.c + m.d * m.base.q * 0.65), C.coral, o, true);
     H.end(ctx, o, 'Simplified linear market; other determinants held fixed.');
   }
-  H.register('supplyDemand', { draw, calculate });
+  K.register('supplyDemand', { draw, calculate });
 })();

@@ -44,7 +44,5 @@
   K.arrow=(ctx,pts,color=C.amber,p=1,w=4)=>F.arrow(ctx,pts,p,{color,width:w,smooth:false,head:11});
   K.polygon=(ctx,pts,fill,stroke,w=3)=>{ctx.beginPath();F.line(ctx,pts);ctx.closePath();
     if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke();}};
-  K.register=(name,api)=>{if(!name.startsWith('blackholes')||EX[name]||EX.pieces[name])throw Error('Duplicate/invalid blackholes export: '+name);
-    P.attach(api,name);EX[name]=api;EX.pieces[name]=api;};
   if(EX.blackholesKit)throw Error('Duplicate blackholesKit');EX.blackholesKit=K;
 })();

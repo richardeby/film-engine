@@ -5,17 +5,16 @@
    Groups never gate their children: resolve build/highlight inside each scope. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, P = EX.parts, C = F.C;
+  const EX = window.EXPLAIN, F = window.FLAT, P = EX.parts, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (v, fallback = 0) => Number.isFinite(v) ? v : fallback;
-  H.bound = (v, fallback, lo, hi) => F.clamp(H.num(v, fallback), lo, hi);
-  H.fixed = (v, n = 2) => H.num(v).toFixed(n);
+  H.bound = (v, fallback, lo, hi) => F.clamp(K.num(v, fallback), lo, hi);
+  H.fixed = (v, n = 2) => K.num(v).toFixed(n);
   H.pct = v => H.fixed(100 * v, 1) + '%';
-  H.state = o => ({p:H.bound(o.p,1,0,1),t:H.num(o.t),alpha:H.bound(o.alpha,1,0,1),labels:o.labels!==false,highlight:o.highlight||{}});
+  H.state = o => ({p:H.bound(o.p,1,0,1),t:K.num(o.t),alpha:H.bound(o.alpha,1,0,1),labels:o.labels!==false,highlight:o.highlight||{}});
   H.stage = (ctx,V,o,fn) => {
     V = V || {}; const s = H.state(o);
     ctx.save();
-    try { ctx.translate(H.num(V.ox),H.num(V.oy)); const z=H.bound(V.s,1,.001,100);ctx.scale(z,z);
+    try { ctx.translate(K.num(V.ox),K.num(V.oy)); const z=H.bound(V.s,1,.001,100);ctx.scale(z,z);
       ctx.globalAlpha *= s.alpha;ctx.lineCap='round';ctx.lineJoin='round';return fn(s);
     } finally {ctx.restore();}
   };
@@ -44,7 +43,6 @@
   H.arrow=(ctx,pts,q,col=C.amber,width=4)=>F.arrow(ctx,pts,q,{color:col,width,smooth:false});
   H.samples=(fn,a=0,b=1,n=180)=>Array.from({length:n+1},(_,i)=>fn(a+(b-a)*i/n));
   H.area=(ctx,pts,y,col)=>{if(!pts.length)return;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(pts[0][0],y);F.line(ctx,[[pts[0][0],y],...pts,[pts.at(-1)[0],y]]);ctx.closePath();ctx.fill();};
-  H.register=(name,api)=>{if(!name.startsWith('quantum')||EX[name])throw Error('quantum registration collision: '+name);P.attach(api,name);EX[name]=api;EX.pieces[name]=api;};
   if(EX.quantumKit)throw Error('quantumKit already loaded');
   EX.quantumKit=H;
 

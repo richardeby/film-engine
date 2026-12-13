@@ -5,7 +5,8 @@
    Parts: calls > call-root, call-L, call-LL ... > line-0/line-1;
    edges > edge-L ...; status, note. Tree links are calls, not containment. */
 (function(){
-  'use strict';const H=EXPLAIN.algoKit,C=FLAT.C;
+  'use strict';
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}){
     const n=o.n===undefined?4:o.n;if(!Number.isInteger(n)||n<2||n>4)return {error:'Use integer n from 2 to 4 for this call tree.'};
     const nodes=[],trace=[],entered=[],returned={},stack=[];
@@ -18,19 +19,20 @@
     function run(node){entered.push(node.id);stack.push(node.id);snap('Call F('+node.n+')');const result=node.n<2?node.n:run(nodes.find(x=>x.id===node.children[0]))+run(nodes.find(x=>x.id===node.children[1]));returned[node.id]=result;stack.pop();snap('Return '+result+' from F('+node.n+')');return result;}
     const result=run(root);return {n,nodes,trace,result};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);try{
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}const s=H.sample(m.trace,o).state;
       H.title(ctx,o,'Recursion: each call gets its own node','F(0) = 0; F(1) = 1; otherwise add the two child results.');
-      H.group(ctx,'edges',()=>m.nodes.forEach(n=>{
+      K.scope(ctx,{id:'edges'},()=>m.nodes.forEach(n=>{
         if(n.parent&&s.entered.includes(n.id)){const a=m.nodes.find(a=>a.id===n.parent);H.edge(ctx,o,'edge-'+n.path,[a.x,a.y+44],[n.x,n.y-54],{pad:0,arrow:true,color:s.returned[n.id]!==undefined?C.tealLt:C.blueLt});}
       }));
-      H.group(ctx,'calls',()=>m.nodes.forEach(n=>{
+      K.scope(ctx,{id:'calls'},()=>m.nodes.forEach(n=>{
         if(s.entered.includes(n.id))H.card(ctx,o,n.id,n.x,n.y,144,88,['F('+n.n+')',s.returned[n.id]===undefined?'…':'= '+s.returned[n.id]],s.returned[n.id]===undefined?C.tealDk:C.blue,s.stack[s.stack.length-1]===n.id);
       }));
       H.annotation(ctx,o,'status',s.action,48,612,{color:C.amberCore});
       H.note(ctx,o,'No memoisation: repeated arguments create repeated work.');
-    }finally{ctx.restore();}
+    });
   }
-  H.register('algoRecursion',{make,draw});
+  K.register('algoRecursion',{make,draw});
 })();

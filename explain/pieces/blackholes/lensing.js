@@ -5,7 +5,7 @@
    Parts source, lens/{horizon,caption}, rays/{upper,lower}, observer;
    ring mode image/{ring,caption}, alignment, model-note. No strong-field ray trace.
    t moves light markers on the two source-to-observer paths. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>{const ring=s.mode==='ring';
     K.heading(ctx,s,'Light bent by a black hole',ring?'Observer sky view · exact source–lens alignment':'Side view · source behind the lens');
     if(!ring){
@@ -27,5 +27,5 @@
       K.note(ctx,s,'Ideal aligned point-lens MODEL; no angular size is specified.',630);
       K.note(ctx,s,'Different from a black-hole shadow or EHT bright ring.');
     }
-  });}K.register('blackholesLensing',{draw});
+  });}R.register('blackholesLensing',{draw});
 })();

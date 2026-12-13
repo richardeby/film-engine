@@ -8,7 +8,7 @@
    API: nodes, unions, links. Invalid/missing endpoints are skipped. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const nodes = [
     { id: 'a', name: 'Ruler A', x: 360, y: 230 }, { id: 'b', name: 'Partner B', x: 640, y: 230 },
     { id: 'c', name: 'Ruler C', x: 360, y: 416 }, { id: 'e', name: 'Partner E', x: 640, y: 416 },
@@ -24,7 +24,7 @@
   function draw(ctx, V, o = {}) {
     if (!H.begin(ctx, V, o)) return;
     const S = H.state(o), ns = H.list(o.nodes, nodes).filter(n => typeof n.id === 'string' && Number.isFinite(n.x) && Number.isFinite(n.y));
-    const map = new Map(); ns.forEach(n => map.set(n.id, Object.assign({}, n, { w: Math.max(60, H.num(n.w, 190)), h: Math.max(50, H.num(n.h, 88)) })));
+    const map = new Map(); ns.forEach(n => map.set(n.id, Object.assign({}, n, { w: Math.max(60, K.num(n.w, 190)), h: Math.max(50, K.num(n.h, 88)) })));
     const us = H.list(o.unions, unions).filter(u => Array.isArray(u.partners) && u.partners.length === 2 && u.partners.every(id => map.has(id)));
     const joins = new Map();
     us.forEach(u => { const a = map.get(u.partners[0]), b = map.get(u.partners[1]); joins.set(u.id, { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }); });
@@ -73,5 +73,5 @@
     if (!ns.length) H.empty(ctx, S.p, S.labels);
     ctx.restore();
   }
-  H.register('histTree', { draw, nodes, unions, links });
+  K.register('histTree', { draw, nodes, unions, links });
 })();

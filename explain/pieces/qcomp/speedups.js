@@ -9,7 +9,7 @@
    Complexity classes are not wall-clock benchmarks; costs depend on the model.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   const cutoff='2024-06';
   const pages=[[
     ['search','PROVEN','oracle model','Search: Θ(√N) oracle queries','Best classical: Θ(N) queries'],
@@ -34,5 +34,5 @@
       K.note(ctx,s,'Not faster at every task; setup and readout costs matter.');
     }finally{ctx.restore();}
   }
-  K.register('qcompSpeedups',{draw,cutoff});
+  R.register('qcompSpeedups',{draw,cutoff});
 })();

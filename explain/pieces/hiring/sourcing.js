@@ -4,30 +4,31 @@
    Design frame 1280 x 720; text at least 36 pixels; deterministic motion. */
 (function(){
   'use strict';
+  const K=window.EXPLAIN.kit;
   const EX=window.EXPLAIN,H=EX.hiring,F=window.FLAT,C=F.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     H.play(o,[0,1,2,3].map(i=>{const sx=i%2?935:339;return {key:'person'+i,owner:'applicant-pool',target:'applicant-pool',start:1.5+i*3.1,arrive:3.6+i*3.1,end:4.4+i*3.1,path:[[sx,360],[sx,410],[405,460],[250+i*80,552]],box:[230+i*80,540,40,60]};}));
-    H.title(ctx,o,'Candidate sourcing');
-    const person=(x,y,c)=>{H.dot(ctx,x,y,9,c);H.line(ctx,[[x,y+13],[x,y+36]],c,5);H.line(ctx,[[x-12,y+25],[x+12,y+25]],c,4);};
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'Candidate sourcing',x:64,y:72,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'})):undefined);
+    const person=(x,y,c)=>{K.marker(ctx,{x:x,y:y,rx:9,fill:c,isolate:false});K.path(ctx,{points:[[x,y+13],[x,y+36]],stroke:c,width:5,isolate:false});K.path(ctx,{points:[[x-12,y+25],[x+12,y+25]],stroke:c,width:4,isolate:false});};
     const routes=[['you-find-us','You find us',64,['Job board','Career site','Job fair']],['we-find-you','We find you',660,['Referral','Professional association','Former employee','Event']]];
     routes.forEach(([id,title,x,channels],i)=>H.part(ctx,o,id,'route',hot=>{
       const c=hot||(i?C.blueLt:C.tealLt);
-      H.box(ctx,x,120,550,240,c);H.text(ctx,title,x+22,168,c,40);
-      H.reveal(ctx,o,i?.65:.56,()=>channels.forEach((s,j)=>H.text(ctx,s,x+22,214+j*42,hot||C.text)));
+      K.box(ctx,{x:x,y:120,w:550,h:240,fill:C.navy,stroke:c,radius:14,width:3,isolate:false});K.text(ctx,{text:title,x:x+22,y:168,color:c,size:40,align:'left',weight:500,enter:'direct'});
+      (()=>channels.forEach((s,j)=>K.text(ctx,{text:s,x:x+22,y:214+j*42,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'})))();
       const sx=x+275,ex=405,sy=378,ey=460;
-      H.reveal(ctx,o,.50,()=>H.arrow(ctx,[[sx,sy],[sx,410],[ex,ey]],hot||C.amber));
+      (()=>K.path(ctx,{points:[[sx,sy],[sx,410],[ex,ey]],stroke:hot||C.amber,width:4,arrow:true,head:12,headStyle:'open',isolate:false}))();
 
     },i));
     H.part(ctx,o,'applicant-pool','pool',hot=>{
-      H.box(ctx,180,480,450,130,hot||C.tealLt);H.text(ctx,'Applicant pool',204,527,hot||C.tealLt,40);
+      K.box(ctx,{x:180,y:480,w:450,h:130,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});K.text(ctx,{text:'Applicant pool',x:204,y:527,color:hot||C.tealLt,size:40,align:'left',weight:500,enter:'direct'});
       for(let i=0;i<4;i++){const u=H.effect(o,'person'+i);const x=250+i*80;if(u<1)person(x,552,hot||C.blue);if(u===1)person(x,552,hot||C.tealLt);else if(u>0){ctx.save();ctx.beginPath();ctx.rect(x-16,540,32,60*u);ctx.clip();person(x,552,hot||C.tealLt);ctx.restore();}}
     });
     H.part(ctx,o,'talent-pool','pool',hot=>{
-      H.box(ctx,710,450,500,160,hot||C.blueLt);H.text(ctx,'Talent pool',732,497,hot||C.blueLt,40);
-      H.text(ctx,'For later openings',732,541,hot||C.text);
+      K.box(ctx,{x:710,y:450,w:500,h:160,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.text(ctx,{text:'Talent pool',x:732,y:497,color:hot||C.blueLt,size:40,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'For later openings',x:732,y:541,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
       for(let i=0;i<3;i++)person(780+i*100,563,hot||C.blueLt);
     });
-    H.note(ctx,o,['Invented people; counts do not compare the routes.']);
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['Invented people; counts do not compare the routes.'],x:64,y:660,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:44})):undefined);
   });}
-  H.register('hiringSourcing',{draw});
+  K.register('hiringSourcing',{draw});
 })();

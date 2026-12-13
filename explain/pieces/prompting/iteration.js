@@ -4,10 +4,10 @@
    left. No measured quality curve or guaranteed improvement. Arrows indicate
    review order, not latency. Parts: generate,assess,refine and three loop edges. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
   const stages=['generate','assess','refine'];
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
     const stage=H.choice(o.stage,stages,null);
     const rounds=[1.5,7.8];
     const moved=(start,end)=>rounds.reduce((sum,t)=>sum+66*H.ease(time,t+start,t+end),0);
@@ -17,7 +17,7 @@
     H.heading(ctx,o,'Iterate with a clear target','Generate, assess against your intent, then refine');
     const cards=[['generate','Generate','Try a candidate'],['assess','Assess','Check space'],['refine','Refine','Move left']];
     cards.forEach((a,i)=>{
-      const x=60+i*400,local=Object.assign({},o,{highlight:Object.assign({},typeof o.highlight==='object'&&!Array.isArray(o.highlight)?o.highlight:{},{[a[0]]:Math.max(H.hot(o,a[0]),+(stage===a[0]))})});
+      const x=60+i*400,local={...(o),highlight:{...(typeof o.highlight==='object'&&!Array.isArray(o.highlight)?o.highlight:{}),[a[0]]:Math.max(K.hot(o.highlight,{id:a[0]}),+(stage===a[0]))}};
       H.card(ctx,local,a[0],x,205,360,340,1,a[1],[],q=>{
         H.person(ctx,local,'candidate',x+232-positions[i],440,.85,q);
         if(i===1)H.part(ctx,local,'space-check','region',q,(r,h)=>H.box(ctx,x+295-assessed,290,43+assessed,155,r,F.rgba(C.coral,.1),h?C.amber:C.coral));
@@ -37,5 +37,5 @@
     });
     H.note(ctx,o,'Compare one change; keep useful versions and settings.');
   });}
-  H.register('promptingIteration',draw);
+  K.register('promptingIteration',{draw});
 })();

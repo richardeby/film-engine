@@ -3,7 +3,7 @@
    prescription. reveal 0..1 draws the curve left-to-right; coordinates stay
    fixed at every t. Parts: axes, association, cohort-limit, trial-context. */
 (function(){
-  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C;
+  'use strict';const H=EXPLAIN.longevityKit,C=FLAT.C,K=window.EXPLAIN.kit;
   H.register('longevityExercise',(ctx,S)=>{
     H.header(ctx,S,'Physical activity and mortality','Evidence: cohort meta-analyses | observational');
     H.group(ctx,'axes','axis',()=>{
@@ -17,7 +17,7 @@
     H.group(ctx,'association','region',()=>{
       H.mark(ctx,S,'curve','edge',(q,hot)=>{
         const points=[[270,216],[410,285],[570,326],[750,350],[930,361],[1150,365]];
-        const path=FLAT.poly(points),u=H.unit(S.reveal);
+        const path=FLAT.poly(points),u=K.unit(S.reveal);
         H.line(ctx,FLAT.sub(path,0,u),hot?C.coral:C.tealLt,7);
       },'association');
       H.annotation(ctx,S,'schematic','Schematic: no numeric risk scale',580,233,{color:C.amberCore});

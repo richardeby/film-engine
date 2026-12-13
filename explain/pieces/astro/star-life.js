@@ -6,7 +6,10 @@
    from one star. Seeded nebula/ejecta details; no physical mass threshold claim. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.astro,C=F.C;
+  
+  const F=window.FLAT,EX=window.EXPLAIN,K=EX.kit,Q=EX.parts,H=EX.astro,C=F.C;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
   const sunlike=[['nebula','Nebula','',135],['main','Main','sequence',365],['giant','Red giant','',600],['shell','Shed outer','layers',840],['dwarf','White dwarf','',1100]];
   const massive=[['nebula','Nebula','',125],['main','Main','sequence',360],['supergiant','Supergiant','',600],['supernova','Supernova','',835]];
   function icon(ctx,key,x,y,p,t) { return H.scope(ctx, key, 'region', () => {
@@ -45,33 +48,33 @@
   function draw(ctx,V,o={}) {
     const s=H.begin(ctx,V,o);if(!s)return;
     const big=o.track==='massive',list=big?massive:sunlike;
-    const stage=H.unit(o.stage,F.mod(s.t/18,1)),active=Math.min(list.length-1,Math.floor(stage*list.length));
+    const stage=K.number(o.stage,{fallback:F.mod(s.t/18,1),min:0,max:1}),active=Math.min(list.length-1,Math.floor(stage*list.length));
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,s,big?'A massive star: possible life path':'A Sun-like star: life path','Stages shown together; sizes and lifetimes are NOT TO SCALE.')));
-    H.leaf(ctx, "starfield", 'region', () => (H.starfield(ctx,[56,239,1168,205],window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),s.t,312,75)));
-    for(let i=0;i<list.length-1;i++)H.scope(ctx, "ray-" + i, 'region', () => (F.arrow(ctx,[[list[i][3]+82,355],[list[i+1][3]-85,355]],F.ease.out(window.EXPLAIN.parts.progress(H.part(s,i+1,list.length))),{color:C.tealLt,width:4,head:10})));
+    H.leaf(ctx, "starfield", 'region', () => (H.starfield(ctx,[56,239,1168,205],pr(s.p || bd(s.p)),s.t,312,75)));
+    for(let i=0;i<list.length-1;i++)H.scope(ctx, "ray-" + i, 'region', () => (F.arrow(ctx,[[list[i][3]+82,355],[list[i+1][3]-85,355]],F.ease.out(K.progress(s.p || bd(s.p),{...O.progress,i:i+1,n:list.length})),{color:C.tealLt,width:4,head:10})));
     list.forEach(([key,line1,line2,x],i)=>{ return H.scope(ctx, key, 'region', () => {
-      const p=window.EXPLAIN.parts.progress(H.part(s,i,list.length));icon(ctx,key,x,355,p,s.t);
+      const p=K.progress(s.p || bd(s.p),{...O.progress,i:i,n:list.length});icon(ctx,key,x,355,p,s.t);
       H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,line1,x,505,p,{align:'center'})));if(line2)H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,line2,x,547,p,{align:'center'})));
-      if(i===active||H.active(s,key))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,355,key==='supergiant'?80:key==='giant'?70:78,p,s.t)));
+      if(i===active||K.hot(typeof s.highlight==='object'&&!Array.isArray(s.highlight)?{[key]:+!!s.highlight?.[key]}:s.highlight,{id:key}))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,x,355,key==='supergiant'?80:key==='giant'?70:78,p,s.t)));
     }); });
     H.reference(ctx, "main", 'label', () => (H.callout(ctx,s,{route:[[big?360:365,315],[big?360:365,230]],lx:250,ly:197,text:'Core hydrogen fusion',color:C.amber})));
     if(big) {
       const rem=['both','neutronStar','blackHole'].includes(o.remnant)?o.remnant:'both';
       [['neutronStar',245,'Neutron star',183],['blackHole',465,'Black hole',562]].forEach(([key,y,label,ly],i)=>{ return H.scope(ctx, key, 'region', () => {
         if(rem!=='both'&&rem!==key)return;
-        const p=window.EXPLAIN.parts.progress(H.part(s,4,5));
+        const p=K.progress(s.p || bd(s.p),{...O.progress,i:4,n:5});
         H.leaf(ctx, "arrow", 'mark', () => (F.arrow(ctx,[[910,355],[967,355],[1040,y]],F.ease.out(p),{color:C.tealLt,width:3,head:9})));
         icon(ctx,key,1110,y,p,s.t);H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,label,1110,ly,p,{align:'center'})));
-        if(H.active(s,key))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,1110,y,32,p,s.t)));
+        if(K.hot(typeof s.highlight==='object'&&!Array.isArray(s.highlight)?{[key]:+!!s.highlight?.[key]}:s.highlight,{id:key}))H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx,1110,y,32,p,s.t)));
       }); });
-      if(rem==='both')H.leaf(ctx, "OR", 'label', () => (H.content(ctx,s,'OR',1120,367,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{align:'center',color:C.coral})));
+      if(rem==='both')H.leaf(ctx, "OR", 'label', () => (H.content(ctx,s,'OR',1120,367,pr(s.p || bd(s.p)),{align:'center',color:C.coral})));
       H.leaf(ctx, "Remnant depends on the final core and mass loss.", 'label', () => (H.text(ctx,s,'Remnant depends on the final core and mass loss.',56,622)));
-      H.leaf(ctx, "Simplified: some stars collapse without a bright supernova.", 'label', () => (H.text(ctx,s,'Simplified: some stars collapse without a bright supernova.',56,690,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.textDim})));
+      H.leaf(ctx, "Simplified: some stars collapse without a bright supernova.", 'label', () => (H.text(ctx,s,'Simplified: some stars collapse without a bright supernova.',56,690,pr(s.p || bd(s.p)),{color:C.textDim})));
     } else {
       H.leaf(ctx, "Outer gas disperses, exposing the white-dwarf core.", 'label', () => (H.text(ctx,s,'Outer gas disperses, exposing the white-dwarf core.',56,620)));
-      H.leaf(ctx, "Simplified: protostar and intermediate burning stages are omitted.", 'label', () => (H.text(ctx,s,'Simplified: protostar and intermediate burning stages are omitted.',56,690,window.EXPLAIN.parts.progress(s.p || window.EXPLAIN.parts.build(s.p)),{color:C.textDim})));
+      H.leaf(ctx, "Simplified: protostar and intermediate burning stages are omitted.", 'label', () => (H.text(ctx,s,'Simplified: protostar and intermediate burning stages are omitted.',56,690,pr(s.p || bd(s.p)),{color:C.textDim})));
     }
     H.end(ctx);
   }
-  EX.starLife={draw,tracks:{sunlike,massive}};EX.parts.attach(EX.starLife, "starLife"); EX.pieces.starLife = EX.starLife;
+  K.register('starLife',{draw,tracks:{sunlike,massive}});
 })();

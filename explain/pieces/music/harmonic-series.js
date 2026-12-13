@@ -8,7 +8,7 @@
    frequency}, or mode-1..4/{baseline,string,node-0..n,index,frequency}; note.
    No equal-tempered note names are assigned to the higher partials. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   function model(o={}){const fundamental=H.clamp(o.fundamental,110,20,400);return {fundamental,harmonics:Array.from({length:8},(_,i)=>({n:i+1,frequency:(i+1)*fundamental,amplitude:1/(i+1),nodes:Array.from({length:i+2},(_,j)=>j/(i+1))}))};}
   function sample(n=1,x=0,o={}){const order=H.int(n,1,1,8),f=H.clamp(o.fundamental,110,20,400);return Math.sin(order*Math.PI*H.clamp(x))*Math.cos(F.TAU*order*f*H.time(o)/220);}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
@@ -39,5 +39,5 @@
       H.note(ctx,o,'Ideal fixed string • equal drawn amplitudes • slowed ×220');
     }
   });}
-  H.register('musicHarmonics',{draw,model,sample});
+  K.register('musicHarmonics',{draw,model,sample});
 })();

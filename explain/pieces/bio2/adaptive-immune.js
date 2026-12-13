@@ -7,7 +7,7 @@
    drawAntibody(ctx,x,y,size,color,angle) is also reusable independently. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   function antigen(ctx, x, y, r = 15) { return window.EXPLAIN.parts.part(ctx, "antigen", 'region', () => {
     const pts = []; for (let i = 0; i < 12; i++) {
       const a = i / 12 * F.TAU, rad = i % 2 ? r * 0.62 : r;
@@ -33,7 +33,7 @@
     if (p > 0) H.focus(ctx, o, id, x, y, 75);
   }); }
   function responseView(ctx, o) {
-    const r = H.unit(o.response, 1), on = (a, b) => o.p * F.seg(r, a, b);
+    const r = K.unit(o.response, 1), on = (a, b) => o.p * F.seg(r, a, b);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'The adaptive immune response', 'Specific recognition and helper signals activate different cell roles')));
     const a = Object.assign({}, o, { p: on(0, 0.3) }), b = Object.assign({}, o, { p: on(0.25, 0.65) }), c = Object.assign({}, o, { p: on(0.55, 1) });
     window.EXPLAIN.parts.part(ctx, "presenter-to-helper", 'edge', () => (H.arrow(ctx, a, [[240, 355], [400, 355]], { color: C.tealLt })));
@@ -64,7 +64,7 @@
     window.EXPLAIN.parts.leaf(ctx, "label-one-t-dependent-response-antigen-recognition-and-signalling-simp", 'label', () => (H.note(ctx, o, 'One T-dependent response; antigen recognition and signalling simplified.')));
   }
   function vaccineView(ctx, o) {
-    const r = H.unit(o.response, 1), primed = o.p * F.seg(r, 0, 0.55), memory = o.p * F.seg(r, 0.4, 1);
+    const r = K.unit(o.response, 1), primed = o.p * F.seg(r, 0, 0.55), memory = o.p * F.seg(r, 0.4, 1);
     const a = Object.assign({}, o, { p: primed }), b = Object.assign({}, o, { p: memory });
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Vaccination prepares immune memory', 'Vaccine antigens prime specific B- and T-cell responses')));
     window.EXPLAIN.parts.part(ctx, "antigen", 'region', () => (H.pop(ctx, 160, 345, H.build(o), () => {
@@ -88,7 +88,7 @@
     window.EXPLAIN.parts.leaf(ctx, "label-memory-can-speed-later-responses", 'label', () => (H.note(ctx, o, 'Memory can speed later responses.', 637)));
     window.EXPLAIN.parts.leaf(ctx, "label-priming-simplified-protection-varies-by-vaccine-and-person", 'label', () => (H.note(ctx, o, 'Priming simplified; protection varies by vaccine and person.')));
   }
-  H.register('adaptiveImmune', {
+  K.register('adaptiveImmune', {
     draw(ctx, V, o = {}) { H.draw(ctx, V, o, (a) => a.mode === 'vaccine' ? vaccineView(ctx, a) : responseView(ctx, a)); },
     drawAntibody: H.antibody,
   });

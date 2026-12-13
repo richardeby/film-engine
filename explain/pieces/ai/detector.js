@@ -6,7 +6,8 @@
    Supports shared parts/only/except. No retained state or randomness. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.aiHelpers,P=EX.parts,C=F.C,N=120;
+    const R=window.EXPLAIN.parts;
+  const F=window.FLAT,EX=window.EXPLAIN,K=EX.kit,H=EX.aiHelpers,P=EX.parts,C=F.C,N=120;
   function curve(mean,sd){return Array.from({length:N+1},(_,i)=>[i/N,Math.exp(-.5*((i/N-mean)/sd)**2)]);}
   const human=curve(.37,.19),ai=curve(.63,.19);
   function slice(points,lo,hi){
@@ -17,21 +18,20 @@
   function state(o={}){
     const time=H.mechanism(o).clock;
     // Three deliberate sweeps make the two opposing error areas comparable.
-    const threshold=Number.isFinite(o.threshold)?H.unit(o.threshold):
+    const threshold=Number.isFinite(o.threshold)?K.number(o.threshold,{fallback:1,min:0,max:1}):
       .5+.3*F.smooth(F.seg(time,2,5))-.6*F.smooth(F.seg(time,6,10))+.3*F.smooth(F.seg(time,11,14));
     return {threshold,falsePositive:area(slice(human,threshold,1))/area(human),falseNegative:area(slice(ai,0,threshold))/area(ai)};
   }
   function draw(ctx,V,o={}){
     const S=H.mechanism(o),s=state(o);if(P.build(S.p)<=0)return s;
-    H.begin(ctx,V);
-    try {
+    return K.view(ctx,{view:V},()=>{
       const part=(id,kind,fn)=>P.part(ctx,id,kind,fn);
       const text=(s,x,y,color=C.text,size=36,align='left')=>F.label(ctx,s,x,y,1,{color,size,align,shadow:false});
       const xy=q=>[100+1080*q[0],449-184*q[1]];
       const fill=(points,color,alpha)=>{ctx.fillStyle=F.rgba(color,alpha);ctx.beginPath();F.line(ctx,[[xy(points[0])[0],449],...points.map(xy),[xy(points.at(-1))[0],449]]);ctx.closePath();ctx.fill();};
       part('Title','title',()=>{if(S.labels){text('Why detectors make mistakes',64,66,C.text,46);ctx.save();ctx.globalAlpha*=F.ease.out(H.reveal(S,.89,.96));text('Illustrative distributions and percentages',64,116,C.textDim);ctx.restore();}});
-      part('Human-written texts','region',()=>{fill(human,C.teal,.12);H.path(ctx,human.map(xy),1,C.tealLt,4);text('Human-written texts',80,185,C.tealLt);});
-      part('AI-written texts','region',()=>{fill(ai,C.blue,.12);H.path(ctx,ai.map(xy),1,C.blueLt,4);text('AI-written texts',820,185,C.blueLt);});
+      part('Human-written texts','region',()=>{fill(human,C.teal,.12);K.path(ctx,{points:human.map(xy),p:F.ease.out(R.progress(1)),trim:true,stroke:F.rgba(C.tealLt,1),width:4,dash:[]});text('Human-written texts',80,185,C.tealLt);});
+      part('AI-written texts','region',()=>{fill(ai,C.blue,.12);K.path(ctx,{points:ai.map(xy),p:F.ease.out(R.progress(1)),trim:true,stroke:F.rgba(C.blueLt,1),width:4,dash:[]});text('AI-written texts',820,185,C.blueLt);});
       part('Human text flagged as AI','region',()=>{
         fill(slice(human,s.threshold,1),C.coral,.55);
         text('Human text flagged as AI',64,592,C.coral);
@@ -49,7 +49,7 @@
       });
       part('Threshold','axis',()=>{
         const x=100+1080*s.threshold;
-        H.path(ctx,[[x,245],[x,450]],1,C.coral,4,[9,7]);
+        K.path(ctx,{points:[[x,245],[x,450]],p:F.ease.out(R.progress(1)),trim:true,stroke:F.rgba(C.coral,1),width:4,dash:[9,7]});
         text('Threshold',F.clamp(x,180,1080),235,C.coral,36,'center');
         if(!Number.isFinite(o.threshold)){
           const point=t=>[100+1080*state({t}).threshold,252];
@@ -60,8 +60,8 @@
         }
       });
       part('Decision rule','legend',()=>{text('Left: not flagged',100,680,C.textDim);text('Right: flagged as AI',1180,680,C.textDim,36,'right');});
-    } finally {H.end(ctx);}
+    });
     return s;
   }
-  H.register('aiDetector',{draw,state});
+  K.register('aiDetector',{draw,state});
 })();

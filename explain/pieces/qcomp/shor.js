@@ -9,7 +9,7 @@
    retries, RSA padding, key-size/resource prediction, or real cryptanalysis.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function model(){return {N:15,a:2,period:4,residues:[1,2,4,8,1],factors:[3,5],rsa:{p:61,q:53,n:3233,phi:3120,e:17,d:2753}};}
   function draw(ctx,V,o={}){
     o=o||{};const s=K.begin(ctx,V,o);try{const m=model(),step=K.stage(o,4);
@@ -54,5 +54,5 @@
       return m;
     }finally{ctx.restore();}
   }
-  K.register('qcompShor',{draw,model});
+  R.register('qcompShor',{draw,model});
 })();

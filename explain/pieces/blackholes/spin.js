@@ -4,7 +4,7 @@
    .radii(spin,theta) -> {horizon,staticLimit} in GM/c²; theta from spin axis.
    Parts nonspinning/{horizon,caption}, kerr/{ergosphere,horizon,spin-axis,drag,caption},
    boundary-key, model-note. t moves an external spin annotation, not an orbit. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   function radii(spin=.8,theta=Math.PI/2){const a=K.num(spin,.8,0,.98),th=K.num(theta,Math.PI/2);
     return {horizon:1+Math.sqrt(1-a*a),staticLimit:1+Math.sqrt(1-a*a*Math.cos(th)**2)};}
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>{const a=K.num(s.spin,.8,0,.98),unit=72,rh=radii(a).horizon*unit;
@@ -24,5 +24,5 @@
     K.group(ctx,s,'boundary-key',b=>{K.content(ctx,b,'horizon','Teal: horizon',56,160,{color:C.tealLt});K.content(ctx,b,'ergo','Ergosphere',1020,260,{color:C.blueLt});K.content(ctx,b,'blue','Blue region',1020,306,{color:C.blueLt});});
     K.note(ctx,s,'Ergosphere: outside horizon; cannot remain stationary.',641);
     K.note(ctx,s,'MODEL · r–θ coordinates, not proper distances or a photo.');
-  });}K.register('blackholesSpin',{draw,radii});
+  });}R.register('blackholesSpin',{draw,radii});
 })();

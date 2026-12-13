@@ -5,7 +5,7 @@
    Parts: dish/{agar,inhibition-zone,mould,bacteria/colony-0..17}, history,
    title, qualification. Does not imply all moulds produce penicillin. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'Moulds and penicillin','Fleming observed antibacterial activity in 1928');
     H.part(ctx,a,'dish','group',b=>{
@@ -36,5 +36,5 @@
       H.content(ctx,b,'development','Medicine came later.',680,514,{color:C.textDim});
     });
     H.note(ctx,a,'Conceptual inhibition zone; sizes and colours are symbolic.','Not all moulds make penicillin. This is not a culture guide.');
-  });}H.register('fungiPenicillin',{draw});
+  });}K.register('fungiPenicillin',{draw});
 })();

@@ -9,7 +9,7 @@
    Small boxes are symbols, not counted units. Editable for other processes. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, H = EX.econ2;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, H = EX.econ2, K=EX.kit;
   function model(o = {}) {
     const names = o.names === undefined ? ['Raw inputs', 'Mill', 'Factory', 'Warehouse', 'Shelf'] : o.names;
     const capacities = o.capacities === undefined ? [12, 10, 4, 8, 9] : o.capacities;
@@ -25,17 +25,17 @@
     return { ok: true, names: names.slice(), capacities: capacities.slice(), release, hours, stages, capacity, bottlenecks, throughput: incoming };
   }
   function draw(ctx, V, o = {}) {
-    const S = H.state(o), M = model(o);
+    const S = K.state(o,{labels:'boolean'}), M = model(o);
     H.stage(ctx, V, S, () => {
       if (!M.ok) return H.problem(ctx, S, M);
-      H.heading(ctx, 'A supply chain is only as fast as its constraint', 'Serial flow model; capacities in units / hour; input ' + H.num(M.release, 1) + ' / hour.', S);
-      M.stages.forEach((s, i) => window.EXPLAIN.parts.part(ctx,String(s.name),'group',()=> (H.part(ctx, S, i, 5, () => {
+      H.heading(ctx, 'A supply chain is only as fast as its constraint', 'Serial flow model; capacities in units / hour; input ' + K.format(M.release,{...H.locale,digits:1}) + ' / hour.', S);
+      M.stages.forEach((s, i) => K.scope(ctx,{id:String(s.name),kind:'group'},()=> (H.part(ctx, S, i, 5, () => {
         const x = 150 + i * 245, bottleneck = M.bottlenecks.includes(i);
         const lit = window.EXPLAIN.parts.hot(null,S.highlight === i) || (window.EXPLAIN.parts.hot(null,S.highlight === 'bottleneck') && bottleneck);
         H.panel(ctx, x - 105, 265, 210, 230, bottleneck ? C.coral : C.teal, lit ? S.emphasis : 0);
         H.icon(ctx, ['raw', 'factory', 'factory', 'warehouse', 'shelf'][i], x, 340, bottleneck ? C.coral : C.teal, S.t);
-        H.text(ctx, s.name, x, 432, S, { align: 'center' });
-        H.text(ctx, H.num(s.capacity, 1) + ' / h', x, 480, S, { align: 'center', color: bottleneck ? C.coral : C.tealLt });
+        H.text(ctx,s.name,x,432,S,H.center);
+        H.text(ctx, K.format(s.capacity,{...H.locale,digits:1}) + ' / h', x, 480, S, { align: 'center', color: bottleneck ? C.coral : C.tealLt });
         if (i < 4) {
           H.flow(ctx, [x + 76, 244], [x + 169, 244], S, C.amber, i / 4);
           const u = F.mod(S.t * .2 + i / 4, 1);
@@ -45,11 +45,11 @@
       const first = M.bottlenecks[0], at = 150 + first * 245;
       H.call(ctx, S, { x: at, y: 265, lx: F.clamp(at - 90, 60, 980), ly: 185, text: M.bottlenecks.length > 1 ? 'Tied constraint' : 'Bottleneck', color: C.coral });
       const queue = M.stages.find((s) => s.queueRate > 0);
-      H.annotation(ctx, 'Output: ' + H.num(M.throughput, 1) + ' units / hour', 60, 557, S, { size: 42, color: C.amber });
-      H.annotation(ctx, 'Chain capacity: ' + H.num(M.capacity, 1) + ' / hour', 680, 557, S, { size: 38 });
-      H.note(ctx, queue ? 'Queue before ' + queue.name + ': +' + H.num(queue.queueRate, 1) + ' / h; ' + H.num(queue.queue, 1) + ' after ' + H.num(M.hours, 1) + ' h.' : 'No queue grows: input does not exceed any stage capacity.', 620, S);
+      H.annotation(ctx, 'Output: ' + K.format(M.throughput,{...H.locale,digits:1}) + ' units / hour', 60, 557, S, { size: 42, color: C.amber });
+      H.annotation(ctx, 'Chain capacity: ' + K.format(M.capacity,{...H.locale,digits:1}) + ' / hour', 680, 557, S, { size: 38 });
+      H.note(ctx, queue ? 'Queue before ' + queue.name + ': +' + K.format(queue.queueRate,{...H.locale,digits:1}) + ' / h; ' + K.format(queue.queue,{...H.locale,digits:1}) + ' after ' + K.format(M.hours,{...H.locale,digits:1}) + ' h.' : 'No queue grows: input does not exceed any stage capacity.', 620, S);
       H.note(ctx, 'Empty initial queues; no transit delay or losses; symbolic boxes.', 676, S);
     });
   }
-  EX.supplyChain = { draw, model }; window.EXPLAIN.parts.attach(EX.supplyChain,'supplyChain'); EX.pieces.supplyChain = EX.supplyChain;
+  K.register('supplyChain',{ draw, model });
 })();

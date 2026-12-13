@@ -4,8 +4,8 @@
    Alphabet symbols remain when labels=false. A teaching wheel, not an artifact replica. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const shiftOf=n=>F.mod(Math.round(H.num(n,3)),26);
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,A='ABCDEFGHIJKLMNOPQRSTUVWXYZ',K=EX.kit;
+  const shiftOf=n=>F.mod(Math.round(K.num(n,3)),26);
   const encode=(text,shift=3)=>String(text).toUpperCase().replace(/[A-Z]/g,c=>A[F.mod(A.indexOf(c)+shiftOf(shift),26)]);
   H.register('intelCaesar',(ctx,o)=>{
     const shift=shiftOf(o.shift), n=A.indexOf(String(o.letter||'A').toUpperCase()[0]), k=n<0?0:n;

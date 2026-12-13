@@ -6,7 +6,7 @@
    axes and labels), marker (dot/ring), explanation, title, evidence.
    t pulses marker's emphasis ring; marker coordinates never drift with t. */
 (function(){
-  'use strict';const H=EXPLAIN.workpsychKit,C=FLAT.C;
+  'use strict';const K=window.EXPLAIN.kit,H=EXPLAIN.workpsychKit,C=FLAT.C;
   H.register('workpsychFlow',(ctx,s)=>{
     H.heading(ctx,s,'Flow: challenge and skill','Conceptual map · Csikszentmihalyi');
     const x=173,y=170,w=640,h=370;
@@ -32,7 +32,7 @@
         FLAT.text(ctx,'Perceived challenge →',0,0,{size:36,align:'center',color:hot?C.coral:C.text});
       });
     });
-    if(s.marker!==false){const mx=x+H.unit(s.skill,.72)*w,my=y+(1-H.unit(s.challenge,.75))*h;
+    if(s.marker!==false){const mx=x+K.unit(s.skill,.72)*w,my=y+(1-K.unit(s.challenge,.75))*h;
       H.group(ctx,'marker','mark',()=>{
         H.paint(ctx,s,'ring','mark',(q,hot)=>H.dot(ctx,mx,my,18+3*Math.sin(s.t*2),hot?C.coral:C.amber,true));
         H.paint(ctx,s,'dot','mark',(q,hot)=>H.dot(ctx,mx,my,8,hot?C.coral:C.amber));

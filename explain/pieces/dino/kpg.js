@@ -6,7 +6,7 @@
    taxon-specific reconstructions; timing and particle motion are illustrative. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C;
+  const F=window.FLAT,E=window.EXPLAIN,H=E.dinoHelpers,C=F.C,K=E.kit;
   function survivor(ctx,id,x,y,s,t){
     ctx.save();ctx.translate(x,y);ctx.scale(s,s);
     if(id==='birds')E.dinoTree.bird(ctx,95,0,1,t);
@@ -38,7 +38,7 @@
   }
   function draw(ctx,V,o={}){
     if(!H.begin(ctx,V,o))return;
-    const p=H.progress(o),t=H.time(o),phase=H.unit(o.phase,1);
+    const p=H.progress(o),t=H.time(o),phase=K.unit(o.phase,1);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'K–Pg extinction · 66 million years ago',o.view==='survivors'?'Some lineages survived; survival was selective.':'Chicxulub impact → worldwide environmental disruption',o)));
     if(o.view==='survivors'){
       const ids=['birds','mammals','crocodilians','turtles'],names=['Birds','Mammals','Crocodilians','Turtles'];
@@ -93,5 +93,5 @@
     }
     ctx.restore();
   }
-  H.register('kpg',{draw,survivor});
+  K.register('kpg',{draw,survivor});
 })();

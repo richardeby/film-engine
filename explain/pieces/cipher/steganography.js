@@ -7,7 +7,7 @@
    Lossless RGB storage only; this does not write or read an image file. */
 (function(){
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit;
+  const F=window.FLAT,EX=window.EXPLAIN,C=F.C,H=EX.cipherKit,K=EX.kit;
   function encode(o={}){return H.result(()=>{
     const character=String(o.character===undefined?'A':o.character),channels=o.channels===undefined?[100,102,104,106,108,110,112,114]:o.channels;
     H.require(character.length===1&&character.charCodeAt(0)>=32&&character.charCodeAt(0)<=126,'Use one printable ASCII character.');
@@ -17,7 +17,7 @@
   });}
   function draw(ctx,V,o={}){
     o=H.playback(o);
-    if(!H.begin(ctx,V,o))return;const m=encode(o),t=0,clock=o.clock,embed=H.unit(o.embed),active=H.index(o.highlight,8,7);
+    if(!H.begin(ctx,V,o))return;const m=encode(o),t=0,clock=o.clock,embed=K.unit(o.embed),active=H.index(o.highlight,8,7);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Steganography: pixel bits',m.error?'Least significant bit':m.character+' = '+m.byte+' = '+m.bits+' (ASCII; most significant bit first)')));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,'Original red channel',65,183)));window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,embed===1?'Encoded red channel':'Embedding red channel',715,183)));
@@ -43,5 +43,5 @@
     window.EXPLAIN.parts.link(ctx, 'caption', 'label', 'pixel-8/encoded/bit-8', () => (H.callout(ctx,o,{x:1099,y:213+7*48+18,lx:750,ly:655,text:'Least significant bit'})));
     H.end(ctx);
   }
-  H.register('steganography',{draw,encode});
+  K.register('steganography',{draw,encode});
 })();

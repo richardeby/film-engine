@@ -7,7 +7,10 @@
    scales(o) -> {x(value),y(value),box}; no data loaded or invented here. */
 (function () {
   'use strict';
+  const K=window.EXPLAIN.kit, Q=window.EXPLAIN.parts;
+  const {progress:pr,build:bd}=Q;
   const F = window.FLAT, H = EXPLAIN.earth2, C = F.C;
+  const O=H.optionsData;
   function scales(o = {}) {
     const b = Array.isArray(o.box) && o.box.length === 4 && o.box.every(Number.isFinite) && o.box[2] > 0 && o.box[3] > 0
       ? o.box : [150, 200, 980, 340];
@@ -17,28 +20,30 @@
       y: (v) => b[1] + b[3] - (v - yd[0]) / (yd[1] - yd[0]) * b[3] };
   }
   function draw(ctx, V, o = {}) {
-    const q = H.begin(ctx, V, o); if (!q) return;
+    const q=K.state({...o,p:pr(o.p || bd(o.p))},{labels:'boolean'});
+    return K.view(ctx,{view:V,scaleMin:0,alpha:K.number(o.alpha,O.number0)*F.ease.out(pr(q.p || bd(q.p))),
+      skip:pr(q.p || bd(q.p))<=0||K.number(o.alpha,O.number0)<=0||K.number(V?.s,{fallback:1})<=0},()=>{
     const S = scales(o), [x, y, w, h] = S.box;
-    H.leaf(ctx, "box", 'region', () => (H.box(ctx, x, y, w, h, C.ink, 0.34)));
+    K.box(ctx,{x,y,w,h,fill:F.rgba(C.ink,0.34),isolate:false,part:O.box});
     for (const tick of Array.isArray(o.yTicks) ? o.yTicks : []) {
       if (!Array.isArray(tick) || !Number.isFinite(tick[0])) continue;
       const py = S.y(tick[0]); if (py < y || py > y + h) continue;
-      H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x, py], [x + w, py]], C.blueLt, 1.5, 0.17)));
-      H.leaf(ctx, "text", 'label', () => (H.text(ctx, tick[1], x - 20, py + 12, window.EXPLAIN.parts.progress(q.p || window.EXPLAIN.parts.build(q.p)), { align: 'right', color: C.textDim })));
+      K.path(ctx,{points:[[x, py], [x + w, py]],stroke:F.rgba(C.blueLt,0.17),width:1.5,dash:[],part:O.line});
+      K.scope(ctx,O.text,() => (H.text(ctx, tick[1], x - 20, py + 12, pr(q.p || bd(q.p)), { align: 'right', color: C.textDim })));
     }
     for (const tick of Array.isArray(o.xTicks) ? o.xTicks : []) {
       if (!Array.isArray(tick) || !Number.isFinite(tick[0])) continue;
       const px = S.x(tick[0]); if (px < x || px > x + w) continue;
-      H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[px, y], [px, y + h]], C.blueLt, 1.5, 0.1)));
-      H.leaf(ctx, "text", 'label', () => (H.text(ctx, tick[1], px, y + h + 44, window.EXPLAIN.parts.progress(q.p || window.EXPLAIN.parts.build(q.p)), { align: 'center', color: C.textDim })));
+      K.path(ctx,{points:[[px, y], [px, y + h]],stroke:F.rgba(C.blueLt,0.1),width:1.5,dash:[],part:O.line});
+      K.scope(ctx,O.text,() => (H.text(ctx, tick[1], px, y + h + 44, pr(q.p || bd(q.p)), { align: 'center', color: C.textDim })));
     }
-    H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x, y], [x, y + h], [x + w, y + h]], C.blueLt, 2, 0.65)));
+    K.path(ctx,{points:[[x, y], [x, y + h], [x + w, y + h]],stroke:F.rgba(C.blueLt,0.65),width:2,dash:[],part:O.line});
     ctx.save(); ctx.beginPath(); ctx.rect(x - 1, y - 1, w + 2, h + 2); if (!EXPLAIN.parts.enabled(ctx)) ctx.clip();
     const list = Array.isArray(o.series) ? o.series : [];
-    list.forEach((s, i) => { return H.scope(ctx, (s && s.id || "series-" + i), 'region', () => {
+    list.forEach((s, i) => { return K.scope(ctx,{...O.region,id:s && s.id || "series-" + i},() => {
       if (!s || !Array.isArray(s.points)) return;
-      const reveal = F.ease.out(window.EXPLAIN.parts.progress(F.stagger(window.EXPLAIN.parts.progress(q.p || window.EXPLAIN.parts.build(q.p)), i, list.length, 0.25)));
-      const color = H.color(o, s.id, s.color || C.tealLt), groups = []; let group = [];
+      const reveal = F.ease.out(pr(F.stagger(pr(q.p || bd(q.p)), i, list.length, 0.25)));
+      const color = H.color(o,s.id,s.color || C.tealLt), groups = []; let group = [];
       const flush = () => { if (group.length) groups.push(group); group = []; };
       for (const a of s.points) {
         if (!Array.isArray(a) || !Number.isFinite(a[0]) || !Number.isFinite(a[1])) { flush(); continue; }
@@ -47,16 +52,16 @@
       flush();
       ctx.save(); ctx.beginPath(); ctx.rect(x, y - 1, w * reveal, h + 2); if (!EXPLAIN.parts.enabled(ctx)) ctx.clip();
       for (const g of groups) {
-        if (EXPLAIN.parts.enabled(ctx)) {for (const run of H.clipRuns(g,[x,y-1,w*reveal,h+2])) H.leaf(ctx, "line", 'edge', () => (H.line(ctx,run,color,Math.max(1,H.num(s.width,4)),1,Array.isArray(s.dash)?s.dash:[])));} else H.leaf(ctx, "line", 'edge', () => (H.line(ctx, g, color, Math.max(1, H.num(s.width, 4)), 1, Array.isArray(s.dash) ? s.dash : [])));
-        if (g.length === 1 && (!EXPLAIN.parts.enabled(ctx) || g[0][0]>=x && g[0][0]<=x+w*reveal && g[0][1]>=y-1 && g[0][1]<=y+h+1)) H.leaf(ctx, "dot", 'region', () => (H.dot(ctx, g[0][0], g[0][1], 4, color)));
+        if (EXPLAIN.parts.enabled(ctx)) {for (const run of H.clipRuns(g,[x,y-1,w*reveal,h+2])) K.path(ctx,{points:run,stroke:F.rgba(color,1),width:Math.max(1,K.number(s.width,{fallback:4})),dash:Array.isArray(s.dash)?s.dash:[],part:O.line});} else K.path(ctx,{points:g,stroke:F.rgba(color,1),width:Math.max(1, K.number(s.width,{fallback:4})),dash:Array.isArray(s.dash) ? s.dash : [],part:O.line});
+        if (g.length === 1 && (!EXPLAIN.parts.enabled(ctx) || g[0][0]>=x && g[0][0]<=x+w*reveal && g[0][1]>=y-1 && g[0][1]<=y+h+1)) K.marker(ctx,{x:g[0][0],y:g[0][1],rx:4,fill:F.rgba(color,1),isolate:false,part:O.dot});
       }
       ctx.restore();
     }); });
     if (Number.isFinite(o.cursor)) {
       const px = x + F.clamp(o.cursor) * w;
-      H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[px, y], [px, y + h]], C.coral, 2, 0.55 + 0.15 * Math.sin(q.t * 2), [6, 8])));
+      K.path(ctx,{points:[[px, y], [px, y + h]],stroke:F.rgba(C.coral,0.55 + 0.15 * Math.sin(q.t * 2)),width:2,dash:[6, 8],part:O.line});
     }
-    ctx.restore(); ctx.restore(); return S;
+    ctx.restore(); return S; });
   }
-  H.register('earthChart', { draw, scales });
+  K.register('earthChart',{ draw, scales });
 })();

@@ -8,10 +8,10 @@
    label,meaning}, count, note, status. t changes the icon's drawing angle only. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   function draw(ctx, V, o = {}) {
     K.stage(ctx, V, o, s => {
-      const compact = K.unit(o.compact, 0.5), radius = F.lerp(76, 18, compact);
+      const compact = H.unit(o.compact, 0.5), radius = F.lerp(76, 18, compact);
       K.title(ctx, s, 'Extra dimensions can be compact', 'Superstrings: 9 spatial dimensions + 1 time dimension');
       K.part(ctx, s, 'cylinder', 'group', q => {
         K.part(ctx, q, 'surface', 'region', r => {
@@ -53,5 +53,5 @@
       K.status(ctx, s);
     });
   }
-  K.register('stringsDimensions', { draw });
+  H.register('stringsDimensions', { draw });
 })();

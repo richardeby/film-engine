@@ -3,27 +3,32 @@
    sample(o,x,t) = A sin(n*pi*x/L) cos(2*pi*f*t); f=n*v/(2L).
    p,t,labels,highlight:'nodes'|'antinodes',alpha. No damping or driving transient. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.physics,C=F.C;
-  function sample(o={},x=0,t=H.time(o)){
-    const length=H.range(o.length,3,1,10),speed=H.range(o.speed,6,0.1,100),n=Math.round(H.range(o.harmonic,2,1,5)),amplitude=H.range(o.amplitude,0.4,0.01,1);
+  'use strict';
+  
+  const F=window.FLAT,EX=window.EXPLAIN,K=EX.kit,Q=EX.parts,H=EX.physics,C=F.C;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
+  function sample(o={},x=0,t=K.number(o.t)){
+    const length=K.number(o.length,O.n38),speed=K.number(o.speed,O.n39),n=Math.round(K.number(o.harmonic,O.n40)),amplitude=K.number(o.amplitude,O.n41);
     const frequency=n*speed/(2*length),wavelength=2*length/n;
-    return {length,speed,n,amplitude,frequency,wavelength,y:amplitude*Math.sin(n*Math.PI*H.num(x)/length)*Math.cos(F.TAU*frequency*H.num(t))};
+    return {length,speed,n,amplitude,frequency,wavelength,y:amplitude*Math.sin(n*Math.PI*K.number(x)/length)*Math.cos(F.TAU*frequency*K.number(t))};
   }
-  function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
+  function draw(ctx,V,o={}){o=K.state(o);K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
+      skip:bd(pr(o.p))<=0||o.alpha<=0},()=>{
     const s=sample(o),x0=120,w=1040,y=365,k=100/s.amplitude;
-    H.leaf(ctx, "title", 'title', () => (H.title(ctx,'Standing wave: fixed ends',`Harmonic n = ${s.n} • f = nv/(2L) = ${H.fmt(s.frequency)} Hz`,o)));
+    K.scope(ctx,O.heading,() => (H.title(ctx,'Standing wave: fixed ends',`Harmonic n = ${s.n} • f = nv/(2L) = ${H.fmt(s.frequency)} Hz`,o)));
     H.part(ctx,o,0,3,640,y,()=>{
-      H.reference(ctx, "left-support", 'region', () => (H.box(ctx,x0-14,y-125,20,250,C.tealDk,8)));H.reference(ctx, "right-support", 'region', () => (H.box(ctx,x0+w-6,y-125,20,250,C.tealDk,8)));
-      H.reference(ctx, "baseline", 'edge', () => (H.line(ctx,[[x0,y],[x0+w,y]],C.textDim,2,[5,8])));
-      for(const sign of [-1,1])H.scope(ctx, "detail-" + sign, 'region', () => (H.line(ctx,H.samples(x=>[x0+x/s.length*w,y-sign*100*Math.sin(s.n*Math.PI*x/s.length)],0,s.length),F.rgba(C.blueLt,0.3),2,[5,6])));
-      H.reference(ctx, "envelope", 'edge', () => (H.path(ctx,H.samples(x=>[x0+x/s.length*w,y-k*sample(o,x).y],0,s.length),C.tealLt,window.EXPLAIN.parts.progress(H.p(o)),6)));
-      for(let j=0;j<=s.n;j++)H.scope(ctx, "particle-" + j, 'region', () => (H.dot(ctx,x0+w*j/s.n,y,9,H.color(o,'nodes',C.coral))));
+      K.scope(ctx,{...O.ref,id:"left-support"},()=>H.box(ctx,x0-14,y-125,20,250,C.tealDk,8));K.scope(ctx,{...O.ref,id:"right-support"},()=>H.box(ctx,x0+w-6,y-125,20,250,C.tealDk,8));
+      K.scope(ctx,{...O.route,id:"baseline"},()=>H.line(ctx,[[x0,y],[x0+w,y]],C.textDim,2,[5,8]));
+      for(const sign of [-1,1])K.scope(ctx,{...O.region,id:"detail-" + sign},()=>H.line(ctx,H.samples(x=>[x0+x/s.length*w,y-sign*100*Math.sin(s.n*Math.PI*x/s.length)],0,s.length),F.rgba(C.blueLt,0.3),2,[5,6]));
+      K.scope(ctx,{...O.route,id:"envelope"},() => (H.path(ctx,H.samples(x=>[x0+x/s.length*w,y-k*sample(o,x).y],0,s.length),C.tealLt,K.progress(pr(o.p || bd(o.p)),{spread:.45}),6)));
+      for(let j=0;j<=s.n;j++)K.scope(ctx,{...O.region,id:"particle-" + j},() => (H.dot(ctx,x0+w*j/s.n,y,9,H.color(o,'nodes',C.coral))));
     });
-    H.reference(ctx, 'nodes', 'label', () => (H.call(ctx,o,'node: stays still',x0+w/s.n,y,70,570,{color:C.coral,name:'nodes'})));
+    K.scope(ctx,{...O.ref,id:'nodes'},() => (H.call(ctx,o,'node: stays still',x0+w/s.n,y,70,570,{color:C.coral,name:'nodes'})));
     const ax=x0+w/(2*s.n);
-    H.reference(ctx, 'antinodes', 'label', () => (H.call(ctx,o,'antinode: largest motion',ax,y-100,630,190,{color:C.tealLt,name:'antinodes'})));
-    H.leaf(ctx, "text", 'label', () => (H.text(ctx,`L = ${H.fmt(s.length)} m`,650,570,o)));H.leaf(ctx, "text", 'label', () => (H.text(ctx,`λ = ${H.fmt(s.wavelength)} m`,950,570,o)));
-    H.leaf(ctx, "Equal opposing waves • dashed curves show the displacement envelope.", 'label', () => (H.note(ctx,'Equal opposing waves • dashed curves show the displacement envelope.',o)));
+    K.scope(ctx,{...O.ref,id:'antinodes'},() => (H.call(ctx,o,'antinode: largest motion',ax,y-100,630,190,{color:C.tealLt,name:'antinodes'})));
+    K.scope(ctx,O.text,() => (H.text(ctx,`L = ${H.fmt(s.length)} m`,650,570,o)));K.scope(ctx,O.text,() => (H.text(ctx,`λ = ${H.fmt(s.wavelength)} m`,950,570,o)));
+    K.scope(ctx,{...O.label,id:"Equal opposing waves • dashed curves show the displacement envelope."},() => (H.note(ctx,'Equal opposing waves • dashed curves show the displacement envelope.',o)));
   });}
-  H.register('standingWave',{draw,sample});
+  K.register('standingWave',{draw,sample});
 })();

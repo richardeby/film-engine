@@ -6,7 +6,7 @@
    cursor, pattern, cycle-note, category-note. No other pack dependency.
    schedule (frozen rows), totalMinutes and at(minute) expose this same example. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   const schedule=Object.freeze([[0,'N1'],[5,'N2'],[20,'N3'],[55,'N2'],[80,'REM'],
     [90,'N2'],[108,'N3'],[137,'N2'],[165,'REM'],[180,'N2'],[200,'N3'],[215,'N2'],[250,'REM'],
     [270,'W'],[274,'N2'],[335,'REM'],[360,'N2'],[420,'REM'],[450,'W']].map(r=>Object.freeze(r)));
@@ -44,5 +44,5 @@
     H.annotation(ctx,'cycle-note','Illustrative ~90-min cycles; real cycle lengths vary.',640,650,o,{align:'center'});
     H.annotation(ctx,'category-note','Stage heights are categories, not a depth scale.',640,695,o,{align:'center',color:C.textDim});
   });}
-  H.register('dreamsHypnogram',{draw,schedule,totalMinutes:450,at});
+  K.register('dreamsHypnogram',{draw,schedule,totalMinutes:450,at});
 })();

@@ -5,7 +5,7 @@
    Parts: lifespan, healthspan, comparison; each owns band/healthy/limited/label.
    t pulses emphasis, p builds/fades, labels:false keeps content and colour keys, and suppresses annotations. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.longevityKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.longevityKit,C=window.FLAT.C,K=EX.kit;
   H.register('longevityHealthspan',(ctx,S)=>{
     const compare=S.mode==='compare';
     H.header(ctx,S,compare?'Healthspan within an equal lifespan':'Lifespan and healthspan','Concept diagram | illustrative lengths, not measured years');
@@ -20,9 +20,9 @@
       });
     }
     lane('lifespan',212,1,'Lifespan: total time alive',false);
-    lane('healthspan',365,H.unit(S.healthy,.72),'Healthspan: time in good health',true);
+    lane('healthspan',365,K.unit(S.healthy,.72),'Healthspan: time in good health',true);
     if(compare){
-      const a=H.unit(S.healthy,.72),b=H.unit(S.comparison,.9);
+      const a=K.unit(S.healthy,.72),b=K.unit(S.comparison,.9);
       lane('comparison',518,b,'Illustration: '+(b>a?'later':b<a?'earlier':'same')+' onset of poor health',true);
     }
     else{

@@ -5,9 +5,9 @@
    Selected products of alcoholic fermentation: glucose -> 2 ethanol + 2 CO2.
    No recipe, kinetic model, nuclear division, or universal yeast morphology. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
-    const bud=H.unit(a.bud,.6),radius=67*bud,bx=330+radius*.4,by=280-radius*.45;
+    const bud=K.unit(a.bud,.6),radius=67*bud,bx=330+radius*.4,by=280-radius*.45;
     H.title(ctx,a,'Yeasts and fermentation','Budding yeast example: Saccharomyces cerevisiae');
     H.part(ctx,a,'yeast','cell',b=>{
       H.part(ctx,b,'bud','cell',d=>{
@@ -37,5 +37,5 @@
     H.flow(ctx,a,'to-co2',[[926,403],[1041,326]],null);
     H.flow(ctx,a,'to-ethanol',[[926,410],[968,445]],null);
     H.note(ctx,a,'Per glucose: 2 ethanol + 2 CO₂; energy yield omitted.','Schematic, not to scale. Bud growth only; division omitted.');
-  });}H.register('fungiYeast',{draw});
+  });}K.register('fungiYeast',{draw});
 })();

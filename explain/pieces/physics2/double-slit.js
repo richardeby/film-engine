@@ -6,11 +6,11 @@
    Hits are a seeded sample of this distribution, not particle trajectories. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = window.EXPLAIN.physics2, C = F.C;
+  const F = window.FLAT, H = window.EXPLAIN.physics2, C = F.C,K=window.EXPLAIN.kit;
   function model(o = {}) {
     const D = H.bound(o.distinguishability, 0, 0, 1);
     return { D, visibility: Math.sqrt(1 - D * D), slitRatio: H.bound(o.slitRatio, 0.18, 0.05, 0.45),
-      fringes: H.bound(o.fringes, 4, 2, 8), phase: H.num(o.phase) };
+      fringes: H.bound(o.fringes, 4, 2, 8), phase: K.num(o.phase) };
   }
   function intensity(u, o = {}) {
     const m = model(o), a = Math.PI * m.slitRatio * m.fringes * u;
@@ -18,7 +18,7 @@
     return sinc * sinc * (1 + m.visibility * Math.cos(F.TAU * m.fringes * u + m.phase));
   }
   function hits(o = {}) {
-    const n = Math.floor(H.bound(o.count, 260, 0, 400)), R = F.rng(H.num(o.seed, 71));
+    const n = Math.floor(H.bound(o.count, 260, 0, 400)), R = F.rng(K.num(o.seed, 71));
     // Inverse CDF with fixed bins: bounded work, no rejection loop.
     const cdf = [0], bins = 720;
     for (let i = 0; i < bins; i++) cdf.push(cdf[i] + intensity(-1 + (i + 0.5) * 2 / bins, o));

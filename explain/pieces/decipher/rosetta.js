@@ -4,24 +4,25 @@
    Schematic slab and cartouches; sign positions illustrate shared sounds only.
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
+  'use strict';
+  const K=window.EXPLAIN.kit;const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // Four comparisons repeat the same test: a proposed sound from Ptolemy
     // reaches Cleopatra, then the matching pair gains its amber result.
-    H.title(ctx,o,'Rosetta Stone: royal names');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'Rosetta Stone: royal names',x:48,y:62,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'}),6):undefined);
     H.part(ctx,o,'stone','slab',hot=>{
-      H.text(ctx,'Rosetta Stone, 196 BC',48,115,hot||C.tealLt);
-      H.box(ctx,48,137,284,211,hot||C.tealLt);
-      ['Greek','Demotic','Hieroglyphic'].forEach((s,i)=>H.reveal(ctx,o,.17+i*.04,.17+i*.04,()=>{H.text(ctx,s,65,187+i*67,hot||C.text);if(i<2)H.line(ctx,[[64,205+i*67],[315,205+i*67]],hot||C.tealLt,2);}));
-      H.reveal(ctx,o,0.28,0.28,()=>{
-        H.line(ctx,[[350,150],[370,150],[370,335],[350,335]],hot||C.amber);
-      H.lines(ctx,['Same','decree'],388,230,hot||C.amber);
-      });
+      K.text(ctx,{text:'Rosetta Stone, 196 BC',x:48,y:115,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.box(ctx,{x:48,y:137,w:284,h:211,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      ['Greek','Demotic','Hieroglyphic'].forEach((s,i)=>(()=>{K.text(ctx,{text:s,x:65,y:187+i*67,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});if(i<2)K.path(ctx,{points:[[64,205+i*67],[315,205+i*67]],stroke:hot||C.tealLt,width:2,isolate:false});})());
+      (()=>{
+        K.path(ctx,{points:[[350,150],[370,150],[370,335],[350,335]],stroke:hot||C.amber,width:3,isolate:false});
+      K.text(ctx,{text:['Same','decree'],x:388,y:230,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct',leading:42});
+      })();
     },0);
     [['ptolemy','Ptolemy (Rosetta Stone)',121],['cleopatra','Cleopatra (Philae obelisk)',252]].forEach(([id,label,y],index)=>{
       H.part(ctx,o,id,'cartouche',hot=>{
-        H.text(ctx,label,578,y,hot||C.tealLt);
-        H.box(ctx,578,y+15,620,76,hot||C.tealLt,38);
+        K.text(ctx,{text:label,x:578,y:y,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+        K.box(ctx,{x:578,y:y+15,w:620,h:76,fill:C.navy,stroke:hot||C.tealLt,radius:38,width:3,isolate:false});
         [0,1,2,0,1,2,0].forEach((s,i)=>H.sign(ctx,604+i*82,y+36,s,hot||C.tealLt));
       },index+1);
     });
@@ -30,7 +31,7 @@
         const x=618+i*164;
         const start=1.2+i*3.2,end=start+2.2;
         [172,303].forEach(y=>H.resolve(ctx,y===172?1:H.progress(o,end,end+.7),[x-23,y-23,46,46],()=>{
-          H.dot(ctx,x,y,22,hot||C.amber);H.text(ctx,s,x,y+12,C.ink,36,'center');
+          K.marker(ctx,{x:x,y:y,rx:22,fill:hot||C.amber,isolate:false});K.text(ctx,{text:s,x:x,y:y+12,color:C.ink,size:36,align:'center',weight:500,enter:'direct'});
         }));
         H.overlay(ctx,o,()=>EX.motion.mover(ctx,o.clock,{
         start:start,end:(end)+.2*o.clockScale,trail:.25*o.clockScale,
@@ -42,16 +43,16 @@
       }));
         H.overlay(ctx,o,()=>EX.motion.arrival(ctx,F.seg(o.clock,end,(end)+.3*o.clockScale),[x-27,276,54,54]));
       });
-      H.text(ctx,'Schematic signs; shared p, t, o, l',578,389,hot||C.textDim);
+      K.text(ctx,{text:'Schematic signs; shared p, t, o, l',x:578,y:389,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
     },3);
     H.part(ctx,o,'timeline','timeline',hot=>{
       const rows=[['196 BC','Decree'],['1799','Found'],['1802','British Museum'],['1815','Philae obelisk','found'],['1819','Young reads','royal names'],['1822',"Champollion's",'Lettre'],['1824','Précis']];
-      rows.forEach((lines,i)=>H.reveal(ctx,o,[.32,.32,.32,.56,.49,.84,.87][i],[.32,.32,.32,.56,.49,.84,.87][i],()=>{
+      rows.forEach((lines,i)=>(()=>{
         const x=48+(i%4)*305,y=i<4?438:538;
-        H.line(ctx,[[x,y-15],[x+260,y-15]],hot||C.blueLt,2);
-        lines.forEach((s,j)=>H.text(ctx,s,x,y+18+j*38,hot||(j===0?C.amber:C.text)));
-      }));
+        K.path(ctx,{points:[[x,y-15],[x+260,y-15]],stroke:hot||C.blueLt,width:2,isolate:false});
+        lines.forEach((s,j)=>K.text(ctx,{text:s,x:x,y:y+18+j*38,color:hot||(j===0?C.amber:C.text),size:36,align:'left',weight:500,enter:'direct'}));
+      })());
     },4);
-    H.note(ctx,o,['Royal-name step only; not a reproduction.']);
-  });}H.register('decRosetta',{draw});
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['Royal-name step only; not a reproduction.'],x:48,y:686,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:42}),7):undefined);
+  });}K.register('decRosetta',{draw});
 })();

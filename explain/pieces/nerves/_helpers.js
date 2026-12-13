@@ -6,17 +6,15 @@
    Teaching labels are 36 design px. See docs/nerves/ASSETS-NERVES.md. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={};
-  H.num=(v,d=0)=>Number.isFinite(v)?v:d;
-  H.unit=(v,d=1)=>F.clamp(H.num(v,d));
-  H.time=o=>H.num(o.t);
-  H.q=o=>H.unit(P.progress(H.unit(o.p)));
-  H.hot=(o,id)=>H.unit(Number(P.hot(id,typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):o.highlight&&typeof o.highlight==='object'?H.num(o.highlight[id]):H.num(o.highlight))),0);
+  const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,P=EX.parts,C=F.C,H={};
+  H.time=o=>K.num(o.t);
+  H.q=o=>K.unit(P.progress(K.unit(o.p)));
+  H.hot=(o,id)=>K.unit(Number(P.hot(id,typeof o.highlight==='string'?+(o.highlight===id):Array.isArray(o.highlight)?+o.highlight.includes(id):o.highlight&&typeof o.highlight==='object'?K.num(o.highlight[id]):K.num(o.highlight))),0);
   H.col=(o,id,c)=>F.mixHex(c,C.coral,H.hot(o,id));
   H.begin=(ctx,V,o)=>{
-    V=V||{};ctx.save();ctx.translate(H.num(V.ox),H.num(V.oy));
-    const s=Math.max(.001,H.num(V.s,1));ctx.scale(s,s);
-    ctx.globalAlpha*=H.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';
+    V=V||{};ctx.save();ctx.translate(K.num(V.ox),K.num(V.oy));
+    const s=Math.max(.001,K.num(V.s,1));ctx.scale(s,s);
+    ctx.globalAlpha*=K.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';
   };
   H.group=(ctx,id,kind,fn)=>P.part(ctx,id,kind,fn);
   // Own a reused illustration as one part. The base neuron's absolute internal
@@ -37,7 +35,7 @@
   H.stroke=(ctx,pts,color,width,o,dash)=>H.paint(ctx,o,q=>{ctx.strokeStyle=color;ctx.lineWidth=width;if(dash)ctx.setLineDash(dash);ctx.beginPath();F.line(ctx,F.sub(F.poly(pts),0,F.ease.out(q)));ctx.stroke();});
   H.edge=(ctx,id,pts,o,color=C.amber,options={})=>H.group(ctx,id,'edge',()=>{
     H.paint(ctx,o,q=>{const col=H.col(o,id,color);F.arrow(ctx,pts,F.ease.out(q),{color:col,width:4,head:11,smooth:false});
-      if(o.animate!==false&&options.signal!==false){const u=F.mod(H.time(o)*.23+H.num(options.offset),1);if(u<=F.ease.out(q))F.spark(ctx,F.poly(pts),u,.08,C.amber,3,.7);}
+      if(o.animate!==false&&options.signal!==false){const u=F.mod(H.time(o)*.23+K.num(options.offset),1);if(u<=F.ease.out(q))F.spark(ctx,F.poly(pts),u,.08,C.amber,3,.7);}
     });
   });
   H.brain=(ctx,x,y,s,o,id='brain')=>H.group(ctx,id,'region',()=>{
@@ -55,7 +53,6 @@
       H.stroke(ctx,[[640+side*47,603],[640+side*68,609]],C.dusk,30,o);
     }
   });
-  H.register=(name,api)=>{if(EX[name]||EX.pieces[name])throw Error('nerves duplicate export: '+name);P.attach(api,name,2);EX[name]=api;EX.pieces[name]=api;};
   EX.nervesKit=H;
 
   // Diagram content survives labels:false; annotation helpers keep their guards.

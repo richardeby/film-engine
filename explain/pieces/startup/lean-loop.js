@@ -4,7 +4,7 @@
    Parts: build, measure, learn, build-measure, measure-learn, learn-build,
    hypothesis, title, note. Cards own their title/detail labels. */
 (function(){'use strict';
-  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit;
+  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit, K=E.kit;
   function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
     H.heading(ctx,S,'Build → measure → learn','Test an assumption, gather evidence, then decide.');
     const nodes=[['build',56,205,'Build',['Small experiment'],C.teal],['measure',856,205,'Measure',['Observe behavior'],C.blue],['learn',456,438,'Learn',['Revise the idea'],C.amber]];
@@ -17,9 +17,8 @@
       H.lines(ctx,S,'detail',a[4],a[1]+24,a[2]+116,q);
     },i,3));
     H.part(ctx,S,'hypothesis','label',q=>{
-      H.text(ctx,S,'line-1','What must',640,343,q,{align:'center',color:C.amberCore});
-      H.text(ctx,S,'line-2','be true?',640,387,q,{align:'center',color:C.amberCore});
+      H.lines(ctx,S,'line',['What must','be true?'],640,343,q,{align:'center',color:C.amberCore});
     });
     H.note(ctx,S,['Plan the evidence before building the experiment.','Simplified: learn, then pivot or persevere.']);
-  });}H.register('startupLeanLoop',{draw});
+  });}K.register('startupLeanLoop',{draw});
 })();

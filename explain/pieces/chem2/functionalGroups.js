@@ -4,7 +4,7 @@
    Inert connectivity cards, neutral example structures; no reaction mechanism. */
 (function () {
   'use strict';
-  const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C;
+  const EX=window.EXPLAIN,H=EX.chem2,C=window.FLAT.C,K=EX.kit;
   const groups={hydroxyl:['hydroxyl','ethanol','–OH'],carbonyl:['carbonyl','ethanal','C=O'],carboxyl:['carboxyl','aceticAcid','–C(=O)OH'],amine:['amine','methylamine','–NH₂'],ester:['ester','methylAcetate','–C(=O)O–']};
   function draw(ctx,V,raw={}) { H.panel(ctx,V,raw,o=>{
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,'Carbon chemistry · functional groups',o)));
@@ -18,5 +18,5 @@
     }); });
     H.leaf(ctx, "Simplified: neutral examples; flat connectivity, not 3D shape.", 'label', () => (H.note(ctx,'Simplified: neutral examples; flat connectivity, not 3D shape.',o)));
   }); }
-  H.register('functionalGroups',{draw,groups});
+  K.register('functionalGroups',{draw,groups});
 })();

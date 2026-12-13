@@ -7,10 +7,8 @@
    Helpers never change supplied data. Invalid records are skipped by pieces. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (v, fallback = 0) => typeof v === 'number' && Number.isFinite(v) ? v : fallback;
-  H.unit = (v, fallback = 1) => F.clamp(H.num(v, fallback));
   H.list = (v, fallback = []) => Array.isArray(v) ? v.filter(x => x && typeof x === 'object') : fallback;
   H.validYear = y => Number.isInteger(y) && y !== 0;
   H.year = y => H.validYear(y) ? (y < 0 ? y + 1 : y) : null;
@@ -22,14 +20,14 @@
   };
   H.domain = (d, fallback) => Array.isArray(d) && d.length === 2 && d.every(H.validYear) && H.year(d[1]) > H.year(d[0]) ? d : fallback;
   H.yearX = (y, d, x, w) => x + (H.year(y) - H.year(d[0])) / (H.year(d[1]) - H.year(d[0])) * w;
-  H.state = o => ({ p: H.unit(o.p), t: H.num(o.t), labels: o.labels !== false });
-  H.hot = (o, id) => typeof o.highlight === 'string' ? +(o.highlight === id) : Array.isArray(o.highlight) ? +o.highlight.includes(id) : o.highlight && typeof o.highlight === 'object' ? H.unit(o.highlight[id], 0) : 0;
+  H.state = o => ({ p: K.unit(o.p), t: K.num(o.t), labels: o.labels !== false });
+  H.hot = (o, id) => typeof o.highlight === 'string' ? +(o.highlight === id) : Array.isArray(o.highlight) ? +o.highlight.includes(id) : o.highlight && typeof o.highlight === 'object' ? K.unit(o.highlight[id], 0) : 0;
   H.begin = (ctx, V, o) => {
-    const p = H.unit(o.p), a = H.unit(o.alpha);
+    const p = K.unit(o.p), a = K.unit(o.alpha);
     if (!window.EXPLAIN.parts.build(p) || !a) return false;
     V = V || {};
-    ctx.save(); ctx.translate(H.num(V.ox), H.num(V.oy));
-    const s = Math.max(0.001, H.num(V.s, 1)); ctx.scale(s, s);
+    ctx.save(); ctx.translate(K.num(V.ox), K.num(V.oy));
+    const s = Math.max(0.001, K.num(V.s, 1)); ctx.scale(s, s);
     ctx.globalAlpha *= a; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     return true;
   };
@@ -69,7 +67,6 @@
       H.text(ctx, H.date(tick), xx, y - 20, p, { align: 'center', color: C.textDim });
     }
   };
-  H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name,2,['draw','chart']); EX[name] = api; EX.pieces[name] = api; };
   EX.histkit = H;
 
   // Movable semantic parts. Decorators are dormant on ordinary draws.

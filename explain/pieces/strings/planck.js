@@ -6,7 +6,7 @@
    returns lengthM,timeS,energyGeV from the stated SI values. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   function constants() {
     const hbar = 1.054571817e-34, G = 6.67430e-11, c = 299792458, e = 1.602176634e-19;
     return { lengthM: Math.sqrt(hbar * G / c ** 3), timeS: Math.sqrt(hbar * G / c ** 5),
@@ -50,5 +50,5 @@
         { color: C.textDim, weight: 400 });
     });
   }
-  K.register('stringsPlanck', { draw, constants });
+  H.register('stringsPlanck', { draw, constants });
 })();

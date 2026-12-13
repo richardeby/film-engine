@@ -4,6 +4,7 @@
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
   'use strict';
+  const K=window.EXPLAIN.kit;
   const EX=window.EXPLAIN,H=EX.aihiring,C=window.FLAT.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // A single consent/data/request flow. Checklist and every destination are
@@ -16,46 +17,46 @@
       {key:'share',owner:'vendor',start:8.8,end:10.2,route:[[1120,355],[1120,377],[680,377]],target:[475,388,660,54],grow:.5},
       {key:'delete',owner:'deletion',start:11.1,end:13.7,route:[[520,474],[610,474],[660,514]],label:u=>'Day '+Math.round(30*u),labelWidth:120,target:[730,448,485,100],grow:1}
     ];
-    H.title(ctx,o,'Candidate data: Illinois video interviews');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'Candidate data: Illinois video interviews',x:64,y:72,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'})):undefined);
     H.part(ctx,o,'checklist','checklist',hot=>{
-      H.box(ctx,64,108,350,235,hot||C.tealLt);H.text(ctx,'Before recording',84,150,hot||C.tealLt);
-      ['Notice','Explanation','Consent'].forEach((s,i)=>{const y=205+i*54;H.growLine(ctx,[[86,y-10],[96,y],[113,y-24]],H.effect(o,['notice','explain','consent'][i]),hot||C.tealLt);H.text(ctx,s,130,y,hot||C.text);});
-      H.reveal(ctx,o,.44,()=>H.arrow(ctx,[[427,224],[468,224]],hot||C.amber));
+      K.box(ctx,{x:64,y:108,w:350,h:235,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});K.text(ctx,{text:'Before recording',x:84,y:150,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      ['Notice','Explanation','Consent'].forEach((s,i)=>{const y=205+i*54;K.path(ctx,{points:[[86,y-10],[96,y],[113,y-24]],stroke:hot||C.tealLt,width:3,p:H.effect(o,['notice','explain','consent'][i]),trim:true,isolate:false});K.text(ctx,{text:s,x:130,y:y,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});});
+      (()=>K.path(ctx,{points:[[427,224],[468,224]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true}))();
     },0);
     H.part(ctx,o,'applicant','card',hot=>{
-      H.box(ctx,485,108,730,235,hot||C.blueLt);
-      ['Applicant J (fictional)','Video interview','Example Co. (fictional)','Illinois-based role'].forEach((s,i)=>H.text(ctx,s,510,150+i*54,hot||(i===0?C.tealLt:C.text)));
+      K.box(ctx,{x:485,y:108,w:730,h:235,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      ['Applicant J (fictional)','Video interview','Example Co. (fictional)','Illinois-based role'].forEach((s,i)=>K.text(ctx,{text:s,x:510,y:150+i*54,color:hot||(i===0?C.tealLt:C.text),size:36,align:'left',weight:500,enter:'direct'}));
     },1);
     H.part(ctx,o,'vendor','route',hot=>{
-      H.arrow(ctx,[[1120,355],[1120,377],[680,377]],hot||C.amber);
-      H.text(ctx,'Share only with',84,408,hot||C.text);
-      H.text(ctx,'Evaluation vendor (fictional)',485,424,hot||C.tealLt);
-      H.growLine(ctx,[[485,437],[1024,437]],H.effect(o,'share'),hot||C.tealLt);
+      K.path(ctx,{points:[[1120,355],[1120,377],[680,377]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
+      K.text(ctx,{text:'Share only with',x:84,y:408,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'Evaluation vendor (fictional)',x:485,y:424,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[485,437],[1024,437]],stroke:hot||C.tealLt,width:3,p:H.effect(o,'share'),trim:true,isolate:false});
     },2);
     H.part(ctx,o,'deletion','timeline',hot=>{
-      H.text(ctx,'Day 0: deletion request',64,486,hot||C.amber);
+      K.text(ctx,{text:'Day 0: deletion request',x:64,y:486,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
       // Video and backup are one record group: the request removes both.
       // No other geometry moves while the group contracts to empty.
       const remaining=1-H.effect(o,'delete');
       if(remaining>0){
         ctx.save();ctx.translate(350,524);ctx.scale(remaining,1);
-        H.box(ctx,0,-20,62,38,hot||C.blueLt);H.box(ctx,78,-20,62,38,hot||C.blueLt);
-        H.line(ctx,[[24,-10],[40,-1],[24,8],[24,-10]],hot||C.tealLt);
-        H.line(ctx,[[95,-7],[124,-7]],hot||C.tealLt);H.line(ctx,[[95,4],[124,4]],hot||C.tealLt);
+        K.box(ctx,{x:0,y:-20,w:62,h:38,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.box(ctx,{x:78,y:-20,w:62,h:38,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+        K.path(ctx,{points:[[24,-10],[40,-1],[24,8],[24,-10]],stroke:hot||C.tealLt,width:3,isolate:false});
+        K.path(ctx,{points:[[95,-7],[124,-7]],stroke:hot||C.tealLt,width:3,isolate:false});K.path(ctx,{points:[[95,4],[124,4]],stroke:hot||C.tealLt,width:3,isolate:false});
         ctx.restore();
       }
-      H.reveal(ctx,o,.76,()=>{
-      H.arrow(ctx,[[520,474],[690,474]],hot||C.amber);
-      H.text(ctx,'By day 30:',740,486,hot||C.amber);
-      H.text(ctx,'Video and backups deleted',740,532,hot||C.text);
-      H.growLine(ctx,[[740,543],[1200,543]],H.effect(o,'delete'),hot||C.amber,5);
-      });
+      (()=>{
+      K.path(ctx,{points:[[520,474],[690,474]],stroke:hot||C.amber,width:2,alpha:.28,isolate:true});
+      K.text(ctx,{text:'By day 30:',x:740,y:486,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
+      K.text(ctx,{text:'Video and backups deleted',x:740,y:532,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      K.path(ctx,{points:[[740,543],[1200,543]],stroke:hot||C.amber,width:5,p:H.effect(o,'delete'),trim:true,isolate:false});
+      })();
     },3);
     H.part(ctx,o,'principles','tiles',hot=>{
-      H.text(ctx,'GDPR',64,576,hot||C.blueLt);
-      [['Purpose',64,250],['Minimise',340,260],['Keep only as long as needed',625,590]].forEach(([s,x,w])=>{H.box(ctx,x,590,w,55,hot||C.tealLt);H.text(ctx,s,x+14,630,hot||C.text);});
+      K.text(ctx,{text:'GDPR',x:64,y:576,color:hot||C.blueLt,size:36,align:'left',weight:500,enter:'direct'});
+      [['Purpose',64,250],['Minimise',340,260],['Keep only as long as needed',625,590]].forEach(([s,x,w])=>{K.box(ctx,{x:x,y:590,w:w,h:55,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});K.text(ctx,{text:s,x:x+14,y:630,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});});
     },4);
-    if(o.labels)H.part(ctx,o,'limits','label',hot=>H.text(ctx,'One applicant; rules differ by place. Not legal advice.',64,695,hot||C.textDim));
+    if(o.labels)H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:'One applicant; rules differ by place. Not legal advice.',x:64,y:695,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'}));
   });}
-  H.register('aihCandidateData',{draw});
+  K.register('aihCandidateData',{draw});
 })();

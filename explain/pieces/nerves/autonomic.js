@@ -5,7 +5,7 @@
    Airway sympathetic dilation is mainly circulating adrenaline, not a direct
    paired nerve supply. Most vessels and sweat glands lack parasympathetic supply. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
+  'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
   const organs=[
     {id:'pupil',name:'Pupil',sym:['Dilates'],para:['Constricts']},
     {id:'heart',name:'Heart',sym:['Rate increases'],para:['Rate decreases']},
@@ -17,7 +17,7 @@
     {id:'vessels',name:'Most vessels',sym:['Constrict'],para:['Little direct supply']}
   ];
   function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
-    const page=H.num(o.page)===1?1:0;
+    const page=K.num(o.page)===1?1:0;
     H.group(ctx,'column-headings','legend',()=>{H.content(ctx,'organ','Organ',72,159,o,{color:C.textDim});H.content(ctx,'sympathetic','Sympathetic',382,159,o,{size:40,color:C.tealLt});H.content(ctx,'parasympathetic','Parasympathetic',804,159,o,{size:40,color:C.blueLt});});
     organs.slice(page*4,page*4+4).forEach((r,i)=>H.group(ctx,r.id,'row',()=>{
       const y=194+i*102;
@@ -29,5 +29,5 @@
     }));
     H.note(ctx,page?['Selected effects; receptor and tissue context matter.','Both divisions stimulate salivary secretion.']:['*Airway dilation: mainly circulating adrenaline.','Selected effects; the divisions can be active together.'],o);
   }finally{ctx.restore();}}
-  H.register('nervesAutonomic',{draw,organs});
+  K.register('nervesAutonomic',{draw,organs});
 })();

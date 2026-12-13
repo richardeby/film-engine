@@ -4,9 +4,9 @@
    Condensation shows the formal net joining of TWO glycine molecules; this is
    a peptide-link teaching model, NOT ribosomal protein synthesis. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
   function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
-    const cond=o.mode==='condensation',u=H.unit(o.u,F.seg(o.t,1,5));
+    const cond=o.mode==='condensation',u=K.unit(o.u,F.seg(o.t,1,5));
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,cond?'Peptide condensation · formal net reaction':'Addition polymer · ethene to polyethylene',o)));
     if(!cond){
       {H.leaf(ctx, "n CH₂=CH₂", 'label', () => (H.text(ctx,'n CH₂=CH₂',270,155,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center',size:40})));H.leaf(ctx, "[–CH₂–CH₂–]ₙ", 'label', () => (H.text(ctx,'[–CH₂–CH₂–]ₙ',950,155,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center',size:40})));}
@@ -39,5 +39,5 @@
       H.reference(ctx, 'bond', 'label', () => (H.call(ctx,Object.assign({},o,{p:product}),bondX,467,370,565,'peptide bond','A longer chain is a polypeptide.','right','bond')));
       H.leaf(ctx, "Formal model: cells use activated substrates and energy.", 'label', () => (H.note(ctx,'Formal model: cells use activated substrates and energy.',o)));
     }
-  });}H.register('polymer',{draw});
+  });}K.register('polymer',{draw});
 })();

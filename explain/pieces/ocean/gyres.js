@@ -6,15 +6,15 @@
    orbit(hemisphere,u,cx,cy) gives a local point on a displayed current loop. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.oceanHelpers,C=F.C;
+  const {oceanHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
   function orbit(hemisphere,u,cx,cy) {
     const a=-Math.PI/2+(hemisphere==='south'?-1:1)*F.TAU*u;
     return [cx+160*Math.cos(a),cy+115*Math.sin(a)];
   }
   function draw(ctx,V,options={}) {
-    const o=H.options(options);if(!H.begin(ctx,V,o))return;
+    const o=K.state(options,{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     H.title(ctx,o,'Surface currents and subtropical gyres');
-    ['north','south'].forEach((hem,i)=> { return window.EXPLAIN.parts.part(ctx,String(hem),'group',()=>{
+    ['north','south'].forEach((hem,i)=> { return P.part(ctx,String(hem),'group',()=>{
       if(o.hemisphere && o.hemisphere!=='both' && o.hemisphere!==hem)return;
       const cx=o.hemisphere==='north'||o.hemisphere==='south'?640:i===0?330:950, cy=380;
       H.item(ctx,o,i,2,cx,cy,p=> {
@@ -31,7 +31,7 @@
       H.text(ctx,o,hem==='north'?'turns motion right':'turns motion left',cx,404,{align:'center'});
       H.text(ctx,o,hem==='north'?'Northern Hemisphere':'Southern Hemisphere',cx,610,{align:'center'});
     }); });
-    H.note(ctx,o,'Dashed: winds · Solid: currents · Basins constrain flow.');ctx.restore();
+    H.note(ctx,o,'Dashed: winds · Solid: currents · Basins constrain flow.');});
   }
-  H.register('gyres',{draw,orbit});
+  K.register('gyres',{draw,orbit});
 })();

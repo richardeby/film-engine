@@ -6,7 +6,7 @@
    Parts: protected/{bar,label}, interrupted/{sleep-1..4,gap-1..3,label},
    attention, priority-note, schematic-note, optional-note. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   function draw(ctx,V,o={}){o=H.options(o);H.view(ctx,V,o,()=>{
     const count=Math.floor(F.clamp(H.num(o.interruptions,3),0,3));
     H.annotation(ctx,'priority-note',"Don't trade away sleep",640,152,o,{align:'center',size:48});
@@ -32,5 +32,5 @@
     H.annotation(ctx,'schematic-note','Concept diagram; not a measured night.',640,627,o,{align:'center',color:C.textDim});
     H.annotation(ctx,'optional-note','Lucidity is optional. Adequate sleep matters.',640,684,o,{align:'center'});
   });}
-  H.register('dreamsSleepPriority',{draw});
+  K.register('dreamsSleepPriority',{draw});
 })();

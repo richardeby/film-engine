@@ -7,11 +7,11 @@
    A proposer is not unilateral consensus; checks are not drawn as finality. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.coinHelpers,K=window.EXPLAIN.kit;
   function select(o = {}) {
-    const given = o.stakes, weights = Array.isArray(given) && given.length === 4 && given.every(x => H.num(x) > 0 && x <= 1e9) ? given.slice() : [1, 2, 3, 4];
+    const given = o.stakes, weights = Array.isArray(given) && given.length === 4 && given.every(x => K.num(x) > 0 && x <= 1e9) ? given.slice() : [1, 2, 3, 4];
     const total = weights.reduce((a, b) => a + b, 0), shares = weights.map(x => x / total);
-    const pick = o.pick === undefined ? F.rng(H.int(o.seed, 7, 0, 1e6) + Math.floor(Math.max(0, H.num(o.t)) / 4))() : Math.min(1 - Number.EPSILON, H.unit(o.pick));
+    const pick = o.pick === undefined ? F.rng(H.int(o.seed, 7, 0, 1e6) + Math.floor(Math.max(0, K.num(o.t)) / 4))() : Math.min(1 - Number.EPSILON, H.unit(o.pick));
     let sum = 0, index = 3;
     for (let i = 0; i < 4; i++) { sum += shares[i]; if (pick < sum) { index = i; break; } }
     return { weights, total, shares, index, pick };

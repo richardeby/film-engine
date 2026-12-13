@@ -6,7 +6,7 @@
    exact toy counts; no claim that antibiotics kill every susceptible cell. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const DATA = [
     { id: 'variation', label: '1  Before exposure', susceptible: 10, resistant: 2, caption: '2 resistant / 12' },
     { id: 'selection', label: '2  During exposure', susceptible: 0, resistant: 2, caption: '2 survivors' },
@@ -20,7 +20,7 @@
   }
   function draw(ctx, V, options = {}) {
     H.draw(ctx, V, options, (o) => {
-      const treatment = F.clamp(H.num(o.treatment, 2), 0, 2);
+      const treatment = F.clamp(K.num(o.treatment, 2), 0, 2);
       window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Antibiotic resistance is evolution in action', 'Resistant bacteria survive and can pass resistance to descendants')));
       DATA.forEach((d, k) => { return window.EXPLAIN.parts.part(ctx, d.id, 'group', () => {
         const p = H.build(o, k, 3) * (k === 0 ? 1 : F.clamp(treatment - k + 1));
@@ -44,5 +44,5 @@
       window.EXPLAIN.parts.leaf(ctx, "label-illustrative-counts-mutation-and-gene-transfer-can-supply-variat", 'label', () => (H.note(ctx, o, 'Illustrative counts; mutation and gene transfer can supply variation.')));
     });
   }
-  H.register('antibioticResistance', { draw, snapshots: () => DATA.map((d) => Object.assign({}, d)) });
+  K.register('antibioticResistance', { draw, snapshots: () => DATA.map((d) => Object.assign({}, d)) });
 })();

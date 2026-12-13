@@ -4,20 +4,21 @@
    Invented squiggles and schematic book, not a manuscript reproduction.
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
+  'use strict';
+  const K=window.EXPLAIN.kit;const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
     // A sample of parchment yields a date for the material, then that date
     // returns to the book. It never travels to the ink or the hypotheses.
-    H.title(ctx,o,'Voynich manuscript: not deciphered');
+    (o.labels?H.part(ctx,o,'title','title',hot=>K.text(ctx,{text:'Voynich manuscript: not deciphered',x:48,y:62,color:hot||C.text,size:44,align:'left',weight:500,enter:'direct'}),6):undefined);
     H.part(ctx,o,'codex','book',hot=>{
-      H.text(ctx,'Beinecke MS 408',48,120,hot||C.tealLt);
-      H.box(ctx,48,143,540,210,hot||C.tealLt);H.line(ctx,[[318,151],[318,344]],hot||C.tealLt);
-      H.reveal(ctx,o,0.18,0.23,()=>{
+      K.text(ctx,{text:'Beinecke MS 408',x:48,y:120,color:hot||C.tealLt,size:36,align:'left',weight:500,enter:'direct'});
+      K.box(ctx,{x:48,y:143,w:540,h:210,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});K.path(ctx,{points:[[318,151],[318,344]],stroke:hot||C.tealLt,width:3,isolate:false});
+      (()=>{
         for(let page=0;page<2;page++)for(let row=0;row<4;row++){
-        const points=Array.from({length:18},(_,i)=>[70+page*270+i*12,175+row*46+Math.sin(i*1.7+row)*8]);H.line(ctx,points,hot||C.textDim,3);
+        const points=Array.from({length:18},(_,i)=>[70+page*270+i*12,175+row*46+Math.sin(i*1.7+row)*8]);K.path(ctx,{points:points,stroke:hot||C.textDim,width:3,isolate:false});
       }
-      H.text(ctx,'script (not copied)',48,394,hot||C.textDim);
-      });
+      K.text(ctx,{text:'script (not copied)',x:48,y:394,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct'});
+      })();
       H.overlay(ctx,o,()=>EX.motion.mover(ctx,o.clock,{
         start:1.4,end:6.1+.2*o.clockScale,trail:.25*o.clockScale,
         color:hot||C.amber,minWidth:64,
@@ -29,16 +30,16 @@
       H.overlay(ctx,o,()=>EX.motion.arrival(ctx,F.seg(o.clock,13,13+.3*o.clockScale),[48,143,540,210]));
     },0);
     H.part(ctx,o,'section-tabs','tabs',hot=>{
-      [['Plants'],['Stars'],['Bathing','figures'],['Medallions'],['Herbs and jars'],['Starred text']].forEach((lines,i)=>H.reveal(ctx,o,.28+i*.025,.28+i*.025,()=>{
+      [['Plants'],['Stars'],['Bathing','figures'],['Medallions'],['Herbs and jars'],['Starred text']].forEach((lines,i)=>(()=>{
         const x=48+(i%2)*306,y=414+Math.floor(i/2)*79;
-        H.box(ctx,x,y,290,73,hot||C.tealLt);H.lines(ctx,lines,x+10,y+32,hot||C.text,36);
-      }));
+        K.box(ctx,{x:x,y:y,w:290,h:73,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});K.text(ctx,{text:lines,x:x+10,y:y+32,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:36});
+      })());
     },1);
     H.part(ctx,o,'parchment-date','card',hot=>{
-      H.box(ctx,680,98,552,212,hot||C.blueLt);
-      H.text(ctx,'Parchment:',700,141,hot||C.text);
-      H.resolve(ctx,H.progress(o,6.1,7.5),[696,152,532,96],()=>H.lines(ctx,['early 15th century','(radiocarbon, 1404-1438)'],700,189,hot||C.text,48));
-      H.reveal(ctx,o,.56,.56,()=>H.text(ctx,'Ink not dated',700,285,hot||C.text));
+      K.box(ctx,{x:680,y:98,w:552,h:212,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:'Parchment:',x:700,y:141,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});
+      H.resolve(ctx,H.progress(o,6.1,7.5),[696,152,532,96],()=>K.text(ctx,{text:['early 15th century','(radiocarbon, 1404-1438)'],x:700,y:189,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct',leading:48}));
+      (()=>K.text(ctx,{text:'Ink not dated',x:700,y:285,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'}))();
       H.overlay(ctx,o,()=>EX.motion.arrival(ctx,F.seg(o.clock,6.1,6.1+.3*o.clockScale),[680,98,552,212]));
       H.overlay(ctx,o,()=>EX.motion.mover(ctx,o.clock,{
         start:9,end:13+.2*o.clockScale,trail:.25*o.clockScale,
@@ -51,17 +52,17 @@
     },2);
     H.part(ctx,o,'hypotheses','cards',hot=>{
       ['Hoax?','Cipher?','Unknown language?'].forEach((s,i)=>{
-        const y=324+i*78;H.box(ctx,680,y,552,70,hot||C.blueLt);H.text(ctx,s,700,y+30,hot||C.text);H.text(ctx,'Hypothesis',1214,y+62,hot||C.blueLt,36,'right');
+        const y=324+i*78;K.box(ctx,{x:680,y:y,w:552,h:70,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.text(ctx,{text:s,x:700,y:y+30,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});K.text(ctx,{text:'Hypothesis',x:1214,y:y+62,color:hot||C.blueLt,size:36,align:'right',weight:500,enter:'direct'});
       });
     },3);
     H.part(ctx,o,'claimed-solutions','slips',hot=>{
-      H.box(ctx,688,572,520,83,hot||C.blueLt);H.box(ctx,684,568,520,83,hot||C.blueLt);H.box(ctx,680,564,520,83,hot||C.tealLt);
-      H.text(ctx,'Claimed solutions',700,599,hot||C.text);H.reveal(ctx,o,0.91,0.91,()=>{
-        H.text(ctx,'Not accepted',700,638,hot||C.amber);
-      });
+      K.box(ctx,{x:688,y:572,w:520,h:83,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.box(ctx,{x:684,y:568,w:520,h:83,fill:C.navy,stroke:hot||C.blueLt,radius:14,width:3,isolate:false});K.box(ctx,{x:680,y:564,w:520,h:83,fill:C.navy,stroke:hot||C.tealLt,radius:14,width:3,isolate:false});
+      K.text(ctx,{text:'Claimed solutions',x:700,y:599,color:hot||C.text,size:36,align:'left',weight:500,enter:'direct'});(()=>{
+        K.text(ctx,{text:'Not accepted',x:700,y:638,color:hot||C.amber,size:36,align:'left',weight:500,enter:'direct'});
+      })();
     },4);
     ctx.save();ctx.translate(0,14);
-    H.note(ctx,o,['Six section tabs; hypotheses are not ranked.']);
+    (o.labels?H.part(ctx,o,'limits','label',hot=>K.text(ctx,{text:['Six section tabs; hypotheses are not ranked.'],x:48,y:686,color:hot||C.textDim,size:36,align:'left',weight:500,enter:'direct',leading:42}),7):undefined);
     ctx.restore();
-  });}H.register('decVoynich',{draw});
+  });}K.register('decVoynich',{draw});
 })();

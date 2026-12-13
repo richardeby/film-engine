@@ -4,9 +4,10 @@
    Parts: data, outcome-a/b, analysis-a1/a2/b1/b2, report, edge-*.
    Selective reporting highlights p=.03; transparent labels exploration. */
 (function(){
-  'use strict';const H=EXPLAIN.research2Kit,C=FLAT.C;
+  'use strict';
+const H=EXPLAIN.research2Kit,C=FLAT.C, K=EXPLAIN.kit;
   const leaves=[['a1',.18],['a2',.03],['b1',.21],['b2',.11]];
-  H.register('research2ForkingPaths',(ctx,S)=>{
+  K.register('research2ForkingPaths',{draw:(ctx,V,o)=>H.draw(ctx,V,o,S=>{
     S=H.mechanism(S);
     S.arrivals=Object.fromEntries(leaves.map(([id],i)=>['analysis-'+id,2.8+i*2.6]));
     S.arrivals.report=14.4;
@@ -27,8 +28,8 @@
     // Four choices, one at a time. Only the selected result travels to report.
     leaves.forEach(([id],i)=>{
       const y=202+i*110,branch=i<2?229:477;
-      (S.clock>=(1.2+i*2.6)&&S.clock<(2.8+i*2.6)&&H.paint(ctx,S,'choice-carrier-'+id,'mark',()=>EXPLAIN.motion.mover(ctx,S.clock,{start:1.2+i*2.6,end:2.8+i*2.6,path:[[292,357],[364,357],[364,branch],[755,branch],[795,branch],[795,y],[850,y]]})));
+      H.carrier(ctx,S,'choice-carrier-'+id,{start:1.2+i*2.6,end:2.8+i*2.6,path:[[292,357],[364,357],[364,branch],[755,branch],[795,branch],[795,y],[850,y]]});
     });
-    if(S.labels)(S.clock>=(11.8)&&S.clock<(14.4)&&H.paint(ctx,S,'report-carrier','mark',()=>EXPLAIN.motion.mover(ctx,S.clock,{start:11.8,end:14.4,path:[[1040,353],[1040,368],[785,368],[785,548],[640,548],[640,569]],label:selective?'p = .03':undefined})));
-  },{example:()=>leaves.map(([id,p])=>({id,p}))});
+    if(S.labels)H.carrier(ctx,S,'report-carrier',{start:11.8,end:14.4,path:[[1040,353],[1040,368],[785,368],[785,548],[640,548],[640,569]],label:selective?'p = .03':undefined});
+  }),example:()=>leaves.map(([id,p])=>({id,p}))});
 })();

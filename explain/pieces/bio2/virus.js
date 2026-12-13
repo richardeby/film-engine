@@ -5,7 +5,7 @@
    Capsid is a polygonal section symbol, not an exact icosahedral projection. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
   const scale = Object.freeze({ bodyNanometres: 100, bodyPixels: 320, barNanometres: 50, barPixels: 160 });
   const P = window.EXPLAIN.parts;
   function envelopeRing(ctx,r,inner,fill,stroke,polygon=false) {
@@ -69,5 +69,5 @@ const _scopeA1874 = window.EXPLAIN.parts.begin(ctx, "genome", 'region', undefine
       window.EXPLAIN.parts.leaf(ctx, "label-viruses-need-host-cells-to-reproduce-sizes-and-structures-vary", 'label', () => (H.note(ctx, o, 'Viruses need host cells to reproduce; sizes and structures vary.')));
     });
   }
-  H.register('virus', { draw, scale });
+  K.register('virus', { draw, scale });
 })();

@@ -8,9 +8,9 @@
    Parts: sine/square/saw/triangle own wave,harmonics/harmonic-N, captions;
    detail uses ideal, reconstruction, harmonics. Ideal spectra extend forever. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,F=window.FLAT,C=F.C;
   const kinds=['sine','square','saw','triangle'];
-  function sample(kind,phase){const u=F.mod(H.num(phase),1);switch(kind){
+  function sample(kind,phase){const u=F.mod(K.num(phase),1);switch(kind){
     case 'square':return u===0||u===.5?0:u<.5?1:-1;
     case 'saw':return u===.5?0:2*(u-Math.floor(u+.5));
     case 'triangle':return 2/Math.PI*Math.asin(Math.sin(F.TAU*u));
@@ -21,7 +21,7 @@
     if(kind==='triangle')return n%2?8/(Math.PI*Math.PI)*(-1)**((n-1)/2)/(n*n):0;
     return n===1?1:0;}
   function fourier(kind,phase,terms=9){let sum=0;const n=Math.round(H.clamp(terms,9,1,15));
-    for(let i=1;i<=n;i++)sum+=harmonic(kind,i)*Math.sin(F.TAU*i*H.num(phase));return sum;}
+    for(let i=1;i<=n;i++)sum+=harmonic(kind,i)*Math.sin(F.TAU*i*K.num(phase));return sum;}
   function bars(ctx,o,kind,x,y,w,h,n){H.part(ctx,o,'harmonics','group',()=>{
     for(let i=1;i<=n;i++)H.part(ctx,o,'harmonic-'+i,'bar',(p,c)=>{
       const bx=x+(i-.5)*w/n,a=Math.abs(harmonic(kind,i)/harmonic(kind,1));
@@ -47,5 +47,5 @@
       H.note(ctx,o,'Finite sum • rounded corners; overshoot near jumps.');
     }
   });}
-  H.register('audioWaveforms',{draw,sample,harmonic,fourier});
+  K.register('audioWaveforms',{draw,sample,harmonic,fourier});
 })();

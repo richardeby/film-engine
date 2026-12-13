@@ -5,7 +5,7 @@
    reveals date badges; highlight accepts node ids or 'hub'. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C,K=EX.kit;
   const NODES = [
     { id: 'burgess', first: 'Guy', last: 'Burgess', defection: 1951 },
     { id: 'maclean', first: 'Donald', last: 'Maclean', defection: 1951 },
@@ -35,7 +35,7 @@
           ctx.beginPath(); ctx.arc(x, 298, 58, 0, F.TAU); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.stroke()));
         });
         H.nameCall(ctx, s, n.id, x, 264, x - 80, 186, String(n.first || ''), String(n.last || ''), 'right', q, true);
-        if (n.defection) H.part(ctx, q * H.unit(s.defections), 0, 1, x, 378, () => {
+        if (n.defection) H.part(ctx, q * K.unit(s.defections), 0, 1, x, 378, () => {
           H.box(ctx, x - 58, 355, 116, 48, C.ink, hi ? C.coral : C.amber);
           H.words(ctx, String(n.defection), x, 391, 1, { align: 'center' });
         });
@@ -54,7 +54,7 @@
         window.EXPLAIN.parts.part(ctx,'hub','region',()=>EX.motion.arrival(ctx,F.seg(s.clock,4.7+round*4,(4.7+round*4)+.3),[416,475,448,68]));
       });
       if (s.labels) H.words(ctx, 'Date badges = defections to the USSR', 640, 610,
-        s.p * H.unit(s.defections), { align: 'center', color: C.textDim, weight: 400 });
+        s.p * K.unit(s.defections), { align: 'center', color: C.textDim, weight: 400 });
       H.note(ctx, s, s.note || 'Affiliation links; not a complete contact or handler map.');
     });
   }

@@ -5,7 +5,7 @@
    Parts: bfs/dfs > edge-A-B, node-A > label, frontier > slot-0, order, action. */
 (function () {
   'use strict';
-  const H=EXPLAIN.algoKit,C=FLAT.C;
+  const {kit:K,algoKit:H}=EXPLAIN,C=FLAT.C;
   function make(o={}) {
     const nodes=['A','B','C','D','E','F'],edges=[['A','B'],['A','C'],['B','D'],['B','E'],['C','E'],['D','F'],['E','F']];
     const start=o.start===undefined?'A':o.start;
@@ -21,12 +21,12 @@
     visit(start);record(dfs,null,'Traversal complete');
     return {nodes,edges,bfs,dfs};
   }
-  function draw(ctx,V,options={}){
-    const o=H.begin(ctx,V,options);
-    try {
+  function draw(ctx,V,o={}){
+    o=K.state(o);
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMax:100},()=>{
       const m=make(o);if(m.error){H.error(ctx,o,m.error);return;}
       H.title(ctx,o,'Breadth-first and depth-first search','Same undirected graph; neighbours visited alphabetically.');
-      ['bfs','dfs'].forEach((kind,k)=>H.group(ctx,kind,()=>{
+      ['bfs','dfs'].forEach((kind,k)=>K.scope(ctx,{id:kind},()=>{
         const x=k*620,s=H.sample(m[kind],o).state;
         H.text(ctx,o,'heading',k?'Depth-first':'Breadth-first',x+48,176,{color:k?C.tealLt:C.blueLt});
         const action=s.current?(k?(s.action.startsWith('Return')?'Return ':'Enter '):'Expand ')+s.current:s.order.length?'Done':'Start';
@@ -34,7 +34,7 @@
         const pos={A:[x+310,245],B:[x+165,335],C:[x+455,335],D:[x+165,425],E:[x+455,425],F:[x+310,490]};
         for(const [a,b] of m.edges)H.edge(ctx,o,'edge-'+a+'-'+b,pos[a],pos[b],{color:s.tree.some(e=>e.includes(a)&&e.includes(b))?C.tealLt:C.dusk});
         for(const id of m.nodes)H.node(ctx,o,'node-'+id,...pos[id],id,s.current===id?C.blue:s.order.includes(id)?C.teal:s.seen.includes(id)?C.dusk:C.tealDk,s.current===id);
-        H.group(ctx,'frontier',()=>{
+        K.scope(ctx,{id:'frontier'},()=>{
           H.text(ctx,o,'label',k?'Stack (top at right)':'Queue (front at left)',x+48,563);
           s.frontier.forEach((id,i)=>H.card(ctx,o,'slot-'+i,x+80+i*78,604,64,52,[id],C.blue));
           if(!s.frontier.length)H.text(ctx,o,'empty','empty',x+48,616,{color:C.textDim});
@@ -43,7 +43,7 @@
       }));
       // The explanatory note is a separate reusable part; no timing comparison.
       H.annotation(ctx,o,'note','Coral: current node. Steps are events, not runtime.',48,706,{color:C.textDim});
-    } finally {ctx.restore();}
+    });
   }
-  H.register('algoGraphSearch',{make,draw});
+  K.register('algoGraphSearch',{make,draw});
 })();

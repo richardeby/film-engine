@@ -5,7 +5,7 @@
    partners, activities, resources, value, relationships, channels, customers,
    costs, revenue. Also title/note. 36px labels at identity view. */
 (function(){'use strict';
-  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit;
+  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit, K=E.kit;
   const BLOCKS=[
     {id:'partners',lines:['Key','partners'],box:[56,172,186,324]},
     {id:'activities',lines:['Key','activities'],box:[254,172,208,156]},
@@ -28,5 +28,5 @@
       });}
     },i,9));
     H.note(ctx,S,['A map of assumptions; not proof of viability.','Framework: Osterwalder & Pigneur, 2010.']);
-  });}H.register('startupCanvas',{draw,BLOCKS});
+  });}K.register('startupCanvas',{draw,BLOCKS});
 })();

@@ -7,7 +7,7 @@
    mitochondria,lysosomes,ribosomes,wall,chloroplasts,vacuole. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, B = EX.bio, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, B = EX.bio, C = F.C,K=EX.kit;
   const animal = { membrane: [-257,-80], cytoplasm: [-155,150], nucleus: [-48,-45],
     nucleolus: [-43,-45], roughER: [-155,-55], smoothER: [-168,66], golgi: [145,-90],
     mitochondria: [140,100], lysosomes: [60,150], ribosomes: [-72,136] };
@@ -128,5 +128,5 @@
     const point=a && id==='nucleus'?[a[0]-(isPlant?36:48),a[1]-16]:a;
     return point?F.pt(point,B.view(V)):null;
   };
-  B.register('cell',{draw,anchor});
+  K.register('cell',{draw,anchor});
 })();

@@ -4,7 +4,7 @@
    Joint probabilities are ensemble predictions, not sample data or hidden instructions.
    t moves an ordinary-record-comparison icon only, not an instantaneous influence. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C;
+  'use strict';const EX=window.EXPLAIN,F=window.FLAT,H=EX.quantumKit,C=F.C,K=EX.kit;
   function model(o={}){const angle=H.bound(o.angle,0,0,180),c=Math.cos(angle*Math.PI/180),same=(1-c)/2,opposite=(1+c)/2;return {angle,same,opposite,joint:[same/2,opposite/2,opposite/2,same/2],localPlus:.5};}
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,s=>{const m=model(o);
     H.title(ctx,s,'Entanglement: correlated, locally random','Spin singlet • analyzer angle = '+H.fixed(m.angle,0)+'°');
@@ -33,5 +33,5 @@
     H.label(ctx,s,'no-signal','Bob’s axis changes joint chances; Alice still sees 50:50.',60,630);
     H.note(ctx,s,'Compare records by ordinary signals (≤ c).');
   });}
-  H.register('quantumEntanglement',{draw,model});
+  K.register('quantumEntanglement',{draw,model});
 })();

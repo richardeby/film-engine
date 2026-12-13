@@ -5,12 +5,12 @@
    CPU caller context; pure time functions, no canvases, random draws or history. */
 (function () {
   'use strict';
-  const F=window.FLAT,EX=window.EXPLAIN,H=EX.hardwareHelpers,P=EX.parts,C=F.C;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F=FLAT,H=EXPLAIN.hardwareHelpers,C=F.C;
   function draw(ctx,V,options={}){
-    const o=H.options(options),speed=F.clamp(H.num(o.speed,1),0,3),t=F.mod(o.t,120)*speed;
+    const o=K.state(options),speed=F.clamp(K.number(o.speed,{fallback:1}),0,3),t=F.mod(o.t,120)*speed;
     if(P.build(o.p)<=0)return;
-    H.begin(ctx,V,o);
-    try {
+    return K.view(ctx,{view:V,alpha:o.alpha},()=>{
+    {
       const part=(id,kind,fn)=>P.part(ctx,id,kind,()=>{ctx.save();try{ctx.globalAlpha*=F.ease.out(P.progress(o.p));fn();}finally{ctx.restore();}});
       const text=(s,x,y,color=C.text,size=36,align='left')=>F.label(ctx,s,x,y,1,{color,size,align,shadow:false});
       const pipe=(points,color,phase=0)=>{
@@ -67,8 +67,9 @@
         text('Cooling water',965,651,C.blueLt);
       });
       part('Note','label',()=>{if(o.labels)text('Moving dots show flow, not measured water use.',50,704,C.textDim);});
-    } finally {ctx.restore();}
+    }
     return {speed};
+    });
   }
-  H.register('hwDataCenter',{draw});
+  K.register('hwDataCenter',{draw});
 })();

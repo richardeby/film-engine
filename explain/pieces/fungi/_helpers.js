@@ -7,24 +7,22 @@
    Timed marks are explanatory cues, never measured rates. No mutable frame state. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={};
-  H.num=(v,d=0)=>typeof v==='number'&&Number.isFinite(v)?v:d;
-  H.unit=(v,d=0)=>F.clamp(H.num(v,d));
-  H.options=o=>Object.assign({},o||{},{p:H.unit(o&&o.p,1),t:H.num(o&&o.t),alpha:H.unit(o&&o.alpha,1),labels:!o||o.labels!==false});
+  const F=window.FLAT, EX=window.EXPLAIN, P=EX.parts, C=F.C, H={},K=EX.kit;
+  H.options=o=>Object.assign({},o||{},{p:K.unit(o&&o.p,1),t:K.num(o&&o.t),alpha:K.unit(o&&o.alpha,1),labels:!o||o.labels!==false});
   H.draw=(ctx,V,options,fn)=>{
-    const o=H.options(options),v=V||{},s=H.num(v.s,1); if(s<=0)return;
-    ctx.save();try{ctx.translate(H.num(v.ox),H.num(v.oy));ctx.scale(s,s);ctx.globalAlpha*=o.alpha;
+    const o=H.options(options),v=V||{},s=K.num(v.s,1); if(s<=0)return;
+    ctx.save();try{ctx.translate(K.num(v.ox),K.num(v.oy));ctx.scale(s,s);ctx.globalAlpha*=o.alpha;
       ctx.lineCap='round';ctx.lineJoin='round';fn(o);
     }finally{ctx.restore();}
   };
-  H.part=(ctx,o,id,kind,fn)=>P.part(ctx,id,kind,()=>fn(Object.assign({},o,{p:H.unit(P.progress(o.p),1)})));
+  H.part=(ctx,o,id,kind,fn)=>P.part(ctx,id,kind,()=>fn(Object.assign({},o,{p:K.unit(P.progress(o.p),1)})));
   H.hot=(o,id)=>{
     const matches=key=>id===key||id.startsWith(key+'/'),h=o.highlight;
-    const value=typeof h==='string'?+matches(h):Array.isArray(h)?+h.some(matches):h&&typeof h==='object'?Math.max(0,...Object.keys(h).filter(matches).map(k=>H.unit(h[k]))):0;
+    const value=typeof h==='string'?+matches(h):Array.isArray(h)?+h.some(matches):h&&typeof h==='object'?Math.max(0,...Object.keys(h).filter(matches).map(k=>K.unit(h[k],0))):0;
     return P.hot(id,value);
   };
-  H.color=(o,id,color)=>F.mixHex(color,C.coral,H.unit(H.hot(o,id))*.85);
-  H.paint=(ctx,o,fn)=>{const q=H.unit(P.progress(o.p));if(!q)return;ctx.save();try{ctx.globalAlpha*=F.ease.out(q);fn(q);}finally{ctx.restore();}};
+  H.color=(o,id,color)=>F.mixHex(color,C.coral,K.unit(H.hot(o,id),0)*.85);
+  H.paint=(ctx,o,fn)=>{const q=K.unit(P.progress(o.p),0);if(!q)return;ctx.save();try{ctx.globalAlpha*=F.ease.out(q);fn(q);}finally{ctx.restore();}};
   H.oval=(ctx,o,x,y,rx,ry,fill,stroke)=>H.paint(ctx,o,()=>{
     ctx.beginPath();ctx.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,0,F.TAU);
     if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}
@@ -117,7 +115,6 @@
     H.part(ctx,a,'trunk','region',b=>H.line(ctx,b,[[x,y],[x,y-115*s]],H.color(b,id+'/trunk',C.blueLt),19*s));
     H.part(ctx,a,'canopy','region',b=>H.shape(ctx,b,[[x-88*s,y-80*s],[x-80*s,y-150*s],[x,y-200*s],[x+88*s,y-140*s],[x+90*s,y-80*s],[x,y-65*s]],H.color(b,id+'/canopy',C.teal),C.tealLt));
   });
-  H.register=(name,api)=>{if(!/^fungi[A-Z]/.test(name)||EX[name])throw Error('fungi registration collision: '+name);P.attach(api,name,2);EX[name]=api;EX.pieces[name]=api;};
   if(EX.fungiKit)throw Error('fungiKit already registered');
   EX.fungiKit=H;
 

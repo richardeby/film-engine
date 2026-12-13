@@ -6,6 +6,7 @@
    Parts: axes, profit-curve, strike, breakeven, example, worked/row-0..5,
    title, notes. t pulses attention. Excludes early assignment, dividends,
    fees, taxes, interest. No claim that premium makes stock ownership safe. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit;
-  H.register('marketsCoveredCall',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'covered'),model:(o={})=>H.payoff('covered',o)});
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit, K=EXPLAIN.kit;
+  K.register('marketsCoveredCall',{draw:(ctx,V,o={})=>H.drawPayoff(ctx,V,o,'covered'),model:(o={})=>H.payoff('covered',o)});
 })();

@@ -5,7 +5,7 @@
    Parts: title, keyboard/key-C4 etc. (key-Cs4 for C#4), each owns surface/name
    and optional alternate label; semitone, note. layout() returns exact key data. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   function layout(){const whites=['C4','D4','E4','F4','G4','A4','B4','C5'];
     return whites.map((note,i)=>({id:'key-'+note,note,x:100+i*135,y:240,w:135,h:300,black:false})).concat(
       [[0,'C#4','Db4'],[1,'D#4','Eb4'],[3,'F#4','Gb4'],[4,'G#4','Ab4'],[5,'A#4','Bb4']].map(([i,note,flat])=>({id:'key-'+note.replace('#','s'),note,flat,x:100+(i+1)*135-41,y:240,w:82,h:184,black:true})));}
@@ -27,5 +27,5 @@
     });
     H.note(ctx,o,'E–F and B–C: no black key • shared names assume 12-TET.');
   });}
-  H.register('musicKeyboard',{draw,layout});
+  K.register('musicKeyboard',{draw,layout});
 })();

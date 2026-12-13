@@ -5,11 +5,14 @@
    The generic earthKit.graph can be reused with any labelled nodes/routes. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, H=EX.earthKit, C=F.C;
+  
+  const F=window.FLAT, EX=window.EXPLAIN,K=EX.kit,Q=EX.parts, H=EX.earthKit, C=F.C;
+  const {progress:pr,build:bd}=Q;
+  const O=H.optionsData;
   function draw(ctx,V,o={}) {
-    o=H.options(o);if(!H.begin(ctx,V,o))return;
+    o=K.state({...o,p:pr(o.p || bd(o.p))});return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
     const alternate=o.mode==='pathways';
-    H.leaf(ctx, "title", 'title', () => (H.title(ctx,o,alternate?'The rock cycle · more than one route':'The rock cycle · one connected route')));
+    K.scope(ctx,O.heading,() => (H.title(ctx,o,alternate?'The rock cycle · more than one route':'The rock cycle · one connected route')));
     if(alternate) {
       const nodes=[],edges=[];
       const lanes=[
@@ -23,8 +26,8 @@
         nodes.push({id:d[2],x:864,y,w:368,h:100,lines:[d[3]],color:i===1?C.blue:C.tealDk});
         edges.push({id:d[4],pts:[[416,y+50],[845,y+50]],text:d[5],lx:630,ly:y+19,color:i===1?C.amber:C.tealLt});
       });
-      H.leaf(ctx, "graph", 'region', () => (H.graph(ctx,o,nodes,edges)));
-      H.leaf(ctx, "note", 'label', () => (H.note(ctx,o,'Metamorphism changes solid rock without melting it.')));
+      K.scope(ctx,O.graph,() => (H.graph(ctx,o,nodes,edges)));
+      K.scope(ctx,O.note,() => (H.note(ctx,o,'Metamorphism changes solid rock without melting it.')));
     } else {
       const nodes=[
         {id:'magma',x:60,y:180,w:250,h:100,lines:['Magma'],color:C.blue},
@@ -40,10 +43,10 @@
         {id:'metamorphism',pts:[[838,567],[432,567]],text:'Heat + pressure',lx:634,ly:537},
         {id:'melting',pts:[[185,490],[185,301]],text:'Melting',at:[185,399],lx:245,ly:422,color:C.amber}
       ];
-      H.leaf(ctx, "graph", 'region', () => (H.graph(ctx,o,nodes,edges)));
-      H.leaf(ctx, "note", 'label', () => (H.note(ctx,o,'Processes repeat and branch; no fixed order or timescale.')));
+      K.scope(ctx,O.graph,() => (H.graph(ctx,o,nodes,edges)));
+      K.scope(ctx,O.note,() => (H.note(ctx,o,'Processes repeat and branch; no fixed order or timescale.')));
     }
-    ctx.restore();
+    });
   }
-  H.register('rockCycle',draw);
+  K.register('rockCycle',{draw:draw});
 })();

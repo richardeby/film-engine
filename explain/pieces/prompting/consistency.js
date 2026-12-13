@@ -4,9 +4,9 @@
    miniature FLAT.rng(17) pattern only to explain controlled randomness.
    Parts: seed,reference,variation with nested courier cap/coat/scarf/head. */
 (function(){'use strict';
-  const E=window.EXPLAIN,H=E.promptingKit,F=window.FLAT,C=F.C;
-  function draw(ctx,V,options){H.draw(ctx,V,options,o=>{
-    o.p=1; const time=H.clock(o);
+    const E=window.EXPLAIN,K=E.kit,H=E.promptingKit,F=window.FLAT,C=F.C;
+  function draw(ctx,V,options){H.draw(ctx,V,options,(o,time)=>{
+    
     // All cards, characters and labels are present before the mechanism starts.
     H.heading(ctx,o,'Consistency: seeds and references','Keep settings; compare identity cues across images');
     H.card(ctx,o,'seed',60,185,370,390,1,'Seed',['Randomness input','Keep model and','settings fixed'],q=>{
@@ -21,7 +21,7 @@
     H.part(ctx,o,'variation','group',1,(q,h)=>{
       H.box(ctx,860,185,360,390,q,C.navy,h?C.coral:C.dusk);
       H.text(ctx,o,'heading','New pose',1040,234,q,38,C.tealLt,'center');
-      H.person(ctx,o,'courier',1040,490,1.2,q,H.unit(o.pose,.9*H.ease(time,5.15,6.15)-.9*H.ease(time,9.15,10.15)+.5*H.ease(time,13.15,14.15)));
+      H.person(ctx,o,'courier',1040,490,1.2,q,K.number(o.pose,{fallback:.9*H.ease(time,5.15,6.15)-.9*H.ease(time,9.15,10.15)+.5*H.ease(time,13.15,14.15),min:0,max:1}));
       H.text(ctx,o,'cues','Compare cues',1040,548,q,36,C.text,'center');
     });
     [3,7,11].forEach((start,i)=>{
@@ -31,5 +31,5 @@
     H.annotation(ctx,o,'qualification','A seed alone does not lock character identity.',60,625,1,36,C.amberCore);
     H.note(ctx,o,'Schematic. Seed and reference support vary by tool.');
   });}
-  H.register('promptingConsistency',draw);
+  K.register('promptingConsistency',{draw});
 })();

@@ -7,8 +7,8 @@
    Model organism has 2n=4; crossing-over detail isolates ONE homologous pair. */
 (function () {
   'use strict';
-  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2;
-  const products = (exchange = 1) => H.unit(exchange, 1) >= 1
+  const F = window.FLAT, C = F.C, H = window.EXPLAIN.bio2,K=window.EXPLAIN.kit;
+  const products = (exchange = 1) => K.unit(exchange, 1) >= 1
     ? [['A', 'A'], ['A', 'B'], ['B', 'A'], ['B', 'B']]
     : [['A', 'A'], ['A', 'A'], ['B', 'B'], ['B', 'B']];
   function chromosome(ctx, x, y, len, color, replicated) { return window.EXPLAIN.parts.leaf(ctx, "chromosome", 'region', () => {
@@ -32,7 +32,7 @@
     })));
   }); }
   function compare(ctx, o) {window.EXPLAIN.parts.fragment(ctx,'mitosis','group',null,()=>{}); window.EXPLAIN.parts.fragment(ctx,'meiosis','group',null,()=>{});
-    const d = H.unit(o.division, 1), first = F.seg(d, 0, 0.5), second = F.seg(d, 0.5, 1);
+    const d = K.unit(o.division, 1), first = F.seg(d, 0, 0.5), second = F.seg(d, 0.5, 1);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Mitosis and meiosis', 'One DNA replication precedes each pathway; model: 2n = 4')));
     window.EXPLAIN.parts.link(ctx, "label", 'label', 'mitosis', () => (H.cardName(ctx, o, 'mitosis', 210, 281, 48, 183, 'Mitosis')));
     window.EXPLAIN.parts.link(ctx, "label", 'label', 'meiosis', () => (H.cardName(ctx, o, 'meiosis', 210, 536, 48, 435, 'Meiosis')));
@@ -63,7 +63,7 @@
     window.EXPLAIN.parts.link(ctx, "highlight", 'mark', 'mitosis', () => (H.focus(ctx, o, 'mitosis', 210, 281, 82))); window.EXPLAIN.parts.link(ctx, "highlight", 'mark', 'meiosis', () => (H.focus(ctx, o, 'meiosis', 210, 536, 82)));
   }
   function crossover(ctx, o) {
-    const q = F.ease.inOut(H.unit(o.exchange, 1));
+    const q = F.ease.inOut(K.unit(o.exchange, 1));
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Crossing over in prophase I', 'Matching segments exchange between non-sister chromatids')));
     const xs = [250, 335, 705, 790], join = 391;
     window.EXPLAIN.parts.part(ctx, "homolog-A", 'group', () => (H.pop(ctx, 292, 390, H.build(o), () => window.EXPLAIN.parts.leaf(ctx, "box", 'mark', () => (H.box(ctx, -98, -158, 196, 316, F.rgba(C.tealDk, 0.25), C.teal, 26))))));
@@ -95,5 +95,5 @@
     window.EXPLAIN.parts.leaf(ctx, "label-one-pair-enlarged-two-of-four-chromatids-exchange-in-this-exampl", 'label', () => (H.note(ctx, o, 'One pair enlarged; two of four chromatids exchange in this example.', 636)));
     window.EXPLAIN.parts.leaf(ctx, "label-separated-for-clarity-actual-exchange-occurs-in-paired-homologs", 'label', () => (H.note(ctx, o, 'Separated for clarity; actual exchange occurs in paired homologs.')));
   }
-  H.register('cellDivision', { draw(ctx, V, o = {}) { H.draw(ctx, V, o, (a) => a.mode === 'crossover' ? crossover(ctx, a) : compare(ctx, a)); }, products });
+  K.register('cellDivision', { draw(ctx, V, o = {}) { H.draw(ctx, V, o, (a) => a.mode === 'crossover' ? crossover(ctx, a) : compare(ctx, a)); }, products });
 })();

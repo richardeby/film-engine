@@ -5,10 +5,10 @@
    Names can be replaced to reuse the flow diagram; direction is semantic. */
 (function () {
   'use strict';
-  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C;
+  const F = window.FLAT, H = EXPLAIN.econHelpers, C = F.C,K=window.EXPLAIN.kit;
   function draw(ctx, V, o = {}) {
     if (!H.begin(ctx, V, o, 'The circular flow of income', 'Real resources and money travel in opposite directions')) return;
-    const t = H.num(o.t, 0), flow = H.unit(o.flow);
+    const t = K.num(o.t, 0), flow = K.unit(o.flow);
     [56, 944].forEach((x, i) => window.EXPLAIN.parts.part(ctx,String(i?'firms':'households'),'group',()=> (H.item(ctx, o, i, 2, () => {
       H.box(ctx, x, 235, 280, 330, i ? C.blue : C.teal, false, t);
       // People and a workshop, both built from the kit's round geometry.
@@ -39,5 +39,5 @@
     H.callout(ctx, [870, 555], 760, 625, 'Money flows', null, o);
     H.end(ctx, o, 'Simplified: no government, saving, financial sector or foreign trade.');
   }
-  H.register('circularFlow', { draw });
+  K.register('circularFlow', { draw });
 })();

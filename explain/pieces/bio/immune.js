@@ -7,10 +7,10 @@
    model(o), virus(ctx,x,y,r,o), antibody(ctx,x,y,angle,scale,o) are reusable. */
 (function () {
   'use strict';
-  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C;
+  const F=window.FLAT, EX=window.EXPLAIN, B=EX.bio, C=F.C,K=EX.kit;
   function model(o={}) {
-    const t=B.number(o.t,0), engulf=B.unit(o.engulf,F.clamp((t-3)/5));
-    return {engulf,bind:engulf>0?1:B.unit(o.bind,F.clamp(t/3)),
+    const t=B.number(o.t,0), engulf=K.unit(o.engulf,F.clamp((t-3)/5));
+    return {engulf,bind:engulf>0?1:K.unit(o.bind,F.clamp(t/3)),
       vx:F.lerp(205,15,F.smooth(F.seg(engulf,0.2,0.85))),closed:engulf>=0.88};
   }
   function virus(ctx,x,y,r,o={}) {
@@ -71,5 +71,5 @@
       ...(m.closed?[['phagosome','Phagosome',vx-97.6,97.6,-590,173,'right',null,[[-160,145],[-350,160]]]]:
         [['proteins','Surface proteins',vx+57.4,-41.7,590,-205,'left',null,[[vx+110,-110],[vx+110,-180]]]])]);
   }
-  B.register('immune',{draw,model,virus,antibody});
+  K.register('immune',{draw,model,virus,antibody});
 })();

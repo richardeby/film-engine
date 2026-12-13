@@ -6,7 +6,7 @@
    API: nodes, edges. Custom data must provide its own title/subtitle/note/footer. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, H = EX.histkit, C = F.C,K=EX.kit;
   const nodes = [
     { id: 'militarism', lines: ['Militarism'], x: 180, y: 242, w: 250, h: 86 },
     { id: 'alliances', lines: ['Alliances'], x: 488, y: 242, w: 250, h: 86 },
@@ -32,11 +32,11 @@
       if (pts.length < 2 || p <= 0) return;
       const hot = Math.max(H.hot(o, e.id), H.hot(o, e.from)), color = hot ? C.coral : C.amber;
       window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, pts, F.ease.out(p), { color, width: 3, smooth: false, head: 12, alpha: 0.6 + 0.4 * hot })));
-      const flow = H.unit(o.flow), P = F.poly(pts);
+      const flow = K.unit(o.flow), P = F.poly(pts);
       if (flow && p > 0.9) window.EXPLAIN.parts.leaf(ctx,String("spark"),'mark',()=> (F.spark(ctx, P, F.mod(S.t * 0.25 + i * 0.17, 1), 0.12, color, 2, flow * 0.55)));
     }); });
     ns.forEach((n, i) => { return window.EXPLAIN.parts.part(ctx,String(n.id),'node',()=>{
-      const p = window.EXPLAIN.parts.progress(H.stage(S.p, i, ns.length)), hot = H.hot(o, n.id), w = Math.max(60, H.num(n.w, 250)), h = Math.max(50, H.num(n.h, 90));
+      const p = window.EXPLAIN.parts.progress(H.stage(S.p, i, ns.length)), hot = H.hot(o, n.id), w = Math.max(60, K.num(n.w, 250)), h = Math.max(50, K.num(n.h, 90));
       H.part(ctx, n.x, n.y, p, () => {
         H.box(ctx, -w / 2, -h / 2, w, h, hot ? C.coral : (n.id === 'crisis' ? C.blue : C.tealDk));
         H.box(ctx, -w / 2 + 16, -h / 2 + 10, w - 32, 3, hot ? C.amberCore : C.tealLt, 1.5);
@@ -52,5 +52,5 @@
     if (!ns.length) H.empty(ctx, S.p, S.labels);
     ctx.restore();
   }
-  H.register('histCauses', { draw, nodes, edges });
+  K.register('histCauses', { draw, nodes, edges });
 })();

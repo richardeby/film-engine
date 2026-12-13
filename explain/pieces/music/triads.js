@@ -6,7 +6,7 @@
    root|third|fifth/{tone,name}, lower-third, upper-third, formula; note.
    Vertical spacing is schematic; numbers give the actual semitone distances. */
 (function(){
-  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C;
+  'use strict';const F=window.FLAT,H=EXPLAIN.musicKit,C=F.C,K=window.EXPLAIN.kit;
   const model=()=>[
     {id:'major',name:'Major',notes:['C','E','G'],offsets:[0,4,7],thirds:[4,3]},
     {id:'minor',name:'Minor',notes:['C','Eb','G'],offsets:[0,3,7],thirds:[3,4]},
@@ -34,5 +34,5 @@
     }));
     H.note(ctx,o,'C roots at the bottom • schematic spacing, not a staff.');
   });}
-  H.register('musicTriads',{draw,model});
+  K.register('musicTriads',{draw,model});
 })();

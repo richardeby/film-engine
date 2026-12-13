@@ -8,7 +8,7 @@
    establish entanglement; the coherent state equation specifies this Bell pair.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
   function model(o={}){
     o=o||{};const step=K.stage(o,3),a=step===0?[1,0,0,0]:step===1?[Math.SQRT1_2,0,Math.SQRT1_2,0]:[Math.SQRT1_2,0,0,Math.SQRT1_2];
     return {step,amplitudes:a,probabilities:a.map(v=>v*v),equation:['|00⟩','(|00⟩ + |10⟩)/√2','(|00⟩ + |11⟩)/√2'][step]};
@@ -36,5 +36,5 @@
       K.note(ctx,s,'Joint Z probabilities after ideal coherent preparation.');return m;
     }finally{ctx.restore();}
   }
-  K.register('qcompBell',{draw,model});
+  R.register('qcompBell',{draw,model});
 })();

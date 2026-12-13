@@ -4,7 +4,7 @@
    Parts: fruiting-body/{cap,gills,stipe}, mycelium/hypha-*, hypha/{wall,
    septa,nuclei}, kingdom, title, qualification. Dimensions are schematic. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'What is a fungus?','Fungi form their own kingdom');
     H.part(ctx,a,'substrate','region',b=>H.box(ctx,b,72,402,558,174,C.indigo,null,24));
@@ -30,5 +30,5 @@
     H.linkCall(ctx,a,'fruiting-body','Fruiting body',340,239,70,180);
     H.part(ctx,a,'attention','mark',b=>H.oval(ctx,b,976,394,232+Math.sin(b.t*2)*3,66,null,F.rgba(C.blueLt,.25)));
     H.note(ctx,a,'Many fungi grow as hyphae; yeasts can be single-celled.','Not to scale. A mushroom is only part of the fungus.');
-  });}H.register('fungiOverview',{draw});
+  });}K.register('fungiOverview',{draw});
 })();

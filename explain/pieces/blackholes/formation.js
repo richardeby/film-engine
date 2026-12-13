@@ -5,7 +5,7 @@
    Parts: star/{envelope,core,infall,caption}, collapse-arrow, remnant/{horizon,caption};
    or mass-axis, stellar-example, galaxy/{stars,centre,caption}, growth, scale-notes.
    No other pack dependency. Black-hole symbols are not photographs or surfaces. */
-(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit;
+(function(){'use strict';const EX=window.EXPLAIN,F=window.FLAT,C=F.C,K=EX.blackholesKit,R=EX.kit;
   const radiusKm=m=>2.953339382*K.num(m,10,.01,1e11);
   function collapse(ctx,s){const u=K.phase(s),r=55-30*u;
     K.heading(ctx,s,'From a massive star to a black hole','One possible core-collapse outcome');
@@ -49,5 +49,5 @@
     K.note(ctx,s,'Rs = 2GM/c² · non-spinning MODEL; icons not to scale.');
   }
   function draw(ctx,V,o={}){K.stage(ctx,V,o,s=>s.mode==='scales'?scales(ctx,s):collapse(ctx,s));}
-  K.register('blackholesFormation',{draw,radiusKm});
+  R.register('blackholesFormation',{draw,radiusKm});
 })();

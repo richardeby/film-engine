@@ -5,22 +5,20 @@
    Decorative movement is schematic, never a measured biological rate. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C,K=EX.kit;
   const H = {};
-  H.num = (n, fallback) => typeof n === 'number' && Number.isFinite(n) ? n : fallback;
-  H.unit = (n, fallback = 0) => F.clamp(H.num(n, fallback));
   H.options = (o) => Object.assign({}, o || {}, {
-    p: H.unit(o && o.p, 1), t: H.num(o && o.t, 0), labels: !o || o.labels !== false,
+    p: K.unit(o && o.p, 1), t: K.num(o && o.t, 0), labels: !o || o.labels !== false,
   });
   H.level = (o, id) => window.EXPLAIN.parts.hot(id, typeof o.highlight === 'string' ? +(o.highlight === id)
-    : H.unit(o.highlight && o.highlight[id]));
+    : K.unit(o.highlight && o.highlight[id],0));
   H.build = (o, i = 0, n = 1) => window.EXPLAIN.parts.progress(F.stagger(o.p, i, n, 0.45));
   H.draw = (ctx, V, options, body) => {
     const o = H.options(options); if (window.EXPLAIN.parts.build(o.p) <= 0) return;
-    const v = V || {}, s = H.num(v.s, 1); if (s <= 0) return;
+    const v = V || {}, s = K.num(v.s, 1); if (s <= 0) return;
     ctx.save();
     try {
-      ctx.translate(H.num(v.ox, 0), H.num(v.oy, 0)); ctx.scale(s, s);
+      ctx.translate(K.num(v.ox, 0), K.num(v.oy, 0)); ctx.scale(s, s);
       ctx.lineCap = 'round'; ctx.lineJoin = 'round'; body(o);
     } finally { ctx.restore(); }
   };
@@ -98,7 +96,6 @@
     H.line(ctx, [[0, 17 * s], [0, 0], [-13 * s, -14 * s]], color, 5 * s);
     H.line(ctx, [[0, 0], [13 * s, -14 * s]], color, 5 * s); ctx.restore();
   }); };
-  H.register = (name, api) => { window.EXPLAIN.parts.attach(api, name, 2); EX[name] = api; EX.pieces[name] = api; };
   // Names of whole diagram components keep text, but no callout furniture.
   H.cardName = (ctx, o, id, x, y, lx, ly, text, extra = {}) => {
     if (o.labels) return H.call(ctx, o, id, x, y, lx, ly, text, extra);

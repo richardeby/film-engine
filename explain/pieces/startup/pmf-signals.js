@@ -5,7 +5,7 @@
    Parts: retention (owns curve/axes), payment (owns repeat), pull (owns
    referrals), context, title,note. t pulses symbolic repeat/referral dots. */
 (function(){'use strict';
-  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit;
+  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit, K=E.kit;
   function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
     H.heading(ctx,S,'Signals of product–market fit','Look for sustained demand in a defined segment.');
     const cards=[['retention','Retention',['People return','for core value.'],C.teal],['payment','Paid demand',['Customers buy','and renew.'],C.blue],['pull','Customer pull',['Referrals and','inbound demand.'],C.amber]];
@@ -31,5 +31,5 @@
       H.text(ctx,S,'text','Check cohorts, time, segment, and acquisition economics.',78,588,q);
     });
     H.note(ctx,S,['Signals require context; no single metric proves fit.','Schematic curve; no numeric threshold or measured data.']);
-  });}H.register('startupPMFSignals',{draw});
+  });}K.register('startupPMFSignals',{draw});
 })();

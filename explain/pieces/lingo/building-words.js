@@ -6,6 +6,8 @@
    Demonstrates concatenative English examples, not universal morphology. */
 (function () {
   'use strict';
+  const K=window.EXPLAIN.kit;
+  const R=window.EXPLAIN.parts;
   const F = window.FLAT, H = window.EXPLAIN.lingo, C = F.C;
   const word = { parts: [
     { id: 'prefix', text: 'un-', role: 'prefix', gloss: 'not' },
@@ -17,34 +19,37 @@
     { id: 'inflection', label: 'Inflection', left: 'cat', right: '-s', result: 'cats', note: 'Plural form of the same lexeme: CAT' },
   ];
   function draw(ctx, V, options) {
-    H.scope(ctx, V, H.mechanism(options, 'build', !options || options.mode !== 'processes'), (o) => {
-      const join = F.ease.inOut(H.unit(o.join));
+    const o=K.state(H.mechanism(options, 'build', !options || options.mode !== 'processes'));
+    o.p=R.build(o.p);
+    K.view(ctx,{view:V,alpha:o.alpha*F.ease.out(o.p),scaleMin:0,
+      skip:o.p<=0||o.alpha<=0||K.number(V?.s,{fallback:1})<=0},()=>{
+      const join = F.ease.inOut(K.number(o.join,{fallback:1,min:0,max:1}));
       H.heading(ctx, o, 'Building words', o.mode === 'processes' ? 'Compounding and inflection: English examples' : 'Morphemes: units of meaning or grammatical function');
       if (o.mode === 'processes') {
         const rows = (Array.isArray(o.processes) ? o.processes : processes).filter((d) => d && d.id).slice(0, 2);
-        rows.forEach((d, i) => window.EXPLAIN.parts.part(ctx,String(d.id),'group',()=> (H.item(ctx, o, i, rows.length, 56, 165 + i * 220, (q) => {
-          H.box(ctx, 0, 0, 1168, 194, i ? C.blue : C.teal, H.highlight(o, d.id));
-          H.nameCall(ctx, Object.assign({}, o, { p: q }), d.label, 20, 22, 48, 37);
+        rows.forEach((d, i) => R.part(ctx,String(d.id),'group',()=> (H.item(ctx, o, i, rows.length, 56, 165 + i * 220, (q) => {
+          H.box(ctx, 0, 0, 1168, 194, i ? C.blue : C.teal, K.hot(o.highlight,{id:d.id}));
+          K.callout(ctx,{text:d.label,x:20,y:22,lx:48,ly:37,p:(Object.assign({}, o, { p: q })).p,t:(Object.assign({}, o, { p: q })).t,labels:(Object.assign({}, o, { p: q })).labels,color:C.tealLt,role:'name',part:{id:'callout',kind:'label',mode:'leaf'}});
           H.text(ctx, d.left, 165 - 24 * (1 - join), 106, q, { size: 48, align: 'center' });
           H.text(ctx, '+', 305, 106, q, { size: 42, color: C.amber });
           H.text(ctx, d.right, 445 + 24 * (1 - join), 106, q, { size: 48, align: 'center' });
-          window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[600, 89], [700, 89]], q * join, { color: C.amber, width: 4 })));
+          R.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[600, 89], [700, 89]], q * join, { color: C.amber, width: 4 })));
           H.text(ctx, d.result, 940, 106, q * join, { size: 48, align: 'center', color: C.amberCore });
           H.text(ctx, d.note, 48, 169, q, { weight: 400, color: C.textDim });
         }))));
       } else {
         const w = o.word && Array.isArray(o.word.parts) ? o.word : word;
         const parts = w.parts.filter((d) => d && typeof d.text === 'string').slice(0, 3);
-        parts.forEach((d, i) => { return window.EXPLAIN.parts.part(ctx,String(d.id),'group',()=>{
+        parts.forEach((d, i) => { return R.part(ctx,String(d.id),'group',()=>{
           const x = 640 + (i - (parts.length - 1) / 2) * (340 + 40 * (1 - join));
           H.item(ctx, o, i, parts.length, x, 280, (q) => {
-            H.box(ctx, -145, -34, 290, 115, i % 2 ? C.blue : C.teal, H.highlight(o, d.id));
+            H.box(ctx, -145, -34, 290, 115, i % 2 ? C.blue : C.teal, K.hot(o.highlight,{id:d.id}));
             H.text(ctx, d.text, 0, 43, q, { size: 62, align: 'center' });
-            H.nameCall(ctx, Object.assign({}, o, { p: q }), d.role, 0, -34, -130, -79);
+            K.callout(ctx,{text:d.role,x:0,y:-34,lx:-130,ly:-79,p:(Object.assign({}, o, { p: q })).p,t:(Object.assign({}, o, { p: q })).t,labels:(Object.assign({}, o, { p: q })).labels,color:C.tealLt,role:'name',part:{id:'callout',kind:'label',mode:'leaf'}});
             if (o.labels) H.text(ctx, d.gloss, 0, 142, q, { align: 'center', weight: 400, color: C.textDim });
           });
         }); });
-        window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[640, 442], [640, 488]], o.p * join, { color: C.amber, width: 4 })));
+        R.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[640, 442], [640, 488]], o.p * join, { color: C.amber, width: 4 })));
         H.text(ctx, w.result, 640, 565, o.p * join, { size: 64, align: 'center', color: H.resultColor(o.clock,12.8,C.amberCore) });
         // The grouping is help + -ful first, then un- applies to helpful.
         // Fixed cards and glosses stay visible; only the carried word travels.
@@ -64,5 +69,5 @@
       H.note(ctx, o, 'Simplified: other words use different structures and processes.');
     });
   }
-  H.register('buildingWords', { draw, word, processes });
+  K.register('buildingWords',{ draw, word, processes });
 })();

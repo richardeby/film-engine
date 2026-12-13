@@ -5,7 +5,7 @@
    carbon, nutrients (exchange only), evidence, title, qualification.
    t animates exchange dots; the network state is static. No messaging animation. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     const network=a.mode==='network';
     H.title(ctx,a,'Mycorrhizae: roots + fungi',network?'Fungal hyphae can connect roots of different plants':'Plants supply carbon; fungi can supply mineral nutrients');
@@ -30,5 +30,5 @@
       H.text(ctx,b,'label',network?'“Wood wide web” claims are contested':'Exchange varies with partners and conditions',640,610,{align:'center',color:network?C.coral:C.text});
     });
     H.note(ctx,a,network?'Connections do not prove purposeful sharing or messages.':'Schematic association; root interfaces differ among fungi.',network?'Benefits and transfer in forests are context-dependent.':'Moving dots show direction, not measured exchange rates.');
-  });}H.register('fungiMycorrhiza',{draw});
+  });}K.register('fungiMycorrhiza',{draw});
 })();

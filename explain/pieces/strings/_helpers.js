@@ -6,17 +6,15 @@
    Status notices are annotations and disappear whole when labels:false. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, P = EX.parts, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, P = EX.parts, C = F.C,H=EX.kit;
   const K = {};
-  K.num = (x, fallback = 0) => Number.isFinite(x) ? x : fallback;
-  K.unit = (x, fallback = 1) => F.clamp(K.num(x, fallback));
   K.stage = (ctx, V, o, fn) => {
     V = V || {}; o = o || {};
-    const s = { ...o, p: K.unit(o.p), t: K.num(o.t), alpha: K.unit(o.alpha), labels: o.labels !== false, hot: 0, highlightedSurface: false };
+    const s = { ...o, p: H.unit(o.p), t: H.num(o.t), alpha: H.unit(o.alpha), labels: o.labels !== false, hot: 0, highlightedSurface: false };
     ctx.save();
     try {
-      ctx.translate(K.num(V.ox), K.num(V.oy));
-      const z = F.clamp(K.num(V.s, 1), 0.001, 100);
+      ctx.translate(H.num(V.ox), H.num(V.oy));
+      const z = F.clamp(H.num(V.s, 1), 0.001, 100);
       ctx.scale(z, z); ctx.globalAlpha *= s.alpha;
       ctx.lineCap = 'round'; ctx.lineJoin = 'round'; fn(s);
     } finally { ctx.restore(); }
@@ -25,9 +23,9 @@
     const h = typeof s.highlight === 'string' ? +(s.highlight === id) :
       typeof s.highlight === 'number' ? s.highlight :
       s.highlight && s.highlight[id] !== undefined ? +s.highlight[id] : s.hot;
-    const q = K.unit(P.progress(F.stagger(s.p, i, n, 0.32)));
+    const q = H.unit(P.progress(F.stagger(s.p, i, n, 0.32)));
     // Resolve every child natively, including ink on an inherited hot surface.
-    fn({ ...s, p: q, hot: K.unit(P.hot(id, h), 0) });
+    fn({ ...s, p: q, hot: H.unit(P.hot(id, h), 0) });
   });
   K.color = (s, base = C.teal) => F.mixHex(base, C.coral, s.highlightedSurface ? 0 : s.hot);
   K.paint = (ctx, s, fn) => {
@@ -74,10 +72,6 @@
       K.box(ctx, r, 40, 658, 1200, 50, C.ink, 12);
       K.label(ctx, r, 'text', text, 60, 694, { color: C.amberCore, required: true });
     });
-  K.register = (name, api) => {
-    if (!/^strings[A-Z]/.test(name) || EX[name] || EX.pieces[name]) throw Error('strings registration collision: ' + name);
-    P.attach(api, name); EX[name] = api; EX.pieces[name] = api;
-  };
   EX.stringsKit = K;
 
   // Diagram content survives labels:false; annotation helpers keep their guards.

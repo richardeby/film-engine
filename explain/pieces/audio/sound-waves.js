@@ -7,9 +7,9 @@
    Timbre example uses fundamental + third harmonic, peak-bounded by 1+richness.
    A steady harmonic spectrum illustrates only one contributor to timbre. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.audioKit,F=window.FLAT,C=F.C;
+  'use strict';const EX=window.EXPLAIN,K=EX.kit,H=EX.audioKit,F=window.FLAT,C=F.C;
   function sample(ms,o={}){const f=H.clamp(o.frequency,220,110,660),a=H.clamp(o.amplitude,.8,0,1),r=H.clamp(o.richness,0,0,1);
-    const ph=F.TAU*(f*H.num(ms)/1000-F.mod(H.time(o),440)*f/440);
+    const ph=F.TAU*(f*K.num(ms)/1000-F.mod(H.time(o),440)*f/440);
     return a*(Math.sin(ph)+r*Math.sin(3*ph))/(1+r);}
   function draw(ctx,V,o={}){H.stage(ctx,V,o,()=>{
     H.title(ctx,o,'Sound: amplitude, frequency, timbre','Pressure / signal versus time • equal 20 ms windows');
@@ -26,5 +26,5 @@
     }));
     H.note(ctx,o,'Slowed display • timbre also changes through time.');
   });}
-  H.register('audioSoundWaves',{draw,sample});
+  K.register('audioSoundWaves',{draw,sample});
 })();

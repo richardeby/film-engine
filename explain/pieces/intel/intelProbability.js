@@ -4,7 +4,7 @@
    Horizontal position/length is proportional to percent; rows are NOT equal bins. */
 (function(){
   'use strict';
-  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers;
+  const EX=window.EXPLAIN,F=window.FLAT,C=F.C,H=EX.intelHelpers,K=EX.kit;
   const bands=[
     {label:'Almost no chance',min:1,max:5},{label:'Very unlikely',min:5,max:20},
     {label:'Unlikely',min:20,max:45},{label:'Roughly even chance',min:45,max:55},
@@ -18,7 +18,7 @@
       H.text(ctx,'0%',756,177,o.p,{size:36});H.text(ctx,'50%',966,177,o.p,{align:'center'});H.text(ctx,'100%',1176,177,o.p,{align:'right'});}
     rows.forEach((b,i)=>{ return window.EXPLAIN.parts.part(ctx,String(b.label || 'range-'+(i+1)),'group',()=>{
       if(!b)return;
-      const min=F.clamp(H.num(b.min,0),0,100),max=F.clamp(H.num(b.max,min),min,100);
+      const min=F.clamp(K.num(b.min),0,100),max=F.clamp(K.num(b.max,min),min,100);
       H.item(ctx,640,221+i*61,window.EXPLAIN.parts.progress(H.part(o,i,rows.length)),()=>{
         H.box(ctx,-592,-26,1184,55,C.ink,H.on(o,i)?C.coral:undefined);
         H.line(ctx,[[116,0],[536,0]],C.dusk,3);

@@ -4,7 +4,8 @@
    next snapshot, never replayed fills. Stop means stop-MARKET, not stop-limit.
    Parts market/definition|example|result, limit/..., stop/..., title, notes.
    No configurable prices or execution engine. t animates attention only. */
-(function(){'use strict';const H=window.EXPLAIN.marketsKit,C=window.FLAT.C;
+(function(){'use strict';
+const H=window.EXPLAIN.marketsKit,C=window.FLAT.C, K=EXPLAIN.kit;
   function model(o={}){
     const phase=H.value(o.phase,'waiting');if(!['waiting','gap'].includes(phase))return H.bad('Phase must be waiting or gap.');
     const gap=phase==='gap';
@@ -15,20 +16,20 @@
         {id:'stop',name:'Stop buy',definition:['Trigger at $52;','then market buy.'],example:[gap?'Gap to $53.':'Last trade: $51.'],result:gap?['Triggered.','Toy fill: $53.']:['Not triggered.']}
       ]};
   }
-  function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
-    const m=model(o);if(!m.ok)return H.problem(ctx,S,m);
+  function draw(ctx,V,o={}){H.stage(ctx,V,o,(S,m)=>{
+    
     H.header(ctx,S,'Market, limit & stop orders',m.phase==='gap'?'Buy examples: a gap can skip the stop price':'Buy examples: assume enough visible shares');
     m.cards.forEach((v,i)=>H.part(ctx,S,v.id,'card',T=>{
       const x=60+i*398;H.panel(ctx,T,x,164,364,426,[C.teal,C.blue,C.amber][i]);
       H.text(ctx,T,'name',v.name,x+22,219,{size:40});
       H.part(ctx,T,'definition','group',U=>v.definition.forEach((s,k)=>H.text(ctx,U,'line-'+k,s,x+22,291+k*47)));
-      H.part(ctx,T,'example','group',U=>v.example.forEach((s,k)=>H.text(ctx,U,'line-'+k,s,x+22,420+k*47,{color:C.textDim})));
+      H.part(ctx,T,'example','group',U=>v.example.forEach((s,k)=>H.text(ctx,U,'line-'+k,s,x+22,420+k*47,H.dim)));
       H.part(ctx,T,'result','group',U=>{
         v.result.forEach((s,k)=>H.text(ctx,U,'line-'+k,s,x+22,505+k*45,{color:C.amber}));
         H.dot(ctx,U,x+328,563,6,C.amber,true);
       });
     }));
     H.footer(ctx,S,['Market price is uncertain; limit orders may never fill.','Stop triggers vary; $52 is not a guaranteed fill price.']);
-  });}
-  H.register('marketsOrderTypes',{draw,model});
+  },model);}
+  K.register('marketsOrderTypes',{draw,model});
 })();

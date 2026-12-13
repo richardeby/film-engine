@@ -4,10 +4,10 @@
    t/1.3 or fractional step advances comparisons, then the result. */
 (function () {
   'use strict';
-  const F = FLAT, C = F.C, H = EXPLAIN.langHelpers;
+  const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C, H = EXPLAIN.langHelpers;
   function make(values, target = 8) {
     const a = H.numbers(values, [1, 3, 4, 6, 8, 10, 12, 15]).sort((a, b) => a - b), trace = [];
-    target = H.num(target, 8);
+    target = K.number(target,{fallback:8});
     let lo = 0, hi = a.length - 1, found = -1;
     while (lo <= hi) {
       const mid = Math.floor((lo + hi) / 2);
@@ -19,19 +19,20 @@
     return { values: a, target, trace };
   }
   function draw(ctx, V, options = {}) {
-    const o = H.begin(ctx, V, options), m = make(o.values, o.target), s = H.sample(m.trace, o, 1.3).current;
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Binary search', 'Sorted input is required. Keep only the possible half after each comparison.', o)));
-    m.values.forEach((v, i) => { const _partC1348 = window.EXPLAIN.parts.begin(ctx, 'slot-'+i, 'cell', undefined); try {
-      const x = 125 + i * 146, p = window.EXPLAIN.parts.progress(H.part(o, i, m.values.length)), inside = i >= s.lo && i <= s.hi;
+    const o = K.state(options), m = make(o.values, o.target), s = H.sample(m.trace, o, 1.3).current;
+    return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
+    P.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'Binary search', 'Sorted input is required. Keep only the possible half after each comparison.', o)));
+    m.values.forEach((v, i) => { const _partC1348 = P.begin(ctx, 'slot-'+i, 'cell', undefined); try {
+      const x = 125 + i * 146, p = K.progress(o.p,{i,n:m.values.length,spread:.48}), inside = i >= s.lo && i <= s.hi;
       ctx.save(); ctx.globalAlpha *= inside ? 1 : 0.22;
-      window.EXPLAIN.parts.leaf(ctx, "card", 'card', () => (H.card(ctx, x, 340, 126, 112, [v], p, C.tealDk, i === s.mid || window.EXPLAIN.parts.hot(null, o.highlight === i))));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.value(ctx, i, x, 435, p, { color: C.textDim }))); ctx.restore();
-    } finally { window.EXPLAIN.parts.end(_partC1348); } });
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx, 'Target: ' + m.target, 60, 215, o, { color: C.amber })));
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, s.action, 60, 525, o)));
-    if (s.mid >= 0) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.call(ctx, o, 125 + s.mid * 146, 285, 780, 215, 'middle index')));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Zero-based indices; duplicate matches need not be the first.', o)));
-    H.end(ctx);
+      P.leaf(ctx, "card", 'card', () => (H.card(ctx, x, 340, 126, 112, [v], p, C.tealDk, i === s.mid || P.hot(null, o.highlight === i))));
+      P.leaf(ctx, "caption", 'label', () => (H.value(ctx, i, x, 435, p, { color: C.textDim }))); ctx.restore();
+    } finally { P.end(_partC1348); } });
+    P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('Target: ' + m.target),x:60,y:215,p:P.progress(o.p),shadow:true, color: C.amber }))));
+    P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(s.action),x:60,y:525,p:P.progress(o.p),shadow:true,role:'annotation',labels:o.labels!==false}))));
+    if (s.mid >= 0) P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.callout(ctx,{x:125 + s.mid * 146,y:285,lx:780,ly:215,text:'middle index',color:FLAT.C.amber,p:P.progress(o.p),t:o.t,labels:o.labels!==false}))));
+    P.leaf(ctx, "note", 'label', () => (H.footer(ctx, 'Zero-based indices; duplicate matches need not be the first.', o)));
+    });
   }
-  H.register('langBinarySearch', { draw, make });
+  K.register('langBinarySearch',{ draw, make });
 })();

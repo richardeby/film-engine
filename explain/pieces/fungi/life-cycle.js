@@ -4,7 +4,7 @@
    Parts: spores/spore-0..5, hyphae, mycelium, fruiting-body, germination,
    growth, fruiting, release, title, qualification. Mating/meiosis omitted. */
 (function(){
-  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit;
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
   function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
     H.title(ctx,a,'A mushroom-forming life cycle','Four visible stages; reproductive details are omitted');
     H.part(ctx,a,'spores','group',b=>{
@@ -22,5 +22,5 @@
     H.flow(ctx,a,'fruiting',[[730,482],[462,482]],'Fruiting',595,452);
     H.flow(ctx,a,'release',[[159,475],[159,265]],'Release',118,382);
     H.note(ctx,a,'Simplified: mating and nuclear stages are omitted.','Not all fungi form mushrooms. Speeds are schematic.');
-  });}H.register('fungiLifeCycle',{draw});
+  });}K.register('fungiLifeCycle',{draw});
 })();

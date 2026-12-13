@@ -6,7 +6,7 @@
    Parts: those three cards/{title,icon,description,evidence}, guarantee-note,
    acronym-note. Evidence is conservative and requires source review; see ledger. */
 (function(){
-  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C;
+  'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.dreamsKit,C=F.C,K=EX.kit;
   const data=[
     {id:'reality-testing',title:['Reality testing'],description:['Check whether','you are dreaming'],evidence:['Mixed / limited','when used alone']},
     {id:'mild',title:['MILD'],description:['Rehearse noticing','a future dream'],evidence:['Promising in','studied protocols']},
@@ -36,5 +36,5 @@
     H.annotation(ctx,'guarantee-note','No method guarantees lucidity; protect sleep.',640,647,o,{align:'center'});
     H.annotation(ctx,'acronym-note','MILD: mnemonic induction of lucid dreams',640,693,o,{align:'center',color:C.textDim});
   });}
-  H.register('dreamsTechniques',{draw});
+  K.register('dreamsTechniques',{draw});
 })();

@@ -6,12 +6,21 @@
    Helpers are private to this pack at EXPLAIN.research; they do not change FLAT. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = {};
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, H = {}, K=EX.kit;
+  // Reused semantic descriptors; scopes are owned by EXPLAIN.kit.
+  H.scope1={id:"title",kind:'title',mode:'leaf'};
+  H.scope3={id:"detail",kind:'mark',mode:'leaf'};
+  H.scope7={id:"label-text",kind:'label',mode:'leaf'};
+  H.scope8={id:"dot",kind:'mark',mode:'leaf'};
+  H.scope9={id:"line",kind:'edge',mode:'leaf'};
+  H.scope14={id:"label-note",kind:'label',mode:'leaf'};
+  H.scope16={id:"axis",kind:'axis',mode:'leaf'};
+  H.scope17={id:"box",kind:'card',mode:'leaf'};
+  // not in EXPLAIN.kit: the external card dependency closure retains original guards, text, easing and artwork.
   H.num = (v, d) => typeof v === 'number' && Number.isFinite(v) ? v : d;
-  H.int = (v, d, lo, hi) => Math.round(F.clamp(H.num(v, d), lo, hi));
   H.str = (v, d) => typeof v === 'string' && v.length ? v : d;
   H.arr = (v, d) => Array.isArray(v) ? v : d;
-  H.fmt = (v, digits = 2) => Number.isFinite(v) ? String(+v.toFixed(digits)) : 'undefined';
+  // not in EXPLAIN.kit: statistical models and deterministic sampling.
   H.values = v => Array.isArray(v) ? v.filter(x => typeof x === 'number' && Number.isFinite(x)).slice(0, 10000) : [];
   H.stats = function (v) {
     const a = H.values(v).sort((x, y) => x - y), n = a.length;
@@ -49,8 +58,10 @@
       { size, weight: o.weight || 600, align: o.align || 'left', color: o.color || C.text, shadow: false }), line));
   };
   H.content = (ctx, S, ...args) => H.text(ctx, S.labels ? S : Object.assign({}, S, { labels: true }), ...args);
+  // not in EXPLAIN.kit: paired headings and notes retain the externally shared row/text policy.
   H.heading = (ctx, S, title, sub) => { H.text(ctx, S, H.str(S.title, title), 52, 61, { size: 44 }); if (sub) H.text(ctx, S, sub, 52, 111, { color: C.textDim }); };
   H.note = (ctx, S, text) => H.text(ctx, S, text, 52, 647, { color: C.textDim, leading: 42 });
+  // not in EXPLAIN.kit: legacy cap/style/dash order is part of the raw command fingerprint.
   H.line = function (ctx, pts, color = C.blueLt, width = 3, dash = []) {
     ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.setLineDash(dash);
     ctx.beginPath(); F.line(ctx, pts); ctx.stroke(); ctx.restore();
@@ -71,6 +82,7 @@
     ctx.translate(x, y + 12 * (1 - e)); ctx.scale(0.94 + 0.06 * e, 0.94 + 0.06 * e); ctx.translate(-x, -y);
     fn(q); ctx.restore();
   };
+  // not in EXPLAIN.kit: kept exactly as before because scenes/_assets-motion.js and scenes/_motion-reel.js call it; dependencies below/above stay exact too.
   H.card = function (ctx, S, key, x, y, w, h, label, i = 0, n = 1, color = C.tealDk) {
     H.item(ctx, S, i, n, x + w / 2, y + h / 2, q => {
       const hi = EX.parts.hot(key, H.on(S, key)), ink=F.mixHex(color, C.blue, 0.2 * hi);
@@ -85,6 +97,7 @@
       H.content(ctx, S, label, x + w / 2, y + h / 2 - (rows - 1) * 21.5 + 13, { align: 'center', p: q });
     });
   };
+  // not in EXPLAIN.kit: authored moving emphasis glow, people, intervals and chart axes.
   H.arrow = function (ctx, S, key, pts, i = 0, n = 1, dash) {
     const p = F.ease.out(H.q(S, i, n)), hi = EX.parts.hot(key, H.on(S, key)), col = hi ? C.coral : C.blueLt;
     F.arrow(ctx, pts, p, { color: col, width: 3.5, head: 10, dash, smooth: false });
@@ -110,21 +123,15 @@
     ticks.forEach(q => { const x = b.x + q[0] * b.w; H.line(ctx, [[x, b.y - 5], [x, b.y + 6]], C.blueLt, 2); H.content(ctx, S, q[1], x, b.y + 44, { align: 'center' }); });
     if (label) H.content(ctx, S, label, b.x + b.w / 2, b.y + 88, { align: 'center', color: C.textDim });
   };
-  H.register = function (name, body, extra = {}) {
-    const api = Object.assign({}, extra, { draw(ctx, V, o) {
-      o = o && typeof o === 'object' ? o : {}; V = V && typeof V === 'object' ? V : {};
-      const S = Object.assign({}, o, { p: F.clamp(H.num(o.p, 1)), t: H.num(o.t, 0), labels: o.labels !== false });
-      H.mechanismState(name,S);
-      const a = F.clamp(H.num(o.alpha, 1)); if (!a || !EX.parts.build(S.p)) return;
-      ctx.save();
-      try { ctx.translate(H.num(V.ox, 0), H.num(V.oy, 0)); const s = Math.max(0.001, H.num(V.s, 1)); ctx.scale(s, s);
-        ctx.globalAlpha *= a * F.ease.out(EX.parts.build(S.p)); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; body(ctx, S);
-      } finally { ctx.restore(); }
-    } });
-    EX.parts.attach(api, name); EX[name] = api; EX.pieces[name] = api; return api;
+  // not in EXPLAIN.kit: mechanism clock/root opacity.
+  H.draw=(ctx,V,o,body,name)=>{
+    const S=K.state(o,{labels:'boolean'});if(name)H.mechanismState(name,S);
+    const p=EX.parts.build(S.p);
+    return K.view(ctx,{view:V,alpha:S.alpha*F.ease.out(p),skip:!S.alpha||!p},()=>body(S));
   };
   // Opt-in approved playback. Existing build progress drives a 16-second
   // mechanism; all static artwork stays fully present from the first frame.
+  // not in EXPLAIN.kit: opt-in mechanism clock and frozen callout rings.
   H.mechanismPieces = new Set();
   H.enableMechanism = name => H.mechanismPieces.add(name);
   H.mechanismState = (name, S) => {
@@ -151,6 +158,7 @@
         {size: subSize, weight: 400, align, color: C.textDim, alpha: fade});
     });
   };
+  // not in EXPLAIN.kit: bare names have their own leaf and callout timing.
   H.nameCall = (ctx, S, key, x, y, lx, ly, text, sub, side = 'right', i = 0, n = 1) => {
     if (S.labels) return H.call(ctx, S, key, x, y, lx, ly, text, sub, side, i, n);
     plainName(ctx, text, lx, ly, H.q(S, i, n), side);

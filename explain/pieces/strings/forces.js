@@ -8,7 +8,7 @@
    .data lists the fixed illustrative entries; no string theory is asserted. */
 (function () {
   'use strict';
-  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit;
+  const EX = window.EXPLAIN, F = window.FLAT, C = F.C, K = EX.stringsKit,H=EX.kit;
   const data = [
     { id: 'strong', name: 'Strong', value: 1, text: 'order 1', mediator: 'Gluons', role: 'Bind quarks', color: C.teal },
     { id: 'electromagnetic', name: 'Electromagnetic', value: 1 / 137.036, text: '≈ 7 × 10⁻³', mediator: 'Photon', role: 'Electric charge', color: C.blue },
@@ -49,5 +49,5 @@
         'Different coupling conventions; these are not force ratios.', 56, 674, { color: C.textDim, weight: 400 });
     });
   }
-  K.register('stringsForces', { draw, data });
+  H.register('stringsForces', { draw, data });
 })();

@@ -8,7 +8,10 @@
    never the displayed percentage. No historical evolution is implied by t. */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, A = EX.astro2;
+  
+  const F = window.FLAT, EX = window.EXPLAIN,K=EX.kit,Q=EX.parts, C = F.C, A = EX.astro2;
+  const {progress:pr,build:bd}=Q;
+  const O=A.optionsData;
   const defaults = [
     {key: 'ordinary', label: 'Ordinary matter', value: 5, color: C.tealLt, sub: 'Atoms and their particles'},
     {key: 'darkMatter', label: 'Dark matter', value: 27, color: C.blue, sub: 'Gravitates; nature unknown'},
@@ -22,31 +25,33 @@
       value: d.value, color: A.col(d.color, [C.tealLt, C.blue, C.coral, C.amber, C.teal, C.blueLt][i]), fraction: (d.value / max) / total}));
   }
   function draw(ctx, V, o = {}) {
-    A.stage(ctx, V, o, s => {
+    const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
+      skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{
       const custom = Array.isArray(s.data) && s.data.some(d => d && typeof d.label === 'string' && Number.isFinite(d.value) && d.value > 0), rows = normalize(s.data);
-      A.leaf(ctx, "title", 'title', () => (A.title(ctx, s, s.heading || (custom ? 'Composition' : 'What is the universe made of?'),
+      K.scope(ctx,O.heading,() => (A.title(ctx, s, s.heading || (custom ? 'Composition' : 'What is the universe made of?'),
         s.subtitle || (custom ? 'Proportions of the supplied total' : 'Today’s cosmic mass–energy density'))));
       const cx = 370, cy = 365, r = 172; let start = -Math.PI / 2;
-      rows.forEach((d, i) => { return A.scope(ctx, d.key, 'row', () => {
-        const arc = d.fraction * F.TAU, b = window.EXPLAIN.parts.progress(A.build(s, i, rows.length)), mid = start + arc / 2;
+      rows.forEach((d, i) => { return K.scope(ctx,{id:d.key,kind:'row',naming:'legacy'},() => {
+        const arc = d.fraction * F.TAU, b = K.progress(s.p || bd(s.p),{...O.progress,i:i,n:rows.length}), mid = start + arc / 2;
         if (b > 0) {
           ctx.save(); ctx.lineCap = 'butt'; ctx.lineWidth = 80; ctx.strokeStyle = d.color;
-          ctx.beginPath(); ctx.arc(cx, cy, r, start, start + arc * F.ease.out(b)); A.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); ctx.restore();
-          const light = A.light(s, d.key);
+          ctx.beginPath(); ctx.arc(cx, cy, r, start, start + arc * F.ease.out(b)); ctx.stroke(); ctx.restore();
+          const light = K.hot(s.highlight,{id:d.key,arrays:'map'});
           if (light > 0) {
             ctx.save(); ctx.strokeStyle = F.rgba(C.text, light * (0.65 + 0.1 * Math.sin(s.t * 2))); ctx.lineWidth = 4;
-            ctx.beginPath(); ctx.arc(cx, cy, r + 47, start + Math.min(0.01, arc / 4), start + arc - Math.min(0.01, arc / 4)); A.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); ctx.restore();
+            ctx.beginPath(); ctx.arc(cx, cy, r + 47, start + Math.min(0.01, arc / 4), start + arc - Math.min(0.01, arc / 4)); ctx.stroke(); ctx.restore();
           }
         }
         const ly = rows.length <= 3 ? 218 + i * 165 : 195 + i * 78;
         const pct = (d.fraction * 100).toFixed(custom ? 1 : 0);
-        A.reference(ctx, "callout", 'label', () => (A.callout(ctx, s, `${d.label} ${custom ? '' : '≈'}${pct}%`, rows.length <= 3 ? d.sub : '', cx + r * Math.cos(mid), cy + r * Math.sin(mid), 770, ly,
+        K.scope(ctx,O.callout,() => (A.callout(ctx, s, `${d.label} ${custom ? '' : '≈'}${pct}%`, rows.length <= 3 ? d.sub : '', cx + r * Math.cos(mid), cy + r * Math.sin(mid), 770, ly,
           {color: d.color, i, n: rows.length})));
         start += arc;
       }); });
-      A.leaf(ctx, "text", 'label', () => (A.text(ctx, s, custom ? 'Total' : 'Today', cx, cy + 12, {size: 44, align: 'center'})));
-      A.leaf(ctx, "note", 'label', () => (A.note(ctx, s, s.note || (custom ? 'User-supplied proportions; total normalized.' : 'Rounded ΛCDM estimates; tiny radiation share omitted.'))));
+      K.scope(ctx,O.text,() => (A.text(ctx, s, custom ? 'Total' : 'Today', cx, cy + 12, {size: 44, align: 'center'})));
+      K.scope(ctx,{...O.label,id:"note"},() => (A.note(ctx, s, s.note || (custom ? 'User-supplied proportions; total normalized.' : 'Rounded ΛCDM estimates; tiny radiation share omitted.'))));
     });
   }
-  EX.cosmicInventory = {draw, normalize, defaults}; EX.parts.attach(EX.cosmicInventory, "cosmicInventory"); EX.pieces.cosmicInventory = EX.cosmicInventory;
+  K.register('cosmicInventory',{draw, normalize, defaults});
 })();
