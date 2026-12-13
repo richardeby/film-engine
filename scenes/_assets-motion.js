@@ -165,6 +165,30 @@
       if(t>=4.5)M.mover(ctx,t,{point:[300,330],echoes:0});
     }
   });
+  // Append-only motion-type samples. Frames 0..86 retain their original calls.
+  for(const t of [0,4.5,8,16])cases.push({label:'transformation / t='+t,note:'One persistent contour; three held stages; no token or dissolve',draw(ctx){
+    M.transformation(ctx,t,{stages:[{label:'Round'},{label:'Square'},{label:'Star'}],draw(c,s){
+      ground(c);const shapes=[circle,S.roundedBox(486,196,308,308,30),star];
+      M.morph(c,shapes[s.from],shapes[s.to],s.p,{ease:'linear',fillA:C.teal,fillB:C.teal,strokeA:C.tealLt,strokeB:C.tealLt});
+      F.text(c,s.label,640,590,{size:36,align:'center'});
+    }});
+  }});
+  for(const t of [0,3.5,9,16])cases.push({label:'zoom / t='+t,note:'One selected part; camera in, isolated mechanism, camera home',draw(ctx){
+    M.zoom(ctx,t,{from:brainPart,background:ground,soft:0,inside(c,s){
+      ground(c);EX.dna.draw(c,{ox:640,oy:350,s:.9},{p:1,t:16,turn:0,unzip:s.p,labels:false});
+    }});
+  }});
+  for(const t of [0,6,11,16])cases.push({label:'comparison / t='+t,note:'One layout and clock; only interest-on-interest differs',draw(ctx){
+    ground(ctx);
+    M.comparison(ctx,t,{setting:{label:'Interest earns interest',values:[false,true]},sample:(year,on)=>on?1000*1.1**year:1000*(1+.1*year),
+      drawCopy(c,s){const x=100+s.index*620;
+        F.text(c,'Interest earns interest: '+(s.settingValue?'YES':'NO'),x,220,{size:28});
+        c.strokeStyle=C.tealLt;c.lineWidth=2;c.strokeRect(x,300,460,80);
+        const common=s.values[0].value;c.fillStyle=C.teal;c.fillRect(x,300,common/4,80);
+        if(s.index){c.fillStyle=C.amber;c.fillRect(x+common/4,300,s.gap/4,80);}
+        F.text(c,'$'+s.value.toFixed(2),x,440,{size:40});
+      },drawGap(c,s){F.text(c,'Gap: $'+s.gap.toFixed(2),640,560,{size:40,color:C.amber,align:'center'});}});
+  }});
   window.SCENE = {
     explain: true, fps: 24, duration: cases.length / 24,
     draw(ctx, t, frame) {

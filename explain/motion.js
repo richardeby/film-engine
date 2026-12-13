@@ -784,5 +784,62 @@
   };
   M.layerStats = () => ({ count: pool.length, busy: pool.filter(x => x.busy).length, max: MAX_LAYERS,
     pixels: pool.reduce((sum, x) => sum + x.canvas.width * x.canvas.height, 0) });
+  // Motion types schedule the mechanism; pages supply persistent artwork.
+  // No callback history, implicit alpha, entrance, token or retained simulation.
+  const typeClock = (t,o) => ({t:F.clamp(number(t),0,positive(number(o.duration,16))),duration:positive(number(o.duration,16))});
+  const painter = (fn,name) => typeof fn==='function'?fn:fail(name+' must be a drawing callback');
+  M.transformation = function(ctx,t,o={}) {
+    const clock=typeClock(t,o), stages=o.stages;
+    if(!Array.isArray(stages)||stages.length<2||stages.length>4||stages.some(s=>!s||typeof s.label!=='string'||!s.label.trim()))
+      fail('transformation needs 2 to 4 labelled stages');
+    const hold=positive(number(o.hold,2)), move=(clock.duration-stages.length*hold)/(stages.length-1);
+    if(move<=0)fail('transformation duration must leave time between holds');
+    const draw=painter(o.draw,'transformation draw');
+    let from=stages.length-1,to=from,p=0,phase='hold';
+    for(let i=0;i<stages.length-1;i++){
+      const start=i*(hold+move);
+      if(clock.t<start+hold){from=to=i;break;}
+      if(clock.t<start+hold+move){from=i;to=i+1;p=ease((clock.t-start-hold)/move,o.ease);phase='change';break;}
+    }
+    const s={...clock,from,to,p,phase,index:from,label:phase==='change'?(stages[from].transition||stages[from].label):stages[from].label};
+    state(ctx,()=>draw(ctx,s));return s;
+  };
+  M.zoom = function(ctx,t,o={}) {
+    const clock=typeClock(t,o), stops=o.stops||[2,5,6,11,12,15].map(v=>v*clock.duration/16);
+    if(!Array.isArray(stops)||stops.length!==6||stops.some((v,i)=>!Number.isFinite(v)||v<=0||v>=clock.duration||(i&&v<=stops[i-1])))
+      fail('zoom needs six increasing stops inside duration');
+    const [enter,arrive,run,done,leave,home]=stops, time=clock.t;
+    const p=unit(F.seg(time,run,done)), camera=time<leave?F.seg(time,enter,arrive):1-F.seg(time,leave,home);
+    const phase=time<enter?'read':time<arrive?'in':time<run?'settle':time<done?'run':time<leave?'settle':time<home?'out':'hold';
+    const s={...clock,p,innerTime:F.clamp(time-run,0,done-run),camera,phase};
+    const inside=painter(o.inside,'zoom inside');
+    state(ctx,()=>{
+      M.zoomIntoPart(ctx,number(o.W,ctx.canvas.width),number(o.H,ctx.canvas.height),camera,
+        {...o,to:c=>inside(c,s),t:0});
+      if(o.overlay)painter(o.overlay,'zoom overlay')(ctx,s);
+    });return s;
+  };
+  M.comparison = function(ctx,t,o={}) {
+    const clock=typeClock(t,o), start=number(o.start,2*clock.duration/16), end=number(o.end,14*clock.duration/16);
+    const steps=number(o.steps,5), setting=o.setting;
+    if(start<=0||end<=start||end>=clock.duration||!Number.isInteger(steps)||steps<1||steps>1000)fail('invalid comparison clock');
+    if(!setting||typeof setting.label!=='string'||!setting.label.trim()||!Array.isArray(setting.values)||setting.values.length!==2||setting.values[0]===setting.values[1])
+      fail('comparison needs one labelled setting with two distinct values');
+    const sample=painter(o.sample,'comparison sample'),drawCopy=painter(o.drawCopy,'comparison drawCopy'),drawGap=painter(o.drawGap,'comparison drawGap');
+    const elapsed=F.seg(clock.t,start,end)*steps, step=Math.min(steps-1,Math.floor(elapsed));
+    // Every common step first holds, then accrues; the next interest base is
+    // sampled only at integer boundaries, never exponential fractional years.
+    const p=elapsed===steps?1:ease(F.seg(elapsed-step,.25,.9),o.ease);
+    const values=setting.values.map(value=>{
+      const before=number(sample(step,value)),after=number(sample(step+1,value));
+      return {before,after,value:F.lerp(before,after,p)};
+    });
+    const s={...clock,step,p,year:step+p,setting:setting.label,values,gap:values[1].value-values[0].value,
+      phase:clock.t<start?'read':clock.t>=end?'hold':'run'};
+    state(ctx,()=>{
+      values.forEach((v,index)=>state(ctx,()=>drawCopy(ctx,{...s,...v,index,settingValue:setting.values[index]})));
+      state(ctx,()=>drawGap(ctx,s));
+    });return s;
+  };
   EX.motion = M;
 })(window);

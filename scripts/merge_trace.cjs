@@ -15,20 +15,21 @@ function manifest(root) {
 const files = manifest(ROOT);
 // [action-potential-lab copy, Claude, 2026-12-05] packs live under explain/pieces/ only (FIGURE's lists are not packs)
 const packs = [...new Set(files.filter(f => f.startsWith('explain/pieces/') && f.split('/').length === 4).map(f => f.split('/')[2]))];
-function freeze(value, seen = new Set()) {
-  if (!value || !['object','function'].includes(typeof value) || seen.has(value)) return;
+function freeze(value, seen = new Set(), mutable = new Set()) {
+  if (!value || !['object','function'].includes(typeof value) || seen.has(value) || mutable.has(value)) return;
   seen.add(value);
-  for (const key of Object.keys(value)) freeze(value[key], seen);
+  for (const key of Object.keys(value)) freeze(value[key], seen, mutable);
   Object.freeze(value);
 }
-function load(root, list = manifest(root), locked = false) {
+function load(root, list = manifest(root), locked = false, overrides = {}) {
   const context = vm.createContext({console,TextEncoder});
   context.window = context;
   /* [action-potential-lab copy, Claude, 2026-12-05] run the movers loader's document.write scripts in place */
   context.document = { write: tag => { const m = /src="([^"]+)"/.exec(tag);
     if (m) new vm.Script(read(root, m[1]), {filename: m[1]}).runInContext(context); } };
-  for (const f of list) new vm.Script(read(root,f),{filename:f}).runInContext(context);
-  if (locked) { freeze(context.FLAT); freeze(context.EXPLAIN); }
+  for (const f of list) new vm.Script(overrides[f] ?? read(root,f),{filename:f}).runInContext(context);
+  // Scenes may register film data (camera-showcase does); piece APIs stay frozen.
+  if (locked) { freeze(context.FLAT); freeze(context.EXPLAIN,new Set(),new Set([context.EXPLAIN.data])); }
   return context;
 }
 function canvas() {
@@ -86,21 +87,28 @@ function main() {
   if (fs.existsSync(output)) throw Error('Preserve existing receipt: '+output);
   // All 64 packs, captured before the highlight change. Older original-lab
   // receipts and their approved differences remain retained separately.
-  const originalFile='review/highlight-baseline.json';
-  const originalBytes=fs.readFileSync(path.join(ROOT,originalFile)),retained=JSON.parse(originalBytes);
-  const oldTraces=new Map(retained.defaults.flatMap(r=>r.frames.map(f=>[r.pack+':'+f.frame,f.before])));
+  // An explicit task baseline compares the current library under a saved motion
+  // implementation. It does not replace the historical highlight baseline.
+  const motionBaseline=process.argv[3]==='--before-motion'?process.argv[4]:null;
+  if(process.argv[3]&&!motionBaseline)throw Error('Expected --before-motion <saved motion.js>');
+  const originalFile=motionBaseline?path.resolve(motionBaseline):'review/highlight-baseline.json';
+  const originalBytes=fs.readFileSync(path.resolve(ROOT,originalFile));
+  const retained=motionBaseline?null:JSON.parse(originalBytes);
+  const oldTraces=new Map(retained?retained.defaults.flatMap(r=>r.frames.map(f=>[r.pack+':'+f.frame,f.before])):[]);
+  const taskBefore=motionBaseline?load(ROOT,files,false,{'explain/motion.js':originalBytes.toString('utf8')}):null;
   const expectedChanges={}; // This close-out permits no default-path changes.
   const baseline = new Map(), results = [], errors = [];
   const context = load(ROOT, files, tag !== 'before');
   for (const pack of packs) {
     const newScene = scene(context,ROOT,pack);
+    const taskOldScene=taskBefore?scene(taskBefore,ROOT,pack):null;
     const showcase = JSON.parse(read(ROOT,`assets/${pack}/showcase.json`));
     const rows = Array.isArray(showcase) ? showcase : showcase.frames;
     if (!Array.isArray(rows)) throw Error('Unknown showcase format: '+pack);
     const frames = [];
     for (const row of rows) {
       const frame = typeof row === 'number' ? row : row.frame;
-      const old = oldTraces.get(pack+':'+frame), merged = trace(context,newScene,frame);
+      const old = taskBefore?trace(taskBefore,taskOldScene,frame):oldTraces.get(pack+':'+frame), merged = trace(context,newScene,frame);
       if(!old)throw Error('Missing retained baseline '+pack+':'+frame);
       const equal = !old.error && !merged.error && old.sha256 === merged.sha256;
       frames.push({frame,equal,expectedChange:!!expectedChanges[pack]?.frames.includes(frame),original:old,merged});
@@ -113,8 +121,13 @@ function main() {
   // Packs may move as units; each pack's dependency order remains intact.
   const orders = tag === 'before' ? [] : [packs.slice().reverse(), packs.slice(13).concat(packs.slice(0,13))];
   const orderChecks = [];
-  for (const order of orders) {
-    const reordered = files.filter(f=>f.split('/').length !== 4).concat(order.flatMap(p=>files.filter(f=>f.startsWith(`explain/pieces/${p}/`))));
+  for (const proposed of orders) {
+    // These later packs declare cross-pack dependencies (reactions captures
+    // moversHelpers at load time). Keep that dependency chain in authored order.
+    const dependent=['movers','objects','places','camera','reactions'].filter(p=>packs.includes(p));
+    const order=dependent.concat(proposed.filter(p=>!dependent.includes(p)));
+    // Only reorder actual packs; four-segment FIGURE dependency paths are not packs.
+    const reordered = files.filter(f=>!/^explain\/pieces\/[^/]+\//.test(f)).concat(order.flatMap(p=>files.filter(f=>f.startsWith(`explain/pieces/${p}/`))));
     const ctx = load(ROOT,reordered,true);
     let count = 0;
     for (const pack of packs) {
@@ -132,7 +145,7 @@ function main() {
     expectedChanges:all.filter(f=>!f.equal&&f.expectedChange).length,unexpectedDifferences:all.filter(f=>!f.equal&&!f.expectedChange).length,
     originalErrors:all.filter(f=>f.original.error).length,mergedErrors:all.filter(f=>f.merged.error).length,
     orderChecks,orderErrors:errors.length};
-  fs.writeFileSync(output,JSON.stringify({tag,limitations:'Command trace only; mocked text metrics; no pixels rendered. All 64 supplied packs compared against the pre-highlight baseline, including 416 showcase frames in the 24 new packs. No sibling reads.',
+  fs.writeFileSync(output,JSON.stringify({tag,limitations:motionBaseline?'Command trace only; mocked text metrics. Current library compared using the explicit saved motion.js versus current motion.js. Historical highlight comparison not asserted.':'Command trace only; mocked text metrics; no pixels rendered. All supplied packs compared against the pre-highlight baseline.',
     baselineReceipts:[{file:originalFile,sha256:crypto.createHash('sha256').update(originalBytes).digest('hex')}],
     summary,results,errors},null,2)+'\n');
   console.log(JSON.stringify(summary));

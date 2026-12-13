@@ -346,5 +346,53 @@
   {
     "frame": 86,
     "label": "mechanism mover / t=5.5"
+  },
+  {
+    "frame": 87,
+    "label": "transformation / t=0"
+  },
+  {
+    "frame": 88,
+    "label": "transformation / t=4.5"
+  },
+  {
+    "frame": 89,
+    "label": "transformation / t=8"
+  },
+  {
+    "frame": 90,
+    "label": "transformation / t=16"
+  },
+  {
+    "frame": 91,
+    "label": "zoom / t=0"
+  },
+  {
+    "frame": 92,
+    "label": "zoom / t=3.5"
+  },
+  {
+    "frame": 93,
+    "label": "zoom / t=9"
+  },
+  {
+    "frame": 94,
+    "label": "zoom / t=16"
+  },
+  {
+    "frame": 95,
+    "label": "comparison / t=0"
+  },
+  {
+    "frame": 96,
+    "label": "comparison / t=6"
+  },
+  {
+    "frame": 97,
+    "label": "comparison / t=11"
+  },
+  {
+    "frame": 98,
+    "label": "comparison / t=16"
   }
 ]

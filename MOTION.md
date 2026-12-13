@@ -101,6 +101,127 @@ frame 80; reel and proof append a six-second mechanism demonstration after
 their existing 40/36-second sequences. Offline regression evidence lives in
 [`tools/motion/reviews/job107/`](tools/motion/reviews/job107/).
 
+## Motion types
+
+Three shared, deterministic timeline components complement `mover`. They draw
+through caller-supplied callbacks, return the current state, clamp time to the
+duration (default **16 seconds**), and preserve canvas state. They never retain
+frame history, generate a token, apply an entrance fade, or change a page's final
+design. Callbacks must be synchronous and pure, including backward/fresh seeks.
+The caller draws the **complete calm picture at t=0**, uses the kit palette, and
+keeps labels outside moving geometry. No existing page has been migrated.
+
+### Transformation — `M.transformation(ctx, t, options)`
+
+```js
+M.transformation(ctx, t, {
+  duration: 16, hold: 2,
+  stages: [{label:'Ice', transition:'Melting'},
+           {label:'Liquid', transition:'Vaporizing'}, {label:'Vapor'}],
+  draw(ctx, s) {
+    // Paint the background and the same persistent parts at interpolated poses.
+    // s.from, s.to: indices; s.p: eased local progress; s.label: current label.
+    // M.morph(ctx, contours[s.from], contours[s.to], s.p, {ease:'linear', ...});
+  }
+});
+```
+
+Requires **2–4 labelled stages**, a positive `hold` (default 2 seconds), and
+`draw`. Each stage holds equally; the remaining duration divides equally among
+the changes. `ease` uses the kit convention. Returned state is
+`{t,duration,from,to,p,phase,index,label}`. During a hold, `from===to`, `p===0`,
+`phase==='hold'`; during a change, `to===from+1`, `phase==='change'`, and the
+optional departing stage's `transition` supplies the label. `index===from`.
+The final hold is the exact last stage. Durations without positive change time
+and missing/empty labels throw. Use `morph` **without crossfading drawing
+callbacks**, or interpolate retained parts yourself. `morphParts` retains its
+older crossfade contract and is not used to dissolve two finished pictures here.
+
+### Zoom — `M.zoom(ctx, t, options)`
+
+```js
+M.zoom(ctx, t, {
+  from: {id:'cell', base:{p:1,t:16}, draw:(c,o)=>source.draw(c,V,o)},
+  background: ground,
+  inside: (c,s)=>drawInnerMechanism(c,s.p),
+  overlay: (c,s)=>drawFixedLabels(c,s),
+  soft: 0
+});
+```
+
+Uses `zoomIntoPart` for one in/out trip. The normal part-source contract applies;
+`inside(ctx,s)` draws an opaque complete inner shot. `overlay(ctx,s)` is optional
+and remains in screen coordinates. `W/H` default to canvas size. `soft`, `zoom`,
+and `ease` pass to the existing adapter. Optional six `stops` specify enter,
+arrival, mechanism start/end, departure and home; default `[2,5,6,11,12,15]`,
+scaled with duration. Stops must be strictly increasing inside duration. The
+mechanism is pinned at zero during entry and at one during exit: **camera and
+mechanism never run together**. The source clock is fixed at zero; source
+`base` owns any desired fixed pose. State is `{t,duration,p,innerTime,camera,phase}`;
+phases are `read/in/settle/run/out/hold`, `camera` is raw adapter progress and
+`p` is linear mechanism progress. There is no second camera level. The final
+outer picture uses the exact original source callback.
+
+### Comparison — `M.comparison(ctx, t, options)`
+
+```js
+M.comparison(ctx, t, {
+  steps: 5, setting: {label:'Interest earns interest', values:[false,true]},
+  sample: (year,compound)=>compound ? 1000*1.1**year : 1000*(1+.1*year),
+  drawCopy: (c,s)=>drawAccount(c,s.index,s.value,s.settingValue),
+  drawGap: (c,s)=>drawGap(c,s.gap)
+});
+```
+
+Exactly two calls use **the same `drawCopy` callback and clock**, with a single
+labelled setting. Positions, labels and a common numerical scale belong to
+that callback; only the difference should use accent ink. `sample(integerStep,
+settingValue)` must return a finite number. Shared values are sampled at integer
+step boundaries and interpolated, so annual interest is not presented as
+continuous compounding. `steps` is an integer 1–1000; default 5. Default `start=2`
+and `end=14` scale with duration and must leave initial/final holds. Each step
+holds for its first 25%, changes from 25–90%, then holds; `ease` controls the
+change. State is `{t,duration,step,p,year,setting,values,gap,phase}`. `year=step+p`
+is the displayed fractional step; phases are `read/run/hold`. Each member of
+`values` is `{before,after,value}`. Copy state adds those fields plus `index` and
+`settingValue`. `gap=values[1].value-values[0].value`; signed differences are
+preserved. `drawGap` is required so the caller explicitly draws/states the gap.
+Equal settings, invalid timing, nonfinite samples and missing callbacks throw.
+
+### Demos and verification
+
+`scenes/_mt-transform.js`, `_mt-zoom.js`, `_mt-compare.js` are standalone
+1280×720, 16-second, 24 fps scenes. They reuse the water molecule library's
+geometry, the brain drawing, and the DNA model. No pack-private helper is called.
+Showcase frames **87–98** append four samples per type; **0–86 stay unchanged**.
+
+Run `node scripts/mt_check.cjs` for type contracts, numerical results, every demo
+frame in forward/reverse order, fresh seeks, opening holds, final holds, and
+before/after showcase command parity. The retained pre-change sources are in
+`../kitredo/mt1/before/`. `node scripts/motion_check.cjs <unique-tag>` restores the
+documented legacy check from the retained body-lab copy, with support for the
+current manifest's nested loader and additional registered packs. Its old
+445-piece count becomes a minimum, not a claim about the current inventory.
+`node scripts/merge_trace.cjs <unique-tag>` remains the broader historical
+library comparison. Its historical `review/highlight-baseline.json` is absent
+in this checkout. Use `node scripts/merge_trace.cjs <unique-tag> --before-motion
+../kitredo/mt1/before/motion.js` for explicit task-before parity across the current
+library instead. Both dependency-preserving alternate pack orders are tested;
+the FIGURE loader dependencies and the movers/places/camera/reactions chain stay
+in authored order. Scene registration in `EXPLAIN.data` remains writable while
+piece APIs stay frozen. This mode does not create or replace a historical baseline.
+
+`python -B scripts/mt_render.py transform` (likewise `zoom`, `compare`) renders
+using the **existing `EXPLAIN.Renderer`** with `offline-svg-canvas.cjs`, installed
+GIMP librsvg/Cairo, and installed ffmpeg. It writes videos, 12-frame strips,
+sample PNG/SVGs and opening-frame hashes into `../kitredo/mt1/`, without a browser,
+network or install. Optional `stills-<revision>` renders just the 12 samples.
+This offline backing has approximate measurement metrics and polygonal arcs;
+it uses native SVG text, gradients, clips and alpha masks. It does not emulate
+raster downsample blur (the demo uses `soft:0`) or additive glows (the brain's
+decorative halo is excluded). It is not Chromium pixel-parity or watched-playback
+evidence. Unsupported operations throw. Final raster strips must be inspected.
+
 ## Shot transitions
 
 ```js
@@ -235,7 +356,7 @@ At the boundary the selected card has become exactly `cellShot`, which is also t
 
 ## Review files and timing
 
-`scenes/_assets-motion.js` has 87 stills at 24 fps; `assets/motion/showcase.json` lists every frame/label. Original indices 0–64 remain stable, with affected drawings updated. Frames 65–78 add `.5` and `1` for pullOutPart, putBackPart, unfoldPart, foldPart, zoomIntoPart, zoomOutPart and morphParts. Frame 79 is fold's full-frame start; 80 is the OKLab-via midpoint. Frames 81–86 show the mechanism mover at 0, 1, 2.15, 3, 4.15 and 5.5 seconds. Captions are review overlays, not part of the endpoint shot equality contract.
+`scenes/_assets-motion.js` now has 99 stills at 24 fps; `assets/motion/showcase.json` lists every frame/label. The motion-types addition preserves every existing frame 0–86 and appends 87–98. Earlier history: original indices 0–64 remained stable, with affected drawings updated during round 2. Frames 65–78 added `.5` and `1` for pullOutPart, putBackPart, unfoldPart, foldPart, zoomIntoPart, zoomOutPart and morphParts. Frame 79 is fold's full-frame start; 80 is the OKLab-via midpoint. Frames 81–86 show the mechanism mover at 0, 1, 2.15, 3, 4.15 and 5.5 seconds. Captions are review overlays, not part of the endpoint shot equality contract.
 
 `scenes/_motion-reel.js` is 46 seconds, 24 fps, 1104 frames, silent. The original 40 seconds retain their timing; the shared mover is appended:
 
