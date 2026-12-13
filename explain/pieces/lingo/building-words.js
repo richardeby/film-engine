@@ -17,7 +17,7 @@
     { id: 'inflection', label: 'Inflection', left: 'cat', right: '-s', result: 'cats', note: 'Plural form of the same lexeme: CAT' },
   ];
   function draw(ctx, V, options) {
-    H.scope(ctx, V, options, (o) => {
+    H.scope(ctx, V, H.mechanism(options, 'build', !options || options.mode !== 'processes'), (o) => {
       const join = F.ease.inOut(H.unit(o.join));
       H.heading(ctx, o, 'Building words', o.mode === 'processes' ? 'Compounding and inflection: English examples' : 'Morphemes: units of meaning or grammatical function');
       if (o.mode === 'processes') {
@@ -45,7 +45,20 @@
           });
         }); });
         window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[640, 442], [640, 488]], o.p * join, { color: C.amber, width: 4 })));
-        H.text(ctx, w.result, 640, 565, o.p * join, { size: 64, align: 'center', color: C.amberCore });
+        H.text(ctx, w.result, 640, 565, o.p * join, { size: 64, align: 'center', color: H.resultColor(o.clock,12.8,C.amberCore) });
+        // The grouping is help + -ful first, then un- applies to helpful.
+        // Fixed cards and glosses stay visible; only the carried word travels.
+        if(parts.length===3) {
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:1.3,end:4.2,sample:H.deliverySample(ctx,1.3,4.2,[[640,361],[640,460],[980,460],[980,361]],parts[1].text)}));
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,4.2,(4.2)+.3),[835,246,290,115]));
+          H.receipt(ctx,o.clock,4.2,835,369,290);
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:5.2,end:8.6,sample:H.deliverySample(ctx,5.2,8.6,[[980,361],[980,460],[300,460],[300,361]],parts[1].text+parts[2].text.replace(/^-/,''))}));
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,8.6,(8.6)+.3),[155,246,290,115]));
+          H.receipt(ctx,o.clock,8.6,155,369,290);
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:9.6,end:12.8,sample:H.deliverySample(ctx,9.6,12.8,[[300,361],[300,493],[640,493],[640,532]],w.result)}));
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,12.8,(12.8)+.3),[440,505,400,76]));
+          H.receipt(ctx,o.clock,12.8,440,585,400);
+        }
         H.note(ctx, o, w.note, 635);
       }
       H.note(ctx, o, 'Simplified: other words use different structures and processes.');

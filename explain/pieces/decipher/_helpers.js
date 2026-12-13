@@ -8,14 +8,39 @@
   H.num=(v,d=0)=>Number.isFinite(v)?v:d;
   H.draw=(ctx,V,options,fn)=>{
     const o={...options,p:F.clamp(H.num(options?.p,1)),t:H.num(options?.t),alpha:F.clamp(H.num(options?.alpha,1)),labels:options?.labels!==false};
-    if(!P.build(P.progress(o.p))||!o.alpha)return;
-    ctx.save();try{ctx.translate(H.num(V?.ox),H.num(V?.oy));const s=Math.max(.001,H.num(V?.s,1));ctx.scale(s,s);ctx.globalAlpha*=o.alpha;ctx.lineCap='round';ctx.lineJoin='round';fn(o);}finally{ctx.restore();}
+    // p is the site's build-clock, never a visibility envelope. Direct callers
+    // can use t/duration or phase. Every seek starts from the complete diagram.
+    const duration=Math.max(1,H.num(options?.duration,16));
+    o.clock=16*F.clamp(Number.isFinite(options?.phase)?options.phase:
+      Number.isFinite(options?.p)?options.p:o.t/duration);
+    o.clockScale=16/duration;
+    o.overlays=[];
+    if(!o.alpha)return;
+    ctx.save();try{ctx.translate(H.num(V?.ox),H.num(V?.oy));const s=Math.max(.001,H.num(V?.s,1));ctx.scale(s,s);ctx.globalAlpha*=o.alpha;ctx.lineCap='round';ctx.lineJoin='round';fn(o);o.overlays.forEach(paint=>paint());}finally{ctx.restore();}
   };
   H.part=(ctx,o,id,kind,fn,index=0)=>P.part(ctx,id,kind,()=>{
-    const p=P.progress(o.p);if(p<=0)return;
     const v=o.highlight,hot=P.hot(id,v===id||v===index?1:typeof v==='object'&&v?F.clamp(H.num(v[id])):0);
-    ctx.save();try{ctx.globalAlpha*=F.ease.out(p);fn(hot?C.coral:null);}finally{ctx.restore();}
+    const previous=o.owner;o.owner={id,kind};
+    ctx.save();try{fn(hot?C.coral:null);}finally{o.owner=previous;ctx.restore();}
   });
+  // Transport is painted above cards but still belongs to its original named
+  // part. Reuse prevents duplicate IDs and keeps selection/hide semantics.
+  H.overlay=(ctx,o,paint)=>{
+    const {id,kind}=o.owner;
+    o.overlays.push(()=>P.fragment(ctx,id,kind,null,paint));
+  };
+  // Legacy detail wrappers retain the original final painter order, fully lit.
+  H.reveal=(ctx,o,start,end,fn)=>fn();
+  H.progress=(o,start,end)=>F.smooth(F.seg(o.clock,start,end));
+  // A result has a quiet, readable placeholder from frame zero. Its ink grows
+  // across the fixed-size result on arrival; neither text nor cards pop/scale.
+  // The exact original paint is used at completion (no extra final commands).
+  H.resolve=(ctx,p,[x,y,w,h],paint)=>{
+    if(p>=1){paint();return;}
+    ctx.save();ctx.globalAlpha*=.45;paint();ctx.restore();
+    if(p<=0)return;
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w*p,h);ctx.clip();paint();ctx.restore();
+  };
   H.text=(ctx,s,x,y,color=C.text,size=36,align='left')=>{ctx.font=F.font(size,500);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='alphabetic';ctx.fillText(String(s),x,y);};
   H.lines=(ctx,lines,x,y,color=C.text,step=42)=>lines.forEach((s,i)=>H.text(ctx,s,x,y+i*step,color));
   H.line=(ctx,points,color=C.blueLt,width=3)=>{ctx.beginPath();ctx.moveTo(...points[0]);for(const q of points.slice(1))ctx.lineTo(...q);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();};

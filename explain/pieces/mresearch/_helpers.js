@@ -52,9 +52,18 @@
     const api={...extra,draw(ctx,V,o={}){
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
       const S={...o,p:H.unit(o.p),t:H.num(o.t,0),labels:o.labels!==false};
+      H.mechanismState(name,S);
       ctx.save();try{ctx.translate(H.num(V.ox,0),H.num(V.oy,0));const s=H.valid(V.s,.001,100)?V.s:1;ctx.scale(s,s);ctx.globalAlpha*=H.unit(o.alpha);ctx.lineCap='round';ctx.lineJoin='round';return body(ctx,S);}finally{ctx.restore();}
     }};
     P.attach(api,name);E[name]=api;E.pieces[name]=api;return api;
+  };
+  // Opt-in approved playback. Existing build progress drives a 16-second
+  // mechanism; all static artwork stays fully present from the first frame.
+  H.mechanismPieces = new Set();
+  H.enableMechanism = name => H.mechanismPieces.add(name);
+  H.mechanismState = (name, S) => {
+    if(H.mechanismPieces.has(name))Object.assign(S,{clock:S.p*16,p:1,t:0});
+    return S;
   };
   E.mresearchKit=H;
 

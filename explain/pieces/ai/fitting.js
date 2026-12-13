@@ -33,21 +33,56 @@
   }
   function fits(ctx,o,S) {
     const data=fit(o.dataset), names=['Too simple','About right','Too wiggly'];
+    // Build progress is this page's clock. All three completed fits and both
+    // sample sets stay visible while one held-out sweep scores each model.
+    const clock=H.unit(o.p)*16;
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Underfitting and overfitting','Synthetic samples • three model families',S)));
     const map=(q,x)=>[x+q[0]*320,550-(q[1]+0.1)/1.2*300];
     data.predictors.forEach((fn,i)=>{ const _partC2826 = window.EXPLAIN.parts.begin(ctx, ['constant-fit','sine-fit','polynomial-fit'][i], 'card', undefined); try {
       const x=80+i*400,p=window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),i,3)), color=window.EXPLAIN.parts.hot(null, o.highlight===i)?C.coral:C.amber;
+      const start=1+i*4.4, sweepEnd=start+3, arrival=start+4;
+      const progress=F.smooth(F.seg(clock,start,sweepEnd));
+      const validation=data.validation.slice().sort((a,b)=>a[0]-b[0]);
+      // A fixed denominator accumulates every held-out squared error into
+      // the original full-set MSE; no score is inferred from a single point.
+      const tested=progress*validation.length;
+      const score=validation.length?validation.reduce((sum,q,j)=>
+        sum+(fn(q[0])-q[1])**2*F.smooth(F.clamp(tested-j)),0)/validation.length:null;
+      const probe=time=>{
+        if(!validation.length)return [x+160,400];
+        const cursor=F.smooth(F.seg(time,start,sweepEnd))*(validation.length-1);
+        const j=Math.floor(cursor),a=validation[j],b=validation[Math.min(j+1,validation.length-1)];
+        return map([F.lerp(a[0],b[0],cursor-j),F.lerp(a[1],b[1],cursor-j)],x);
+      };
       window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x-18,205,356,370,p,C.ink,0.48)));
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,names[i],x+160,189,p,{size:38,align:'center'})));
       for(const y of [0,0.5,1]) { const _partC3042=window.EXPLAIN.parts.begin(ctx,'grid-line','axis',undefined); try {window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,[map([0,y],x),map([1,y],x)],p,C.blueLt,1,[],0.16)));} finally {window.EXPLAIN.parts.end(_partC3042);}}
       window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,[[x,235],[x,550],[x+320,550]],p,C.blueLt,2,[],0.5)));
       const drawClipped=(draw)=>{ctx.save();ctx.beginPath();ctx.rect(x,232,320,319);ctx.clip();try{return draw();}finally{ctx.restore();}};ctx.save();if(!window.EXPLAIN.parts.enabled(ctx)){ctx.beginPath();ctx.rect(x,232,320,319);ctx.clip();}
       const curve=Array.from({length:201},(_,k)=>map([k/200,F.clamp(fn(k/200),-100,100)],x));
-      window.EXPLAIN.parts.part(ctx, 'curve', 'region', () => (window.EXPLAIN.parts.enabled(ctx)?drawClipped(()=>(H.path(ctx,curve,p,color,4))):(H.path(ctx,curve,p,color,4))));
+      window.EXPLAIN.parts.part(ctx, 'curve', 'region', () => {
+        if(window.EXPLAIN.parts.enabled(ctx))drawClipped(()=>H.path(ctx,curve,p,color,4));
+        else H.path(ctx,curve,p,color,4);
+        drawClipped(()=>{
+          if(clock>=start&&clock<sweepEnd&&validation.length){
+            const a=probe(clock),u=(a[0]-x)/320;
+            const b=map([u,F.clamp(fn(u),-.1,1.1)],x);
+            // The moving sample exposes its prediction error as a tether.
+            H.path(ctx,[a,b],1,C.amberCore,2,[],.65);
+          }
+        });
+      });
       data.train.forEach((q,j)=>{ const _partC3602 = window.EXPLAIN.parts.begin(ctx, 'training-sample-'+q[0], 'mark', undefined); try {const a=map(q,x);window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (window.EXPLAIN.parts.enabled(ctx)?drawClipped(()=>(H.dot(ctx,a[0],a[1],7,window.EXPLAIN.parts.progress(H.part(p,j,data.train.length)),C.tealLt))):(H.dot(ctx,a[0],a[1],7,H.part(p,j,data.train.length),C.tealLt))));} finally { window.EXPLAIN.parts.end(_partC3602); } });
       data.validation.forEach((q,j)=>{ const _partC3723 = window.EXPLAIN.parts.begin(ctx, 'validation-sample-'+q[0], 'mark', undefined); try {const a=map(q,x);window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (window.EXPLAIN.parts.enabled(ctx)?drawClipped(()=>(H.dot(ctx,a[0],a[1],5,window.EXPLAIN.parts.progress(H.part(p,j,data.validation.length)),C.blueLt,true))):(H.dot(ctx,a[0],a[1],5,H.part(p,j,data.validation.length),C.blueLt,true))));} finally { window.EXPLAIN.parts.end(_partC3723); } });
       ctx.restore();
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,'Val MSE '+(data.scores[i].validation===null?'n/a':data.scores[i].validation.toFixed(4)),x+160,615,p,{align:'center',color:C.textDim})));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => {
+        H.label(ctx,'Val MSE '+(score===null?'n/a':score.toFixed(4)),x+160,615,p,{align:'center',color:C.textDim});
+        if(validation.length){
+          EX.motion.mover(ctx,clock,{start:start,end:sweepEnd,position:probe});
+          EX.motion.mover(ctx,clock,{start:sweepEnd,end:arrival,path:[probe(sweepEnd),[x+328,probe(sweepEnd)[1]],[x+328,583],[x+160,583]]});
+          EX.motion.arrival(ctx,F.seg(clock,arrival,(arrival)+.3),[x-16,580,352,52]);
+        }
+      });
     } finally { window.EXPLAIN.parts.end(_partC2826); } });
     window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx,90,668,8,window.EXPLAIN.parts.progress(S.p),C.tealLt))); window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx,670,668,8,window.EXPLAIN.parts.progress(S.p),C.blueLt,true)));
     {window.EXPLAIN.parts.leaf(ctx, "training-samples", 'label', () => (H.label(ctx,'Training samples',114,680,window.EXPLAIN.parts.progress(S.p))));window.EXPLAIN.parts.leaf(ctx, "validation-samples", 'label', () => (H.label(ctx,'Validation samples',694,680,window.EXPLAIN.parts.progress(S.p))));}
@@ -76,6 +111,6 @@
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'Rising validation loss can signal overfitting',S)));
     return {training:tr,validation:va,best,epoch};
   }
-  function draw(ctx,V,o={}){const S=H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='loss'?curves(ctx,o,S):fits(ctx,o,S);H.end(ctx);return result;}
+  function draw(ctx,V,o={}){const S=H.state(o);if(o.mode!=='loss')S.p=1;if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='loss'?curves(ctx,o,S):fits(ctx,o,S);H.end(ctx);return result;}
   H.register('aiFitting',{draw,fit,defaultData:DEFAULT,defaultSeries:DEFAULT_SERIES});
 })();

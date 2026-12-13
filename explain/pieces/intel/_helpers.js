@@ -13,9 +13,19 @@
   };
   H.on = (o, id) => Array.isArray(o.highlight) ? o.highlight.includes(id) : o.highlight === id;
   H.part = (o, i, n) => window.EXPLAIN.parts.progress(F.stagger(o.p, i, n, 0.5));
+  // Opt in only the six approved mechanisms. Build pages keep their p clock;
+  // time pages keep t. The complete plate is present even at p=0.
+  const mechanisms = {intelCaesar:'build',intelOTP:'build',intelDisciplines:'build',
+    intelEnigma:'time',intelCycle:'time',intelPublicKey:'time'};
+  H.ink = (from,to,u) => {
+    const a=from.replace('#',''),b=to.replace('#','');
+    return '#'+[0,2,4].map(i=>Math.round(F.lerp(parseInt(a.slice(i,i+2),16),
+      parseInt(b.slice(i,i+2),16),F.smooth(F.clamp(u)))).toString(16).padStart(2,'0')).join('');
+  };
   H.register = (name, painter, extra) => {
     const piece = Object.assign({draw(ctx, V, options) {
       const o = H.options(options);
+      if(mechanisms[name]){o.clock=mechanisms[name]==='build'?o.p*16:F.clamp(o.t,0,16);o.p=1;o.t=16;}
       if (window.EXPLAIN.parts.build(o.p) <= 0 || o.alpha <= 0) return;
       V = V || {ox: 0, oy: 0, s: 1};
       const s = H.num(V.s, 1); if (s <= 0) return;

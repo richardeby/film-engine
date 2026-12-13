@@ -36,20 +36,27 @@
     return {pixels,side,alpha,step,steps};
   }
   function draw(ctx,V,o={}){
-    const S=H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;
-    const steps=H.int(o.steps,20,1,100),step=F.clamp(H.num(o.step,S.t*3),0,steps);
+    const S=H.mechanism(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;
+    const steps=H.int(o.steps,20,1,100), rounds=[1.5,5.6,9.7];
+    const step=F.clamp(H.num(o.step,steps*rounds.reduce((sum,start)=>sum+F.smooth(F.seg(S.clock,start+2.2,start+3.6))/3,0)),0,steps);
     const options=Object.assign({},o,{steps}),plates=[frame(Object.assign({},options,{step:0})),frame(Object.assign({},options,{step})),frame(Object.assign({},options,{step:steps}))];
     H.begin(ctx,V);window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Diffusion: from noise to an image','Schematic denoising • hand-authored abstract image',S)));
     const xs=[80,490,900],keys=['noise','current','image'],captions=['Noise','Step '+Math.round(step)+' / '+steps,'Image'];
     plates.forEach((a,i)=>{ const _partC2629 = window.EXPLAIN.parts.begin(ctx, keys[i], 'card', undefined); try {
-      const p=window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),i,3)),x=xs[i],y=230,size=300,cell=size/a.side;
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x-10,y-10,size+20,size+20,p,window.EXPLAIN.parts.hot(null, o.highlight===keys[i])?C.coral:C.tealDk)));
+      const p=H.reveal(S,.10+i*.20,.22+i*.20),x=xs[i],y=230,size=300,cell=size/a.side;
+      // The outer plate must not spring past its final right edge: auto-fit
+      // uses the whole timeline and would otherwise recenter the final frame.
+      const boxP=F.ease.back(p,1.1)>1?1:p;
+      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x-10,y-10,size+20,size+20,boxP,window.EXPLAIN.parts.hot(null, o.highlight===keys[i])?C.coral:C.tealDk)));
       if(p>0){ctx.save();ctx.globalAlpha*=F.ease.out(p);ctx.beginPath();F.rrect(ctx,x,y,size,size,16);ctx.clip();
         a.pixels.forEach((col,k)=>{ctx.fillStyle=col;window.EXPLAIN.parts.leaf(ctx, "surface", 'mark', () => (ctx.fillRect(x+(k%a.side)*cell,y+Math.floor(k/a.side)*cell,cell+.1,cell+.1)));});ctx.restore();}
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,captions[i],x+150,587,p,{align:'center',size:40})));
+      if(i===1)rounds.forEach(start=>EX.motion.arrival(ctx,F.seg(S.clock,start+2.2,(start+2.2)+.3),[x-10,y-10,size+20,size+20]));
     } finally { window.EXPLAIN.parts.end(_partC2629); } });
-    [[[403,380],[466,380]],[[813,380],[876,380]]].forEach(a=>{ const _partC3199 = window.EXPLAIN.parts.begin(ctx, String('403-380-466-380-813-380-876-380'), 'group', undefined); try {window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,a,window.EXPLAIN.parts.progress(window.EXPLAIN.parts.progress(S.p)),{color:C.amber,width:4,head:10})));window.EXPLAIN.parts.leaf(ctx, "pulse", 'edge', () => (H.pulse(ctx,a,S.t*.5,window.EXPLAIN.parts.progress(S.p))));} finally { window.EXPLAIN.parts.end(_partC3199); } });
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx,S,{x:640,y:230,lx:700,ly:183,text:'Denoising steps',color:C.amber})));
+    [[[403,380],[466,380]],[[813,380],[876,380]]].forEach((a,i)=>{ const _partC3199 = window.EXPLAIN.parts.begin(ctx, String('403-380-466-380-813-380-876-380'), 'group', undefined); try {window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,a,H.reveal(S,.24+i*.20,.30+i*.20),{color:C.amber,width:4,head:10})));window.EXPLAIN.parts.leaf(ctx, "pulse", 'edge', () => {
+      if(i===0 && !Number.isFinite(o.step))rounds.forEach(start=>EX.motion.mover(ctx,S.clock,{start:start,end:start+2.2,path:[[640,210],[850,210],[850,200],[850,375],[810,375]]}));
+    });} finally { window.EXPLAIN.parts.end(_partC3199); } });
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx,H.at(S,.64,.74),{x:640,y:230,lx:700,ly:183,text:'Denoising steps',color:C.amber})));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'Not a trained sampler • shown in pixel space',S)));
     H.end(ctx);return plates[1];
   }

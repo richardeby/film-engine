@@ -106,6 +106,12 @@
     else {H.box(ctx,-16,-21,32,42,C.indigo,color); for(let i=0;i<3;i++) H.line(ctx,[[-9,-10+i*10],[9,-10+i*10]],color,2);}
     H.dot(ctx, 24, -23 + F.breathe(t, 4, 1.5), 2, C.amber); ctx.restore();
   };
+  // Opt-in approved playback. These pages are build-controlled: p is the clock.
+  // A stationary full plate uses the original 16-second endpoint pose.
+  H.mechanism = o => {
+    const s = H.state(o);
+    return Object.assign({}, s, {clock: s.p * 16, p: 1, t: 16});
+  };
   EX.story2 = H;
 
   // Movable semantic parts. Decorators are dormant on ordinary draws.

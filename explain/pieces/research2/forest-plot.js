@@ -30,10 +30,32 @@
     return {ok:true,rows:out,pooled,totalWeight:total,limit};
   }
   H.register('research2ForestPlot',(ctx,S)=>{
+    S=H.mechanism(S);
     const m=summarize(S.studies);
     H.title(ctx,S,'A meta-analysis forest plot','Invented data; common-effect, inverse-variance model');
     if(!m.ok){(S.labels !== false && H.card(ctx,S,'invalid-data',52,245,1176,170,'Check study data\n'+m.error,{fill:C.indigo}));H.note(ctx,S,'No estimates are drawn for invalid input.');return;}
     const x=v=>780+v/m.limit*275,maxWeight=Math.max(...m.rows.map(r=>r.weight)),fmt=v=>String(+v.toFixed(3));
+    // The complete plot is the quiet reference. Feed its studies into the
+    // pooled calculation one at a time; only arrival can change that result.
+    const beats=m.rows.map((r,i)=>({start:1.2+i*12.4/m.rows.length,
+      end:1.2+(i+1)*12.4/m.rows.length-1}));
+    const partial=n=>{
+      if(!n)return m.pooled;
+      const rows=m.rows.slice(0,n),total=rows.reduce((v,r)=>v+1/r.se**2,0);
+      const effect=rows.reduce((v,r)=>v+r.effect/r.se**2,0)/total,se=1/Math.sqrt(total);
+      return {effect,lo:effect-Z*se,hi:effect+Z*se};
+    };
+    let pooled=m.pooled,weight=0;
+    beats.forEach((b,i)=>{
+      const u=FLAT.smooth(FLAT.seg(S.clock,b.end+.3,b.end+1));
+      if(S.clock>=b.end){const a=partial(i),z=partial(i+1);
+        pooled=Object.fromEntries(['effect','lo','hi'].map(k=>[k,FLAT.lerp(a[k],z[k],u)]));}
+      weight+=m.rows[i].weight*u;
+    });
+    const finished=S.clock>=beats[beats.length-1].end+1;
+    if(finished){pooled=m.pooled;weight=1;}
+    const resultColor=S.clock>=beats[0].end+1?C.tealLt:FLAT.mixHex(C.ink,C.tealLt,
+      .3+.7*FLAT.smooth(FLAT.seg(S.clock,beats[0].end+.3,beats[0].end+1)));
     H.group(ctx,'headings','group',()=>{
       H.text(ctx,S,'study','Study',52,169);H.text(ctx,S,'estimate','Effect and 95% CI',780,169,{align:'center'});H.text(ctx,S,'weight','Weight',1228,169,{align:'right'});
     });
@@ -51,10 +73,10 @@
     H.group(ctx,'pooled','row',()=>{
       H.text(ctx,S,'label','Pooled',52,509,{i:6,n:7,key:'pooled'});
       H.paint(ctx,S,'diamond','mark',(q,hot)=>{
-        const pts=[[x(m.pooled.lo),497],[x(m.pooled.effect),482],[x(m.pooled.hi),497],[x(m.pooled.effect),512]];
-        EXPLAIN.parts.outline(ctx,pts);ctx.beginPath();FLAT.line(ctx,pts);ctx.closePath();ctx.fillStyle=hot?H.accent(S,hot,C.tealLt):C.tealLt;ctx.fill();
+        const pts=[[x(pooled.lo),497],[x(pooled.effect),482],[x(pooled.hi),497],[x(pooled.effect),512]];
+        EXPLAIN.parts.outline(ctx,pts);ctx.beginPath();FLAT.line(ctx,pts);ctx.closePath();ctx.fillStyle=hot?H.accent(S,hot,C.tealLt):resultColor;ctx.fill();
       },6,7,'pooled');
-      H.text(ctx,S,'weight','100%',1228,509,{align:'right',i:6,n:7,key:'pooled'});
+      H.text(ctx,S,'weight',Math.round(weight*100)+'%',1228,509,{align:'right',i:6,n:7,key:'pooled'});
     });
     H.group(ctx,'axis','axis',()=>{
       H.paint(ctx,S,'baseline','axis',(q,hot)=>H.line(ctx,[[505,545],[1055,545]],hot?H.accent(S,hot):C.blueLt,2));
@@ -65,5 +87,10 @@
     });
     H.text(ctx,S,'legend','Difference scale\n0 = no difference',52,564,{color:C.textDim});
     H.note(ctx,S,'Square area = weight; diamond width = pooled 95% CI.\nAssumes a common effect; pooling does not remove bias.');
+    m.rows.forEach((r,i)=>{
+      const y=221+i*(221/Math.max(3,m.rows.length-1)),b=beats[i];
+      (S.clock>=(b.start)&&S.clock<(b.end)&&H.paint(ctx,S,'weight-carrier-'+r.id,'mark',()=>EXPLAIN.motion.mover(ctx,S.clock,{start:b.start,end:b.end,path:[[x(r.effect),y],[470,y],[470,497],[x(partial(i).effect),497]],label:(r.weight*100).toFixed(1)+'%'})));
+      H.paint(ctx,S,'pooled-arrival-'+r.id,'mark',()=>EXPLAIN.motion.arrival(ctx,FLAT.seg(S.clock,b.end,(b.end)+.3),[490,474,570,46]));
+    });
   },{example,summarize,critical:Z});
 })();

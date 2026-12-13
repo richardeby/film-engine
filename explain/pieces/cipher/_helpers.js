@@ -16,6 +16,24 @@
   H.AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   H.index = (x, n, fallback = 0) => Math.max(0, Math.min(n - 1, Math.floor(H.num(x, fallback))));
   H.state = (o) => ({ p: H.unit(o.p), t: H.num(o.t), labels: Array.isArray(o.labels) ? o.labels : o.labels !== false });
+  // Opt in only on the six approved playback pages. Their plate is complete
+  // at frame zero; only the carrier and its receiving result use the clock.
+  H.playback = (o, control = 'time') => Object.assign({}, o, {
+    clock: control === 'build' ? H.unit(o.p) * 16 : F.clamp(H.num(o.t),0,16),
+    p: 1, t: 0, mechanism: true
+  });
+  H.easeAt = (time, at, duration = .7) => F.smooth(F.seg(time,at,at+duration));
+  H.rail = (ctx,points,color=C.textDim) => {
+    ctx.save();ctx.strokeStyle=F.rgba(color,.25);ctx.lineWidth=2;
+    ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.stroke();ctx.restore();
+  };
+  // A wipe replaces exact values: no invented intermediate AES bytes or
+  // cipher letters, no opacity pop. Both endpoints use the original painter.
+  H.replace = (ctx,u,[x,y,w,h],before,after) => {
+    if(u<=0){before();return;}if(u>=1){after();return;}
+    ctx.save();ctx.beginPath();ctx.rect(x,y+h*u,w,h*(1-u));ctx.clip();before();ctx.restore();
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h*u);ctx.clip();after();ctx.restore();
+  };
   H.build = (o, i, n) => F.stagger(H.unit(o.p), i, n, 0.45);
   H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name); EX[name] = api; EX.pieces[name] = api; };
   H.begin = (ctx, V, o) => {
@@ -56,6 +74,7 @@
     if (text !== '') window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx,String(text),x+w/2,y+h/2+size*0.35,window.EXPLAIN.parts.progress(p),{size,align:'center'})));
   };
   H.arrow = (ctx, pts, o, i = 0, n = 1, color = C.amber) => {
+    if(o.mechanism){window.EXPLAIN.parts.leaf(ctx,"arrow",'edge',()=>H.rail(ctx,pts,color));return;}
     const p = window.EXPLAIN.parts.progress(H.build(o,i,n)); window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,pts,window.EXPLAIN.parts.progress(F.ease.out(p)),{color,width:3,head:9})));
     if (p > 0.8) window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => (F.spark(ctx,F.poly(pts),F.mod(H.num(o.t)*0.28 + i*0.17,1),0.12,color,1.8,0.45*p)));
   };

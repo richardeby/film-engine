@@ -73,7 +73,12 @@
   };
   H.card = function (ctx, S, key, x, y, w, h, label, i = 0, n = 1, color = C.tealDk) {
     H.item(ctx, S, i, n, x + w / 2, y + h / 2, q => {
-      const hi = EX.parts.hot(key, H.on(S, key)); H.box(ctx, x, y, w, h, F.mixHex(color, C.blue, 0.2 * hi), hi ? C.coral : undefined);
+      const hi = EX.parts.hot(key, H.on(S, key)), ink=F.mixHex(color, C.blue, 0.2 * hi);
+      if(Number.isFinite(S.mechanismFill)&&S.mechanismFill<1){
+        H.box(ctx,x,y,w,h,F.mixHex(C.ink,ink,.35),hi?C.coral:undefined);
+        if(S.mechanismFill>0){ctx.save();ctx.beginPath();ctx.rect(x,y,w*S.mechanismFill,h);ctx.clip();
+          H.box(ctx,x,y,w,h,ink,hi?C.coral:undefined);ctx.restore();}
+      }else H.box(ctx, x, y, w, h, ink, hi ? C.coral : undefined);
       // Three small inset marks are decorative, not quantities or evidence scores.
       for (let k = 0; k < 3; k++) H.dot(ctx, x + 17 + k * 10, y + 15, 2.4, C.blueLt);
       const rows = String(label).split('\n').length;
@@ -109,6 +114,7 @@
     const api = Object.assign({}, extra, { draw(ctx, V, o) {
       o = o && typeof o === 'object' ? o : {}; V = V && typeof V === 'object' ? V : {};
       const S = Object.assign({}, o, { p: F.clamp(H.num(o.p, 1)), t: H.num(o.t, 0), labels: o.labels !== false });
+      H.mechanismState(name,S);
       const a = F.clamp(H.num(o.alpha, 1)); if (!a || !EX.parts.build(S.p)) return;
       ctx.save();
       try { ctx.translate(H.num(V.ox, 0), H.num(V.oy, 0)); const s = Math.max(0.001, H.num(V.s, 1)); ctx.scale(s, s);
@@ -116,6 +122,15 @@
       } finally { ctx.restore(); }
     } });
     EX.parts.attach(api, name); EX[name] = api; EX.pieces[name] = api; return api;
+  };
+  // Opt-in approved playback. Existing build progress drives a 16-second
+  // mechanism; all static artwork stays fully present from the first frame.
+  H.mechanismPieces = new Set();
+  H.enableMechanism = name => H.mechanismPieces.add(name);
+  H.mechanismState = (name, S) => {
+    // Freeze decorative callout rings at their original final-frame radius.
+    if(H.mechanismPieces.has(name))Object.assign(S,{clock:S.p*16,p:1,t:16});
+    return S;
   };
   EX.research = H;
 

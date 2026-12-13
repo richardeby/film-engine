@@ -66,7 +66,10 @@
         H.box(ctx,x,y,w,h,F.mixHex(C.navy,color,.58+.2*q),emph?C.coral:undefined);
         // Narrow accent is categorical, not a quantity or severity gauge.
         ctx.fillStyle=emph?F.rgba(C.coral,.75+.25*Math.sin(s.t*2)**2):color;
-        ctx.fillRect(x+22,y+18,w-44,5);
+        if(s.accentProgress!==undefined&&s.accentProgress<1){
+          const ink=ctx.fillStyle;ctx.fillStyle=C.indigo;ctx.fillRect(x+22,y+18,w-44,5);
+          ctx.fillStyle=ink;ctx.fillRect(x+22,y+18,(w-44)*s.accentProgress,5);
+        }else ctx.fillRect(x+22,y+18,w-44,5);
       });
       fn();
     });
@@ -103,6 +106,7 @@
     const api=Object.assign({},extra,{draw(ctx,V,o={}){
       o=o&&typeof o==='object'?o:{};V=V&&typeof V==='object'?V:{};
       const s=Object.assign({},o,{p:H.unit(o.p),t:H.num(o.t),labels:o.labels!==false});
+      H.mechanismState(name,s);
       ctx.save();
       try{ctx.translate(H.num(V.ox),H.num(V.oy));const scale=H.num(V.s,1);
         ctx.scale(scale>0?scale:1,scale>0?scale:1);ctx.globalAlpha*=H.unit(o.alpha);
@@ -110,6 +114,14 @@
       }finally{ctx.restore();}
     }});
     P.attach(api,name);EX[name]=api;EX.pieces[name]=api;return api;
+  };
+  // Opt-in approved playback. Existing build progress drives a 16-second
+  // mechanism; all static artwork stays fully present from the first frame.
+  H.mechanismPieces = new Set();
+  H.enableMechanism = name => H.mechanismPieces.add(name);
+  H.mechanismState = (name, S) => {
+    if(H.mechanismPieces.has(name))Object.assign(S,{clock:S.p*16,p:1,t:0});
+    return S;
   };
   EX.workpsychKit=H;
 

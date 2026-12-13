@@ -31,19 +31,27 @@
     return [[receiver.x, receiver.y], [source[0] + dx * 0.4, source[1] + dy * 0.4]];
   }
   function direction(ctx, s) {
+    const time=s.clock;
     H.heading(ctx, s, s.title || 'SIGINT · direction finding', s.subtitle || 'Intersecting bearings estimate a transmitter’s location');
     const source = Array.isArray(s.source) && s.source.length >= 2 ? [H.num(s.source[0],640),H.num(s.source[1],330)] : [640,330];
     const receivers = (Array.isArray(s.receivers) ? s.receivers : RECEIVERS).filter(r => r && Number.isFinite(r.x) && Number.isFinite(r.y)).slice(0,3);
+    const fixes=receivers.map((r,i)=>H.effect(time,5+i*4,6+i*4)).reduce((a,b)=>a+b,0);
+    const uncertainty=1+(receivers.length-fixes)*.36;
     window.EXPLAIN.parts.part(ctx,String("reference-grid"),'region',()=> (H.part(ctx, s.p, 0, 4, source[0], source[1], () => {
       // Decorative reference grid: no coordinates, distances or map claims.
       for (let i = 0; i < 7; i++) H.line(ctx, [[140+i*160,210],[140+i*160,530]], F.rgba(C.blueLt,0.1), 1);
       for (let i = 0; i < 5; i++) H.line(ctx, [[140,210+i*80],[1100,210+i*80]], F.rgba(C.blueLt,0.1), 1);
-      ctx.fillStyle = F.rgba(C.amber, 0.12); ctx.beginPath(); ctx.ellipse(source[0],source[1],64,40,0,0,F.TAU); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.fill()));
+      ctx.fillStyle = F.rgba(C.amber, 0.12); ctx.beginPath(); ctx.ellipse(source[0],source[1],64*uncertainty,40*uncertainty,0,0,F.TAU); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.fill()));
       ctx.strokeStyle = F.rgba(C.amber,0.5); ctx.lineWidth = 2; window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.stroke()));
     })));
     receivers.forEach((r,i) => { return window.EXPLAIN.parts.part(ctx,String(r.id),'group',()=>{
       const q = window.EXPLAIN.parts.progress(F.stagger(s.p,i+1,4)), path = bearing(r,source);
+      const arrival=5+i*4;
       H.line(ctx,path,H.hit(s.highlight,r.id) ? C.coral : C.tealLt,3,F.ease.out(q),[10,8]);
+      // Bearings remain visible; each observation reduces the illustrative
+      // uncertainty only after its token has reached the common intersection.
+      EX.motion.mover(ctx,time,{start:2+i*4,end:arrival,path:[[r.x,r.y],source]});
+      EX.motion.arrival(ctx,F.seg(time,arrival,(arrival)+.3),[source[0]-68,source[1]-44,136,88]);
       H.part(ctx,s.p,i+1,4,r.x,r.y,() => H.radio(ctx,r.x,r.y));
       H.nameCall(ctx,s,r.id,r.x,r.y,H.num(r.lx,r.x-80),H.num(r.ly,r.y+80),r.text || r.id,'','right',q);
     }); });
@@ -82,6 +90,6 @@
     if(s.labels) H.words(ctx,'Line width = message count',60,610,s.p,{color:C.textDim,weight:400});
     H.note(ctx,s,s.note || 'Synthetic metadata; message content is not shown.');
   }
-  function draw(ctx,V,o) { H.scene(ctx,V,o,s => s.mode==='traffic'?traffic(ctx,s):direction(ctx,s)); }
+  function draw(ctx,V,o) { H.scene(ctx,V,o && o.mode==='traffic'?o:H.mechanism(o),s => s.mode==='traffic'?traffic(ctx,s):direction(ctx,s)); }
   EX.sigint={draw,bearing,RECEIVERS,NODES,EDGES}; window.EXPLAIN.parts.attach(EX.sigint,'sigint'); EX.pieces.sigint=EX.sigint;
 })();

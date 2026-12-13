@@ -33,26 +33,42 @@
       'Numbers show positions, not vocabulary token IDs.'],o)));
   }
   function windowView(ctx,o) {
+    // Settle the wide input card at end size before its back-ease overshoots the frame.
+    // Capacity first; input consumes six slots before output uses the remainder.
+    const time=o.playTime,stage=()=>1;
     const b=budget(o),s=1100/b.capacity,x0=90,y=379;
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,'Context: a shared token budget',o)));
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "capacity") ? H.text(ctx,'Toy capacity: '+b.capacity+' tokens',640,151,window.EXPLAIN.parts.progress(o.p),{align:'center',color:C.textDim}) : undefined)));
-    window.EXPLAIN.parts.fragment(ctx, "input", 'card', null, () => ((H.box(ctx,90,208,1100,103,window.EXPLAIN.parts.progress(H.part(o,0,3)),{fill:C.tealDk,highlight:window.EXPLAIN.parts.hot('input', H.hi(o,'input',0))}))));
-    window.EXPLAIN.parts.fragment(ctx, "input", 'card', null, () => ((H.text(ctx,'Instructions + history + documents + prompt',640,271,window.EXPLAIN.parts.progress(H.part(o,0,3)),{align:'center'}))));
-    window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => ((H.flow(ctx,[[270,322],[270,366]],window.EXPLAIN.parts.progress(o.p),o.t,{active:true}))));
+    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,'Context: a shared token budget',{...o,p:stage(0,.10)>0?1:0})));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "capacity") ? H.text(ctx,'Toy capacity: '+b.capacity+' tokens',640,151,window.EXPLAIN.parts.progress(stage(.12,.23)),{align:'center',color:C.textDim}) : undefined)));
+    window.EXPLAIN.parts.fragment(ctx, "input", 'card', null, () => ((H.box(ctx,90,208,1100,103,window.EXPLAIN.parts.progress(stage(.28,.39)>=1/2.05?1:stage(.28,.39)),{fill:C.tealDk,highlight:window.EXPLAIN.parts.hot('input', H.hi(o,'input',0))}))));
+    window.EXPLAIN.parts.fragment(ctx, "input", 'card', null, () => ((H.text(ctx,'Instructions + history + documents + prompt',640,271,window.EXPLAIN.parts.progress(stage(.28,.39)),{align:'center'}))));
+    window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => ((H.rail(ctx,[[270,322],[270,366]],window.EXPLAIN.parts.progress(stage(.40,.46)),o.t,{active:true}))));
     for(let i=0;i<b.capacity;i++) { const _partC2600 = window.EXPLAIN.parts.begin(ctx, 'slot-'+(i+1), 'cell', undefined); try {
-      const p=window.EXPLAIN.parts.progress(F.stagger(window.EXPLAIN.parts.progress(H.part(o,1,3)),i,b.capacity,.35)),input=i<b.input,output=!input&&i<b.total;
+      const input=i<b.input,output=!input&&i<b.total;
+      const outputIndex=i-b.input, arrival=5+outputIndex*5;
+      const filled=output?H.easeAt(time,arrival,arrival+.8):1;
+      const p=window.EXPLAIN.parts.progress(input?F.stagger(stage(.44,.60),i,Math.min(b.input,b.capacity),.35)
+        :F.stagger(stage(.64,.76),i-Math.min(b.input,b.capacity),Math.max(1,b.capacity-b.input),.35));
       window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x0+i*s,y,s-7,88,p,{fill:input?C.tealDk:C.indigo,color:output?C.amber:C.blueLt,faint:!input&&!output,
         highlight:input?window.EXPLAIN.parts.hot('input', H.hi(o,'input',0)):output?window.EXPLAIN.parts.hot('output', H.hi(o,'output',1)):0},()=>{
+        if(output && filled>0)window.EXPLAIN.parts.leaf(ctx,'used-capacity','mark',()=>{
+          ctx.fillStyle=F.rgba(C.amber,.22);ctx.fillRect(5,83-78*filled,s-17,78*filled);
+        });
         if(i<b.total) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.text(ctx,String(i+1),(s-7)/2,58,1,{align:'center',color:output?C.amberCore:C.text})));
       })));
     } finally { window.EXPLAIN.parts.end(_partC2600); } }
+    const used=Math.min(b.output,Math.floor(H.easeAt(time,5,5.8)+H.easeAt(time,10,10.8)));
     const ix=x0+Math.max(.5,Math.min(b.input,b.capacity)-.5)*s;
     const ox=x0+Math.min(b.capacity-.5,Math.max(.5,b.input+.5))*s;
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,ix,472,90,536,'Input: '+b.input,undefined,window.EXPLAIN.parts.progress(H.part(o,2,3)))));
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,ox,472,880,536,'Output: '+b.output,undefined,window.EXPLAIN.parts.progress(H.part(o,2,3)),C.coral)));
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "budget-status") ? H.text(ctx,b.overflow?'Over capacity by '+b.overflow:b.total===b.capacity?'At capacity':(b.capacity-b.total)+' slots available',640,599,window.EXPLAIN.parts.progress(o.p),{align:'center',color:b.overflow?C.coral:C.textDim}) : undefined)));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,['Toy budget; input and generated tokens share capacity.','Simplified; overflow handling depends on the system.'],o)));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,ix,472,90,536,'Input: '+b.input,undefined,window.EXPLAIN.parts.progress(stage(.53,.62)))));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,ox,472,880,536,'Output: '+(b.output===2?used:b.output),undefined,window.EXPLAIN.parts.progress(stage(.70,.79)),C.coral)));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "budget-status") ? H.text(ctx,b.overflow?'Over capacity by '+b.overflow:b.output===2&&used<2?(b.capacity-b.input-used)+' slots available':b.total===b.capacity?'At capacity':(b.capacity-b.total)+' slots available',640,599,window.EXPLAIN.parts.progress(stage(.80,.87)),{align:'center',color:b.overflow?C.coral:C.textDim}) : undefined)));
+    for(let i=0;i<Math.min(2,b.output);i++)window.EXPLAIN.parts.fragment(ctx,'slot-'+(Math.min(b.capacity,b.input+i+1)),'cell',null,()=>{
+      const tx=x0+(Math.min(b.capacity-1,b.input+i)+.5)*s,arrival=5+i*5;
+      window.EXPLAIN.parts.leaf(ctx,'causal-token','mark',()=>EX.motion.mover(ctx,time,{start:arrival-3,end:arrival,path:[[1120,553],[1170,553],[1170,482],[tx,482],[tx,423]]}));
+      window.EXPLAIN.parts.leaf(ctx,'arrival','mark',()=>EX.motion.arrival(ctx,window.FLAT.seg(time,arrival,(arrival)+.3),[tx-s/2,379,s-7,88]));
+    });
+    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,['Toy budget; input and generated tokens share capacity.','Simplified; overflow handling depends on the system.'],{...o,p:stage(.90,.99)>0?1:0})));
   }
-  function draw(ctx,V,options) { H.draw(ctx,V,options,o=>o.mode==='window'?windowView(ctx,o):tokens(ctx,o)); }
+  function draw(ctx,V,options) { H.draw(ctx,V,options,o=>o.mode==='window'?windowView(ctx,H.calm(o)):tokens(ctx,o)); }
   H.register('contextTokens',{draw,budget});
 })();

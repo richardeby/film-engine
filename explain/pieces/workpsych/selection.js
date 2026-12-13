@@ -17,20 +17,31 @@
     {id:'cognitive-ability',label:'Cognitive ability',r:.31},
     {id:'unstructured-interview',label:'Unstructured interview',r:.19}
   ].map(d=>Object.freeze(Object.assign({source},d))));
+  H.enableMechanism('workpsychSelection');
   H.register('workpsychSelection',(ctx,s)=>{
+    // The fixed estimate rides to the scale origin. Its arrival inks the
+    // existing full-length bar; this is encoding a value, not changing the data.
+    const time=s.clock;
     H.heading(ctx,s,'Selection and job performance','Sackett et al., 2022 · corrected validity estimates');
     const x=548,w=548,top=176,gap=80;
     estimates.forEach((d,i)=>{const y=top+i*gap;
       H.group(ctx,d.id,'bar',()=>{
+        const start=1.3+i*3.2,arrival=start+1.8;
+        const ink=FLAT.smooth(FLAT.seg(time,arrival,arrival+.9));
         H.paint(ctx,s,'bar','bar',(q,hot)=>{
-          ctx.fillStyle=i===0?C.teal:C.blue;ctx.fillRect(x,y,w*d.r/.5,45);
+          const color=i===0?C.teal:C.blue;
+          ctx.fillStyle=ink<1?FLAT.mixHex(C.ink,color,.28):color;ctx.fillRect(x,y,w*d.r/.5,45);
+          if(ink>0&&ink<1){ctx.fillStyle=color;ctx.fillRect(x,y,w*d.r/.5*ink,45);}
           if(hot||H.on(s,d.id)){
             ctx.strokeStyle=FLAT.rgba(C.coral,.72+.28*Math.sin(s.t*2)**2);ctx.lineWidth=4;
             ctx.strokeRect(x,y,w*d.r/.5,45);
           }
+          EXPLAIN.motion.arrival(ctx,FLAT.seg(time,arrival,arrival+.3),[x,y,w*d.r/.5,45]);
         });
         H.text(ctx,s,'name',d.label,48,y+36,{size:38});
         H.text(ctx,s,'value',d.r.toFixed(2),1121,y+36,{size:40});
+        H.paint(ctx,s,'estimate','mark',()=>EXPLAIN.motion.mover(ctx,time,{start,end:arrival,
+          path:[[1150,y+61],[x,y+61],[x,y+22.5]],label:d.r.toFixed(2)}));
       });
     });
     H.group(ctx,'axis','axis',()=>{

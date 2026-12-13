@@ -9,6 +9,7 @@
   const encode=(text,shift=3)=>String(text).toUpperCase().replace(/[A-Z]/g,c=>A[F.mod(A.indexOf(c)+shiftOf(shift),26)]);
   H.register('intelCaesar',(ctx,o)=>{
     const shift=shiftOf(o.shift), n=A.indexOf(String(o.letter||'A').toUpperCase()[0]), k=n<0?0:n;
+    const time=o.clock,point=(i,r)=>{const a=i/26*F.TAU-Math.PI/2;return [310+Math.cos(a)*r,390+Math.sin(a)*r];};
     H.heading(ctx,o,'Caesar shift wheel','A fixed substitution over the 26-letter Latin alphabet');
     window.EXPLAIN.parts.part(ctx,String("wheel"),'region',()=> (H.item(ctx,310,390,o.p,()=>{
       H.circle(ctx,0,0,239,C.ink);H.circle(ctx,0,0,183,C.tealDk);H.circle(ctx,0,0,125,C.navy);
@@ -27,9 +28,25 @@
     H.call(ctx,o,'Ciphertext ring',458,362,644,314,o.p,'right',C.tealLt);
     if(o.labels){
       H.text(ctx,'Shift +'+shift,680,413,o.p,{size:44,color:C.amber});
-      H.text(ctx,A[k]+'  →  '+encode(A[k],shift),680,510,o.p,{size:72});
+      H.text(ctx,A[k]+'  →  '+encode(A[k],shift),680,510,o.p,{size:72,color:H.ink(C.textDim,C.text,F.seg(time,14.1,14.6))});
       H.text(ctx,'Wraps around after Z',644,600,o.p,{color:C.textDim});
     }
     H.note(ctx,o,'Teaching wheel; a Caesar substitution does not require a wheel.');
+    window.EXPLAIN.parts.fragment(ctx,'wheel','region',null,()=>{
+      // Enter the inner alphabet at the same letter, then add the fixed shift.
+      EX.motion.mover(ctx,time,{start:1.3,end:4,path:[point(k,215),point(k-shift,156)]});
+      const count=Math.max(1,shift),step=6/count;
+      for(let i=0;i<count;i++){
+        const from=k-shift+(shift?i:0),to=from+(shift?1:0),start=4.3+i*step;
+        const route=Array.from({length:9},(_,j)=>point(from+(to-from)*j/8,156));
+        EX.motion.mover(ctx,time,{start:start,end:start+step*.78,path:route});
+        const [x,y]=point(to,156);EX.motion.arrival(ctx,F.seg(time,start+step*.78,(start+step*.78)+.3),[x-26,y-26,52,52]);
+      }
+      ctx.save();ctx.font=F.font(72);
+      const resultX=680+ctx.measureText(A[k]+'  →  ').width+ctx.measureText(encode(A[k],shift)).width/2;
+      ctx.restore();
+      EX.motion.mover(ctx,time,{start:10.7,end:14.1,path:[point(k,156),[570,390],[610,476],[resultX,486]],label:encode(A[k],shift)});
+      EX.motion.arrival(ctx,F.seg(time,14.1,(14.1)+.3),[666,447,350,78]);
+    });
   },{alphabet:A,encode});
 })();

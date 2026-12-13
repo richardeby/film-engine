@@ -37,7 +37,7 @@
     { id: 'tocharian', label: 'Tocharian †', examples: ['Tocharian B †'] },
   ];
   function draw(ctx, V, options) {
-    H.scope(ctx, V, options, (o) => {
+    H.scope(ctx, V, H.mechanism(options, 'build', !options || (options.mode !== 'indoEuropean' && !options.page)), (o) => {
       const ie = o.mode === 'indoEuropean', source = Array.isArray(o.data) ? o.data : ie ? indoEuropean : families;
       const clean = source.filter((d) => d && typeof d.label === 'string' && Array.isArray(d.examples));
       const lastPage = Math.max(0, Math.ceil(clean.length / 10) - 1);
@@ -52,6 +52,8 @@
       rows.forEach((d, i) => { return window.EXPLAIN.parts.part(ctx,String(d.id),'group',()=>{
         const col = Math.floor(i / 5), row = i % 5, x = 62 + col * 608, y = 158 + row * 92;
         const q = window.EXPLAIN.parts.progress(F.stagger(o.p, i, rows.length)), hi = H.highlight(o, d.id);
+        // Independent descents: no route is drawn between unrelated families.
+        const round=[0,2,7].indexOf(i), start=1.2+round*4.4;
         if (ie) H.path(ctx, [[x - 20, y + 24], [x + 14, y + 24]], q, C.blueLt);
         H.item(ctx, o, i, rows.length, x, y, () => {
           H.box(ctx, 0, 0, 548, 84, col ? C.blue : C.teal, hi);
@@ -59,7 +61,29 @@
           H.dot(ctx, 16, 24, 5, hi ? C.coral : C.tealLt);
           H.nameCall(ctx, Object.assign({}, o, { p: q }), (o.labels === false ? d.label.replace(/\s*†/g, '') : d.label), 16, 24, 42, 28,
             { color: hi ? C.coral : C.tealLt });
-          H.text(ctx, d.examples.slice(0, 2).map(text => H.annotationEnabled(o, 'extinction-footnote') ? text : text.replace(/ †/g, '')).join(' · '), 44, 73, q, { weight: 400 });
+          const examples=d.examples.slice(0,2).map(text => H.annotationEnabled(o, 'extinction-footnote') ? text : text.replace(/ †/g, ''));
+          const active=round>=0 && Number.isFinite(o.clock);
+          const complete=!active || o.clock>=start+(examples.length-1)*2.2+2.15;
+          // Keep the original joined label (and its part ID) at the final pose.
+          H.text(ctx, examples.join(' · '), 44, 73, q, { weight:400, color:complete?C.text:C.textDim });
+          if(active) {
+            ctx.save();ctx.font=F.font(36,400);
+            examples.forEach((name,j)=>{
+              const prefix=examples.slice(0,j).join(' · ')+(j?' · ':''), x=44+ctx.measureText(prefix).width;
+              const width=ctx.measureText(name).width, depart=start+j*2.2, arrival=depart+1.5;
+              // Each delivery starts at this family's root and ends inside one
+              // language. There is never an edge or a transfer between families.
+              (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:depart,end:arrival,sample:H.deliverySample(ctx,depart,arrival,[[16,24],[16,63],[x+width/2,63]],undefined)}));
+              if(!complete && o.clock>arrival) {
+                ctx.save();ctx.beginPath();ctx.rect(x-1,38,width+2,39);ctx.clip();
+                F.label(ctx,examples.join(' · '),44,73,q,{size:36,weight:400,shadow:false,
+                  color:H.resultColor(o.clock,arrival)});ctx.restore();
+              }
+              (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,arrival,(arrival)+.3),[x-5,38,width+10,44]));
+              H.receipt(ctx,o.clock,arrival,x,80,width);
+            });
+            ctx.restore();
+          }
         });
       }); });
       H.note(ctx, o, ie ? '† Extinct branches / languages. Lengths do not encode age.'

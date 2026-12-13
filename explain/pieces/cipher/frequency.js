@@ -22,12 +22,14 @@
     return {data,kind,count};
   }); }
   function draw(ctx,V,o={}){
-    if(!H.begin(ctx,V,o))return;const m=chart(o),t=H.num(o.t);
+    o=H.playback(o,'build');
+    if(!H.begin(ctx,V,o))return;const m=chart(o),t=0,clock=o.clock;
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'Frequency analysis',m.error?'Letter counts':m.kind)));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
     const n=m.data.length,w=1120/n,x=100,base=552,max=Math.max(15,Math.ceil(Math.max(...m.data.map(d=>d.value))/5)*5);
     if(!m.data.every(d=>H.fits(ctx,d.label,w-3))){H.error(ctx,o,'Use shorter labels or fewer categories.');H.end(ctx);return;}
-    const active=H.index(o.highlight,n,o.text===undefined&&o.data===undefined?4:Math.floor(t*0.5)%n);
+    const visits=[0,Math.min(19,n-1),Math.min(4,n-1)],starts=[1.5,5.7,9.9];
+    const active=H.index(o.highlight,n,Math.min(4,n-1));
     for(const v of [0,max/2,max]){ const _partC2219 = window.EXPLAIN.parts.begin(ctx, 'tick-'+v, 'axis', undefined); try {
       const yy=base-v/max*300;
       ctx.save();ctx.globalAlpha*=F.ease.out(window.EXPLAIN.parts.progress(H.unit(window.EXPLAIN.parts.progress(o.p))));ctx.strokeStyle=F.rgba(C.blueLt,0.15);ctx.lineWidth=1;
@@ -37,11 +39,17 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,'%',60,211,{color:C.textDim})));
     m.data.forEach((d,i)=>{ const _partC2614 = window.EXPLAIN.parts.begin(ctx, 'bar-'+d.label, 'bar', undefined); try {
       const b=window.EXPLAIN.parts.progress(H.build(o,i,n)),hh=d.value/max*300*F.ease.out(b),bw=Math.min(72,w-6),xx=x+i*w+(w-bw)/2;
-      if(hh>0)window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => (H.rect(ctx,xx,base-hh,bw,hh,i===active?C.tealLt:C.teal,b,i===active?C.amber:null)));
+      if(hh>0)window.EXPLAIN.parts.leaf(ctx, "rect", 'mark', () => {
+        const j=visits.indexOf(i),u=j<0?1:H.easeAt(clock,starts[j]+2.1,1.25);
+        if(u<1){ctx.save();ctx.globalAlpha*=.18;H.rect(ctx,xx,base-hh,bw,hh,C.teal,b);ctx.restore();}
+        H.rect(ctx,xx,base-hh*u,bw,hh*u,i===active?C.tealLt:C.teal,b,i===active?C.amber:null);
+        if(j>=0)EX.motion.arrival(ctx,F.seg(clock,starts[j]+2.1,(starts[j]+2.1)+.3),[xx,base-hh,bw,hh]);
+      });
+      visits.forEach((letter,j)=>{if(i===letter)EX.motion.mover(ctx,clock,{start:starts[j],end:starts[j]+2.1,path:[[x+(i+.5)*w,615],[x+(i+.5)*w,base]],label:d.label});});
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (F.label(ctx,d.label,x+(i+0.5)*w,600,window.EXPLAIN.parts.progress(b),{size:36,align:'center'})));
     } finally { window.EXPLAIN.parts.end(_partC2614); } });
     const d=m.data[active],xx=x+(active+0.5)*w,yy=base-d.value/max*300;
-    window.EXPLAIN.parts.link(ctx, 'caption', 'label', 'bar-'+d.label, () => (H.callout(ctx,o,{x:xx,y:yy,lx:650,ly:191,text:d.label+' = '+d.value.toFixed(1)+'%',sub:o.data!==undefined?'Supplied percentage':'Share of letters counted'})));
+    window.EXPLAIN.parts.link(ctx, 'caption', 'label', 'bar-'+d.label, () => ((H.label(ctx,o,d.label+' = '+d.value.toFixed(1)+'%',650,191),H.label(ctx,o,o.data!==undefined?'Supplied percentage':'Share of letters counted',650,239,{color:C.textDim}))));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Counts suggest substitutions; they do not prove them.',60,680)));
     H.end(ctx);
   }

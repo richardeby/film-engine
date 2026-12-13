@@ -34,7 +34,9 @@
   H.text=function(ctx,S,id,text,x,y,o={}){
     H.group(ctx,id,o.kind||'label',()=>{
       String(text).split('\n').forEach((line,i)=>H.paint(ctx,S,'line-'+i,'row',(q,hot)=>{
-        F.label(ctx,line,x,y+i*(o.leading||44),1,{size:Math.max(36,H.num(o.size,36)),weight:o.weight||600,align:o.align||'left',color:hot?H.accent(S,hot,o.color||C.text):o.color||C.text,shadow:false});
+        const base=o.color||C.text,at=S.ink?.[o.key||id];
+        const color=at===undefined||S.clock>=at+1?base:F.mixHex(C.textDim,base,F.smooth(F.seg(S.clock,at+.3,at+1)));
+        F.label(ctx,line,x,y+i*(o.leading||44),1,{size:Math.max(36,H.num(o.size,36)),weight:o.weight||600,align:o.align||'left',color:hot?H.accent(S,hot,base):color,shadow:false});
       },o.i||0,o.n||1,o.key||id));
     });
   };
@@ -47,7 +49,19 @@
   H.note=(ctx,S,text)=>{ if (S.labels === false) return ; return H.text(ctx,S,'note',text,52,650,{color:C.textDim}); };
   H.card=function(ctx,S,id,x,y,w,h,text,o={}){
     H.group(ctx,id,'card',()=>{
-      H.paint(ctx,S,'surface','region',(q,hot)=>H.box(ctx,x,y,w,h,o.fill||C.tealDk,hot?H.accent(S,hot):o.stroke),o.i||0,o.n||1,id);
+      H.paint(ctx,S,'surface','region',(q,hot)=>{
+        const fill=o.fill||C.tealDk,stroke=hot?H.accent(S,hot):o.stroke,at=S.arrivals?.[id];
+        if(at===undefined||S.clock>=at+1)H.box(ctx,x,y,w,h,fill,stroke);
+        else {
+          // The card and its words exist from frame one. Only its result fill
+          // advances, after the carrier arrives; no object scales or fades in.
+          H.box(ctx,x,y,w,h,F.mixHex(C.ink,fill,.3),stroke);
+          const u=F.smooth(F.seg(S.clock,at+.3,at+1));
+          if(u>0){ctx.save();ctx.beginPath();F.rrect(ctx,x,y,w,h,18);ctx.clip();
+            ctx.fillStyle=fill;ctx.fillRect(x,y,w*u,h);ctx.restore();}
+        }
+        if(at!==undefined)EXPLAIN.motion.arrival(ctx,FLAT.seg(S.clock,at,(at)+.3),[x,y,w,h]);
+      },o.i||0,o.n||1,id);
       const lines=String(text).split('\n').length;
       H.text(ctx,S,'caption',text,x+w/2,y+h/2+11-(lines-1)*22,{align:'center',i:o.i,n:o.n,key:id,color:o.color});
     });
@@ -75,6 +89,11 @@
     P.attach(api,name);EX[name]=api;EX.pieces[name]=api;return api;
   };
   EX.research2Kit=H;
+
+  // Opt-in to the approved mechanism style. These six site pages use build:
+  // p supplies the clock, while every ordinary part stays fully painted.
+  // Keeping this opt-in leaves all other research2 pieces byte-for-byte alike.
+  H.mechanism=S=>Object.assign({},S,{clock:H.unit(S.p)*16,p:1,t:0});
 
   // Text is diagram content. Annotations retain the existing labels switch.
   H.annotation=(...args)=>{if(args[1].labels!==false)return H.text(...args);};

@@ -322,5 +322,29 @@
   {
     "frame": 80,
     "label": "OKLab via / p=0.5"
+  },
+  {
+    "frame": 81,
+    "label": "mechanism mover / t=0"
+  },
+  {
+    "frame": 82,
+    "label": "mechanism mover / t=1"
+  },
+  {
+    "frame": 83,
+    "label": "mechanism mover / t=2.15"
+  },
+  {
+    "frame": 84,
+    "label": "mechanism mover / t=3"
+  },
+  {
+    "frame": 85,
+    "label": "mechanism mover / t=4.15"
+  },
+  {
+    "frame": 86,
+    "label": "mechanism mover / t=5.5"
   }
 ]

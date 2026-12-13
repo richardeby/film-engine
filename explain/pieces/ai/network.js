@@ -31,36 +31,46 @@
   }
   const DEFAULT = make();
   function draw(ctx, V, o = {}) {
-    const S = H.state(o), m = o.model || DEFAULT, values = forward(m);
+    const S = H.mechanism(o), m = o.model || DEFAULT, values = forward(m);
     if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0) return values;
-    const n = m.layers.length, signal = H.unit(o.signal, F.clamp(S.t / 3));
+    const n = m.layers.length, span=12/(m.layers.length-1);
+    const signal = H.unit(o.signal, F.seg(S.clock, 1.5, 13.5));
+    const arrival=l=>1.5+(l-1)*span+span*.6;
+    const activated=l=>l===0?1:Number.isFinite(o.signal)?F.smooth(F.seg(signal*(n-1),l-.12,l+.04)):
+      F.smooth(F.seg(S.clock,arrival(l),arrival(l)+span*.25));
     const pos = m.layers.map((count, l) => Array.from({ length: count }, (_, j) =>
       [F.lerp(220, 1060, l / (n - 1)), 375 + (j - (count - 1) / 2) * (count === 5 ? 72 : 88)]));
     const maxW = Math.max(0.001, ...m.weights.flat(2).map(Math.abs));
     H.begin(ctx, V); window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx, 'A neural network', 'Toy sigmoid network • light stages a forward pass', S)));
     m.weights.forEach((rows, l) => rows.forEach((row, j) => row.forEach((w, i) => { const _partC2568 = window.EXPLAIN.parts.begin(ctx, 'weight-layer-' + (l+1) + '-unit-' + (i+1) + '-to-layer-' + (l+2) + '-unit-' + (j+1), 'edge', undefined); try {
       if (w === 0) return;
-      const a = pos[l][i], b = pos[l + 1][j], p = window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p), l + 1, n));
+      const a = pos[l][i], b = pos[l + 1][j], p = H.reveal(S, .54 + l * .04, .64 + l * .04);
       const pts = [[a[0] + 29, a[1]], [b[0] - 29, b[1]]];
       window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx, pts, p, C.blueLt, 1 + 6 * Math.abs(w) / maxW, w < 0 ? [7, 9] : [], 0.42)));
-      const u = signal * (n - 1) - l;
-      if (u > 0 && u < 1) window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => (F.spark(ctx, F.poly(pts), u, 0.15, C.amber, 2, p * Math.min(1, Math.abs(values[l][i])))));
+      // One representative signal advances each whole layer calculation.
+      // All incoming weights still participate in forward(); it is not a
+      // single-edge approximation to the sigmoid calculation.
+      window.EXPLAIN.parts.leaf(ctx, "spark", 'mark', () => {
+        if(i===0 && j===0 && !Number.isFinite(o.signal))
+          EX.motion.mover(ctx,S.clock,{start:1.5+l*span,end:arrival(l+1),path:pts});
+      });
     } finally { window.EXPLAIN.parts.end(_partC2568); } })));
     pos.forEach((nodes, l) => { const _partC3013 = window.EXPLAIN.parts.begin(ctx, l===0?'input':l===n-1?'output':'hidden-'+l, 'group', undefined); try {
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx, l === 0 ? 'Input' : l === n - 1 ? 'Output' : (n > 3 ? 'Hidden ' + l : 'Hidden'), nodes[0][0], 184, window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p), l, n)), { align: 'center' })));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx, l === 0 ? 'Input' : l === n - 1 ? 'Output' : (n > 3 ? 'Hidden ' + l : 'Hidden'), nodes[0][0], 184, H.reveal(S, .10 + l * .32 / (n - 1), .20 + l * .32 / (n - 1)), { align: 'center' })));
       nodes.forEach((q, j) => { const _partC3218 = window.EXPLAIN.parts.begin(ctx, 'unit-'+(j+1), 'node', undefined); try {
-        const p = window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p), l + j / nodes.length, n + 1));
-        const lit = F.seg(signal * (n - 1), l - 0.12, l + 0.04);
+        const p = H.reveal(S, .10 + l * .32 / (n - 1), .20 + l * .32 / (n - 1));
+        const lit = activated(l);
         const a = F.clamp(Math.abs(values[l][j]));
         const hi = window.EXPLAIN.parts.hot(null, o.highlight === l) || (Array.isArray(o.highlight) && window.EXPLAIN.parts.hot(null, o.highlight[0] === l) && window.EXPLAIN.parts.hot(null, o.highlight[1] === j));
-        window.EXPLAIN.parts.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, q[0], q[1], 61, hi ? C.coral : C.amber, p * lit * a * (0.3 + 0.03 * Math.sin(S.t * 3)))));
+        window.EXPLAIN.parts.leaf(ctx, "glow", 'mark', () => (F.glow(ctx, q[0], q[1], 61, hi ? C.coral : C.amber, p * lit * a * 0.3)));
         window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, q[0], q[1], 30, p, hi ? C.coral : F.mixHex(C.tealDk, C.amber, a * lit))));
-        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx, values[l][j].toFixed(2).replace(/^0/, ''), q[0], q[1] + 12, p, { align: 'center', size: 36 })));
+        window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx, (values[l][j]*lit).toFixed(2).replace(/^0/, ''), q[0], q[1] + 12, H.reveal(S, .71 + l * .03, .80 + l * .03), { align: 'center', size: 36 })));
+        EX.motion.arrival(ctx,F.seg(S.clock,arrival(l),(arrival(l))+.3),[q[0]-34,q[1]-34,68,68]);
       } finally { window.EXPLAIN.parts.end(_partC3218); } });
     } finally { window.EXPLAIN.parts.end(_partC3013); } });
     const a = pos[0][0], b = pos[1][0];
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx, S, { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, lx: 64, ly: 606, text: 'Thickness = |weight|' })));
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx, S, { x: pos[n - 1][0][0], y: pos[n - 1][0][1], lx: 1216, ly: 606, side: 'left', text: 'Light = activation' })));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx, H.at(S,.63,.73), { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, lx: 64, ly: 606, text: 'Thickness = |weight|' })));
+    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx, H.at(S,.79,.89), { x: pos[n - 1][0][0], y: pos[n - 1][0][1], lx: 1216, ly: 606, side: 'left', text: 'Light = activation' })));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx, 'Dashed: negative weight • biases included in calculation', S)));
     H.end(ctx); return values;
   }

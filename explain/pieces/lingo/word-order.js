@@ -18,7 +18,7 @@
   const validOrder = (s) => typeof s === 'string' && /^(SOV|SVO|VSO|VOS|OVS|OSV)$/.test(s);
   const colors = { S: C.teal, V: C.blue, O: C.tealDk };
   function draw(ctx, V, options) {
-    H.scope(ctx, V, options, (o) => {
+    H.scope(ctx, V, H.mechanism(options, 'build', options && options.mode === 'roles'), (o) => {
       if (o.mode === 'roles') {
         H.heading(ctx, o, 'Word order: the same roles, different slots', 'S = subject · V = verb · O = object');
         const data = (Array.isArray(o.roles) ? o.roles : ['SVO', 'SOV', 'VSO']).filter(validOrder).slice(0, 3);
@@ -34,9 +34,21 @@
             const y = -Math.sin(move * Math.PI) * (a !== b ? (role === 'V' ? 32 : -16) : 0);
             H.box(ctx, x - 118, y + 5, 236, 110, colors[role]);
             H.text(ctx, role, x, y + 42, q, { align: 'center', color: C.textDim });
-            H.text(ctx, tokens[role], x, y + 91, q, { size: 42, align: 'center' });
+            const arrival=[3.8,8.2,12.8][row];
+            H.text(ctx, tokens[role], x, y + 91, q, { size: 42, align: 'center',color:role==='V'?H.resultColor(o.clock,arrival):C.text });
+            if(role==='V') {
+              (Number.isFinite(o.clock) && window.EXPLAIN.motion.arrival(ctx,F.seg(o.clock,arrival,(arrival)+.3),[x-118,y+5,236,110]));
+              H.receipt(ctx,o.clock,arrival,x-98,y+103,196);
+            }
           }); });
         }))));
+        // Follow the SAME verb: second in SVO, last in SOV, first in VSO.
+        // The role rides with the word; the full slot diagrams remain fixed.
+        data.forEach((order,row)=>window.EXPLAIN.parts.part(ctx,String(order),'group',()=>{
+          const x=426+order.indexOf('V')*280,y=278+row*150;
+          const previous=row?[426+data[row-1].indexOf('V')*280,y-150]:[228,221];
+          (Number.isFinite(o.clock) && window.EXPLAIN.motion.mover(ctx,o.clock,{start:[1.2,5.2,9.6][row],end:[3.8,8.2,12.8][row],sample:H.deliverySample(ctx,[1.2,5.2,9.6][row],[3.8,8.2,12.8][row],[previous,[previous[0],y-130],[x,y-130],[x,y]],'V '+tokens.V)}));
+        }));
         H.note(ctx, o, 'English words rearranged as role diagrams, not translations.');
       } else {
         const data = (Array.isArray(o.data) ? o.data : orders).filter((d) => d && typeof d.id === 'string' && Number.isFinite(d.count) && d.count >= 0).slice(0, 7);

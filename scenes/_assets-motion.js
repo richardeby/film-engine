@@ -152,6 +152,19 @@
   for(const [name,draw] of Object.entries(adapters))for(const p of [.5,1])cases.push({label:name+' / p='+p,note:name==='morphParts'?'Nucleus to nucleus; nucleolus paired by kind and id. Visual analogy.':'Native only/except and part transforms',draw:c=>draw(c,p)});
   cases.push({label:'fold full-frame start / p=0',note:'Identical full cell shot before the fold begins',draw:c=>unfold(c,0,true)});
   cases.push({label:'OKLab via / p=0.5',note:'Teal to amber through amberCore',draw:c=>morph(c,'circle-star',.5)});
+  for (const t of [0,1,2.15,3,4.15,5.5]) cases.push({
+    label:'mechanism mover / t='+t, note:'One shared token, result pill, rect and circle arrival; seekable history',
+    draw(ctx) {
+      ground(ctx);
+      ctx.strokeStyle=C.tealLt;ctx.lineWidth=3;
+      ctx.strokeRect(220,280,160,100);ctx.beginPath();ctx.arc(960,330,50,0,F.TAU);ctx.stroke();
+      M.mover(ctx,t,{start:0,end:2,path:[[300,330],[640,330],[960,330]]});
+      M.arrival(ctx,F.seg(t,2,2.3),{x:960,y:330,r:50});
+      M.mover(ctx,t,{start:2.5,end:4,path:[[960,330],[640,450],[300,330]],label:'+1'});
+      M.arrival(ctx,F.seg(t,4,4.3),[220,280,160,100]);
+      if(t>=4.5)M.mover(ctx,t,{point:[300,330],echoes:0});
+    }
+  });
   window.SCENE = {
     explain: true, fps: 24, duration: cases.length / 24,
     draw(ctx, t, frame) {
@@ -162,4 +175,3 @@
       frames: cases.map((c, frame) => ({ frame, label: c.label })) })
   };
 })();
-

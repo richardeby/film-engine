@@ -15,13 +15,26 @@
     const labels=[['Text','Next-token loss'],['Demonstrations','Supervised loss'],['Preferences','Reward-guided RL']];
     names.forEach((name,i)=>{ const _partC1011 = window.EXPLAIN.parts.begin(ctx, keys[i], 'card', undefined); try {
       const x=70+i*390,p=window.EXPLAIN.parts.progress(H.part(o,i,3)),hi=selected(o,keys[i],i);
+      const time=o.playTime, start=1.2+i*4.8, arrive=start+2.4;
+      const update=H.easeAt(time,arrive,arrive+1);
       window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x,230,340,325,p,{fill:i===1?C.indigo:C.tealDk,highlight:hi})));
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,x+170,235,x,176,name,undefined,p,hi?C.coral:C.amber)));
       window.EXPLAIN.parts.leaf(ctx, "paper", 'card', () => (H.paper(ctx,x+28,277,66,90,p)));
-      window.EXPLAIN.parts.leaf(ctx, "model", 'mark', () => (H.model(ctx,x+227,323,p,o.t,hi)));
-      window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => (H.flow(ctx,[[x+102,323],[x+162,323]],p,o.t,{phase:i*.2})));
+      window.EXPLAIN.parts.leaf(ctx, "model", 'mark', () => (H.model(ctx,x+227,323,p,o.t,hi,update)));
+      window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => (H.rail(ctx,[[x+102,323],[x+162,323]],p,o.t,{phase:i*.2})));
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.words(ctx,labels[i],x+170,451,p,{align:'center'})));
-      if(i<2) window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => (H.flow(ctx,[[x+347,382],[x+375,382]],p,o.t,{phase:i*.3})));
+      if(i<2) window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => (H.rail(ctx,[[x+347,382],[x+375,382]],p,o.t,{phase:i*.3})));
+      // Arrival strengthens six connections across both halves of the network.
+      // The existing loss label pulses with the update; no loss is fabricated.
+      // Each stage retains its changed weights as the single token moves on.
+      window.EXPLAIN.parts.leaf(ctx,'causal-token','mark',()=>EX.motion.mover(ctx,time,{start:start,end:arrive,path:[[x+94,323],[x+177,323],[x+227,323]]}));
+      window.EXPLAIN.parts.leaf(ctx,'arrival','mark',()=>EX.motion.arrival(ctx,window.FLAT.seg(time,arrive,(arrive)+.3),[x+162,263,130,120]));
+      window.EXPLAIN.parts.leaf(ctx,'arrival','mark',()=>EX.motion.arrival(ctx,window.FLAT.seg(time,arrive,(arrive)+.3),[x+6,462,328,50]));
+      window.EXPLAIN.parts.leaf(ctx,'weight-update','edge',()=>
+        H.line(ctx,[[x+227,323],[x+277,351]],1,C.tealLt,2+4*update));
+      // Transfer the updated model onward while the next training source stays
+      // visible. Transfers and updates occupy disjoint intervals.
+      if(i<2)window.EXPLAIN.parts.leaf(ctx,'causal-token','mark',()=>EX.motion.mover(ctx,time,{start:arrive+1,end:start+4.8,path:[[x+227,323],[x+277,351],[x+300,382],[x+375,382],[x+418,382],[x+418,323],[x+484,323]]}));
     } finally { window.EXPLAIN.parts.end(_partC1011); } });
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,['One common recipe for a decoder language model.','Simplified; stages and methods vary.'],o)));
   }
@@ -61,6 +74,11 @@
     window.EXPLAIN.parts.leaf(ctx, "flow", 'edge', () => (H.flow(ctx,[[1035,588],[1035,612],[235,612],[235,588]],window.EXPLAIN.parts.progress(H.part(o,5,6)),o.t,{color:C.amber})));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,['RL update; a penalty limits drift from a reference policy.','Simplified classic RLHF; preferences are not truth.'],o)));
   }
-  function draw(ctx,V,options) { H.draw(ctx,V,options,o=>o.mode==='rlhf'?rlhf(ctx,o):overview(ctx,o)); }
+  function draw(ctx,V,options) {
+    const source=H.opts(options);
+    // Preserve the separate RLHF illustration; the assigned page uses overview.
+    H.draw(ctx,V,source.mode==='rlhf'?source:{...source,p:1,t:0,playTime:16*source.p},
+      o=>o.mode==='rlhf'?rlhf(ctx,o):overview(ctx,o));
+  }
   H.register('llmTraining',{draw});
 })();

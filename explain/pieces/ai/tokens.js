@@ -18,20 +18,35 @@
   ];
   function split(ctx,o,S){
     const tokens=Array.isArray(o.tokens)&&o.tokens.length?o.tokens.slice(0,8).map(String):TOKENS;
-    const shown=tokens.map(s=>s.replace(/ /g,'·')), hi=H.int(o.highlight,Math.floor(F.mod(S.t,tokens.length)),0,tokens.length-1);
-    window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Text becomes tokens','An illustrative split • tokenizers can split differently',S)));
-    ctx.font=F.font(38);const widths=shown.map(s=>Math.max(64,ctx.measureText(s).width+32)),total=widths.reduce((a,b)=>a+b,0)+(tokens.length-1)*14;
-    let x=(1280-total)/2; const centers=[];
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,tokens.join(''),640,238,window.EXPLAIN.parts.progress(S.p),{size:44,align:'center'})));
-    tokens.forEach((s,i)=>{ const _partC1719 = window.EXPLAIN.parts.begin(ctx, 'token-' + (i+1), 'card', undefined); try {const p=window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),i,tokens.length)),w=widths[i];centers.push(x+w/2);
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x,330,w,90,p,i===hi?C.teal:C.tealDk)));
-      if(i===hi)window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,[[x+14,407],[x+w-14,407]],p,C.amber,4)));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,shown[i],x+w/2,385,p,{size:38,align:'center'})));
-      window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,[[x+w/2,266],[x+w/2,316]],window.EXPLAIN.parts.progress(p),{color:C.blueLt,width:2})));x+=w+14;
-    } finally { window.EXPLAIN.parts.end(_partC1719); } });
-    window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx,S,{x:centers[Math.min(2,centers.length-1)],y:420,lx:120,ly:555,text:'A token may be a word part'})));
-    window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'Spaces shown as dots • supplied tokens rejoin exactly',S)));
-    return {tokens,sentence:tokens.join(''),width:total};
+    const shown=tokens.map(s=>s.replace(/ /g,'\u00b7')), P=EX.parts, time=S.clock;
+    P.leaf(ctx, "title", 'title', () => H.heading(ctx,'Text becomes tokens','An illustrative split \u2022 tokenizers can split differently',S));
+    ctx.font=F.font(38);
+    const widths=shown.map(s=>Math.max(64,ctx.measureText(s).width+32)),total=widths.reduce((a,b)=>a+b,0)+(tokens.length-1)*14;
+    let x=(1280-total)/2; const centers=[], lefts=[];
+    widths.forEach(w=>{lefts.push(x);centers.push(x+w/2);x+=w+14;});
+    ctx.font=F.font(44);
+    const sentence=tokens.join(''),sentenceX=640-ctx.measureText(sentence).width/2;
+    const source=tokens.map((v,i)=>sentenceX+ctx.measureText(tokens.slice(0,i).join('')).width+ctx.measureText(v).width/2);
+    const span=12/tokens.length;
+    P.leaf(ctx, "caption", 'label', () => H.label(ctx,sentence,640,238,1,{size:44,align:'center'}));
+    tokens.forEach((token,i)=>{const node=P.begin(ctx,'token-'+(i+1),'card');try{
+      const x=lefts[i],w=widths[i],start=1.5+i*span,arrival=start+span*.66;
+      const fill=F.smooth(F.seg(time,arrival,arrival+span*.22));
+      P.leaf(ctx,"box",'card',()=>{
+        H.box(ctx,x,330,w,90,1,F.mixHex(C.tealDk,C.teal,fill));
+        EX.motion.arrival(ctx,F.seg(time,arrival,(arrival)+.3),[x,330,w,90]);
+      });
+      P.leaf(ctx,"path",'edge',()=>H.path(ctx,[[x+14,407],[x+14+(w-28)*fill,407]],1,C.amber,4,[],fill));
+      P.leaf(ctx,"caption",'label',()=>H.label(ctx,shown[i],x+w/2,385,1,{size:38,align:'center'}));
+      P.leaf(ctx,"arrow",'edge',()=>{
+        // Quiet rails replace the six arrowheads; the carrier supplies direction.
+        H.path(ctx,[[source[i],266],[x+w/2,316]],1,C.blueLt,2,[],.25);
+        EX.motion.mover(ctx,time,{start:start,end:arrival,path:[[source[i],266],[x+w/2,316]]});
+      });
+    }finally{P.end(node);}});
+    P.leaf(ctx,"caption",'label',()=>H.callout(ctx,S,{x:centers[Math.min(2,centers.length-1)],y:420,lx:120,ly:555,text:'A token may be a word part'}));
+    P.leaf(ctx,"note",'label',()=>H.note(ctx,'Spaces shown as dots \u2022 supplied tokens rejoin exactly',S));
+    return {tokens,sentence,width:total};
   }
   function embedding(ctx,o,S){
     const raw=Array.isArray(o.points)&&o.points.length?o.points.slice(0,12):POINTS;
@@ -50,6 +65,6 @@
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'Real embeddings have many dimensions • context can matter',S)));
     return points;
   }
-  function draw(ctx,V,o={}){const S=H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='embedding'?embedding(ctx,o,S):split(ctx,o,S);H.end(ctx);return result;}
+  function draw(ctx,V,o={}){const S=o.mode==='embedding'?H.state(o):H.mechanism(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='embedding'?embedding(ctx,o,S):split(ctx,o,S);H.end(ctx);return result;}
   H.register('aiTokens',{draw,defaultTokens:TOKENS,defaultPoints:POINTS});
 })();

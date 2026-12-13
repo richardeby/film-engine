@@ -15,19 +15,21 @@
   }
   function area(points){return points.slice(1).reduce((s,q,i)=>s+(q[0]-points[i][0])*(q[1]+points[i][1])/2,0);}
   function state(o={}){
-    const duration=F.clamp(H.num(o.duration,10),4,60),phase=F.mod(H.num(o.t)/duration,1);
-    const threshold=Number.isFinite(o.threshold)?H.unit(o.threshold):.5+.3*Math.sin(phase*F.TAU);
+    const time=H.mechanism(o).clock;
+    // Three deliberate sweeps make the two opposing error areas comparable.
+    const threshold=Number.isFinite(o.threshold)?H.unit(o.threshold):
+      .5+.3*F.smooth(F.seg(time,2,5))-.6*F.smooth(F.seg(time,6,10))+.3*F.smooth(F.seg(time,11,14));
     return {threshold,falsePositive:area(slice(human,threshold,1))/area(human),falseNegative:area(slice(ai,0,threshold))/area(ai)};
   }
   function draw(ctx,V,o={}){
-    const S=H.state(o),s=state(o);if(P.build(S.p)<=0)return s;
+    const S=H.mechanism(o),s=state(o);if(P.build(S.p)<=0)return s;
     H.begin(ctx,V);
     try {
-      const part=(id,kind,fn)=>P.part(ctx,id,kind,()=>{ctx.save();try{ctx.globalAlpha*=F.ease.out(P.progress(S.p));fn();}finally{ctx.restore();}});
+      const part=(id,kind,fn)=>P.part(ctx,id,kind,fn);
       const text=(s,x,y,color=C.text,size=36,align='left')=>F.label(ctx,s,x,y,1,{color,size,align,shadow:false});
       const xy=q=>[100+1080*q[0],449-184*q[1]];
       const fill=(points,color,alpha)=>{ctx.fillStyle=F.rgba(color,alpha);ctx.beginPath();F.line(ctx,[[xy(points[0])[0],449],...points.map(xy),[xy(points.at(-1))[0],449]]);ctx.closePath();ctx.fill();};
-      part('Title','title',()=>{if(S.labels){text('Why detectors make mistakes',64,66,C.text,46);text('Illustrative distributions and percentages',64,116,C.textDim);}});
+      part('Title','title',()=>{if(S.labels){text('Why detectors make mistakes',64,66,C.text,46);ctx.save();ctx.globalAlpha*=F.ease.out(H.reveal(S,.89,.96));text('Illustrative distributions and percentages',64,116,C.textDim);ctx.restore();}});
       part('Human-written texts','region',()=>{fill(human,C.teal,.12);H.path(ctx,human.map(xy),1,C.tealLt,4);text('Human-written texts',80,185,C.tealLt);});
       part('AI-written texts','region',()=>{fill(ai,C.blue,.12);H.path(ctx,ai.map(xy),1,C.blueLt,4);text('AI-written texts',820,185,C.blueLt);});
       part('Human text flagged as AI','region',()=>{
@@ -49,6 +51,13 @@
         const x=100+1080*s.threshold;
         H.path(ctx,[[x,245],[x,450]],1,C.coral,4,[9,7]);
         text('Threshold',F.clamp(x,180,1080),235,C.coral,36,'center');
+        if(!Number.isFinite(o.threshold)){
+          const point=t=>[100+1080*state({t}).threshold,252];
+          [[2,5],[6,10],[11,14]].forEach(([a,b])=>{
+            EX.motion.mover(ctx,S.clock,{start:a,end:b,position:point});
+            EX.motion.arrival(ctx,F.seg(S.clock,b,(b)+.3),[x-24,244,48,208]);
+          });
+        }
       });
       part('Decision rule','legend',()=>{text('Left: not flagged',100,680,C.textDim);text('Right: flagged as AI',1180,680,C.textDim,36,'right');});
     } finally {H.end(ctx);}

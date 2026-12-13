@@ -21,18 +21,40 @@
     const words=Array.isArray(o.words)&&o.words.length?o.words.slice(0,8).map(String):WORDS;
     const query=H.int(o.query,Math.min(4,words.length-1),0,words.length-1),causal=o.causal!==false;
     const base=o.weights||[.1,.5,.1,.1,.2,0,0,0],weights=normalize(words.map((_,i)=>H.num(base[i],0)),query,causal);
+    // The static network is complete from frame zero. Only one lookup runs;
+    // the same carrier returns with that key's weight before the next starts.
+    const clock=F.clamp(H.num(o.t),0,16);
+    const keys=weights.map((w,i)=>w>0&&i!==query?i:-1).filter(i=>i>=0);
+    const span=12.8/Math.max(1,keys.length);
+    const beat=i=>{
+      const index=keys.indexOf(i),start=1.2+index*span;
+      return {start,hit:start+span*.34,back:start+span*.5,end:start+span*.88,
+        amount:index<0?1:F.smooth(F.seg(clock,start+span*.34,start+span*.5))};
+    };
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Attention: which tokens contribute?',(causal?'Causal':'Unmasked')+' • query → key • illustrative weights',S)));
     const xs=words.map((_,i)=>words.length===1?640:110+i*1060/(words.length-1));
     weights.forEach((w,i)=>{ const _partC1755 = window.EXPLAIN.parts.begin(ctx, 'attention-to-' + words[i], 'edge', undefined); try {
       if(w<=0||i===query)return;
+      const b=beat(i);
       const pts=F.sample([[xs[query],355],[xs[query],220+Math.abs(i-query)*7],[(xs[query]+xs[i])/2,205],[xs[i],270],[xs[i],350]],false,8);
-      window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,pts,window.EXPLAIN.parts.progress(window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),i,words.length))),{color:window.EXPLAIN.parts.hot(null, o.highlight===i)?C.coral:C.tealLt,width:2+10*w,alpha:.4+.6*w,head:10,smooth:false})));
-      window.EXPLAIN.parts.leaf(ctx, "pulse", 'edge', () => (H.pulse(ctx,pts,S.t*.6,window.EXPLAIN.parts.progress(S.p)*.6)));
+      window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,pts,1,{color:window.EXPLAIN.parts.hot(null, o.highlight===i)?C.coral:C.tealLt,width:2+10*w*b.amount,alpha:.4+.6*w,head:10,smooth:false})));
+      window.EXPLAIN.parts.leaf(ctx, "pulse", 'edge', () => {
+        EX.motion.mover(ctx,clock,{start:b.start,end:b.hit,path:pts});
+        EX.motion.mover(ctx,clock,{start:b.back,end:b.end,position:time=>{
+          const q=EX.motion.moverPoint(pts.slice().reverse(),F.smooth(F.seg(time,b.back,b.end)));
+          // Keep the wider result pill inside the original plate envelope.
+          return [Math.max(110,q[0]),q[1]];
+        },label:(100*w).toFixed(0)+'%'});
+        EX.motion.arrival(ctx,F.seg(clock,b.end,(b.end)+.3),[xs[query]-30,358,60,72]);
+      });
     } finally { window.EXPLAIN.parts.end(_partC1755); } });
     words.forEach((word,i)=>{ const _partC2143 = window.EXPLAIN.parts.begin(ctx, 'token-' + word, 'node', undefined); try {
       const p=window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),i,words.length)),x=xs[i];ctx.font=F.font(36);const width=Math.max(58,ctx.measureText(word).width+18);
-      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x-width/2,360,width,68,p,i===query?C.teal:C.tealDk,causal&&i>query?.5:1)));
-      {window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,word,x,406,p,{align:'center'})));window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,(100*weights[i]).toFixed(0)+'%',x,480,p,{align:'center',color:weights[i]>0?C.text:C.textDim})));}
+      window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => {
+        H.box(ctx,x-width/2,360,width,68,p,i===query?C.teal:C.tealDk,causal&&i>query?.5:1);
+        if(keys.includes(i))EX.motion.arrival(ctx,F.seg(clock,beat(i).hit,(beat(i).hit)+.3),[x-width/2,360,width,68]);
+      });
+      {window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,word,x,406,p,{align:'center'})));window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,(100*weights[i]*beat(i).amount).toFixed(0)+'%',x,480,p,{align:'center',color:weights[i]>0?C.text:C.textDim})));}
     } finally { window.EXPLAIN.parts.end(_partC2143); } });
     const best=weights.indexOf(Math.max(...weights));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx,S,{x:xs[best],y:430,lx:64,ly:574,text:'Strongest: '+words[best],color:C.amber})));
@@ -54,6 +76,6 @@
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.callout(ctx,S,{x:1110,y:420,lx:1216,ly:600,side:'left',text:'Add vectors',color:C.amber})));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'Simplified • normalization and positional information omitted',S)));
   }
-  function draw(ctx,V,o={}){const S=H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='block'?block(ctx,o,S):links(ctx,o,S);H.end(ctx);return result;}
+  function draw(ctx,V,o={}){const S=H.state(o);if(o.mode!=='block'){S.p=1;S.t=16;}if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='block'?block(ctx,o,S):links(ctx,o,S);H.end(ctx);return result;}
   H.register('aiAttention',{draw,normalize});
 })();

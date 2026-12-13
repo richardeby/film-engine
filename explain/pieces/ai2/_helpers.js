@@ -91,10 +91,18 @@
     ctx.beginPath(); ctx.arc(x, y, Math.max(0, r * F.ease.back(p, 1.1)), 0, F.TAU); window.EXPLAIN.parts.leaf(ctx, "surface", 'mark', () => (ctx.fill())); ctx.restore();
   };
   // Symbolic model: connections and nodes, never a claim about a real layer count.
-  H.model = (ctx, x, y, p, t, highlight = 0) => { p=window.EXPLAIN.parts.progress(p);
+  H.model = (ctx, x, y, p, t, highlight = 0, training = 0) => { p=window.EXPLAIN.parts.progress(p);
     const nodes = [[-50,-28],[-50,28],[0,-45],[0,0],[0,45],[50,-28],[50,28]];
-    for (let i = 0; i < 2; i++) { const _partC4417=window.EXPLAIN.parts.begin(ctx,'item-' + (i + 1),'group',undefined); try {for (let j = 2; j < 5; j++) { const _partC4445=window.EXPLAIN.parts.begin(ctx,'item-' + (j + 1),'group',undefined); try {window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x+nodes[i][0],y+nodes[i][1]],[x+nodes[j][0],y+nodes[j][1]]], p, C.blue, 2)));} finally {window.EXPLAIN.parts.end(_partC4445);}}} finally {window.EXPLAIN.parts.end(_partC4417);}}
-    for (let i = 2; i < 5; i++) { const _partC4567=window.EXPLAIN.parts.begin(ctx,'item-' + (i + 1),'group',undefined); try {for (let j = 5; j < 7; j++) { const _partC4595=window.EXPLAIN.parts.begin(ctx,'item-' + (j + 1),'group',undefined); try {window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x+nodes[i][0],y+nodes[i][1]],[x+nodes[j][0],y+nodes[j][1]]], p, C.blue, 2)));} finally {window.EXPLAIN.parts.end(_partC4595);}}} finally {window.EXPLAIN.parts.end(_partC4567);}}
+    // Optional training effect: six retained links, with ordinary callers unchanged.
+    const connection = (i,j) => {
+      const trained = (i===0 && (j===2 || j===3)) || (i===1 && j===4) ||
+        (i===2 && j===5) || ((i===3 || i===4) && j===6);
+      const amount = trained ? H.unit(training) : 0;
+      H.line(ctx, [[x+nodes[i][0],y+nodes[i][1]],[x+nodes[j][0],y+nodes[j][1]]],
+        p, amount ? F.mixHex(C.blue,C.tealLt,amount) : C.blue, 2+4*amount);
+    };
+    for (let i = 0; i < 2; i++) { const _partC4417=window.EXPLAIN.parts.begin(ctx,'item-' + (i + 1),'group',undefined); try {for (let j = 2; j < 5; j++) { const _partC4445=window.EXPLAIN.parts.begin(ctx,'item-' + (j + 1),'group',undefined); try {window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (connection(i,j)));} finally {window.EXPLAIN.parts.end(_partC4445);}}} finally {window.EXPLAIN.parts.end(_partC4417);}}
+    for (let i = 2; i < 5; i++) { const _partC4567=window.EXPLAIN.parts.begin(ctx,'item-' + (i + 1),'group',undefined); try {for (let j = 5; j < 7; j++) { const _partC4595=window.EXPLAIN.parts.begin(ctx,'item-' + (j + 1),'group',undefined); try {window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (connection(i,j)));} finally {window.EXPLAIN.parts.end(_partC4595);}}} finally {window.EXPLAIN.parts.end(_partC4567);}}
     nodes.forEach((q, i) => { const _partC4741 = window.EXPLAIN.parts.begin(ctx, 'unit-'+(i+1), 'node', undefined); try {
       const b = 1 + 0.045 * Math.sin(t * 1.8 + i);
       window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx, x+q[0], y+q[1], 10*b, highlight && i === 3 ? C.coral : C.tealLt, window.EXPLAIN.parts.progress(F.stagger(p,i,7,0.35)))));
@@ -108,6 +116,18 @@
   H.person = (ctx, x, y, p, color = C.tealLt) => { p=window.EXPLAIN.parts.progress(p);
     window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx,x,y-18,12,color,p)));
     window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x-20,y,40,30,p,{fill:C.teal,color})));
+  };
+  // Approved playback: immutable opening plate; one seekable causal mover.
+  // Only callers opting in use this clock; other AI2 pieces keep their API.
+  H.calm = (options = {}) => {
+    const o = H.opts(options), duration = Math.max(14, H.num(o.duration, 16));
+    return {...o, p: 1, t: 0, playTime: 16 * (Number.isFinite(o.phase)
+      ? H.unit(o.phase) : F.clamp(o.t / duration))};
+  };
+  H.easeAt = (time, start, end) => F.smooth(F.seg(time, start, end));
+  H.rail = (ctx, points, p, t, o = {}) => {
+    window.EXPLAIN.parts.leaf(ctx, 'arrow', 'edge', () =>
+      H.line(ctx, points, p, o.color || C.blueLt, o.width || 2, o.dash));
   };
   H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name); EX[name] = api; EX.pieces[name] = api; };
   EX.ai2 = H;

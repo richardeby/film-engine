@@ -88,6 +88,45 @@
     if (o.p < 0.95 || pts.length < 2) return;
     F.spark(ctx, F.poly(pts), F.mod(o.t * 0.18 + phase, 1.3), 0.16, C.amber, 3, 0.75);
   };
+  // Approved playback is opt-in per page: a complete plate and one causal cue.
+  // Build pages read p; the practice loop reads t. Never convert one to the other.
+  H.mechanism = (options, control = 'build', enabled = true) => {
+    if (!enabled) return options;
+    const o = options || {};
+    const clock = control === 'time' ? (Number.isFinite(o.phase) ? H.unit(o.phase) * 16 : H.num(o.t, 0)) : H.unit(o.p) * 16;
+    // Freeze decorative callout breathing at the authored final pose.
+    return Object.assign({}, o, { p: 1, t: 16, clock: F.clamp(clock, 0, 16) });
+  };
+  // Authored 180ms entrance/exit and dot-to-pill timing, sampled by the
+  // shared mover. Geometry painting, route sampling and echoes belong to it.
+  H.deliverySample = (ctx, start, end, points, label) => {
+    let textWidth = 0;
+    if (label !== undefined) {
+      ctx.save(); ctx.font = F.font(36);
+      textWidth = ctx.measureText(String(label)).width; ctx.restore();
+    }
+    return time => {
+      const enter = F.smooth(F.seg(time, start, start + .18));
+      const leave = 1 - F.smooth(F.seg(time, end - .18, end));
+      return { point: EX.motion.moverPoint(points, F.smooth(F.seg(time, start, end))),
+        label, scale: label === undefined ? enter * leave : leave,
+        ...(label === undefined ? {} : { width: 28 + (textWidth - 4) * enter, height: 28 + 18 * enter }) };
+    };
+  };
+  H.effect = (time,at) => Number.isFinite(time)?F.smooth(F.seg(time,at,at+.65)):1;
+  H.resultColor = (time,at,color=C.text) => {
+    const u=H.effect(time,at);return u===1?color:F.mixHex(C.textDim,color,u);
+  };
+  // A received result grows a quiet underline during its pause and withdraws
+  // before the next delivery. Only one transfer or result changes at a time.
+  // not yet in EXPLAIN.motion: result underline grows and withdraws during its pause.
+  H.receipt = (ctx,time,at,x,y,w) => {
+    if(!Number.isFinite(time))return;
+    const u=F.smooth(F.seg(time,at,at+.3))*(1-F.smooth(F.seg(time,at+.4,at+.7)));
+    if(u<=0)return;
+    ctx.save();ctx.strokeStyle=C.amber;ctx.lineWidth=3;ctx.beginPath();
+    ctx.moveTo(x,y);ctx.lineTo(x+w*u,y);ctx.stroke();ctx.restore();
+  };
   H.register = (name, api) => { window.EXPLAIN.parts.attach(api,name,2,['draw','chart']); EX[name] = api; EX.pieces[name] = api; };
   EX.lingo = H;
 

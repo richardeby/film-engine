@@ -81,6 +81,7 @@ let lines = [
   'Parts column: top-level IDs and kinds from the first call in each piece’s own pack showcase, followed by direct child / total descendant counts. Base pieces use their parts-review showcase. IDs depend on the shown data/state; omitted optional parts require a fresh capture.', '',
   '## Parts kit', '', `Use [PARTS.md](PARTS.md) for capture, only/except, independent build, transforms, hierarchy, diagnostics and the ${pieceCount}-entry survey.`, '',
   '## Motion kit', '', 'Use [MOTION.md](MOTION.md) for transitions, morphs, unfold/fold, pull-out/put-back and native part adapters. [Review stills](scenes/_assets-motion.js), [reel](scenes/_motion-reel.js), [proof](scenes/_motion-proof.js).', '',
+  'Shared mechanism mover: `EXPLAIN.motion.mover(ctx,time,options)` draws a token/result pill with seekable echoes; `moverPoint(points,p,options)` samples an eased route; `arrival(ctx,p,target,options)` emphasizes a receiving rect/circle. [Contract, options and limits](MOTION.md#mechanism-mover). Included in the motion stills, reel and proof above.', '',
   'Regenerate with `node --expose-internals scripts/build_library.cjs` (uses the parser bundled with Node; no installs).', '',
   'Jump to: '+['base',...packs].map(p=>`[${p}](#${p})`).join(' · '), ''
 ];

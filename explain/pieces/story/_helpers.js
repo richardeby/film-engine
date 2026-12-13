@@ -104,6 +104,28 @@
     H.line(ctx, [[x + 35, y - 12], [x + 53, y - 23], [x + 53, y + 23], [x + 35, y + 12]], p, C.blueLt, 4);
   };
   H.register = (name, draw, extra = {}) => { EX[name] = Object.assign({ draw }, extra); EX.parts.attach(EX[name], name); EX.pieces[name] = EX[name]; };
+  // Opt-in approved playback. These pages are build-controlled: p is the clock.
+  // A stationary full plate uses the original 16-second endpoint pose.
+  H.mechanism = o => {
+    const s = H.state(o);
+    return Object.assign({}, s, {clock: s.p * 16, p: 1, t: 16});
+  };
+  // Keep every figure and thought bubble present; access fills its existing
+  // bubbles only after the narrative token arrives. The endpoint is unchanged.
+  H.accessPerson = (ctx, x, y, p, color, t, mind, access) => {
+    if (!mind || access >= 1) return H.person(ctx,x,y,p,color,t,mind);
+    const bob=1.5*Math.sin(t*1.8);
+    H.dot(ctx,x,y-20+bob,21,p,color,t,.6*access);
+    ctx.save();ctx.globalAlpha*=F.ease.out(p);ctx.fillStyle=color;
+    ctx.beginPath();F.rrect(ctx,x-29,y+8+bob,58,48,19);ctx.fill();ctx.restore();
+    [[28,-46,4],[40,-63,7],[54,-86,15]].forEach(([dx,dy,r],i)=>{
+      H.dot(ctx,x+dx,y+dy,r,p,C.textDim,t);
+      if(access>0){
+        ctx.save();ctx.beginPath();ctx.rect(x+dx-r*4,y+dy+r-r*2*access,r*8,r*8);ctx.clip();
+        H.dot(ctx,x+dx,y+dy,r,p,C.amber,t,i===2?.4*access:0);ctx.restore();
+      }
+    });
+  };
   EX.story = H;
 
   // Semantic helper hooks: dormant on the ordinary draw path.

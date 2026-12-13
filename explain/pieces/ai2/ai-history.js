@@ -33,26 +33,40 @@
     } else window.EXPLAIN.parts.leaf(ctx, "model", 'mark', () => (H.model(ctx,x,y,p,t,kind === 'attention')));
   }
   function draw(ctx,V,options) {
-    H.draw(ctx,V,options,o => {
+    H.draw(ctx,V,(!options?.era||options.era==='early')&&!options?.events?H.calm(options):options,o => {
       const modern = o.era === 'modern';
       const custom = Array.isArray(o.events) && o.events.length > 0;
       const data = custom ? o.events.slice(0,3) : ERAS[modern?'modern':'early'];
-      window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,H.str(o.title,modern?'AI history: deep learning and language':'AI history: ideas, rules and setbacks'),o)));
-      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx,[[115,365],[1165,365]],window.EXPLAIN.parts.progress(o.p),C.blue,5)));
+      // Establish the timeline, then build the early events chronologically.
+      const winterStory=!modern&&!custom, stage=()=>1;
+      window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,H.str(o.title,modern?'AI history: deep learning and language':'AI history: ideas, rules and setbacks'),winterStory?{...o,p:stage(0,.10)}:o)));
+      window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (H.line(ctx,[[115,365],[1165,365]],window.EXPLAIN.parts.progress(winterStory?stage(.10,.18):o.p),C.blue,5)));
       data.forEach((raw,i) => { const _partC2474 = window.EXPLAIN.parts.begin(ctx, String(raw && raw.id != null ? raw.id : 'event-'+(i+1)), 'card', undefined); try {
         const e = raw && typeof raw === 'object' ? raw : {}, x = data.length===1?640:220+i*840/(data.length-1);
-        const p=window.EXPLAIN.parts.progress(H.part(o,i,data.length)), hi=window.EXPLAIN.parts.hot(e.id, H.hi(o,e.id,i)), lx=x-160;
+        const p=window.EXPLAIN.parts.progress(winterStory?stage(...[[.20,.33],[.42,.55],[.64,.77]][i]):H.part(o,i,data.length)), hi=window.EXPLAIN.parts.hot(e.id, H.hi(o,e.id,i)), lx=x-160;
         window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.words(ctx,H.lines(e.date,['Undated']),x,171,p,{align:'center',color:C.textDim})));
         symbol(ctx,x,290,H.str(e.kind,'rules'),p,o.t);
         window.EXPLAIN.parts.leaf(ctx, "dot", 'mark', () => (H.dot(ctx,x,365,13,hi?C.coral:C.tealLt,p)));
         if (hi) window.EXPLAIN.parts.leaf(ctx, "ring", 'mark', () => (F.ring(ctx,x,365,18,37,F.mod(o.t*.42,1),C.coral,3,hi*p)));
         const title=H.lines(e.title,['Event']);
         window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.nameCall(ctx,o,x,381,lx,440,title[0],title[1],p,hi?C.coral:C.amber,true)));
-        if(o.labels) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.words(ctx,H.lines(e.detail,[]),lx,550,p,{color:C.textDim})));
+        if(o.labels) window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.words(ctx,H.lines(e.detail,[]),lx,550,winterStory?stage(...[[.31,.39],[.53,.61],[.75,.83]][i]):p,{color:C.textDim})));
       } finally { window.EXPLAIN.parts.end(_partC2474); } });
+      if(winterStory)window.EXPLAIN.parts.fragment(ctx,'winters','card',null,()=>{
+        // The historical line is context, not a causal arrow. Setbacks reduce
+        // the illustrative funding bar twice; no dates or measured amounts added.
+        const time=o.playTime;
+        const reduction=.28*H.easeAt(time,5,6.2)+.28*H.easeAt(time,11,12.2);
+        H.line(ctx,[[920,603],[1190,603]],1,C.blue,16);
+        H.line(ctx,[[920,603],[920+270*(1-reduction),603]],1,C.tealLt,16);
+        for(const start of [2,8]){
+          window.EXPLAIN.parts.leaf(ctx,'causal-token','mark',()=>EX.motion.mover(ctx,time,{start:start,end:start+3,path:[[1050,573],[1180,573],[1180,603],[1100,603]]}));
+          window.EXPLAIN.parts.leaf(ctx,'arrival','mark',()=>EX.motion.arrival(ctx,window.FLAT.seg(time,start+3,(start+3)+.3),[910,584,290,38]));
+        }
+      });
       window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,custom?['Simplified selection; spacing is not elapsed time.']
         :modern?['Selected scaling examples; LLMs existed earlier.','Simplified selection; spacing is not elapsed time.']
-        :['Eras overlap; winter boundaries are approximate.','Simplified selection; spacing is not elapsed time.'],o)));
+        :['Eras overlap; winter boundaries are approximate.','Simplified selection; spacing is not elapsed time.'],winterStory?{...o,p:stage(.87,.97)}:o)));
     });
   }
   H.register('aiHistory',{draw});

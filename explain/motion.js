@@ -17,6 +17,114 @@
     if (typeof fn !== 'function') fail('unknown easing: ' + how);
     return unit(fn(p));
   }
+  // Transient mechanism ink is outside semantic part geometry by default.
+  // A retained diagram mark can explicitly opt into its caller's part scope.
+  const mechanismPaint=(ctx,o,draw)=>EX.parts && !o.partScope
+    ? EX.parts.unowned(ctx,draw) : draw(ctx);
+  // Every echo is recomputed from the same deterministic clock.
+  function moverPoint(value) {
+    if (!Array.isArray(value) || value.length !== 2) fail('mover point must be [x,y]');
+    return value.map(v => number(v));
+  }
+  function moverRoute(points) {
+    if (!Array.isArray(points) || !points.length || points.length > 4096) fail('mover path needs 1..4096 points');
+    const pts = points.map(moverPoint), lengths = pts.slice(1).map((q,i) => Math.hypot(q[0]-pts[i][0],q[1]-pts[i][1]));
+    const total = lengths.reduce((a,b) => a+b,0);
+    if (!Number.isFinite(total)) fail('mover path length must be finite');
+    return p => {
+      if (p === 1) return pts[pts.length-1].slice();
+      let distance = p * total;
+      for (let i=0;i<lengths.length;i++) {
+        if (distance<=lengths[i] || i===lengths.length-1) {
+          const v=lengths[i] ? distance/lengths[i] : 0;
+          return pts[i].map((x,j) => F.lerp(x,pts[i+1][j],v));
+        }
+        distance-=lengths[i];
+      }
+      return pts[0].slice();
+    };
+  }
+  M.moverPoint = (points,p,o={}) => moverRoute(points)(ease(p,o.ease === undefined ? 'linear' : o.ease));
+  M.mover = function(ctx,time,o={}) {
+    time=number(time);
+    const start=number(o.start,0), end=o.end===undefined?Infinity:number(o.end);
+    if (end<=start) fail('mover end must exceed start');
+    const diameter=number(o.diameter,28), size=number(o.size,36), count=number(o.echoes,5), trail=number(o.trail,.25);
+    if (diameter<26 || diameter>30) fail('mover diameter must be 26..30');
+    if (size<36) fail('mover text size must be at least 36');
+    if (!Number.isInteger(count) || (count!==0 && (count<4 || count>6)) || trail<0) fail('mover needs 0 or 4..6 echoes and nonnegative trail seconds');
+    const alpha=unit(number(o.alpha,1)), minWidth=number(o.minWidth,0), height=number(o.height,size+10);
+    if (minWidth<0 || height<size+8) fail('mover pill dimensions must contain its text');
+    if (o.sample!==undefined && typeof o.sample!=='function') fail('mover sample must be a function');
+    if (o.position!==undefined && typeof o.position!=='function') fail('mover position must be a function');
+    const modes=[o.point!==undefined,o.path!==undefined,o.position!==undefined,o.sample!==undefined].filter(Boolean).length;
+    if (modes!==1) fail('mover needs exactly one of point, path, position, sample');
+    const route=o.path===undefined?null:moverRoute(o.path), point=o.point===undefined?null:moverPoint(o.point);
+    if (route && !Number.isFinite(end)) fail('mover path requires a finite end');
+    // Smoothstep is the approved mechanism timing. Other shared easing names
+    // and callbacks are opt-in, with exact/clamped endpoints.
+    const how=o.ease===undefined?F.smooth:o.ease;
+    ease(.5,how);
+    if (time<start || time>=end) return;
+    const sample=t=>o.sample ? o.sample(t) : {point:point || (o.position ? o.position(t) : route(ease(F.seg(t,start,end),how)))};
+    const paint=(t,opacity,echo)=>{
+      if(t<start)return;
+      const s=sample(t);if(s==null)return;
+      const [x,y]=moverPoint(s.point), label=s.label===undefined?o.label:s.label;
+      const scale=number(s.scale,1), textAlpha=unit(number(s.textAlpha,1));
+      if(scale<0 || scale>1)fail('mover sample scale must be 0..1');
+      state(ctx,()=>{
+        ctx.globalAlpha*=alpha*opacity*unit(number(s.alpha,1));ctx.fillStyle=o.color || C.amber;
+        ctx.beginPath();
+        const pill=label!==undefined && label!==null;
+        let clippedText=false;
+        if(pill || s.width!==undefined || s.height!==undefined){
+          ctx.font=F.font(size);
+          const measured=pill?ctx.measureText(String(label)).width+24:diameter;
+          const w=positive(number(s.width,Math.max(minWidth,measured)))*scale,h=positive(number(s.height,pill?height:diameter))*scale;
+          clippedText=w<measured || h<size+8;
+          F.rrect(ctx,x-w/2,y-h/2,w,h,h/2);
+        }else ctx.arc(x,y,diameter/2*scale,0,TAU);
+        ctx.fill();
+        if(!echo){
+          ctx.strokeStyle=o.outline || C.amberCore;ctx.lineWidth=1.5;ctx.stroke();
+          if(label!==undefined && label!==null){
+            if(scale<1 || clippedText)ctx.clip();
+            ctx.globalAlpha*=textAlpha;
+            F.label(ctx,String(label),x,y+size/3,1,{size,align:'center',color:C.ink,shadow:false});
+          }
+        }
+      });
+    };
+    mechanismPaint(ctx,o,()=>{
+      for(let i=count;i>=1;i--)paint(time-i*trail/count,.12*(count+1-i)/count,true);
+      paint(time,1,false);
+    });
+  };
+  M.arrival = function(ctx,p,target,o={}) {
+    p=unit(p);
+    const alpha=unit(number(o.alpha,.55)), width=positive(number(o.width,4)), inset=number(o.inset,3);
+    if(inset<width/2)fail('arrival inset must contain its stroke');
+    let shape;
+    if(Array.isArray(target))target={x:target[0],y:target[1],w:target[2],h:target[3]};
+    if(!target || typeof target!=='object')fail('arrival needs a rect or circle');
+    if(target.r!==undefined){
+      const x=number(target.x),y=number(target.y),r=positive(target.r)-inset;
+      if(r<=0)fail('arrival circle is smaller than its inset');
+      shape=()=>ctx.arc(x,y,r,0,TAU);
+    }else{
+      const b=box(target),w=b.w-2*inset,h=b.h-2*inset;
+      if(w<=0 || h<=0)fail('arrival rect is smaller than its inset');
+      const radius=number(o.radius,Math.min(18,h/3));
+      if(radius<0)fail('arrival radius must be nonnegative');
+      shape=()=>F.rrect(ctx,b.x+inset,b.y+inset,w,h,Math.min(radius,w/2,h/2));
+    }
+    if(p<=0 || p>=1)return;
+    mechanismPaint(ctx,o,()=>state(ctx,()=>{
+      ctx.globalAlpha*=alpha*Math.sin(Math.PI*p)**2;ctx.strokeStyle=o.color || C.amberCore;ctx.lineWidth=width;
+      ctx.beginPath();shape();ctx.stroke();
+    }));
+  };
   function dimensions(W, H) {
     if (!Number.isInteger(W) || !Number.isInteger(H) || W < 1 || H < 1 || W * H > MAX_PIXELS)
       fail('canvas dimensions must be positive integers, at most 16,777,216 pixels');

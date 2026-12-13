@@ -105,7 +105,8 @@
     { at: 23, dur: 3, what: 'cell to soma' }, { at: 26, dur: 2, what: 'soma to star' },
     { at: 28, dur: 2, what: 'one to three' }, { at: 30, dur: 2, what: 'shapes to cards' },
     { at: 32, dur: 2, what: 'unfold' }, { at: 34, dur: 2, what: 'fold' },
-    { at: 36, dur: 2, what: 'pull-out' }, { at: 38, dur: 2, what: 'put-back' }
+    { at: 36, dur: 2, what: 'pull-out' }, { at: 38, dur: 2, what: 'put-back' },
+    { at: 40, dur: 6, what: 'mechanism mover' }
   ];
   const schedule = M.beatSheet(beats);
   const routes = {
@@ -116,11 +117,11 @@
   };
   function triple(ctx) { ground(ctx); smallShapes.forEach(P => fill(ctx, P, C.teal)); }
   window.SCENE = {
-    explain: true, fps: 24, duration: 40,
+    explain: true, fps: 24, duration: 46,
     beats: Object.fromEntries(beats.map(b => [b.what, b.at])),
     cues: () => [],
     draw(ctx, t) {
-      t = Math.max(0, Math.min(40, Number.isFinite(t) ? t : 0));
+      t = Math.max(0, Math.min(46, Number.isFinite(t) ? t : 0));
       const all = schedule(t), beat = all.find(b => b.active) || all[all.length - 1], p = beat.p, what = beat.what;
       let note = 'Shared motion / base, bio, connect, histkit and research';
       if (routes[what]) {
@@ -150,10 +151,20 @@
         pull(ctx, what === 'put-back' ? F.seg(t, 38, 39.65) : p, false, what === 'put-back');
         note = 'Lift the Reviewers card, dim the rest, then return it exactly';
       }
-      caption(ctx, what + ' / ' + t.toFixed(2) + ' s', note, t / 40);
+      if(what==='mechanism mover'){
+        ground(ctx);const time=t-40;
+        ctx.strokeStyle=C.tealLt;ctx.lineWidth=3;ctx.strokeRect(220,280,160,100);
+        ctx.beginPath();ctx.arc(960,330,50,0,F.TAU);ctx.stroke();
+        M.mover(ctx,time,{start:0,end:2,path:[[300,330],[640,330],[960,330]]});
+        M.arrival(ctx,F.seg(time,2,2.3),{x:960,y:330,r:50});
+        M.mover(ctx,time,{start:2.5,end:4,path:[[960,330],[640,450],[300,330]],label:'+1'});
+        M.arrival(ctx,F.seg(time,4,4.3),[220,280,160,100]);
+        if(time>=4.5)M.mover(ctx,time,{point:[300,330],echoes:0});
+        note='Shared token / measured result pill / arrival emphasis';
+      }
+      caption(ctx, what + ' / ' + t.toFixed(2) + ' s', note, Math.min(t / 40,1));
     },
-    info: () => ({ kind: 'silent motion reel', duration: 40, fps: 24, frames: 960,
+    info: () => ({ kind: 'silent motion reel', duration: 46, fps: 24, frames: 1104,
       packs: ['base', 'bio', 'connect', 'histkit', 'research'], beats, visualReview: 'pending' })
   };
 })();
-

@@ -9,7 +9,7 @@
 (function () {
   'use strict';
   const F = window.FLAT, EX = window.EXPLAIN, H = EX.intel2, C = F.C;
-  function airplane(ctx, x, y, scale, longWings) {
+  function airplane(ctx, x, y, scale, longWings, film=1) {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale * 0.62, scale);
     const span = longWings ? 172 : 132;
     // Plan view: long narrow wings, slim fuselage, horizontal stabilizer.
@@ -22,19 +22,19 @@
     H.line(ctx, [[0,-span+12],[9,-22]], C.tealLt, 3);
     H.line(ctx, [[0,span-12],[9,22]], C.tealLt, 3);
     H.box(ctx, 92, -8, 26, 16, C.blueLt);
-    H.dot(ctx, 15, 0, 10, C.ink); H.dot(ctx, 15, 0, 5, C.amber);
+    H.dot(ctx, 15, 0, 10, C.ink); H.dot(ctx, 15, 0, 5*film, C.amber);
     if (!longWings) for (const k of [-1,1]) {
       H.box(ctx, -28, k * 43 - 7, 38, 14, C.blue);
       H.line(ctx, [[10,k*43-15],[10,k*43+15]], C.blueLt, 3);
     }
     ctx.restore();
   }
-  function capsule(ctx, x, y, scale = 1) {
+  function capsule(ctx, x, y, scale = 1, film=1) {
     ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
     H.box(ctx, -30, -29, 60, 54, C.tealDk, C.tealLt);
     ctx.fillStyle = C.blue; ctx.beginPath(); ctx.moveTo(-40, 25); ctx.lineTo(40, 25);
     ctx.quadraticCurveTo(30, 48, 0, 48); ctx.quadraticCurveTo(-30, 48, -40, 25); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.fill()));
-    H.dot(ctx, 0, -2, 15, C.amber); H.dot(ctx, 0, -2, 6, C.ink);
+    H.dot(ctx, 0, -2, 6+9*film, C.amber); H.dot(ctx, 0, -2, 6, C.ink);
     for (const sign of [-1,1]) H.line(ctx, [[sign*23,-17],[sign*23,12]], C.blueLt, 3);
     ctx.restore();
   }
@@ -80,22 +80,31 @@
     const q = H.unit(s.returnProgress), cx = F.lerp(392, 635, F.ease.inOut(q)), cy = F.lerp(365, 405, F.ease.inOut(q));
     window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[370,365],[505,380],[580,399]], window.EXPLAIN.parts.progress(F.stagger(s.p, 1, 3)), { color: C.amber, width: 3 })));
     window.EXPLAIN.parts.leaf(ctx,String("arrow"),'edge',()=> (F.arrow(ctx, [[695,405],[780,405],[875,405]], window.EXPLAIN.parts.progress(F.stagger(s.p, 2, 3)), { color: C.amber, width: 3 })));
-    window.EXPLAIN.parts.part(ctx,String("capsule"),'region',()=> (H.part(ctx, s.p, 1, 3, cx, cy, () => capsule(ctx, cx, cy, 1))));
+    window.EXPLAIN.parts.part(ctx,String("capsule"),'region',()=> (H.part(ctx, s.p, 1, 3, cx, cy, () => {capsule(ctx, cx, cy, 1,H.effect(s.clock,5,6));EX.motion.arrival(ctx,F.seg(s.clock,5,(5)+.3),[cx-40,cy-29,80,77]);})));
     window.EXPLAIN.parts.part(ctx,String("recovery"),'region',()=> (H.part(ctx, s.p, 2, 3, 1020, 380, () => {
       // Canopy, shroud lines, capsule, and a symbolic aircraft pickup line.
       ctx.fillStyle = C.blue; ctx.beginPath(); ctx.arc(985, 310, 87, Math.PI, F.TAU); ctx.closePath(); window.EXPLAIN.parts.leaf(ctx,String("shape"),'region',()=> (ctx.fill()));
       for (let i = 0; i < 5; i++) H.line(ctx, [[904+i*40,310],[985,387]], C.blueLt, 2);
       H.line(ctx, [[985,310],[985,386]], C.tealLt, 2);
-      capsule(ctx, 985, 410, 0.65);
-      airplane(ctx, 1095, 486, 0.48, false);
+      capsule(ctx, 985, 410, 0.65,H.effect(s.clock,9.5,10.5));
+      EX.motion.arrival(ctx,F.seg(s.clock,9.5,(9.5)+.3),[955,386,60,56]);
+      airplane(ctx, 1095, 486, 0.48, false,H.effect(s.clock,14,15));
+      EX.motion.arrival(ctx,F.seg(s.clock,14,(14)+.3),[1040,420,112,135]);
       H.line(ctx, [[1049,486],[943,462],[985,365]], C.amber, 3);
     })));
+    window.EXPLAIN.parts.part(ctx,'capsule','region',()=>{
+      EX.motion.mover(ctx,s.clock,{start:2,end:5,path:[[316,365],[370,365],[505,380],[cx,cy-2]]});
+      EX.motion.mover(ctx,s.clock,{start:6.5,end:9.5,path:[[cx,cy-2],[780,405],[985,408]],label:'Film'});
+    });
+    window.EXPLAIN.parts.part(ctx,'recovery','region',()=>{
+      EX.motion.mover(ctx,s.clock,{start:11,end:14,path:[[985,408],[943,462],[1049,486],[1099,486]],label:'Film'});
+    });
     H.call(ctx, s, 'satellite', 240, 320, 60, 209, 'Camera satellite');
     H.call(ctx, s, 'capsule', cx, cy - 29, 495, 209, 'Film capsule');
     H.call(ctx, s, 'recovery', 985, 269, 925, 194, 'Parachute');
     H.call(ctx, s, 'recovery', 955, 453, 880, 585, 'Mid-air recovery');
     H.note(ctx, s, 'Film returned to Earth; no digital image downlink.');
   }
-  function draw(ctx, V, o) { H.scene(ctx, V, o, s => s.mode === 'corona' ? corona(ctx, s) : u2(ctx, s)); }
+  function draw(ctx, V, o) { H.scene(ctx, V, o && o.mode === 'corona' ? H.mechanism(o) : o, s => s.mode === 'corona' ? corona(ctx, s) : u2(ctx, s)); }
   EX.reconnaissance = { draw, airplane, capsule }; window.EXPLAIN.parts.attach(EX.reconnaissance,'reconnaissance'); EX.pieces.reconnaissance = EX.reconnaissance;
 })();

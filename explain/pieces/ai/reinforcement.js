@@ -50,34 +50,57 @@
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,'The agent seeks expected cumulative reward',S)));
   }
   function grid(ctx,o,S){
-    const m=o.model||DEFAULT,episode=H.int(o.episode,Math.floor(Math.max(0,S.t)*30),0,m.episodes),roll=m.rollouts[episode];
-    const progress=H.unit(o.progress),last=Math.floor(progress*roll.moves),path=roll.path.slice(0,last+1),size=Math.min(90,490/m.cols,390/m.rows),x0=100,y0=205;
+    const m=o.model||DEFAULT,second=S.clock>=8,roundStart=second?8:1.5;
+    const travelEnd=second?12.6:5.8,returnStart=travelEnd+.3,returnEnd=second?14.2:7.4;
+    const episode=H.int(o.episode,second?m.episodes:0,0,m.episodes),roll=m.rollouts[episode];
+    const progress=H.unit(o.progress,F.seg(S.clock,roundStart,travelEnd));
+    const move=progress*roll.moves,last=Math.floor(move),path=roll.path.slice(0,last+1),size=Math.min(90,490/m.cols,390/m.rows),x0=100,y0=205;
     const xy=q=>[x0+(q[0]+.5)*size,y0+(q[1]+.5)*size],blocked=new Set(m.walls);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'Learning in a grid world','Toy Q-learning • greedy evaluation after training',S)));
     for(let y=0;y<m.rows;y++)for(let x=0;x<m.cols;x++){ const _partC4815 = window.EXPLAIN.parts.begin(ctx, 'cell-'+x+'-'+y, 'cell', undefined); try {
-      const q=[x,y],p=window.EXPLAIN.parts.progress(H.part(window.EXPLAIN.parts.progress(S.p),y*m.cols+x,m.cols*m.rows)),wall=blocked.has(key(q));
+      const q=[x,y],p=H.reveal(S,.12+y*.22/m.rows,.22+y*.22/m.rows),wall=blocked.has(key(q));
       window.EXPLAIN.parts.leaf(ctx, "box", 'card', () => (H.box(ctx,x0+x*size+3,y0+y*size+3,size-6,size-6,p,wall?C.dusk:C.tealDk,wall?.9:.65)));
       if(wall)window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,[[x0+x*size+18,y0+y*size+18],[x0+(x+1)*size-18,y0+(y+1)*size-18]],p,C.blueLt,3,[],.4)));
     } finally { window.EXPLAIN.parts.end(_partC4815); } }
     const compare=o.compareEpisode===undefined?null:m.rollouts[H.int(o.compareEpisode,0,0,m.episodes)];
-    if(compare)window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,compare.path.map(xy),window.EXPLAIN.parts.progress(S.p),C.blueLt,3,[4,8],.22)));
-    const route=path.map(xy);window.EXPLAIN.parts.fragment(ctx, "path", 'region', null, () => (H.path(ctx,route,window.EXPLAIN.parts.progress(S.p),window.EXPLAIN.parts.hot(null, o.highlight==='path')?C.coral:C.amber,5,[],.8)));
-    const st=xy(m.start),goal=xy(m.goal),agent=xy(path[path.length-1]);
-    window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.dot(ctx,goal[0],goal[1],24,window.EXPLAIN.parts.progress(S.p),window.EXPLAIN.parts.hot(null, o.highlight==='goal')?C.coral:C.teal)));
-    {window.EXPLAIN.parts.leaf(ctx, "s", 'label', () => (H.label(ctx,'S',st[0],st[1]+13,window.EXPLAIN.parts.progress(S.p),{align:'center'})));window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.label(ctx,'G',goal[0],goal[1]+13,window.EXPLAIN.parts.progress(S.p),{align:'center'})));}
-    window.EXPLAIN.parts.fragment(ctx, "agent", 'node', null, () => (F.glow(ctx,agent[0],agent[1],34,C.amber,window.EXPLAIN.parts.progress(S.p)*(.45+.05*Math.sin(S.t*3)))));
-    const atGoal=key(path[path.length-1])===key(m.goal);window.EXPLAIN.parts.fragment(ctx, "agent", 'node', null, () => (H.dot(ctx,agent[0],agent[1],atGoal?32:12,window.EXPLAIN.parts.progress(S.p),C.amber,atGoal)));
+    if(compare)window.EXPLAIN.parts.leaf(ctx, "path", 'edge', () => (H.path(ctx,compare.path.map(xy),H.reveal(S,.54,.64),C.blueLt,3,[4,8],.22)));
+    const route=path.map(xy);
+    // Interpolate inside each real grid move, including repeated blocked cells.
+    const position=t=>{
+      const v=H.unit(o.progress,F.seg(t,roundStart,travelEnd))*roll.moves,k=Math.floor(v);
+      const a=xy(roll.path[k]),b=xy(roll.path[Math.min(k+1,roll.moves)]);
+      return a.map((x,i)=>F.lerp(x,b[i],F.smooth(v-k)));
+    };
+    if(last<roll.moves)route.push(position(S.clock));window.EXPLAIN.parts.fragment(ctx, "path", 'region', null, () => (H.path(ctx,route,H.reveal(S,.68,.84),window.EXPLAIN.parts.hot(null, o.highlight==='path')?C.coral:C.amber,5,[],.8)));
+    const st=xy(m.start),goal=xy(m.goal),agent=position(S.clock);
+    window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.dot(ctx,goal[0],goal[1],24,H.reveal(S,.44,.51),window.EXPLAIN.parts.hot(null, o.highlight==='goal')?C.coral:C.teal)));
+    {window.EXPLAIN.parts.leaf(ctx, "s", 'label', () => (H.label(ctx,'S',st[0],st[1]+13,H.reveal(S,.38,.44),{align:'center'})));window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.label(ctx,'G',goal[0],goal[1]+13,H.reveal(S,.44,.51),{align:'center'})));}
+    const atGoal=last===roll.moves && roll.reached;
+    window.EXPLAIN.parts.fragment(ctx, "agent", 'node', null, () => {
+      if(S.clock<roundStart)H.dot(ctx,st[0],st[1],14,1,C.amber);
+      EX.motion.mover(ctx,S.clock,{start:roundStart,end:travelEnd,position:position});
+      if(S.clock>=travelEnd && S.clock<returnStart)H.dot(ctx,agent[0],agent[1],14,1,C.amber);
+      EX.motion.mover(ctx,S.clock,{start:returnStart,end:returnEnd,path:[agent,[agent[0],170],[680,170],[680,511],[1035,511]],label:String(roll.total)});
+      if(S.clock>=returnEnd)H.dot(ctx,agent[0],agent[1],atGoal?32:12,1,C.amber,atGoal);
+      if(roll.reached)EX.motion.arrival(ctx,F.seg(S.clock,travelEnd,(travelEnd)+.3),[goal[0]-35,goal[1]-35,70,70]);
+      EX.motion.arrival(ctx,F.seg(S.clock,returnEnd,(returnEnd)+.3),[720,477,440,47]);
+    });
+    const previous=second?m.rollouts[0]:roll;
+    const rewardProgress=F.smooth(F.seg(S.clock,returnEnd,returnEnd+.6));
+    const displayedReturn=Math.round(F.lerp(previous.total,roll.total,rewardProgress));
+    const displayedMoves=Math.round(F.lerp(previous.moves,roll.moves,F.smooth(F.seg(S.clock,travelEnd,returnStart))));
+    const displayedEpisode=Math.round(F.lerp(0,H.int(o.episode,m.episodes,0,m.episodes),F.smooth(F.seg(S.clock,7.4,8))));
     {
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "episode") ? H.label(ctx,'Episode '+(compare?H.int(o.compareEpisode,0,0,m.episodes)+' → ':'')+episode,730,240,window.EXPLAIN.parts.progress(S.p),{size:40}) : undefined)));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "moves") ? H.label(ctx,'Moves: '+(compare?compare.moves+' → ':'')+roll.moves,730,459,window.EXPLAIN.parts.progress(S.p)) : undefined)));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "return") ? H.label(ctx,'Return: '+(compare?compare.total+' → ':'')+roll.total,730,511,window.EXPLAIN.parts.progress(S.p)) : undefined)));
-      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "outcome") ? H.label(ctx,roll.reached?'Goal reached':'Step limit reached',730,566,window.EXPLAIN.parts.progress(S.p),{color:roll.reached?C.tealLt:C.coral}) : undefined)));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "episode") ? H.label(ctx,'Episode '+(compare?H.int(o.compareEpisode,0,0,m.episodes)+' → ':'')+displayedEpisode,730,240,H.reveal(S,0.65,0.72),{size:40}) : undefined)));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "moves") ? H.label(ctx,'Moves: '+(compare?compare.moves+' → ':'')+displayedMoves,730,459,H.reveal(S,0.84,0.9)) : undefined)));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "return") ? H.label(ctx,'Return: '+(compare?compare.total+' → ':'')+displayedReturn,730,511,H.reveal(S,0.84,0.9)) : undefined)));
+      window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(S, "outcome") ? H.label(ctx,roll.reached?'Goal reached':'Step limit reached',730,566,H.reveal(S,0.84,0.9),{color:roll.reached?C.tealLt:C.coral}) : undefined)));
     }
-    window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.nameCall(ctx,S,{x:goal[0],y:goal[1],lx:730,ly:316,text:'Goal: +10',color:C.tealLt})));
-    window.EXPLAIN.parts.leaf(ctx, "other-moves-1", 'label', () => ((H.annotationEnabled(S, "reward-rule") ? H.label(ctx,'Other moves: -1',730,394,window.EXPLAIN.parts.progress(S.p),{color:C.textDim}) : undefined)));
+    window.EXPLAIN.parts.fragment(ctx, "goal", 'node', null, () => (H.nameCall(ctx,H.at(S,.44,.54),{x:goal[0],y:goal[1],lx:730,ly:316,text:'Goal: +10',color:C.tealLt})));
+    window.EXPLAIN.parts.leaf(ctx, "other-moves-1", 'label', () => ((H.annotationEnabled(S, "reward-rule") ? H.label(ctx,'Other moves: -1',730,394,H.reveal(S,0.48,0.54),{color:C.textDim}) : undefined)));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx,compare?'Dashed: earlier path • episodes need not improve one by one':'Episodes need not improve one by one',S)));
     return {episode,rollout:roll,shownMoves:last,comparison:compare};
   }
-  function draw(ctx,V,o={}){const S=H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='grid'?grid(ctx,o,S):loop(ctx,o,S);H.end(ctx);return result;}
+  function draw(ctx,V,o={}){const S=o.mode==='grid'?H.mechanism(o):H.state(o);if (window.EXPLAIN.parts.build(window.EXPLAIN.parts.progress(S.p)) <= 0)return;H.begin(ctx,V);const result=o.mode==='grid'?grid(ctx,o,S):loop(ctx,o,S);H.end(ctx);return result;}
   H.register('aiReinforcement',{draw,make,defaultModel:DEFAULT});
 })();

@@ -65,7 +65,7 @@
     };
     function paint(b, name, args) {
       const node=env.stack[env.stack.length-1];
-      if(env.measure&&!node&&s.globalAlpha>0)env.unownedPaints++;
+      if(env.measure&&!node&&!env.unowned&&s.globalAlpha>0)env.unownedPaints++;
       if(b && env.measure && s.globalAlpha>0) {
         b=intersect(b,clip);
         if(node)for(const id of node.chain){const n=env.byId.get(id);if(n)n.box=union(n.box,b);}
@@ -199,6 +199,15 @@
   }
   P.begin=(ctx,id,kind,label,parent)=>enter(ctx,{id,kind,label,parent});
   P.end=leave;
+  // Temporary ink has no semantic owner. Keep it measurable by callers that
+  // wrap individual paints (e.g. scene framing), but not by enclosing parts.
+  P.unowned=function(ctx,drawFn){
+    const env=contexts.get(ctx);
+    if(!env)return drawFn(ctx);
+    const stack=env.stack,unowned=env.unowned;env.stack=[];env.unowned=true;
+    try {if(!env.measure)env.sync();return drawFn(ctx);}
+    finally {env.stack=stack;env.unowned=unowned;if(!env.measure)env.sync();}
+  };
   P.wrap=function(ctx,o,meta,drawFn){
     const env=contexts.get(ctx);
     if(env&&!env.inside&&active(o))return P.run(ctx,o,c=>P.wrap(c,null,meta,drawFn));

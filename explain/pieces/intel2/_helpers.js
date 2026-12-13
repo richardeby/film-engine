@@ -9,6 +9,13 @@
   const H = {};
   H.num = (v, fallback) => Number.isFinite(v) ? v : fallback;
   H.unit = (v, fallback = 1) => F.clamp(H.num(v, fallback));
+  // Opt-in for the five build-controlled pages. Full plate from p=0;
+  // p remains the authoritative clock. Freeze incidental decoration at the
+  // authored final time, so only the explanatory carrier/effect can move.
+  H.mechanism = (o = {}) => Object.assign({}, o, {
+    clock: H.unit(o.p) * 16, p: 1, t: 16
+  });
+  H.effect = (time, start, end) => F.smooth(F.seg(time, start, end));
   H.hit = (value, id) => typeof value === 'string' ? +(value === id)
     : Array.isArray(value) ? +value.includes(id)
       : value && typeof value === 'object' ? H.unit(value[id], 0) : 0;

@@ -24,20 +24,29 @@
     return {input,key,states:[sub,shift,mix,mix.map((b,i)=>b^key[i])]};
   });}
   function draw(ctx,V,o={}){
-    if(!H.begin(ctx,V,o))return;const m=round(o),t=H.num(o.t);
+    o=H.playback(o);
+    if(!H.begin(ctx,V,o))return;const m=round(o),t=0,clock=o.clock;
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx,o,'AES round','Simplified layout; exact bytes for one ordinary round')));
     if(m.error){H.error(ctx,o,m.error);H.end(ctx);return;}
-    const names=['SubBytes','ShiftRows','MixColumns','AddRoundKey'],xs=[65,365,665,965],step=H.index(o.step,4,Math.floor(t*0.5)%4),h=H.index(o.highlight,16,5);
+    const names=['SubBytes','ShiftRows','MixColumns','AddRoundKey'],xs=[65,365,665,965],step=H.index(o.step,4,Math.min(3,Math.max(0,Math.floor((clock-1.3)/3.2)))),h=H.index(o.highlight,16,5);
     for(let k=0;k<4;k++){ const _partC2309 = window.EXPLAIN.parts.begin(ctx, ['sub-bytes','shift-rows','mix-columns','add-round-key'][k], 'card', undefined); try {
       window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.label(ctx,o,names[k],xs[k]+102,215,{align:'center',color:k===step?C.amber:C.text})));
       for(let i=0;i<16;i++){ const _partC2430 = window.EXPLAIN.parts.begin(ctx, 'byte-'+(i%4+1)+'-'+(Math.floor(i/4)+1), 'cell', undefined); try {
         const r=i%4,c=Math.floor(i/4),lit=k===step&&(k===1?r===h%4:k===2?c===Math.floor(h/4):i===h);
-        window.EXPLAIN.parts.leaf(ctx, "tile", 'mark', () => (H.tile(ctx,H.hex(m.states[k][i]),xs[k]+c*51,256+r*61,47,55,window.EXPLAIN.parts.progress(H.build(o,k*16+i,64)),k%2?C.blue:C.tealDk,lit,t,36)));
+        window.EXPLAIN.parts.leaf(ctx, "tile", 'mark', () => {
+          const u=H.easeAt(clock,2.9+k*3.2,.95),y=256+r*61;
+          const draw=value=>H.tile(ctx,H.hex(value),xs[k]+c*51,y,47,55,1,k%2?C.blue:C.tealDk,false,t,36);
+          // One downward sweep through the receiving grid, with exact bytes.
+          H.replace(ctx,F.clamp((244*u-r*61)/55),[xs[k]+c*51,y,47,55],
+            ()=>draw((k?m.states[k-1]:m.input)[i]),()=>draw(m.states[k][i]));
+        });
       } finally { window.EXPLAIN.parts.end(_partC2430); } }
+      EX.motion.arrival(ctx,F.seg(clock,2.9+k*3.2,(2.9+k*3.2)+.3),[xs[k],256,200,238]);
+      EX.motion.mover(ctx,clock,{start:1.3+k*3.2,end:2.9+k*3.2,path:k?[[xs[k-1]+102,495],[xs[k-1]+235,495],[xs[k-1]+235,240],[xs[k]+102,240],[xs[k]+102,256]]:[[xs[k],240],[xs[k]+102,240],[xs[k]+102,256]]});
       if(k<3)window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx,[[xs[k]+215,365],[xs[k+1]-20,365]],o,k,3)));
     } finally { window.EXPLAIN.parts.end(_partC2309); } }
     const descriptions=['Nonlinear substitution of every byte.','Rows shift left by 0, 1, 2, 3 positions.','Each column mixes in a finite field.','XOR each byte with the round key.'];
-    window.EXPLAIN.parts.link(ctx, 'caption', 'label', ['sub-bytes','shift-rows','mix-columns','add-round-key'][step], () => (H.callout(ctx,o,{x:xs[step]+102,y:500,lx:60,ly:578,text:descriptions[step]})));
+    window.EXPLAIN.parts.link(ctx, 'caption', 'label', ['sub-bytes','shift-rows','mix-columns','add-round-key'][step], () => (H.replace(ctx,H.easeAt(clock,1.3+step*3.2,.5),[60,535,1160,55],()=>H.label(ctx,o,descriptions[Math.max(0,step-1)],60,578),()=>H.label(ctx,o,descriptions[step],60,578))));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx,o,'Initial key XOR omitted here; final round omits MixColumns.',60,675)));
     H.end(ctx);
   }

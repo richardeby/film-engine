@@ -4,8 +4,11 @@
    Invented tablet; schematic signs and map, not reproductions.
    Design frame 1280 x 720; text at least 36 pixels; deterministic output. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.decipher,C=window.FLAT.C;
+  'use strict';const EX=window.EXPLAIN,H=EX.decipher,F=window.FLAT,C=F.C;
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
+    // Three entries feed the same accumulator; the context stays stationary.
+    const entries=[{start:1.2,end:4.1,n:10},{start:5.1,end:8,n:5},{start:9,end:12.2,n:7}];
+    const total=entries.reduce((sum,r)=>sum+r.n*H.progress(o,r.end,r.end+.9),0);
     H.title(ctx,o,'Linear A: not deciphered');
     H.part(ctx,o,'find-map','map',hot=>{
       H.text(ctx,'Most Linear A finds',48,115,hot||C.tealLt);
@@ -26,16 +29,31 @@
       H.box(ctx,48,450,305,191,hot||C.tealLt);
       H.text(ctx,'Tablet (fictional)',62,489,hot||C.tealLt);
       [10,5,7].forEach((n,i)=>{H.sign(ctx,70+i*88,508,i,hot||C.tealLt);H.text(ctx,n,70+i*88,576,hot||C.text);});
-      H.text(ctx,'ku-ro 22',62,622,hot||C.amber);
+      H.reveal(ctx,o,0.72,0.72,()=>{
+        H.text(ctx,'ku-ro '+Math.round(total),62,622,hot||C.amber);
       H.text(ctx,'ku-ro = total',378,642,hot||C.amber);
+      });
+      entries.forEach((r,i)=>{
+        H.overlay(ctx,o,()=>EX.motion.mover(ctx,o.clock,{
+        start:r.start,end:(r.end)+.2*o.clockScale,trail:.25*o.clockScale,
+        color:hot||C.amber,minWidth:64,
+        sample:time=>({
+          point:EX.motion.moverPoint([[84+i*88,581],[310,581],[310,610],[254,610]],H.progress({clock:time},r.start,r.end)),
+          alpha:F.smooth(F.seg(time,r.start,(r.start)+.18*o.clockScale))*(1-F.smooth(F.seg(o.clock,r.end,(r.end)+.2*o.clockScale)))
+        })
+      }));
+        H.overlay(ctx,o,()=>EX.motion.arrival(ctx,F.seg(o.clock,r.end,(r.end)+.3*o.clockScale),[56,590,288,44]));
+      });
     },3);
     H.part(ctx,o,'borrowed-values','comparison',hot=>{
       H.text(ctx,'Linear B values',386,465,hot||C.blueLt);
       [0,1,2].forEach(i=>H.sign(ctx,390+i*75,482,i,hot||C.blueLt));
-      H.arrow(ctx,[[624,490],[624,534]],hot||C.amber);
+      H.reveal(ctx,o,0.4,0.44,()=>{
+        H.arrow(ctx,[[624,490],[624,534]],hot||C.amber);
       [0,1,2].forEach(i=>H.sign(ctx,390+i*75,528,i,hot||C.tealLt));
       H.lines(ctx,['Minoan words:','no known match'],662,488,hot||C.text,40);
       H.text(ctx,'Schematic signs',386,597,hot||C.textDim);
+      });
     },4);
     H.part(ctx,o,'reasons','cards',hot=>{
       [['Too little text'],['No bilingual'],['Unknown','language']].forEach((lines,i)=>{

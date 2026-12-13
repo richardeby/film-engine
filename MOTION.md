@@ -16,6 +16,91 @@ Coordinates are screen/design pixels. A box is `{x,y,w,h}` with positive width a
 
 Shots draw an opaque full frame, including the background. Part calls draw the underlying piece only; use the adapter's optional `background(ctx,t)` for a background. `W`/`H` default to the canvas dimensions except on APIs that take explicit dimensions. Adapters expect an identity canvas transform and screen-space piece views. They preserve caller state; apply presentation transforms to a finished composition instead of combining an outer transform with native screen-space part overrides.
 
+## Mechanism mover
+
+`EXPLAIN.motion` owns the mechanism token, result pill and arrival emphasis.
+Load the ordinary kit (`flat.js`, `film.js`, `parts.js`, `motion.js`); no pack
+helpers or additional assets are required. The approved reference is the AI
+preference diagram. These calls paint inside the caller's source canvas transform,
+preserve canvas state, and never cache frame history or paint a ground.
+
+Movers and arrival glows are transient ink, not lasting diagram parts. By default
+they use `EXPLAIN.parts.unowned`: their paint does not contribute geometry to
+enclosing named scopes or inherit those scopes' part transforms/highlights.
+Source canvas state and explicit colours still apply. A transient-only inferred
+scope therefore has zero captured geometry and is omitted by the encyclopedia's
+existing advertised-parts filter; scopes containing real artwork keep their IDs.
+Framing still measures every paint, including the complete pill and trail.
+`only` selections suppress this unowned ink; ordinary playback stays unchanged.
+
+Use `partScope:true` only when the mover painter represents a retained semantic
+diagram mark that should belong to the caller's named part. A token in flight or
+an arrival glow must not be advertised as its own interactive part. Prefer direct
+calls for those effects; adding a part wrapper does not make them lasting parts.
+`moverPoint` only computes a position and has no part ownership.
+
+| API | Contract |
+| --- | --- |
+| `M.mover(ctx, time, options)` | Draw a token or result pill, including deterministic trail samples. |
+| `M.moverPoint(points, p, {ease='linear'}={})` | Return `[x,y]` at arc-length progress along a polyline. |
+| `M.arrival(ctx, p, target, options={})` | Soft sine-squared emphasis inside a target rect or circle; no ink at either endpoint. |
+
+```js
+M.mover(ctx, t, {start:2, end:3.4, path:[[100,250],[500,250],[500,400]]});
+M.mover(ctx, t, {start:4, end:5.4, path:[[500,400],[800,400]], label:'+1'});
+M.mover(ctx, t, {point:[800,400], echoes:0});
+M.arrival(ctx, FLAT.seg(t,5.4,5.7), {x:740,y:360,w:120,h:80});
+M.arrival(ctx, FLAT.seg(t,5.4,5.7), {x:800,y:400,r:40});
+```
+
+Mover options:
+
+- Exactly one of `point:[x,y]`, `path:[[x,y],...]`, `position(sampleTime)` returning
+  `[x,y]`, or `sample(sampleTime)` returning the sample described below. For a
+  spline use `FLAT.sample` as the path, or supply the original position function.
+- `start=0`, `end` exclusive (default unbounded for point/callback modes; required
+  finite for path mode). `end>start`. Each echo before start is omitted. Samples
+  after a path's travel endpoint can be held by a position/sample callback with
+  a separately clamped travel clock. No automatic looping or exit fade.
+- `ease=FLAT.smooth` for path travel; accepts the common easing names/functions.
+  `moverPoint` defaults to linear so already-eased progress is not eased twice.
+- `diameter=28` (26–30 design px), `color=FLAT.C.amber`,
+  `outline=FLAT.C.amberCore`, thin 1.5 px head outline. Echoes have no outline/text.
+- `label` selects a result pill; undefined/null selects a dot. `size=36` (minimum
+  36), `minWidth=0`, `height=size+10` (minimum `size+8`). Width is measured using
+  the actual 600-weight FLAT font plus 24 px padding. The preference result uses
+  `minWidth:64,height:44`; it expands if a wider font needs more room.
+- `echoes=5` (0 disables; otherwise 4–6), `trail=.25` seconds, `alpha=1` clamped.
+  Oldest-to-newest echoes use `.12*(count+1-i)/count`, then one full-opacity head.
+  If the caller normalizes its clock, scale `trail` by the same clock factor.
+- `sample(t)` may return null (no sample), or `{point,label,alpha,scale,textAlpha,
+  width,height}`. Alpha/scale/textAlpha default to 1; scale must be 0–1. `label:null`
+  explicitly selects a dot. Width/height overrides support the existing ai3
+  dot-to-pill/label-to-label interpolation; text is clipped while the shape is
+  narrower than its measured text, never shrunk. This lets pack choreography
+  retain entrances, exits, label changes and cross-leg history with one painter.
+
+Arrival targets accept `{x,y,w,h}`, `[x,y,w,h]`, or `{x,y,r}`. Options are
+`alpha=.55`, `color=FLAT.C.amberCore`, `width=4`, `inset=3`, and rectangle
+`radius=min(18,(h-2*inset)/3)`. Insets must contain the stroke and leave positive
+geometry. The approved soft emphasis is a fading inset outline, not a blur or
+an expanding bounding box. Use `FLAT.seg(t,at,at+.3)` for the normal 0.3 seconds.
+
+Limits: finite coordinates/times, 1–4096 path points, repeated/zero-length
+segments supported, clamped progress and exact endpoints. Invalid geometry,
+sizes, timing, callbacks and echo counts throw via the motion kit's `fail`.
+Callbacks must be pure and synchronous, including repeated or backward seeks.
+The caller owns real diagram IDs, annotation visibility, itinerary selection and
+keeping the whole measured pill/trail inside its plate. No automatic layout,
+physical motion, retained simulation, or pixel/browser proof is implied.
+
+The 17-pack migration map is retained in
+[`tools/motion/reviews/job107/migration-map.md`](tools/motion/reviews/job107/migration-map.md).
+Only `ai` is migrated in this phase. Review stills append mover cases after
+frame 80; reel and proof append a six-second mechanism demonstration after
+their existing 40/36-second sequences. Offline regression evidence lives in
+[`tools/motion/reviews/job107/`](tools/motion/reviews/job107/).
+
 ## Shot transitions
 
 ```js
@@ -150,9 +235,9 @@ At the boundary the selected card has become exactly `cellShot`, which is also t
 
 ## Review files and timing
 
-`scenes/_assets-motion.js` has 81 stills at 24 fps; `assets/motion/showcase.json` lists every frame/label. Original indices 0–64 remain stable, with affected drawings updated. Frames 65–78 add `.5` and `1` for pullOutPart, putBackPart, unfoldPart, foldPart, zoomIntoPart, zoomOutPart and morphParts. Frame 79 is fold's full-frame start; 80 is the OKLab-via midpoint. Captions are review overlays, not part of the endpoint shot equality contract.
+`scenes/_assets-motion.js` has 87 stills at 24 fps; `assets/motion/showcase.json` lists every frame/label. Original indices 0–64 remain stable, with affected drawings updated. Frames 65–78 add `.5` and `1` for pullOutPart, putBackPart, unfoldPart, foldPart, zoomIntoPart, zoomOutPart and morphParts. Frame 79 is fold's full-frame start; 80 is the OKLab-via midpoint. Frames 81–86 show the mechanism mover at 0, 1, 2.15, 3, 4.15 and 5.5 seconds. Captions are review overlays, not part of the endpoint shot equality contract.
 
-`scenes/_motion-reel.js` remains 40 seconds, 24 fps, 960 frames, silent. All prior beats remain, with the fixes applied:
+`scenes/_motion-reel.js` is 46 seconds, 24 fps, 1104 frames, silent. The original 40 seconds retain their timing; the shared mover is appended:
 
 | Seconds | Beat |
 | --- | --- |
@@ -176,8 +261,9 @@ At the boundary the selected card has become exactly `cellShot`, which is also t
 | 34–36 | Full-frame cell folds back to the card |
 | 36–38 | Review card pull-out |
 | 38–40 | Put-back, resting by 39.65 |
+| 40–46 | Token travels to a circle, arrival emphasis, result pill returns to a rect, arrival emphasis, stationary point token |
 
-`scenes/_motion-proof.js` is **36 seconds, 24 fps, 864 frames**, silent, using native parts across **connect, bio and research**:
+`scenes/_motion-proof.js` is **42 seconds, 24 fps, 1008 frames**, silent, using native parts across **connect, bio and research**, followed by the shared mechanism mover:
 
 | Seconds | Beat / actual parts |
 | --- | --- |
@@ -193,6 +279,7 @@ At the boundary the selected card has become exactly `cellShot`, which is also t
 | 27–30 | `review` card highlight rises and settles |
 | 30–33 | Review card and child row pull out |
 | 33–36 | Review card returns, resting by 35.65 |
+| 36–42 | Shared mechanism mover, custom route sampling, result pill and circle/rect arrivals |
 
 Captions are “Node”, “Cell”, “Nucleus”, “Card”, and “visual comparison”. The sequence claims no cortisol pathway, cell transformation or other causal biological story. Subject clocks are fixed and both scenes return no audio cues.
 

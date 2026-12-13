@@ -79,6 +79,26 @@
       H.part(ctx,o,'lens','region',q,(r,b)=>H.poly(ctx,[[17,-12],[42,-25],[42,25],[17,12]],r,b?C.coral:C.tealLt));
     }finally{ctx.restore();}
   });
+  // Approved playback: complete scaffold, a single causal carrier, then a hold.
+  // p remains available to the parts API; it is not a whole-picture reveal clock.
+  H.clock=o=>16*(Number.isFinite(o.phase)?H.unit(o.phase):F.clamp(o.t/Math.max(14,H.num(o.duration,16))));
+  H.ease=(time,start,end)=>F.smooth(F.seg(time,start,end));
+  H.beat=(time,start,travel=1.3,grow=.7)=>({start,arrival:start+travel,end:start+travel+.15+grow,
+    value:H.ease(time,start+travel+.15,start+travel+.15+grow)});
+  // These adapters retain named parts and the pack's clock/envelope only.
+  // Route sampling, tokens, measured pills, trails and emphasis belong to motion.
+  H.arrival=(ctx,o,id,box,time,arrival)=>H.part(ctx,o,id,'mark',1,()=>{
+    E.motion.arrival(ctx,F.seg(time,arrival,arrival+.3),box);
+  });
+  H.carrier=(ctx,o,id,points,time,start,end,label)=>H.part(ctx,o,id,'mark',1,(q,hot)=>{
+    const scale=16/Math.max(14,H.num(o.duration,16));
+    E.motion.mover(ctx,time,{start,end:end+.15,label:label||undefined,
+      color:hot?C.coral:C.amber,trail:.25*scale,
+      sample:t=>({point:E.motion.moverPoint(points,H.ease(t,start,end)),
+        alpha:q*H.ease(time,start,start+.15)*(1-H.ease(time,end,end+.15))})});
+  });
+  // Quiet rails preserve selectable edge IDs without drawing more arrowheads.
+  H.rail=(ctx,o,id,points)=>H.part(ctx,o,id,'edge',1,(q,h)=>H.line(ctx,points,q,h?C.coral:C.dusk,2));
   H.register=(name,draw,extra={})=>{const api=Object.assign({draw},extra);P.attach(api,name);E[name]=api;E.pieces[name]=api;};
   E.promptingKit=H;
 })();
