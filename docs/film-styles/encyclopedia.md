@@ -41,9 +41,9 @@ not the one that is easiest to build.
 | Type | The shape of the idea | What moves | Status |
 | --- | --- | --- | --- |
 | **Flow** | Something travels and causes a change where it lands (signals, money, feedback loops) | One token, about 28 px, soft trail, result pill on arrival | Built (`motion.mover`); the first 240 pages |
-| **Transformation** | One thing becomes another (ice to steam, larva to moth, a bill to a law) | The object itself; no token. Its shape, colour or parts change in place, in stages | First three |
-| **Zoom** | The cause lives inside a part (body to cell to DNA, a city to one street) | The camera, into one part and out again; the outside picture stays readable on the way | First three |
-| **Comparison** | Two versions differ in one setting, and the gap grows (simple vs compound interest, with and without a vaccine) | Two copies run side by side on the same clock; only the difference is highlighted | First three |
+| **Transformation** | One thing becomes another (ice to steam, larva to moth, a bill to a law) | The object itself; no token. Its shape, colour or parts change in place, in stages | Built and approved 2026-12-13 (`motion.transformation`, `motion.zoom`, `motion.comparison`) |
+| **Zoom** | The cause lives inside a part (body to cell to DNA, a city to one street) | The camera, into one part and out again; the outside picture stays readable on the way | Built and approved 2026-12-13 (`motion.transformation`, `motion.zoom`, `motion.comparison`) |
+| **Comparison** | Two versions differ in one setting, and the gap grows (simple vs compound interest, with and without a vaccine) | Two copies run side by side on the same clock; only the difference is highlighted | Built and approved 2026-12-13 (`motion.transformation`, `motion.zoom`, `motion.comparison`) |
 | **Cycle** | A process returns to its start (water cycle, heart, business cycle) | One marker around a closed loop; each station changes as it passes | Later |
 | **Build-up** | Small additions pile until something tips (a sandpile, a dam, a bank run) | Units accumulate; a threshold line; the tip is the one big event | Later |
 | **Branch** | One cause splits into possible outcomes (a mutation, a decision, a fork) | A path that divides; each branch plays in turn | Later |
@@ -80,4 +80,4 @@ with its size stated.
 ## Other styles
 
 The film styles live in this folder, one bible each. The Kurzgesagt-grade film look is measured in
-`docs/style/STYLE-BIBLE.md` in the engine. Next: comic book.
+`docs/style/STYLE-BIBLE.md` in the engine. Comic book: `comic-book.md` in the private engine (approved 2026-12-13).
