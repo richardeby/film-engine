@@ -28,8 +28,8 @@
     const a=F.at(P,0.55),b=F.at(P,0.72);H.arrow(ctx,a,b,C.amber,p,3);
     const c=F.at(P,0.48),d=F.at(P,0.32);H.arrow(ctx,[c[0],c[1]+22],[d[0],d[1]+22],C.blueLt,p,3);
   }); }
-  function draw(ctx,V,o={}){o=K.state(o);K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
-      skip:bd(pr(o.p))<=0||o.alpha<=0},()=>{
+  function draw(ctx,V,o={}){const clock=K.number(o.t,{min:0,max:16});o=K.state({...o,p:1});K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
+      skip:o.alpha<=0},()=>{
     const s=solve(o),l=180,r=730,top=245,bot=520,mid=390;
     K.scope(ctx,O.heading,() => (H.title(ctx,s.parallel?'Parallel circuit':'Series circuit',s.closed?'Closed switch • ideal steady DC':'Open switch • steady current is zero',o)));
     H.part(ctx,o,0,4,450,380,()=>{
@@ -47,9 +47,22 @@
     });
     if(s.closed&&s.I>0)K.scope(ctx,{...O.region,id:"current"},() => (H.part(ctx,o,2,4,450,520,()=>{
       // Carriers only on uninterrupted wire segments; none inside the battery/load.
-      carriers(ctx,[[r,bot],[l,bot],[l,430]],K.number(o.t),0.12,K.progress(pr(o.p || bd(o.p)),{spread:.45}));
-      if(s.parallel){carriers(ctx,[[405,top],[460,top]],K.number(o.t),0.08,K.progress(pr(o.p || bd(o.p)),{spread:.45}));carriers(ctx,[[405,mid],[480,mid]],K.number(o.t),0.08*s.IB/s.IR,K.progress(pr(o.p || bd(o.p)),{spread:.45}));}
+      carriers(ctx,[[r,bot],[l,bot],[l,430]],16,0.12,K.progress(pr(o.p || bd(o.p)),{spread:.45}));
+      if(s.parallel){carriers(ctx,[[405,top],[460,top]],16,0.08,K.progress(pr(o.p || bd(o.p)),{spread:.45}));carriers(ctx,[[405,mid],[480,mid]],16,0.08*s.IB/s.IR,K.progress(pr(o.p || bd(o.p)),{spread:.45}));}
     })));
+    // The steady current is already established. One charge traces the same
+    // series loop three times; arrival at the bulb marks energy delivery, not
+    // a switching transient. Retained blue/amber wire marks stay stationary.
+    if(s.closed&&s.I>0&&!s.parallel){
+      for(let round=0;round<3;round++){
+        const start=1.1+round*4.5;
+        EX.motion.mover(ctx,clock,{start,end:start+2.5,ease:'linear',
+          path:[[l,355],[l,top],[470,top],[r,top],[r,mid]]});
+        EX.motion.arrival(ctx,F.seg(clock,start+2.5,start+3),{x:r,y:mid,r:37});
+        EX.motion.mover(ctx,clock,{start:start+3,end:start+4.2,ease:'linear',
+          path:[[r,mid],[r,bot],[l,bot],[l,415]]});
+      }
+    }
     K.scope(ctx,{...O.ref,id:'resistor'},() => (H.call(ctx,o,`${H.fmt(s.R)} Ω resistor`,s.parallel?540:470,top,410,175,{name:'resistor'})));
     K.scope(ctx,{...O.ref,id:'switch'},() => (H.call(ctx,o,'switch',285,top,100,175,{color:C.blueLt})));
     K.scope(ctx,{...O.ref,id:'battery'},() => (H.call(ctx,o,'battery',l,385,70,600,{name:'battery',color:C.blueLt})));

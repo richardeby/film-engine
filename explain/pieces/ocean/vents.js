@@ -9,7 +9,8 @@
   const {oceanHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
   const ANCH={chimney:[350,435],chemicals:[375,280],microbes:[760,455],worms:[1060,465],oxygen:[890,340]};
   function draw(ctx,V,options={}) {
-    const o=K.state(options,{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    const clock=K.number(options.t,{min:0,max:16}),M=EXPLAIN.motion;
+    const o=K.state({...options,p:1,t:16},{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     H.title(ctx,o,'Hydrothermal vents · life from chemical energy');
     P.leaf(ctx,String("vent"),'region',()=> (H.item(ctx,o,0,4,640,565,()=> {
       P.fragment(ctx,'seabed','region',null,()=> (H.round(ctx,60,550,1160,95,C.tealDk,22)));
@@ -32,7 +33,7 @@
       for(let i=0;i<16;i++) {
         const a=i*2.4, r=18+Math.sqrt(i)*10, x=760+Math.cos(a)*r,y=465+Math.sin(a)*r*0.6;
         K.marker(ctx,{...H.ellipseInk,x:x,y:y+Math.sin(o.t*1.4+i)*2,rx:12,ry:6,
-      fill:H.color(o,'microbes',C.tealLt)});
+      fill:H.color(o,'microbes',F.mixHex(C.tealDk,C.tealLt,F.smooth(F.seg(clock,8,9.1))))});
         H.dot(ctx,x+3,y,2,C.tealDk);
       }
     })));
@@ -50,6 +51,16 @@
     K.scope(ctx,{id:'label',kind:'label',label:String('O₂')},()=>K.text(ctx,{text:'O₂',x:935,y:267,p:P.progress(o.p),shadow:true,color:C.blueLt}));
     H.call(ctx,o,'worms',ANCH.worms,[940,335],'Tubeworms','with symbionts');
     H.call(ctx,o,'microbes',ANCH.microbes,[560,570],'Chemosynthesis','Microbes make food');
+    // The mineral plume, microbes and worms are calm. Existing arrows and
+    // their fixed direction marks remain; one signal carries the explanation.
+    M.mover(ctx,clock,{start:1.3,end:4.4,path:F.sample([[378,371],[520,405],[670,432],[745,453]],false,8)});
+    M.arrival(ctx,F.seg(clock,4.4,4.7),{x:760,y:465,r:60});
+    M.mover(ctx,clock,{start:5.1,end:8,path:F.sample([[930,270],[905,330],[840,400],[795,445]],false,8).slice(5)});
+    M.arrival(ctx,F.seg(clock,8,8.3),{x:760,y:465,r:60});
+    // Food production follows both chemical energy and oxygen, then reaches
+    // the host; the outside microbes are the page's association diagram.
+    M.mover(ctx,clock,{start:9.4,end:13.2,path:[[825,485],[900,485],[930,485],[960,485]],label:'food'});
+    M.arrival(ctx,F.seg(clock,13.2,13.5),{x:965,y:405,w:180,h:145});
     H.note(ctx,o,'Deep vents: primary production without sunlight.');});
   }
   K.register('hydrothermalVents',{draw,anchor:(name,V)=>H.anchor(ANCH,name,V)});

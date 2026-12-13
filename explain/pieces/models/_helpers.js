@@ -47,7 +47,17 @@
   H.card=function(ctx,s,id,x,y,w,h,label,o={}){
     H.group(ctx,id,'card',()=>{
       H.paint(ctx,s,'surface','region',(q,hi)=>{
-        if(q>0)H.box(ctx,x,y,w,h,o.color||C.tealDk,hi?C.coral:undefined);
+        if(q>0){
+          const fill=K.unit(o.fill);
+          // not yet in EXPLAIN.kit: a card's authored result fills upward inside its retained surface.
+          if(fill<1){
+            H.box(ctx,x,y,w,h,F.mixHex(C.ink,o.color||C.tealDk,.45),hi?C.coral:undefined);
+            if(fill<=0)return;
+            ctx.save();ctx.beginPath();ctx.rect(x,y+h*(1-fill),w,h*fill);ctx.clip();
+          }
+          H.box(ctx,x,y,w,h,o.color||C.tealDk,hi?C.coral:undefined);
+          if(fill<1)ctx.restore();
+        }
       },o.i||0,o.n||1);
       const rows=String(label).split('\n').length;
       H.text(ctx,s,'caption',label,x+w/2,y+h/2-(rows-1)*21.5+12,{align:'center',i:o.i,n:o.n});

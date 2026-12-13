@@ -5,9 +5,11 @@
    highlight: strength, growth, endurance or zero-based set index in count mode. */
 (function(){
   'use strict';
-  const F=window.FLAT,E=window.EXPLAIN,C=F.C,H=E.strengthHelpers, K=E.kit, P=E.parts;
+  const F=window.FLAT,E=window.EXPLAIN,C=F.C,H=E.strengthHelpers, K=E.kit, P=E.parts, M=E.motion;
   function draw(ctx,V,o={}){
     o=K.state(o,{labels:'boolean'});
+    const clock=16*o.p;
+    if(o.mode!=='count')o={...o,p:1,t:16};
     const s=K.state(o,{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0,dash:[]},()=>{
     if(o.mode==='count'){
       const sets=F.clamp(Math.round(K.number(o.sets,{fallback:3})),1,5),reps=F.clamp(Math.round(K.number(o.reps,{fallback:8})),1,12);
@@ -63,6 +65,24 @@
       {
         [1,5,10,20,30].forEach(n=>P.part(ctx, 'reps-' + n, 'axis', () => (K.scope(ctx,H.labelPart,()=> (K.text(ctx,{...H.ink,text:String(n),x:x(n),y:590,p:P.progress(s.p),align:'center',color:C.textDim}))))));
         P.leaf(ctx, "label-close-to-failure", 'label', () => ((s.labels && K.callout(ctx,{...H.callInk,x:x(24),y:370,lx:770,ly:302,text:'Close to failure',p:K.progress(s.p,{i:1,n:3,spread:.42}),t:s.t}))));
+      }
+      // Three probes compare the published ranges. The final probe visits
+      // both overlapping bands; their approximate boundaries remain visible.
+      const probes=[
+        {start:1.2,n:5,ys:[235]},
+        {start:5.5,n:10,ys:[370]},
+        {start:9.6,n:20,ys:[370,505]}
+      ];
+      for(const probe of probes){
+        const xx=x(probe.n);
+        M.mover(ctx,clock,{start:probe.start,end:probe.start+1.8,path:[[xx,535],[xx,probe.ys[0]]],label:String(probe.n)});
+        M.mover(ctx,clock,{start:probe.start+1.8,end:probe.start+2.5,point:[xx,probe.ys[0]],label:String(probe.n),echoes:0});
+        M.arrival(ctx,F.seg(clock,probe.start+1.8,probe.start+2.5),{x:xx,y:probe.ys[0],r:24});
+        if(probe.ys.length>1){
+          M.mover(ctx,clock,{start:probe.start+2.5,end:probe.start+4.1,path:[[xx,probe.ys[0]],[xx,probe.ys[1]]],label:String(probe.n)});
+          M.mover(ctx,clock,{start:probe.start+4.1,end:probe.start+4.8,point:[xx,probe.ys[1]],label:String(probe.n),echoes:0});
+          M.arrival(ctx,F.seg(clock,probe.start+4.1,probe.start+4.8),{x:xx,y:probe.ys[1],r:24});
+        }
       }
       P.leaf(ctx, "label-approximate-emphasis-not-exclusive-zones-or-cutoffs", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     if (s.labels===false) return;

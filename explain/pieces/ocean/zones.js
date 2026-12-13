@@ -32,7 +32,9 @@
     }))));
   }
   function draw(ctx,V,options={}) {
-    const o=K.state(options,{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    // This page is build-controlled: p is its clock, not a diagram reveal.
+    const clock=K.number(options.p,{fallback:1,min:0,max:1})*16;
+    const o=K.state({...options,p:1,t:16},{labels:'boolean'}),M=EXPLAIN.motion; return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     H.title(ctx,o,o.mode==='conditions'?'Depth changes light and pressure':'Ocean zones by depth');
     if(o.mode==='conditions') {
       column(ctx,o,510,115);
@@ -65,6 +67,16 @@
       bands.forEach((b,i)=>P.fragment(ctx,String(b.id),'group',null,()=> (H.call(ctx,o,b.id,[575,191+i*92],[685,204+i*92],b.label,null,'right',i,5))));
       H.call(ctx,o,'challenger',ANCH.challenger,[650,641],'Challenger Deep ≈10,935 m');
       H.note(ctx,o,'Depth bands expanded for legibility; boundaries vary.');
+    }
+    // Three sunlight samples lose intensity in the twilight band and are
+    // extinguished at 1,000 m. The band depths are fixed facts, never counters.
+    for(const start of [1.3,5.6,9.9]) {
+      const path=[[o.mode==='conditions'?565:350,145],[o.mode==='conditions'?565:350,329]];
+      M.mover(ctx,clock,{start,end:start+3.7,sample:time=>{
+        const u=F.smooth(F.seg(time,start,start+3.7));
+        return {point:M.moverPoint(path,u),alpha:1-F.smooth(F.seg(u,.38,1))};
+      }});
+      M.arrival(ctx,F.seg(clock,start+1.7,start+2),{x:o.mode==='conditions'?510:95,y:237,w:o.mode==='conditions'?115:500,h:91});
     }
     });
   }

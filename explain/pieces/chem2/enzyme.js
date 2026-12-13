@@ -4,8 +4,9 @@
    closes as binding proceeds. No substrate conversion or real protein shape. */
 (function(){
   'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
-  function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
-    const fit=o.model!=='lockKey',b=F.ease.inOut(K.unit(o.bind,F.seg(o.t,0,4))),wide=fit?F.lerp(115,72,b):72;
+  function draw(ctx,V,raw={}){H.panel(ctx,V,{...raw,p:1,t:16},o=>{
+    const clock=K.number(raw.t,{min:0,max:16});
+    const fit=o.model!=='lockKey',b=F.smooth(K.unit(o.bind,F.seg(clock,2,8))),closure=F.smooth(K.unit(o.bind,F.seg(clock,8,13))),wide=fit?F.lerp(115,72,closure):72;
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,fit?'Enzymes · induced fit':'Enzymes · lock-and-key model',o)));
     const cx=640,cy=405;
     H.scope(ctx, "enzyme", 'region', () => (H.pop(ctx,cx,cy,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),()=>{
@@ -28,6 +29,9 @@
     H.reference(ctx, 'substrate', 'label', () => (H.call(ctx,o,640,sy-20,875,155,'substrate',undefined,'right','substrate')));
     H.reference(ctx, 'site', 'label', () => (H.call(ctx,o,640+wide-10,355,100,265,'active site',undefined,'right','site')));
     H.reference(ctx, "enzyme", 'label', () => (H.call(ctx,o,840,470,925,515,fit?'shape adjusts':'fixed pocket')));
+    EX.motion.mover(ctx,clock,{start:2,end:8,position:sample=>[640,F.lerp(160,330,F.smooth(F.seg(sample,2,8)))+52]});
+    EX.motion.arrival(ctx,F.seg(clock,8,9),{x:640,y:390,r:28});
+    EX.motion.arrival(ctx,F.seg(clock,13,14),{x:640,y:330,r:75});
     H.leaf(ctx, "note", 'label', () => (H.note(ctx,fit?'Simplified model: binding changes enzyme conformation.':'Simplified model: a pre-shaped, complementary active site.',o,630)));
     H.leaf(ctx, "Cartoon shapes; no molecular scale or reaction mechanism.", 'label', () => (H.note(ctx,'Cartoon shapes; no molecular scale or reaction mechanism.',o)));
   });}K.register('enzyme',{draw});

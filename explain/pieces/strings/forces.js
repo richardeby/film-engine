@@ -17,6 +17,9 @@
   ];
   function draw(ctx, V, o = {}) {
     K.stage(ctx, V, o, s => {
+      const clock = 16 * s.p;
+      // Build progress is this page's playback clock; the whole table is inked.
+      s.p = 1;
       const carriers = o.mode === 'carriers';
       K.title(ctx, s, 'The four fundamental interactions', carriers ?
         'Known quantum mediators; a graviton remains hypothetical' : 'Coupling measures at E ≈ 1 GeV; logarithmic scale');
@@ -47,6 +50,30 @@
       K.note(ctx, s, carriers ? 'Gravity couples to energy and momentum, including mass.' : 'Strength depends on energy, particles and process.', 613);
       K.label(ctx, s, 'convention', carriers ? 'The Standard Model includes the first three interactions.' :
         'Different coupling conventions; these are not force ratios.', 56, 674, { color: C.textDim, weight: 400 });
+      data.forEach((d, i) => {
+        const start = 1 + i * 3.35, y = 239 + i * 99;
+        const destination = carriers ? 1010 : 785 + (Math.log10(d.value) + 40) / 40 * 420;
+        if (!carriers) {
+          EX.motion.mover(ctx,clock,{start,end:start+1.75,path:[[785,y],[destination,y]]});
+          EX.motion.arrival(ctx,F.seg(clock,start+1.75,start+2.05),{x:destination,y,r:23});
+          return;
+        }
+        // A table lookup, not a simulated exchange of a hypothetical graviton.
+        // All fixed facts remain readable above the travelling lookup/result.
+        EX.motion.mover(ctx, clock, {start, end:start + 1.75, sample:time => ({
+          point:time<start+.95 ? EX.motion.moverPoint([[230,y-55],[575,y-55]],F.smooth(F.seg(time,start,start+.65))) :
+            EX.motion.moverPoint([[575,y-55],[destination,y-55]],F.smooth(F.seg(time,start+.95,start+1.75))),
+          alpha:F.smooth(F.seg(time,start,start+.18))
+        })});
+        EX.motion.arrival(ctx, F.seg(clock,start+.65,start+.95), {x:448,y:y-34,w:290,h:68});
+        EX.motion.arrival(ctx, F.seg(clock,start+1.75,start+2.05), carriers ?
+          {x:811,y:y-34,w:393,h:68} : {x:destination,y,r:23});
+        EX.motion.mover(ctx, clock, {start:start+2.05,end:start+3.15, sample:time => ({
+          point:EX.motion.moverPoint([[destination,y-55],[230,y-55]],F.smooth(F.seg(time,start+2.05,start+2.9))),
+          label:carriers ? d.role : d.text,
+          alpha:F.smooth(F.seg(time,start+2.05,start+2.2)) * (1-F.smooth(F.seg(time,start+2.9,start+3.15)))
+        })});
+      });
     });
   }
   H.register('stringsForces', { draw, data });

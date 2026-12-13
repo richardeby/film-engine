@@ -4,7 +4,8 @@
    Fixed illustrative concentrations/volumes; no cell potential claim. */
 (function(){
   'use strict';const F=window.FLAT,EX=window.EXPLAIN,H=EX.chem2,C=F.C,K=EX.kit;
-  function draw(ctx,V,raw={}){H.panel(ctx,V,raw,o=>{
+  function draw(ctx,V,raw={}){H.panel(ctx,V,{...raw,p:1,t:16},o=>{
+    const clock=K.number(raw.t,{min:0,max:16});
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,'Galvanic cell · zinc / copper',o)));
     [80,800].forEach((x,i)=>{ return H.scope(ctx, i ? "cathode" : "anode", 'region', () => {
       const p=window.EXPLAIN.parts.progress(H.part(o,i,2));H.leaf(ctx, "box", 'region', () => (H.box(ctx,x,330,400,245,p,C.navy,C.blue)));
@@ -26,5 +27,16 @@
     {H.leaf(ctx, "NO₃⁻", 'label', () => (H.text(ctx,'NO₃⁻',535,368,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));H.leaf(ctx, "K⁺", 'label', () => (H.text(ctx,'K⁺',730,368,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)),{align:'center'})));}
     H.reference(ctx, 'bridge', 'label', () => (H.call(ctx,o,640,307,550,242,'salt bridge',undefined,'right','bridge')));
     {H.leaf(ctx, "anode (−) · oxidation", 'label', () => ((o.labels && H.text(ctx,'anode (−) · oxidation',72,618,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p))))));H.leaf(ctx, "cathode (+) · reduction", 'label', () => ((o.labels && H.text(ctx,'cathode (+) · reduction',777,618,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p))))));H.leaf(ctx, "Zn → Zn²⁺ + 2e⁻", 'label', () => (H.text(ctx,'Zn → Zn²⁺ + 2e⁻',72,674,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));H.leaf(ctx, "Cu²⁺ + 2e⁻ → Cu", 'label', () => (H.text(ctx,'Cu²⁺ + 2e⁻ → Cu',777,674,window.EXPLAIN.parts.progress(o.p || window.EXPLAIN.parts.build(o.p)))));}
+    // One carrier at a time; these serial teaching beats do not claim microscopic timing.
+    for(const start of [1,8]){
+      EX.motion.mover(ctx,clock,{start,end:start+1.3,path:[[227,285],[227,162],[563,162]]});
+      EX.motion.arrival(ctx,F.seg(clock,start+1.3,start+1.8),{x:563,y:133,w:156,h:58});
+      EX.motion.mover(ctx,clock,{start:start+1.8,end:start+3,path:[[719,162],[947,162],[947,285]]});
+      EX.motion.arrival(ctx,F.seg(clock,start+3,start+3.5),{x:910,y:285,w:75,h:215});
+      EX.motion.mover(ctx,clock,{start:start+3.5,end:start+4.7,path:[[615,307],[450,307],[450,423]]});
+      EX.motion.arrival(ctx,F.seg(clock,start+4.7,start+5),{x:92,y:395,w:376,h:168});
+      EX.motion.mover(ctx,clock,{start:start+5,end:start+6.2,path:[[670,307],[820,307],[820,423]]});
+      EX.motion.arrival(ctx,F.seg(clock,start+6.2,start+6.7),{x:812,y:395,w:376,h:168});
+    }
   });}K.register('galvanicCell',{draw});
 })();

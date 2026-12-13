@@ -16,6 +16,7 @@
       bands:[colors[d[0]],colors[d[1]],m===-1?['Gold',tol.gold[1]]:m===-2?['Silver',tol.silver[1]]:colors[m],[t[0].toUpperCase()+t.slice(1),tol[t][1]]]};
   }
   function draw(ctx,V,options={}){return H.stage(ctx,V,options,o=>{
+    const clock=16*o.p;o.p=1;o.t=16;
     const s=decode(o);H.title(ctx,o,'Read a four-band resistor','Two digits × multiplier • last band: tolerance');
     if(s.error){H.notice(ctx,o,s.error);return s;}
     H.part(ctx,o,'resistor','group',()=>{
@@ -33,12 +34,29 @@
       }));
     });
     H.part(ctx,o,'read-direction','edge',()=>H.arrow(ctx,[[330,143],[720+8*Math.sin(o.t*2),143]],C.amber));
-    H.text(ctx,o,'result',`${s.digits.join('')} × ${H.fmt(10**s.multiplier,2)} = ${H.fmt(s.ohms,2)} Ω  ±${s.tolerance}%`,640,452,{align:'center',size:42});
+    // not yet in EXPLAIN.kit: full-size result-slot clipping after the four bands are read.
+    const ready=F.smooth(F.seg(clock,13.7,14.5));
+    ctx.save();if(ready<1){ctx.beginPath();ctx.rect(200,405,880*ready,56);ctx.clip();}
+    H.text(ctx,o,'result',`${s.digits.join('')} × ${H.fmt(10**s.multiplier,2)} = ${H.fmt(s.ohms,2)} Ω  ±${s.tolerance}%`,640,452,{align:'center',size:42});ctx.restore();
     H.part(ctx,o,'digit-key','legend',()=>colors.forEach(([name,color],i)=>{
       const x=56+(i%5)*239,y=510+Math.floor(i/5)*65;
       H.part(ctx,o,'digit-'+i,'row',(_,col)=>{col(C.text);H.box(ctx,x,y-26,24,30,color,4);H.text(ctx,o,'label',`${i} ${name}`,x+35,y);});
     }));
-    H.note(ctx,o,'Four bands only • identify orientation before reading • not a power-rating code.');return s;
+    H.note(ctx,o,'Four bands only • identify orientation before reading • not a power-rating code.');
+    // Read across the resistor's body, clear of the band names and meanings.
+    const beats=[
+      {start:1.2,end:2.5,path:[[225,220],[285,220]]},
+      {start:3.1,end:5,path:[[285,220],[485,220]],label:String(s.digits[0])},
+      {start:5.6,end:7.5,path:[[485,220],[685,220]],label:s.digits.join('')},
+      {start:8.1,end:10.4,path:[[685,220],[985,220]],label:H.fmt(s.ohms,2)+' Ω'},
+      {start:11,end:13.7,path:[[985,220],[1115,220],[1115,430],[640,430]],label:'±'+s.tolerance+'%'}
+    ];
+    for(const b of beats){
+      EX.motion.mover(ctx,clock,{...b});
+      if(b.end<11)EX.motion.arrival(ctx,F.seg(clock,b.end,b.end+.6),{x:b.path.at(-1)[0],y:220,r:43});
+    }
+    EX.motion.arrival(ctx,F.seg(clock,13.7,14.5),[240,406,800,55]);
+    return s;
   });}
   H.register('electronicsResistorCode',{draw,decode});
 })();

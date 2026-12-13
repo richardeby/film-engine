@@ -21,7 +21,8 @@
     L = Math.max(0, K.number(L,{fallback:1})); return [Math.sqrt(L / inner), Math.sqrt(L / outer)];
   }
   function draw(ctx, V, input = {}) {
-    const o = K.state({...input,p:pr(input.p || bd(input.p))},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    const o = K.state({...input,p:1},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    const time=16*K.unit(input.p);
     const stars = Array.isArray(o.stars) && o.stars.length ? o.stars.slice(0, 3) : STARS;
     K.scope(ctx,O.heading,() => (H.heading(ctx, o, 'The habitable zone', 'Main-sequence examples • possible surface liquid water')));
     stars.forEach((raw, i) => { return K.scope(ctx,{...O.region,id:raw.id},() => {
@@ -30,8 +31,22 @@
         K.path(ctx,{points:[[400, 0], [1180, 0]],stroke:F.rgba(C.blueLt,0.45),width:2,part:O.line});
         for (let a = 0; a <= 6; a++) K.path(ctx,{points:[[400 + a * 130, -7], [400 + a * 130, 7]],stroke:F.rgba(C.blueLt,0.6),width:2,part:{...O.region,id:"detail-" + a}});
         const x0 = 400 + Math.min(6, z[0]) * 130, x1 = 400 + Math.min(6, z[1]) * 130;
-        if (x1 > x0) K.box(ctx,{x:x0,y:-27,w:x1 - x0,h:54,fill:F.rgba(H.hot(o,d.id) ? C.coral : C.teal,0.65),radius:22,isolate:false});
-        H.star(ctx, 400, 0, 24, d.color || C.amberCore, o.t, H.hot(o,d.id));
+        const start=1.2+i*4.4,arrival=start+3.5;
+        const progress=F.smooth(F.seg(time,start+1.4,arrival));
+        // The complete zone silhouette is present immediately; the arriving
+        // luminosity sample fills its already labelled distance interval.
+        if (x1 > x0) {
+          const color=H.hot(o,d.id)?C.coral:C.teal;
+          K.box(ctx,{x:x0,y:-27,w:x1-x0,h:54,fill:F.rgba(color,progress===1?.65:.14),radius:22,isolate:false});
+          if(progress>0&&progress<1) Q.unowned(ctx,()=>{
+            ctx.save();ctx.beginPath();ctx.rect(x0,-27,(x1-x0)*progress,54);ctx.clip();
+            K.box(ctx,{x:x0,y:-27,w:x1-x0,h:54,fill:F.rgba(color,.65),radius:22});ctx.restore();
+          });
+        }
+        EX.motion.mover(ctx,time,{start,end:start+1.4,path:[[400,0],[x0,0]]});
+        EX.motion.mover(ctx,time,{start:start+1.4,end:arrival,path:[[x0,0],[x1,0]]});
+        EX.motion.arrival(ctx,F.seg(time,arrival,arrival+.7),[x0,-27,Math.max(12,x1-x0),54]);
+        H.star(ctx, 400, 0, 24, d.color || C.amberCore, 16, H.hot(o,d.id));
       })));
       K.scope(ctx,O.partlabel5,() => (H.content(ctx, o, d.label || 'Example star', 48, y - 10, { i, n: stars.length })));
       K.scope(ctx,O.partlabel5,() => (H.content(ctx, o, H.number(L) + ' × Sun light', 48, y + 38, { color: C.textDim, i, n: stars.length })));

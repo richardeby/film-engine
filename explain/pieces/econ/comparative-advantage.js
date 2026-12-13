@@ -35,6 +35,8 @@
     return { valid: true, prod, labour, shares, oc, exporter0, exporter1, before, production, after, gains, bothGain, terms, betweenCosts, tr, u };
   }
   function draw(ctx, V, o = {}) {
+    const clock = K.unit(o.p) * 16, M = window.EXPLAIN.motion;
+    o = Object.assign({}, o, { p: 1, t: 16 });
     const m = calculate(o); if (!m.valid) return H.invalid(ctx, V, o, 'Comparative advantage', m.reason);
     const countries = Array.isArray(o.countries) && o.countries.length === 2 ? o.countries.map(String) : ['A', 'B'];
     const goods = Array.isArray(o.goods) && o.goods.length === 2 ? o.goods.map(String) : ['Wheat', 'Cloth'];
@@ -48,11 +50,27 @@
         H.text(ctx, H.fmt(m.prod[i][0]), 385, 307 + i * 140, o, { size: 48 });
         H.text(ctx, H.fmt(m.prod[i][1]), 650, 307 + i * 140, o, { size: 48 });
       }))));
-      H.annotationLines(ctx, ['Cost of 1 ' + goods[0], countries[0] + ': ' + H.fmt(m.oc[0], 2) + ' ' + goods[1],
-        countries[1] + ': ' + H.fmt(m.oc[1], 2) + ' ' + goods[1]], 890, 248, o);
+      H.annotationLines(ctx, ['Cost of 1 ' + goods[0], countries[0] + ': ' + H.fmt(m.oc[0] * F.smooth(F.seg(clock, 5.5, 6.2)), 2) + ' ' + goods[1],
+        countries[1] + ': ' + H.fmt(m.oc[1] * F.smooth(F.seg(clock, 10.7, 11.4)), 2) + ' ' + goods[1]], 890, 248, o);
       H.callout(ctx, [800, 290 + 140 * m.exporter0], 56, 552, countries[m.exporter0] + ': lower cost of ' + goods[0],
         countries[m.exporter1] + ': lower cost of ' + goods[1], o, C.amber);
       H.annotation(ctx, 'Cost = forgone output', 800, 615, o, { color: C.textDim });
+      // Read the cloth forgone, divide by wheat output, and return the cost
+      // of one wheat. The two rows are evaluated sequentially for comparison.
+      countries.forEach((name, i) => {
+        const start = 1.2 + i * 5.2, y = 280 + i * 140;
+        M.mover(ctx, clock, { start, end: start + 1.4, path: [[680, y], [680, y - 28], [420, y - 28], [420, y]] });
+        M.arrival(ctx, F.seg(clock, start + 1.4, start + 1.7), [365, y - 26, 88, 66]);
+        M.mover(ctx, clock, { start: start + 1.9, end: start + 2.8,
+          path: [[480, y + 38], [710, y + 38]], label: H.fmt(m.prod[i][1]) + ' / ' + H.fmt(m.prod[i][0]) });
+        M.mover(ctx, clock, { start: start + 3.2, end: start + 4.3,
+          path: [[710, y + 38], [860, y + 38], [860, 278 + i * 46]], label: H.fmt(m.oc[i], 2) });
+        M.arrival(ctx, F.seg(clock, start + 4.3, start + 4.6), [880, 260 + i * 46, 340, 48]);
+      });
+      M.mover(ctx, clock, { start: 12, end: 14,
+        path: [[860, 278 + m.exporter0 * 46], [860, 510], [690, 510], [690, 545]],
+        label: H.fmt(m.oc[m.exporter0], 2) });
+      M.arrival(ctx, F.seg(clock, 14, 14.3), [50, 514, 690, 96]);
     } else {
       const pair = (r) => H.fmt(r[0], 1) + ' / ' + H.fmt(r[1], 1);
       H.text(ctx, goods[0] + ' / ' + goods[1], 56, 190, o, { color: C.textDim });

@@ -46,6 +46,8 @@
     ctx.restore();
   }
   function draw(ctx,V,o={}){
+    const clock=H.progress(o)*16;
+    o={...o,p:1,t:16};
     if(!H.begin(ctx,V,o))return;
     const p=H.progress(o),t=H.time(o);
     if(o.view!=='birds'){
@@ -70,6 +72,19 @@
         window.EXPLAIN.parts.leaf(ctx, "label-branch-lengths-do-not-measure-time-many-groups-omitted", 'label', () => (H.label(ctx,'Branch lengths do not measure time; many groups omitted.',60,685,p,{color:C.textDim})));
       }
     }
+    // Trace ancestry through existing junctions, never through the raptor portrait.
+    const lineage=o.view==='birds'?[
+      {start:1.4,end:6.2,path:[[160,350],[325,350],[325,475],[490,475]],target:[490,475]},
+      {start:7.2,end:12.8,path:[[490,475],[710,475],[710,550],[930,550]],target:[930,550]}
+    ]:[
+      {start:1.4,end:4.6,path:[[110,340],[235,340],[235,460],[360,460]],target:[360,460]},
+      {start:5.4,end:8.6,path:[[360,460],[560,460],[560,520],[760,520]],target:[760,520]},
+      {start:9.4,end:12.8,path:[[760,520],[935,520],[1110,520]],target:[1110,520]}
+    ];
+    lineage.forEach(j=>{
+      E.motion.mover(ctx,clock,{start:j.start,end:j.end,path:j.path});
+      E.motion.arrival(ctx,F.seg(clock,j.end,j.end+.8),{x:j.target[0],y:j.target[1],r:21});
+    });
     ctx.restore();
   }
   K.register('dinoTree',{draw,drawTree,bird,nodes,edges});

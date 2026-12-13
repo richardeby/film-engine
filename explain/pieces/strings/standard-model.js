@@ -48,6 +48,8 @@
   }
   function draw(ctx, V, o = {}) {
     K.stage(ctx, V, o, s => {
+      const clock = 16 * s.p;
+      s.p = 1;
       const charges = o.mode === 'charges';
       K.title(ctx, s, 'The Standard Model', charges ? 'Charge Q in units of the positive elementary charge e' :
         'Quarks, leptons, gauge bosons and the Higgs');
@@ -62,6 +64,24 @@
         'Quark colors and antiparticles are not separately tiled.', 650);
       K.label(ctx, s, 'spin-note', 'Neutrino masses require extending the minimal model.', 56, 695,
         { color: C.textDim, weight: 400 });
+      // Visit each particle family through the empty inter-group lane.
+      // The complete chart states the facts; arrival emphasis needs no tally pill.
+      const groups = [
+        {box:[56,198,600,180],path:[[720,394],[860,406]]},
+        {box:[56,434,600,180],path:[[720,418],[860,406]]},
+        {box:[704,198,516,180],path:[[1188,399],[860,406]]},
+        {box:[704,434,516,182],path:[[1188,418],[860,406]]}
+      ];
+      groups.forEach((g,i) => {
+        const start = 1 + i * 3.35;
+        EX.motion.arrival(ctx,F.seg(clock,start,start+.45),g.box);
+        EX.motion.mover(ctx,clock,{start,end:start+1.15,sample:time => ({
+          point:EX.motion.moverPoint(g.path,F.smooth(F.seg(time,start,start+1.15))),
+          alpha:F.smooth(F.seg(time,start,start+.18))
+        })});
+        EX.motion.mover(ctx,clock,{start:start+1.15,end:start+2,path:[[860,406],[1030,406]]});
+        EX.motion.arrival(ctx,F.seg(clock,start+2,start+3.15),g.box);
+      });
     });
   }
   H.register('stringsStandardModel', { draw, particles });

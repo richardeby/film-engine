@@ -34,10 +34,20 @@
   }); }
   function thrust(ctx, s) {
     K.scope(ctx,O.heading,() => (A.title(ctx, s, 'Rockets: action and reaction', 'Equal, opposite forces act on different bodies')));
-    A.pop(ctx, 485, 335, K.progress(s.p || bd(s.p),{...O.progress,n:3}), () => { K.scope(ctx,{...O.region,id:"exhaust"},() => (plume(ctx, 380, 335, 185, s.t))); K.scope(ctx,O.rocket,() => (body(ctx, 405, 335, 160, C.teal, 0.55))); });
+    // not yet in EXPLAIN.motion: three symbolic impulse/fuel updates. Exhaust
+    // leaves first; the resulting forward displacement settles before the next.
+    const rounds=[1.4,5.6,9.8];
+    const spent=rounds.reduce((sum,start)=>sum+F.smooth(F.seg(s.clock,start,start+1.9)),0);
+    const impulse=rounds.reduce((sum,start)=>sum+F.smooth(F.seg(s.clock,start+1.9,start+3.2)),0);
+    const rocketX=333+24*impulse;
+    A.pop(ctx, 485, 335, K.progress(s.p || bd(s.p),{...O.progress,n:3}), () => { K.scope(ctx,{...O.region,id:"exhaust"},() => (plume(ctx, 380, 335, 185, s.t))); K.scope(ctx,O.rocket,() => (body(ctx, rocketX, 335, 160, C.teal, 0.85-0.1*spent))); });
     const b = K.progress(s.p || bd(s.p),{...O.progress,i:1,n:3}), col = K.hot(s.highlight,{id:'forces',arrays:'map'}) ? C.coral : C.amber;
     K.scope(ctx,O.arrow,() => (F.arrow(ctx, [[360, 280], [130, 280]], b, {color: col, width: 6})));
     K.scope(ctx,O.arrow,() => (F.arrow(ctx, [[650, 280], [880, 280]], b, {color: col, width: 6})));
+    rounds.forEach((start,i)=>{
+      EX.motion.mover(ctx,s.clock,{start,end:start+1.9,path:[[309+24*i,335],[195,335]]});
+      EX.motion.arrival(ctx,F.seg(s.clock,start+1.9,start+2.3),{x:rocketX+80,y:335,r:37});
+    });
     K.scope(ctx,{...O.ref,id:"Force on exhaust"},() => (A.callout(ctx, s, 'Force on exhaust', '', 245, 280, 65, 193, {color: col})));
     K.scope(ctx,{...O.ref,id:"Force on rocket"},() => (A.callout(ctx, s, 'Force on rocket', '', 765, 280, 850, 193, {color: col, i: 1, n: 3})));
     K.scope(ctx,{...O.ref,id:'equation'},() => (A.text(ctx, s, 'Δv = ve ln(m₀ / mf)', 640, 481, {size: 44, align: 'center', color: K.hot(s.highlight,{id:'equation',arrays:'map'}) ? C.coral : C.text, i: 2, n: 3})));
@@ -64,6 +74,7 @@
     K.scope(ctx,{...O.label,id:"Ideal Δv; separation motion is schematic, not a trajectory."},() => (A.note(ctx, s, 'Ideal Δv; separation motion is schematic, not a trajectory.')));
   }
   function draw(ctx, V, o = {}) { const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    if(s.mode !== 'staging'){s.clock=K.number(o.t,{min:0,max:16});s.p=1;s.t=16;}
     K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
       skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{s.mode === 'staging' ? staging(ctx, s) : thrust(ctx, s);}); }
   K.register('rocket',{draw, deltaV});

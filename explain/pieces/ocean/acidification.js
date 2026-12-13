@@ -20,7 +20,8 @@
     })));
   }
   function draw(ctx,V,options={}) {
-    const o=K.state(options,{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
+    const clock=K.number(options.t,{min:0,max:16}),M=EX.motion;
+    const o=K.state({...options,p:1,t:16},{labels:'boolean'});return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     H.title(ctx,o,o.mode==='shells'?'Ocean acidification · pH and shells':'Ocean acidification · the chemistry');
     if(o.mode==='shells') {
       P.fragment(ctx,String('hydrogen'),'group',null,()=> (EX.oceanChart.draw(ctx,{ox:0,oy:0,s:1},{p:o.p,t:o.t,labels:o.labels,data:[{label:'Pre-industrial',value:8.2},{label:'Recent',value:8.1}],box:[130,230,500,260],domain:[8.0,8.3],ticks:[8.0,8.1,8.2,8.3],title:'Average surface pH',highlight:P.hot(null,o.highlight==='hydrogen')?'Recent':null})));
@@ -40,8 +41,27 @@
       H.cardName(ctx,o,'CO2',[195,266],[60,152],'Dissolved CO₂');
       H.cardName(ctx,o,'acid',[990,212],[850,152],'Carbonic acid');
       H.text(ctx,o,'Only some dissolved CO₂ becomes carbonic acid.',60,457);
-      K.scope(ctx,{id:'label',kind:'label',label:String('H₂CO₃  ⇌  H⁺ + HCO₃⁻')},()=>K.text(ctx,{text:'H₂CO₃  ⇌  H⁺ + HCO₃⁻',x:640,y:526,p:P.progress(o.p),shadow:true,size:46,align:'center',color:H.color(o,'hydrogen',C.text)}));
-      K.scope(ctx,{id:'label',kind:'label',label:String('H⁺ + CO₃²⁻  ⇌  HCO₃⁻')},()=>K.text(ctx,{text:'H⁺ + CO₃²⁻  ⇌  HCO₃⁻',x:640,y:593,p:P.progress(o.p),shadow:true,size:46,align:'center',color:H.color(o,'carbonate',C.text)}));
+      K.scope(ctx,{id:'label',kind:'label',label:String('H₂CO₃  ⇌  H⁺ + HCO₃⁻')},()=>{
+        // not yet in EXPLAIN.kit: reveal only the reaction product inside a retained equation, keeping its reversible arrow visible.
+        const growth=F.smooth(F.seg(clock,10.0,10.65));
+        ctx.save();if(growth<1){ctx.beginPath();ctx.rect(0,468,625+(1220-625)*growth,64);ctx.clip();}
+        K.text(ctx,{text:'H₂CO₃  ⇌  H⁺ + HCO₃⁻',x:640,y:526,p:P.progress(o.p),shadow:true,size:46,align:'center',color:H.color(o,'hydrogen',C.text)});ctx.restore();
+      });
+      K.scope(ctx,{id:'label',kind:'label',label:String('H⁺ + CO₃²⁻  ⇌  HCO₃⁻')},()=>{
+        const growth=F.smooth(F.seg(clock,13.5,14.15));
+        ctx.save();if(growth<1){ctx.beginPath();ctx.rect(0,535,730+(1220-730)*growth,64);ctx.clip();}
+        K.text(ctx,{text:'H⁺ + CO₃²⁻  ⇌  HCO₃⁻',x:640,y:593,p:P.progress(o.p),shadow:true,size:46,align:'center',color:H.color(o,'carbonate',C.text)});ctx.restore();
+      });
+      // A reaction signal visits the two reactants, then carbonic acid.
+      // H+ is conventional hydrated-proton notation, not a bare-particle model.
+      M.mover(ctx,clock,{start:1.3,end:3.6,path:[[195,357],[500,357]]});
+      M.arrival(ctx,F.seg(clock,3.6,3.9),{x:405,y:240,w:190,h:115});
+      M.mover(ctx,clock,{start:4.1,end:7.1,path:[[500,357],[735,357],[990,357]]});
+      M.arrival(ctx,F.seg(clock,7.1,7.4),{x:855,y:175,w:270,h:180});
+      M.mover(ctx,clock,{start:7.8,end:10,path:[[1145,345],[1165,480],[1060,500]],label:'H⁺'});
+      M.arrival(ctx,F.seg(clock,10,10.3),{x:625,y:476,w:385,h:58});
+      M.mover(ctx,clock,{start:10.9,end:13.5,path:[[1060,500],[1165,500],[1165,630],[280,630],[280,570]],label:'H⁺'});
+      M.arrival(ctx,F.seg(clock,13.5,13.8),{x:730,y:543,w:280,h:58});
       H.note(ctx,o,'More H⁺ shifts carbonate toward bicarbonate.');
     }
     });

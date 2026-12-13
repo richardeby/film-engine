@@ -24,6 +24,11 @@
   }
   const mProduct = (a, b, q) => a + b * q;
   function draw(ctx, V, o = {}) {
+    const clock = K.unit(o.u) * 16, M = window.EXPLAIN.motion;
+    // The time-controlled page already supplies u. Retain that driver and
+    // separate the demand change, intersection search and returned reading.
+    o = Object.assign({}, o, { p: 1, t: 16,
+      u: o.mode === 'shift' ? F.smooth(F.seg(clock, 3.2, 6)) : o.u });
     const m = calculate(o); if (!m.valid) return H.invalid(ctx, V, o, 'Supply and demand', m.reason);
     const mode = o.mode || 'equilibrium', shifted = mode === 'shift', movement = mode === 'movement';
     if (!H.begin(ctx, V, o, 'Supply and demand', 'Price per unit; quantity per period')) return;
@@ -42,11 +47,23 @@
       if (m.dc !== 0) window.EXPLAIN.parts.fragment(ctx,String('shifted-supply'),'region',null,()=> (H.series(ctx, g, line(m.c + m.dc, m.d), C.teal, o)));
       window.EXPLAIN.parts.fragment(ctx,String("shifted-demand"),'region',null,()=> (H.text(ctx, 'D1', g.X(m.qMax * 0.84) + 8, g.Y(m.a + m.da - m.b * m.qMax * 0.84) - 14, o, { color: C.blueLt })));
       const next = g.point(m.shifted.q, m.shifted.p); window.EXPLAIN.parts.fragment(ctx,String('shifted-equilibrium'),'mark',null,()=> (H.dot(ctx, next, C.coral, o, true)));
-      if (Math.hypot(next[0] - base[0], next[1] - base[1]) > 10) H.arrow(ctx, [base, next], o, C.coral);
+      if (Math.hypot(next[0] - base[0], next[1] - base[1]) > .001) H.arrow(ctx, [base, next], Object.assign({}, o, { p: F.smooth(F.seg(clock, 3.2, 6)) }), C.coral);
       window.EXPLAIN.parts.fragment(ctx,String('shifted-equilibrium'),'mark',null,()=> (H.callout(ctx, next, 820, 220, 'Curve shift', 'Other determinants', o, C.coral)));
-      H.annotationLines(ctx, ['New equilibrium', 'P: ' + H.fmt(m.base.p, 1) + ' → ' + H.fmt(m.shifted.p, 1),
-        'Q: ' + H.fmt(m.base.q, 1) + ' → ' + H.fmt(m.shifted.q, 1)], 820, 380, o);
+      const reading = F.smooth(F.seg(clock, 12, 13.3));
+      H.annotationLines(ctx, ['New equilibrium', 'P: ' + H.fmt(m.base.p, 1) + ' → ' + H.fmt(F.lerp(m.base.p, m.shifted.p, reading), 1),
+        'Q: ' + H.fmt(m.base.q, 1) + ' → ' + H.fmt(F.lerp(m.base.q, m.shifted.q, reading), 1)], 820, 380, o);
       H.text(ctx, 'Dashed: initial curves', 820, 574, o, { color: C.textDim });
+      const q = m.qMax * .84;
+      M.mover(ctx, clock, { start: 1.2, end: 3.2,
+        path: [[810, 260], [750, 310], g.point(q, m.a - m.b * q)] });
+      M.arrival(ctx, F.seg(clock, 3.2, 3.5), { x: g.X(q), y: g.Y(m.a - m.b * q), r: 36 });
+      M.mover(ctx, clock, { start: 7, end: 9.4,
+        path: [g.point(q, m.a + m.da - m.b * q), next] });
+      M.arrival(ctx, F.seg(clock, 9.4, 9.7), { x: next[0], y: next[1], r: 34 });
+      M.mover(ctx, clock, { start: 10.2, end: 12,
+        path: [next, [740, next[1]], [740, 410], [800, 410]],
+        label: H.fmt(m.shifted.p) + ' / ' + H.fmt(m.shifted.q) });
+      M.arrival(ctx, F.seg(clock, 12, 12.3), [810, 392, 390, 96]);
     } else if (movement) {
       const old = m.atPrice(K.num(o.fromPrice, 6));
       const now = m.atPrice(F.lerp(old.p, K.num(o.toPrice, 8), K.unit(o.u)));

@@ -7,7 +7,7 @@
    Insulin panel shows regulation (not insulin carrying glucose molecules). */
 (function(){
   'use strict';
-  const {nutritionHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
+  const {nutritionHelpers:H,kit:K,parts:P,motion:M}=window.EXPLAIN, F=window.FLAT, C=F.C;
   const curves=[
     {id:'faster',color:C.coral,points:[[0,0],[.08,.2],[.18,.77],[.27,.9],[.38,.65],[.52,.31],[.7,.09],[.86,.02],[1,0]]},
     {id:'slower',color:C.tealLt,points:[[0,0],[.08,.07],[.18,.2],[.3,.38],[.43,.48],[.56,.42],[.72,.26],[.87,.11],[1,.03]]},
@@ -66,7 +66,7 @@
       if(a[0]==='pancreas'){
         H.shape(ctx,[[108,298],[169,273],[239,282],[291,316],[223,340],[159,332]],a[3]);
         for(let k=0;k<8;k++)K.marker(ctx,{...H.dotInk,x:137+k*18,y:304+Math.sin(k)*9,rx:5,fill:C.blueLt});
-      }else{K.box(ctx,{...H.boxInk,x:a[1]-112,y:a[2]-57,w:224,h:114,fill:a[3],stroke:K.hot(q.highlight,{id:a[0]})?F.rgba(C.coral,K.hot(q.highlight,{id:a[0]})):undefined,radius:42});for(let k=0;k<5;k++)H.stroke(ctx,[[924,a[2]-32+k*16],[1074,a[2]-32+k*16]],C.tealDk,4);}
+      }else{K.box(ctx,{...H.boxInk,x:a[1]-112,y:a[2]-57,w:224,h:114,fill:F.mixHex(F.mixHex(C.tealDk,a[3],.4),a[3],F.smooth(F.seg(q.clock,a[0]==='muscle'?6:13,a[0]==='muscle'?6.8:13.8))),stroke:K.hot(q.highlight,{id:a[0]})?F.rgba(C.coral,K.hot(q.highlight,{id:a[0]})):undefined,radius:42});for(let k=0;k<5;k++)H.stroke(ctx,[[924,a[2]-32+k*16],[1074,a[2]-32+k*16]],C.tealDk,4);}
       if(K.hot(q.highlight,{id:a[0]}))K.marker(ctx,{...H.dotInk,x:a[1],y:a[2]-69,rx:8,fill:F.rgba(C.coral,K.hot(q.highlight,{id:a[0]}))});
     }))));
     P.part(ctx, "bloodstream", 'group', () => (H.item(ctx,q,1,3,p=>{
@@ -78,6 +78,19 @@
       F.arrow(ctx,[[786,322],[840,319],[882,320]],p,{color:C.amber,width:5});
       F.arrow(ctx,[[787,353],[841,444],[883,463]],p,{color:C.amber,width:5});
     })));
+    // A signal travels first; a separate glucose token then enters that tissue.
+    // Glucose never rides the insulin rail. Existing arrows retain their weight.
+    // The signal skirts the two captions where the fixed rail passes too close.
+    const responses=[
+      {start:1.2,signal:[[300,291],[375,275],[430,235],[560,200],[872,290]],uptake:[[700,336],[786,322],[840,319],[882,320],[1000,320]],x:1000,y:300},
+      {start:8.2,signal:[[300,330],[587,410],[730,430],[790,450],[872,475]],uptake:[[700,336],[787,353],[841,444],[883,463],[1000,478]],x:1000,y:478}
+    ];
+    for(const r of responses){
+      M.mover(ctx,q.clock,{start:r.start,end:r.start+2.5,path:F.sample(r.signal,false,12)});
+      M.arrival(ctx,F.seg(q.clock,r.start+2.5,r.start+3),{x:r.x-112,y:r.y-57,w:224,h:114},{color:C.coral});
+      M.mover(ctx,q.clock,{start:r.start+3,end:r.start+4.8,path:F.sample(r.uptake,false,12)});
+      M.arrival(ctx,F.seg(q.clock,r.start+4.8,r.start+5.6),{x:r.x-112,y:r.y-57,w:224,h:114});
+    }
     P.link(ctx, "label", 'label', "pancreas", () => (H.nameCall(ctx,q,[194,298],48,191,'Pancreas','Releases insulin',C.coral)));
     P.link(ctx, "label", 'label', "muscle", () => (H.nameCall(ctx,q,[890,300],894,160,'Muscle','Increases uptake')));
     P.link(ctx, "label", 'label', "liver", () => (H.nameCall(ctx,q,[890,477],894,541,'Liver','Stores glycogen')));
@@ -88,6 +101,7 @@
 })));
   }
   function draw(ctx,V,o={}){const q=K.state(o,{labels:'boolean'});
+    if(o.mode==='insulin'){q.clock=F.clamp(q.t,0,16);q.p=1;q.t=16;}
     return K.view(ctx,{view:V,alpha:q.alpha,skip:P.build(q.p)<=0||q.alpha<=0},()=>{if(o.mode==='insulin')insulin(ctx,q);else response(ctx,q,o);});}
   K.register('bloodSugar',{draw,curves});
 })();

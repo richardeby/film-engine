@@ -88,6 +88,12 @@
   // Markers follow the same sampled path as FLAT.arrow, always in arrow direction.
   // not in EXPLAIN.kit: authored route/particle choreography.
   H.flow = (ctx, o, id, pts, extra = {}) => {
+    // not yet in EXPLAIN.motion/kit: freeze authored flow artwork at the original
+    // 16 s pose; the shared mover supplies all travelling emphasis.
+    if (extra.static) o={...o,p:1,t:16};
+    // A mechanism owns its one moving token; the existing route keeps its ID.
+    if (extra.quiet) return K.path(ctx,{points:pts,smooth:extra.smooth!==false,
+      stroke:H.color(o,id,extra.color||C.tealLt),width:2,alpha:.32,dash:extra.dash});
     const p = pr(bd(K.progress(o.p || bd(o.p),{i:1,n:3,spread:.48,resolve:'both'}))); if (p <= 0 || pts.length < 2) return;
     const color = H.color(o,id,extra.color || C.tealLt);
     const route = extra.smooth === false || pts.length === 2 ? pts : F.sample(pts, false, 10);
@@ -125,7 +131,15 @@
       H.part(ctx,o,1,3,640,360,()=>K.scope(ctx,{...O.route,id:edge.id},() => (H.flow(ctx,o,edge.id,edge.pts,edge))));
     }); }
     nodes.forEach((node,i)=>K.scope(ctx,{id:node.id,kind:'node',naming:'legacy'},() => (H.part(ctx,o,i,nodes.length,node.x+node.w/2,node.y+node.h/2,()=>{
-      H.box(ctx,node.x,node.y,node.w,node.h,H.color(o,node.id,node.color||C.tealDk));
+      const level=K.number(node.level,{fallback:1,min:0,max:1});
+      if(level<1)H.box(ctx,node.x,node.y,node.w,node.h,H.color(o,node.id,F.mixHex(C.ink,node.color||C.tealDk,.5)));
+      if(level>0){
+        // not yet in EXPLAIN.kit: bottom-up fill clipped inside an existing rounded graph node.
+        ctx.save();
+        if(level<1){ctx.beginPath();ctx.rect(node.x,node.y+node.h*(1-level),node.w,node.h*level);ctx.clip();}
+        H.box(ctx,node.x,node.y,node.w,node.h,H.color(o,node.id,node.color||C.tealDk));
+        ctx.restore();
+      }
       H.line(ctx,[[node.x+18,node.y+7],[node.x+node.w-18,node.y+7]],C.tealLt,2);
       const lines = node.lines || [node.id];
       lines.forEach((s,k)=>K.scope(ctx,{...O.region,id:"line-" + k},() => (H.content(ctx,o,node.id,s,node.x+node.w/2,

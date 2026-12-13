@@ -4,7 +4,10 @@
    CNS cord stops in the torso; lower peripheral roots continue toward the legs. */
 (function(){
   'use strict';const K=window.EXPLAIN.kit,EX=window.EXPLAIN,F=window.FLAT,H=EX.nervesKit,C=F.C;
-  function draw(ctx,V,o={}){H.begin(ctx,V,o);try{
+  function draw(ctx,V,o={}){
+    const clock=16*K.unit(o.p), animate=o.animate!==false;
+    o={...o,p:1,animate:false};
+    H.begin(ctx,V,o);try{
     H.body(ctx,o);
     H.group(ctx,'cns','group',()=>{
       const co=H.hot(o,'cns')?Object.assign({},o,{highlight:H.hot(o,'cns')}):o;
@@ -33,6 +36,16 @@
       H.lines(ctx,'ganglion-label',['Ganglion','Cell-body cluster'],845,508,o);
       H.leader(ctx,'ganglion-leader',[[838,530],[810,530],[680,309]],C.blueLt,o);
     });
+    // Authored distribution routes; the whole anatomical map stays still.
+    if(animate){
+      const M=EX.motion;
+      M.mover(ctx,clock,{start:1.5,end:5,alpha:F.smooth(F.seg(clock,1.5,1.68))*(1-F.smooth(F.seg(clock,4.82,5))),path:[[787,420],[747,350],[708,277],[640,268],[640,198],[640,171]]});
+      M.arrival(ctx,F.seg(clock,5,5.7),{x:640,y:171,r:38});
+      M.mover(ctx,clock,{start:6,end:9.5,alpha:F.smooth(F.seg(clock,6,6.18))*(1-F.smooth(F.seg(clock,9.32,9.5))),path:[[640,171],[640,198],[640,268],[572,277],[533,350],[493,420]]});
+      M.arrival(ctx,F.seg(clock,9.5,10.2),{x:493,y:420,r:23});
+      M.mover(ctx,clock,{start:10.8,end:14.7,alpha:F.smooth(F.seg(clock,10.8,10.98))*(1-F.smooth(F.seg(clock,14.52,14.7))),path:[[640,171],[640,198],[640,395],[644,395],[657,430],[675,455],[680,517],[687,597],[705,605]]});
+      M.arrival(ctx,F.seg(clock,14.7,15.4),{x:705,y:605,r:22});
+    }
     H.note(ctx,['Schematic branches and colours; not a nerve-location atlas.'],o);
   }finally{ctx.restore();}}
   K.register('nervesOverview',{draw});

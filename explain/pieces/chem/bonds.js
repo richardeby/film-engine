@@ -7,9 +7,11 @@
   'use strict';
   const F = window.FLAT, EX = window.EXPLAIN, K = EX.chemKit, C = F.C;
   function draw(ctx, V, o = {}) {
+    const clock = K.time(o);
+    if (o.kind === 'ionic') o = Object.assign({}, o, { p: 1, t: 0 });
     if (!K.enter(ctx, V, o)) return;
     const kind = ['covalent', 'ionic', 'hydrogen'].includes(o.kind) ? o.kind : 'covalent';
-    const u = F.clamp(K.finite(o.u, K.time(o) / 3)), p = K.progress(o), e = F.ease.inOut(u);
+    const u = F.clamp(K.finite(o.u, kind === 'ionic' ? F.smooth(F.seg(clock, 2, 10)) : K.time(o) / 3)), p = K.progress(o), e = F.ease.inOut(u);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.heading(ctx, { covalent: 'Covalent bond · a shared pair', ionic: 'Ionic bonding · electron transfer', hydrogen: 'Hydrogen bond · between molecules' }[kind], o)));
     if (kind === 'covalent') {
       for (const [x, i] of [[435, 0], [725, 1]]) {
@@ -37,13 +39,26 @@
       }); });
       for (let i = 0; i < 7; i++) { const _partToken14 = window.EXPLAIN.parts.begin(ctx, 'valence-electron-' + i, 'group'); try { const a0 = Math.PI + (i + 1) * F.TAU / 8;
         window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, b[0] + radius * Math.cos(a0), b[1] + radius * Math.sin(a0), 9 * F.ease.back(window.EXPLAIN.parts.progress(K.stage(o, i, 7))), C.tealLt))); } finally { window.EXPLAIN.parts.end(_partToken14); } }
-      const x = F.lerp(a[0] + radius, b[0] - radius, e), y = 360 - 105 * Math.sin(e * Math.PI);
-      window.EXPLAIN.parts.leaf(ctx, "arrow", 'mark', () => (F.arrow(ctx, [[465, 315], [630, 220], [795, 315]], p, { color: C.amber, width: 3 })));
-      window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, x, y, 11 * F.ease.back(p), C.amber)));
-      if (o.highlight) window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (F.ring(ctx, x, y, 15, 28, F.mod(K.time(o) * 0.6, 1), C.coral, 2)));
+      const transfer = Number.isFinite(o.u) ? F.clamp(o.u) : F.smooth(F.seg(clock, 2, 10));
+      const arc = [[465, 315], [630, 220], [795, 315]];
+      const route = [[438, 360], ...F.sample(arc, false, 10), [822, 360]];
+      // not yet in EXPLAIN.motion/kit: the original four-point arrowhead is
+      // provided by F.arrow. Fixed p=1 preserves its complete curve and weight.
+      window.EXPLAIN.parts.leaf(ctx, "arrow", 'mark', () => (F.arrow(ctx, arc, 1, { color: C.amber, width: 3 })));
+      // The quiet receiving site is a lasting part. Only the shared token moves.
+      window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (EX.kit.marker(ctx, { x: 822, y: 360, rx: 11,
+        fill: F.rgba(C.amber, 1), alpha: .16 + .84 * F.smooth(F.seg(clock, 10, 10.7)) })));
+      if (o.highlight) window.EXPLAIN.parts.leaf(ctx, "detail", 'mark', () => (EX.kit.marker(ctx, { x: 822, y: 360, rx: 22, fill: null, stroke: C.coral, width: 2 })));
+      EX.motion.mover(ctx, clock, { start: 0, end: 10.7, sample: time => ({
+        point: EX.motion.moverPoint(route, Number.isFinite(o.u) ? transfer : F.smooth(F.seg(time, 2, 10))),
+        alpha: 1 - F.smooth(F.seg(time, 10, 10.7)) }) });
+      EX.motion.arrival(ctx, F.seg(clock, 10, 10.3), { x: 822, y: 360, r: 26 });
        {
-        window.EXPLAIN.parts.leaf(ctx, "label-a-0", 'label', () => (K.label(ctx, u === 1 ? 'Na⁺ · 10 electrons' : 'Na · 11 electrons', a[0], 560, p, { align: 'center' })));
-        window.EXPLAIN.parts.leaf(ctx, "label-b-0", 'label', () => (K.label(ctx, u === 1 ? 'Cl⁻ · 18 electrons' : 'Cl · 17 electrons', b[0], 560, p, { align: 'center' })));
+        const lost = F.smooth(F.seg(clock, 2.5, 3.5)), gained = F.smooth(F.seg(clock, 10, 11));
+        window.EXPLAIN.parts.leaf(ctx, "label-a-0", 'label', () => (K.label(ctx, (lost === 1 ? 'Na⁺' : 'Na') + ' · ' + Math.round(11 - lost) + ' electrons', a[0], 560, p, { align: 'center' })));
+        window.EXPLAIN.parts.leaf(ctx, "label-b-0", 'label', () => (K.label(ctx, (gained === 1 ? 'Cl⁻' : 'Cl') + ' · ' + Math.round(17 + gained) + ' electrons', b[0], 560, p, { align: 'center' })));
+        EX.motion.arrival(ctx, F.seg(clock, 3.5, 3.8), [110, 523, 400, 54]);
+        EX.motion.arrival(ctx, F.seg(clock, 11, 11.3), [750, 523, 400, 54]);
       }
       if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-one-electron-transferred", 'label', () => (K.label(ctx, 'One electron transferred', 640, 155, p, { align: 'center', color: C.amber })));
       window.EXPLAIN.parts.leaf(ctx, "label-initially-outer-electrons-only-inner-electrons-omitted", 'label', () => (K.note(ctx, 'Initially outer electrons only; inner electrons omitted.', o, 620)));

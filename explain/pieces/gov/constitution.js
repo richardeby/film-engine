@@ -5,9 +5,12 @@
    states, 38 accented. No counting animation changes a legal threshold. */
 (function () {
   'use strict';
-  const {kit:K,govKit:H,parts:P}=window.EXPLAIN,F=window.FLAT,C=F.C;
+  const {kit:K,govKit:H,parts:P,motion:M}=window.EXPLAIN,F=window.FLAT,C=F.C;
   function draw(ctx,V,o={}) {
     const s=K.state(o,{labels:'boolean'}),amend=o.view==='amendment',conv=o.route==='convention';
+    // The site supplies build progress. Keep its clock, but draw the whole plate.
+    const clock=s.p*16;
+    s.p=1;s.t=16;
     s.highlight=H.selection(s.highlight);
     return K.view(ctx,{view:V},()=>{
     P.leaf(ctx,"title",'title',() => { if(s.labels) [
@@ -20,13 +23,30 @@
         K.box(ctx,{...H.cards[C.blue][0],x:-575,y:-216.5,w:1150,h:433})));
       P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'charter',230,312,180,K.progress(s.p,{i:2,n:8}),s.t));
       P.leaf(ctx,"label-constitution",'label',() => H.nameCall(ctx,s,265,298,95,475,'Constitution',K.progress(s.p,{i:3,n:8})));
-      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[360,284],[495,284]],K.progress(s.p,{i:4,n:8}),s.t,false,0.2));
-      ['building','leader','scales'].forEach((icon,i)=>P.part(ctx,'powers','group',() => H.icon(ctx,icon,615+i*230,266,92,K.progress(s.p,{i:i+3,n:8}),s.t,K.hot(s.highlight,{id:'powers'}))));
+      // Freeze the complete original connectors at their 16 s appearance.
+      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[360,284],[495,284]],1,16,false,.2));
+      ['building','leader','scales'].forEach((icon,i)=>P.part(ctx,'powers','group',() => {
+        H.icon(ctx,icon,615+i*230,266,92,1,0,K.hot(s.highlight,{id:'powers'}));
+      }));
       P.leaf(ctx,"label-assigns-and-limits-powers",'label',() => K.callout(ctx,{x:845,y:250,lx:630,ly:371,text:'Assigns and limits powers',p:K.progress(s.p,{i:5,n:8}),t:s.t,labels:s.labels}));
-      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'shield',654,488,93,K.progress(s.p,{i:5,n:8}),s.t,K.hot(s.highlight,{id:'rights'})));
-      P.leaf(ctx,"detail",'mark',() => H.icon(ctx,'people',1045,493,93,K.progress(s.p,{i:6,n:8}),s.t));
-      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[723,492],[960,492]],K.progress(s.p,{i:6,n:8}),s.t,K.hot(s.highlight,{id:'rights'}),0.6));
+      P.leaf(ctx,"detail",'mark',() => {
+        H.icon(ctx,'shield',654,488,93,1,0,K.hot(s.highlight,{id:'rights'}));
+      });
+      P.leaf(ctx,"detail",'mark',() => {
+        H.icon(ctx,'people',1045,493,93,1,0);
+      });
+      P.leaf(ctx,"line",'edge',() => H.edge(ctx,[[723,492],[960,492]],1,16,K.hot(s.highlight,{id:'rights'}),.6));
       P.leaf(ctx,"label-protects-rights",'label',() => K.callout(ctx,{x:650,y:503,lx:738,ly:559,text:'Protects rights',p:K.progress(s.p,{i:7,n:8}),t:s.t,labels:s.labels}));
+      M.mover(ctx,clock,{start:1.5,end:3.4,path:[[300,284],[495,284],[561,266]]});
+      M.arrival(ctx,F.seg(clock,3.4,3.7),[561,208,108,110]);
+      M.mover(ctx,clock,{start:4.3,end:5.4,path:[[561,266],[561,326],[791,326],[791,266]]});
+      M.arrival(ctx,F.seg(clock,5.4,5.7),[791,208,108,110]);
+      M.mover(ctx,clock,{start:6.3,end:7.4,path:[[791,266],[791,326],[1021,326],[1021,266]]});
+      M.arrival(ctx,F.seg(clock,7.4,7.7),[1021,208,108,110]);
+      M.mover(ctx,clock,{start:8.3,end:10.2,path:[[1021,266],[1242,266],[1242,420],[654,420],[654,488]]});
+      M.arrival(ctx,F.seg(clock,10.2,10.5),{x:654,y:488,r:51});
+      M.mover(ctx,clock,{start:11.4,end:13.6,path:[[706,492],[1045,492]],label:'rights'});
+      M.arrival(ctx,F.seg(clock,13.6,14),{x:1045,y:493,r:60});
       if(s.labels) P.leaf(ctx,"label",'label',() => (['Institutions, procedures and rights form a governing framework.',
         'Constitutions can include written and unwritten rules.']).forEach((text,i)=>K.scope(ctx,{...H.row,label:text},()=>
         K.text(ctx,{text,x:48,y:651+i*42,p:K.progress(s.p,{i:7,n:8}),...H.dim}))));

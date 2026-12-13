@@ -8,7 +8,7 @@
    Straight cash line with no financing; balance clamps at zero, not debt.
    Parts: cash-curve, axes, current, inputs, burn, runway, title, note. */
 (function(){'use strict';
-  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit, K=E.kit;
+  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit, K=E.kit,M=E.motion;
   function model(o={}){
     const cash=H.value(o,'cash',120000),outflow=H.value(o,'monthlyOutflow',30000),inflow=H.value(o,'monthlyInflow',20000),at=H.value(o,'month',0);
     if(!H.valid(cash,0,1e7)||!H.valid(outflow,0,1e6)||!H.valid(inflow,0,1e6)||!H.valid(at,0,1e6))return H.bad(['Cash: $0–$10 million; monthly flows: $0–$1 million.','Month must be nonnegative.']);
@@ -17,6 +17,8 @@
     return {ok:true,cash,outflow,inflow,burn,runway,horizon,month,balance};
   }
   function draw(ctx,V,o={}){const m=model(o);H.stage(ctx,V,o,S=>{
+    const time=S.p*16;
+    S={...S,p:1,t:16};
     H.heading(ctx,S,'Runway and burn','Cash projection · Constant monthly flows · USD');
     if(!m.ok)return H.error(ctx,S,m.error);
     const x=158,y=220,w=590,height=300,max=Math.max(1,m.cash,m.cash-m.burn*m.horizon),X=v=>x+w*v/m.horizon,Y=v=>y+height-height*v/max;
@@ -44,8 +46,38 @@
     rows.forEach(a=>H.part(ctx,S,a[0],'card',(q,h)=>{
       H.panel(ctx,806,a[1],418,a[2],a[5],q,h,S.t);
       H.text(ctx,S,'heading',a[3],828,a[1]+49,q,{size:38});
+      // Inputs are facts from frame one. Computed results grow into their
+      // existing slots only after the corresponding calculation is reached.
+      const growth=a[0]==='inputs'?1:F.smooth(F.seg(time,a[0]==='burn'?4:7,a[0]==='burn'?5:8));
+      // not yet in EXPLAIN.kit: full-size result-slot clipping without a fade.
+      ctx.save();
+      if(growth<1){ctx.beginPath();ctx.rect(824,a[1]+60,396,50*growth);ctx.clip();}
       H.lines(ctx,S,'detail',a[4],828,a[1]+95,q,{size:36});
+      ctx.restore();
     }));
     (S.labels !== false && H.part(ctx,S,'note','legend',q=>H.lines(ctx,S,'scope',['Constant flows;','no new funding.'],806,638,q,{size:36,color:C.textDim})));
+    M.mover(ctx,time,{start:1.2,end:4,path:[[1190,250],[1190,310],[1190,379]]});
+    M.mover(ctx,time,{start:4,end:5,point:[1190,379],echoes:0});
+    M.arrival(ctx,F.seg(time,4,4.5),[806,355,418,108]);
+    M.mover(ctx,time,{start:5,end:7,path:[[1190,379],[1190,505]]});
+    M.mover(ctx,time,{start:7,end:8,point:[1190,505],echoes:0});
+    M.arrival(ctx,F.seg(time,7,7.5),[806,481,418,108]);
+    // The computed duration lands at zero cash on the already visible
+    // projection. The selected month-six point remains a fixed reference.
+    // Other reusable inputs may never reach zero inside this chart horizon.
+    if(m.runway>0&&m.runway===m.horizon){
+    M.mover(ctx,time,{start:8,end:11.5,path:[[1190,505],[1190,480],[776,480]]});
+    const result=m.runway===null?null:H.duration(m.runway);
+    ctx.save();ctx.font=F.font(36);const resultWidth=result===null?28:ctx.measureText(result).width+24;ctx.restore();
+    M.mover(ctx,time,{start:11.5,end:13.5,sample:sample=>{
+      const growth=F.smooth(F.seg(sample,11.5,11.9));
+      return {point:M.moverPoint([[776,480],[748,514]],F.smooth(F.seg(sample,11.5,13.5))),
+        label:result,width:28+(resultWidth-28)*growth,height:28+16*growth,textAlpha:growth};
+    }});
+    M.mover(ctx,time,{start:13.5,end:14.5,point:[748,514],echoes:0,
+      label:m.runway===null?undefined:H.duration(m.runway),height:44});
+    M.arrival(ctx,F.seg(time,13.5,14.5),{x:X(m.horizon),y:Y(Math.max(0,m.cash-m.burn*m.horizon)),r:26});
+    }
+
   });}K.register('startupRunway',{draw,model});
 })();

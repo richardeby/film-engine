@@ -34,8 +34,9 @@
     });
   }
   function draw(ctx, V, o = {}) {
-    const s = H.begin(ctx, V, o); if (!s) return;
-    const real = o.scale === 'true', g = geometry(o), unit = 232 / data[7].au;
+    const s = H.begin(ctx, V, {...o,p:1,t:16}); if (!s) return;
+    const clock=K.number(o.t,{min:0,max:16});
+    const real = o.scale === 'true', g = geometry({...o,t:16}), unit = 232 / data[7].au;
     const direct=o.labelMode==='direct'||(!o.labelMode&&!real),large=o.tableMode!=='full',diam=o.value==='diameter';
     H.leaf(ctx, "title", 'title', () => (H.title(ctx, s, 'The solar system', real ? 'TO SCALE: the orbital map uses one common length scale.' : 'NOT TO SCALE: sizes and orbit spacing are expanded.')));
     for (let i = 7; i >= 0; i--) H.scope(ctx, data[i].name, 'region', () => (H.ellipse(ctx, 300, 374, g[i].orbit, g[i].orbit, C.blueLt, 1.5, .32 * F.ease.out(K.progress(s.p || bd(s.p),{...O.progress,i:i,n:8})))));
@@ -51,19 +52,21 @@
         H.reference(ctx, d.name + "/body", 'region', () => (H.solarPlanet(ctx,q.x,q.y,q.r,d.name,p,[300-q.x,374-q.y])));
       }
       if (on) H.leaf(ctx, "highlight", 'region', () => (H.highlight(ctx, q.x, q.y, real ? 3 : q.r, p, s.t)));
+      const au=K.format(d.au,{digits:3});
+      const diameter=K.format(d.diameter,{style:'locale',digits:0});
       if(direct){
         const col=i<4?0:1,row=i%4,x=col?970:650,y=235+row*120,lx=col?1040:715;
         // Enlargement is explicit, separate from the orbit map's scale contract.
         H.reference(ctx, d.name + "/key", 'region', () => (H.solarPlanet(ctx,x,y,[19,25,26,22,31,24,28,28][i],d.name,p,[300-q.x,374-q.y])));
         H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,d.name,lx,y-10,p,{size:44,color:on?C.coral:C.text})));
-        H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,diam?d.diameter.toLocaleString('en-US')+' km':d.au+' AU',lx,y+42,p,{size:diam?36:40,color:C.tealLt})));
+        H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,diam?diameter+' km':au+' AU',lx,y+42,p,{size:diam?36:40,color:C.tealLt})));
       }else{
         const y=231+i*53;
         H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,d.name,638,y,p,{size:large?44:38,color:on?C.coral:C.text})));
-        if(large)H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,diam?d.diameter.toLocaleString('en-US'):String(d.au),1215,y,p,{size:44,align:'right',color:C.tealLt})));
+        if(large)H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,diam?diameter:au,1215,y,p,{size:44,align:'right',color:C.tealLt})));
         else{
-          H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,String(d.au),923,y,p,{size:36,align:'right',color:C.tealLt})));
-          H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,d.diameter.toLocaleString('en-US'),1215,y,p,{size:36,align:'right',color:C.blueLt})));
+          H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,au,923,y,p,{size:36,align:'right',color:C.tealLt})));
+          H.leaf(ctx, "text", 'label', () => (H.content(ctx,s,diameter,1215,y,p,{size:36,align:'right',color:C.blueLt})));
         }
       }
     }); });
@@ -76,6 +79,22 @@
     H.reference(ctx, "Sun", 'label', () => (H.key(ctx,s,{x:83,y:645,text:'Sun',color:C.amber})));
     H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,real?'Crosshairs = centres':'1 AU = 149.6 million km',56,696,pr(s.p || bd(s.p)),{size:36})));
     H.leaf(ctx, "Circular model; illustrative angles", 'label', () => (H.text(ctx,s,'Circular model; illustrative angles',638,696,pr(s.p || bd(s.p)),{size:36,color:C.textDim})));
+    // One outward probe crosses the orbit radii in order. Its arrival highlights
+    // that planet's fixed reading, visible from frame one; the planets stay still.
+    for(let i=0;i<data.length;i++){
+      const start=1.2+i*1.6,end=start+1, x=300+g[i].orbit;
+      EX.motion.mover(ctx,clock,{start,end,path:[[300+(i?g[i-1].orbit:0),374],[x,374]]});
+      EX.motion.mover(ctx,clock,{start:end,end:1.2+(i+1)*1.6,point:[x,374],echoes:0});
+      const col=i<4?0:1,row=i%4,lx=col?1040:715,y=235+row*120;
+      const reading=diam?K.format(data[i].diameter,{style:'locale',digits:0}):K.format(data[i].au,{digits:3});
+      // not yet in EXPLAIN.motion/kit: measure native text for a clear arrival outline.
+      ctx.save();ctx.font=F.font(direct?(diam?36:40):(large?44:36));
+      const readingWidth=ctx.measureText(reading+(direct?(diam?' km':' AU'):'')).width;
+      ctx.restore();
+      EX.motion.arrival(ctx,F.seg(clock,end,end+.5),direct?
+        {x:lx-10,y:y+2,w:readingWidth+20,h:56}:
+        {x:(!large&&!diam?923:1215)-readingWidth-10,y:187+i*53,w:readingWidth+20,h:58});
+    }
     H.end(ctx);
   }
   K.register('solarSystem',{draw, geometry, data, AU_KM, SUN_R});

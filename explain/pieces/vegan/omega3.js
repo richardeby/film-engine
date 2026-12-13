@@ -7,9 +7,11 @@
    not molecules, efficiencies, reaction speeds or physiological flow counts. */
 (function () {
   'use strict';
-  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, C = window.FLAT.C;
+  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C = F.C;
   function draw(ctx, V, o = {}) {
-    o=K.state(o,{labels:'boolean'});
+    const clock=K.number(o.t,{min:0,max:16});
+    // Freeze incidental artwork at its original final pose; only the shared mover runs.
+    o=K.state({...o,p:1,t:16},{labels:'boolean'});
     const {title='Omega-3: two routes',
       subtitle='ALA is essential; conversion to EPA and DHA is limited.',
       note='Direct source: check the EPA / DHA on the product label.'}=o;
@@ -43,6 +45,19 @@
       
 });
 }
+      // One qualitative conversion chain, then the two product-dependent
+      // direct routes, visited separately. Token size encodes no conversion yield.
+      const journeys=[];
+      if(o.showConversion!==false)journeys.push(
+        {start:1.2,end:3.3,path:[[320,320],[425,320],[555,320]],x:640},
+        {start:4.1,end:6.2,path:[[720,320],[825,320],[955,320]],x:1040});
+      if(o.showDirect!==false)journeys.push(
+        {start:8,end:10.1,path:[[645,528],[666,468],[646,402]],x:640},
+        {start:11.3,end:13.8,path:[[680,552],[1000,532],[1040,402]],x:1040});
+      journeys.forEach(j=>{
+        window.EXPLAIN.motion.mover(ctx,clock,{start:j.start,end:j.end,path:F.sample(j.path,false,8)});
+        window.EXPLAIN.motion.arrival(ctx,F.seg(clock,j.end,j.end+.7),{x:j.x,y:320,r:67});
+      });
       P.leaf(ctx, "label-direct-source-check-the-epa-dha-on-the-product-label", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     if (!o.labels) return;
     K.text(ctx,{...H.noteInk,text:note,p:K.progress(o.p,H.timing[8][7])});

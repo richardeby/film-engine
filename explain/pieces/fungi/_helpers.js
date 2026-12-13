@@ -65,7 +65,13 @@
   H.linkCall=(ctx,o,parent,text,x,y,lx,ly,side='right')=>P.link(ctx,'caption','label',parent,()=>H.call(ctx,o,'text',text,x,y,lx,ly,side));
   H.flow=(ctx,o,id,pts,label,lx,ly,color=C.amber)=>H.part(ctx,o,id,'edge',a=>{
     const c=H.color(a,id,color);
-    H.paint(ctx,a,q=>{F.arrow(ctx,pts,q,{color:c,width:4,head:10,smooth:false});
+    // not yet in EXPLAIN.motion/kit: the original four-vertex FLAT arrowhead is not a kit path head style.
+    // Keep the complete original arrow and its parked direction dot; only the shared mover travels.
+    if(a.mechanism)H.paint(ctx,a,()=>{
+      F.arrow(ctx,pts,1,{color:c,width:4,head:10,smooth:false});
+      const at=F.at(F.poly(pts),F.mod(16*.13,1));H.oval(ctx,{p:1},at[0],at[1],5,5,c);
+    });
+    else H.paint(ctx,a,q=>{F.arrow(ctx,pts,q,{color:c,width:4,head:10,smooth:false});
       const at=F.at(F.poly(pts),F.mod(a.t*.13,1)*q);H.oval(ctx,{p:1},at[0],at[1],5,5,c);
     });
     if(label)H.text(ctx,a,'label',label,lx,ly,{align:'center',color:C.text});

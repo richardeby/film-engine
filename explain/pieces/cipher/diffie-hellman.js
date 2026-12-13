@@ -34,7 +34,8 @@
     if(time<start||time>=end)return;
     const [x,y]=EX.motion.moverPoint(points,F.smooth(F.seg(time,start,end)));
     // not yet in EXPLAIN.motion: a second paint-coloured center identifies the contribution inside the amber token.
-    ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,8,0,F.TAU);ctx.fill();ctx.restore();
+    // Transient like the mover itself, so it is drawn outside the advertised parts.
+    EX.parts.unowned(ctx,()=>{ctx.save();ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,8,0,F.TAU);ctx.fill();ctx.restore();});
   }
   function draw(ctx,V,o={}){
     o=H.playback(o);

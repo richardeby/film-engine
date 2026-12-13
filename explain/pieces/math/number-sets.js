@@ -3,9 +3,10 @@
    Schematic regions encode inclusion, not size/cardinality; irrationals occupy
    the real region OUTSIDE rationals. This is not a chain of five nested sets. */
 (function () {
-  'use strict'; const F = window.FLAT, C = F.C, H = EXPLAIN.math;
+  'use strict'; const F = window.FLAT, C = F.C, H = EXPLAIN.math, M = EXPLAIN.motion, K = EXPLAIN.kit;
   function draw(ctx, V, o = {}) {
-    const s = H.begin(ctx, V, o); if (!s) return;
+    const s = H.begin(ctx, V, {...o,p:1,t:16}); if (!s) return;
+    const time=K.unit(o.p)*16;
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, s, 'Number sets', 'Natural ⊂ integer ⊂ rational ⊂ real')));
     const regions = [
       ['real', 70, 155, 1140, 450, C.blue, 'Real numbers', 105, 205],
@@ -23,6 +24,20 @@
     window.EXPLAIN.parts.link(ctx, 'caption', 'label', 'real/irrational', () => ((H.text(ctx, s, 'Real, but not a/b', 855, 535, { size: 36 }))));
     window.EXPLAIN.parts.leaf(ctx, "caption", 'label', () => (H.annotation(ctx, s, 'In a/b, a and b are integers.', 120, 638)));
     window.EXPLAIN.parts.leaf(ctx, "note", 'label', () => (H.note(ctx, s, o.includeZero === false ? 'Convention here: natural numbers start at 1. Regions not to scale.' : 'Convention here: 0 is natural. Regions are not to scale.')));
+    // Classification is a route: a natural is also an integer, rational and real.
+    // Fractions stop in the rational region; sqrt(2) stays outside it.
+    const itinerary=[
+      [1.2,2.8,[[650,485],[680,390]],'1',[120,320,630,230]],
+      [3.1,4.7,[[680,390],[735,305]],'1',[95,235,700,340]],
+      [5,6.6,[[735,305],[775,215]],'1',[70,155,1140,450]],
+      [7.2,9.4,[[775,215],[775,300],[610,300]],'1/2',[95,235,700,340]],
+      [10.2,12.3,[[775,215],[1080,215],[1080,435]],'√2',[820,235,365,330]],
+      [12.6,14.5,[[1080,435],[1080,485],[990,485]],'√2',[845,495,350,55]]
+    ];
+    for(const [start,end,path,label,target] of itinerary){
+      M.mover(ctx,time,{start,end,path,label});
+      M.arrival(ctx,F.seg(time,end,end+.3),target);
+    }
     ctx.restore();
   }
   H.register('numberSets', { draw });

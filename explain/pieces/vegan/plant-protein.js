@@ -18,7 +18,9 @@
     { id: 'quinoa', name: 'Quinoa', icon: 'quinoa', serving: '1 cup cooked', amount: '185 g', protein: 8 },
   ];
   function draw(ctx, V, o = {}) {
-    o=K.state(o,{labels:'boolean'});
+    const clock=K.number(o.p,{fallback:1,min:0,max:1})*16;
+    // Freeze incidental artwork at its original final pose; only the shared mover runs.
+    o=K.state({...o,p:1,t:16},{labels:'boolean'});
     K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
       if (o.mode === 'complement') {
         const d = Object.assign({ left: 'Legumes', right: 'Grains', leftSub: 'Often rich in lysine', rightSub: 'Often more methionine*', result: 'Essential amino acids', detail: 'Variety across the day' }, o.complement || {});
@@ -70,6 +72,20 @@
             K.scope(ctx,H.labelPart,()=> (K.text(ctx,{...H.ink,text:'~' + Math.max(0, K.number(d.protein)) + ' g protein',x:x + 28,y:y + 204,p:P.progress(p),size: 38,color: C.tealLt})));
           }
         }); });
+        // Three serving lookups. Values are fixed food facts, never counters.
+        // The shared token follows the serving lookup in the empty right gutter.
+        [0,1,4].forEach((index,round)=>{
+          const d=foods[index];if(!d)return;
+          const x=48+(index%3)*400,y=153+Math.floor(index/3)*242,start=1.2+round*4.4;
+          window.EXPLAIN.motion.mover(ctx,clock,{start,end:start+1.4,
+            path:[[x+354,y+76],[x+354,y+132]]});
+          window.EXPLAIN.motion.arrival(ctx,F.seg(clock,start+1.4,start+2),
+            {x:x+18,y:y+122,w:190,h:46});
+          window.EXPLAIN.motion.mover(ctx,clock,{start:start+2,end:start+3.5,
+            path:[[x+354,y+132],[x+354,y+184]]});
+          window.EXPLAIN.motion.arrival(ctx,F.seg(clock,start+3.5,start+4.2),
+            {x:x+18,y:y+166,w:260,h:48});
+        });
         P.leaf(ctx, "label-approximate-values-per-serving-foods-and-brands-vary", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     const {note='Approximate values per serving; foods and brands vary.'}=o;
     if (!o.labels) return;

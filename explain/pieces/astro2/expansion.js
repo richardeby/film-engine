@@ -39,7 +39,14 @@
     })));
   }); }
   function analogy(ctx, s) {
-    const a = K.number(s.scaleFactor,{fallback:1 + A.phase(s),min:1,max:2});
+    // Three causal updates: space grows, its scale-factor value travels to the
+    // observed light, then that wavelength grows. The emitted sample is fixed.
+    // not yet in EXPLAIN.motion: cosmological scale-factor/wavelength schedule.
+    const target=K.number(s.scaleFactor,{fallback:2,min:1,max:2});
+    const rounds=[1.2,5.4,9.6];
+    const space=rounds.reduce((sum,start)=>sum+F.smooth(F.seg(s.clock,start+1.2,start+2)),0)/3;
+    const light=rounds.reduce((sum,start)=>sum+F.smooth(F.seg(s.clock,start+3,start+3.8)),0)/3;
+    const a=F.lerp(1,target,space),wave=F.lerp(1,target,light);
     K.scope(ctx,O.heading,() => (A.title(ctx, s, 'Expansion stretches light', 'Raisin-bread analogy: galaxies are the raisins')));
     bread(ctx, 190, 300, 1, s, 0); bread(ctx, 600, 300, a, s, 1);
     K.scope(ctx,O.arrow,() => (F.arrow(ctx, [[310, 300], [385, 300]], pr(s.p || bd(s.p)), {color: C.tealLt})));
@@ -47,7 +54,7 @@
     K.scope(ctx,{...O.label,id:"Emitted light"},() => (A.text(ctx, s, 'Emitted light', 80, 475)));
     K.scope(ctx,{...O.label,id:"Observed light"},() => (A.text(ctx, s, 'Observed light', 700, 475)));
     for (let k = 0; k < 2; k++) { K.scope(ctx,{...O.region,id:"detail-" + k},() => {
-      const x0 = k ? 700 : 80, lambda = 60 * (k ? a : 1), pts = [];
+      const x0 = k ? 700 : 80, lambda = 60 * (k ? wave : 1), pts = [];
       for (let j = 0; j <= 220; j++) {
         const x = j * 2;
         pts.push([x0 + x, 529 + 22 * Math.sin(F.TAU * (x - s.t * 10) / lambda)]);
@@ -57,10 +64,18 @@
       A.line(ctx, [[x0 + 15, 571], [x0 + 15 + lambda, 571]], C.amber, 3, pr(s.p || bd(s.p)));
       for (const x of [x0 + 15, x0 + 15 + lambda]) K.scope(ctx,{...O.region,id:"detail-" + x},() => (A.line(ctx, [[x, 564], [x, 578]], C.amber, 3, pr(s.p || bd(s.p)))));
     }); }
-    K.scope(ctx,O.text,() => (A.text(ctx, s, `λobs / λemit = aobs / aemit = 1 + z = ${a.toFixed(2)}`, 80, 630, {size: 38})));
+    K.scope(ctx,O.text,() => (A.text(ctx, s, `λobs / λemit = aobs / aemit = 1 + z = ${wave.toFixed(2)}`, 80, 630, {size: 38})));
+    rounds.forEach((start,i)=>{
+      EX.motion.mover(ctx,s.clock,{start,end:start+1.2,path:[[278,300],[600,300]]});
+      EX.motion.arrival(ctx,F.seg(s.clock,start+1.2,start+1.6),{x:600,y:300,r:48});
+      EX.motion.mover(ctx,s.clock,{start:start+2,end:start+3,path:[[600,300],[600,529],[920,529]],
+        label:s.labels?(1+(target-1)*(i+1)/3).toFixed(2):undefined,size:36});
+      EX.motion.arrival(ctx,F.seg(s.clock,start+3,start+3.4),{x:920,y:529,r:28});
+    });
     K.scope(ctx,{...O.label,id:"Analogy: bread has an edge; the universe need not."},() => (A.note(ctx, s, 'Analogy: bread has an edge; the universe need not.')));
   }
   function draw(ctx, V, o = {}) { const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    if(s.mode === 'analogy'){s.clock=K.number(o.t,{min:0,max:16});s.p=1;s.t=16;}
     K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
       skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{s.mode === 'analogy' ? analogy(ctx, s) : hubble(ctx, s);}); }
   K.register('expansion',{draw, speed, redshift});

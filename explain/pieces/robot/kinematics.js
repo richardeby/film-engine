@@ -8,7 +8,8 @@
   'use strict';
   const K=EXPLAIN.kit,P=EXPLAIN.parts, F= FLAT, C = F.C, H = EXPLAIN.robotKit;
   function draw(ctx, V, options = {}) {
-    const o = K.state(options);
+    const time=K.unit(options.p)*16,M=EXPLAIN.motion;
+    const o = K.state({...options,p:1,t:16});
     if(P.build(P.progress(o.p))<=0||o.alpha<=0)return;
     return K.view(ctx,{view:V,alpha:o.alpha*FLAT.ease.out(P.build(P.progress(o.p)))},()=>{
     const l1 = H.length(o.l1, 2), l2 = H.length(o.l2, 1.4), scale = 300 / (l1 + l2), base = [360, 455];
@@ -53,11 +54,25 @@
         const status = !solution.reachable ? 'Target is unreachable' : solution.continuum ? 'Infinitely many angles' : solution.singular ? 'One distinct branch' : 'Two angle solutions';
         P.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "solution-status") ? K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(status),x:790,y:235,p:P.progress(o.p),shadow:true, color: C.tealLt })) : undefined)));
         solution.solutions.forEach((q, i) => { const _partC3568 = P.begin(ctx, i?'second':'first', 'group', undefined); try {
+          // Both angle pairs are fixed facts, visible before the mover highlights them.
           P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('θ₁ = ' + (q.q1 * 180 / Math.PI).toFixed(1) + '°'),x:790,y:325 + i * 155,p:P.progress(o.p),shadow:true, color: i ? C.blueLt : C.tealLt }))));
           P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('θ₂ = ' + (q.q2 * 180 / Math.PI).toFixed(1) + '°'),x:790,y:375 + i * 155,p:P.progress(o.p),shadow:true, color: i ? C.blueLt : C.tealLt }))));
         } finally { P.end(_partC3568); } });
       }
     })));
+    if(inv){
+      const tip=[base[0]+target[0]*scale,base[1]-target[1]*scale];
+      solution.solutions.forEach((q,i)=>{
+        const start=i?8:1.2,arrive=i?9.5:3.2,back=i?10.3:4.1,end=i?11.9:5.7;
+        // One target enters the solver; its returned angles are checked along each rigid chain.
+        M.mover(ctx,time,{start,end:arrive,path:[[tip[0]+22,tip[1]],[735,tip[1]],[770,300+i*155]]});
+        M.arrival(ctx,F.seg(time,arrive,arrive+.4),[780,285+i*155,300,105]);
+        M.mover(ctx,time,{start:back,end,path:[[980,i?575:408],[730,i?575:408],[360,i?550:408]],label:(q.q1*180/Math.PI).toFixed(1)+'°'});
+        const a=H.fk2(q.q1,q.q2,l1,l2),elbow=[base[0]+a.elbow[0]*scale,base[1]-a.elbow[1]*scale];
+        M.mover(ctx,time,{start:end,end:i?14:7.4,path:i?[[360,550],[395,520],[395,490],base,elbow,tip]:[[360,408],base,elbow,tip]});
+        M.arrival(ctx,F.seg(time,i?14:7.4,i?14.5:7.9),{x:tip[0],y:tip[1],r:25});
+      });
+    }
     P.leaf(ctx, "planar-two-link-arm-is-relative-to-link-1", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:'Planar two-link arm • θ₂ is relative to link 1',x:640,y:640,p:P.progress(o.p),shadow:true, align: 'center', color: C.textDim ,role:'annotation',labels:o.labels!==false}))));
     });
   }

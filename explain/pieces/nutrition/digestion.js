@@ -8,7 +8,7 @@
    Geometry, particle numbers and transit times are explicitly not to scale. */
 (function(){
   'use strict';
-  const {nutritionHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
+  const {nutritionHelpers:H,kit:K,parts:P,motion:M}=window.EXPLAIN, F=window.FLAT, C=F.C;
   const anchors={mouth:[580,164],oesophagus:[605,226],stomach:[711,309],liver:[492,301],pancreas:[643,376],small:[617,483],large:[452,500]};
   const route=[[580,164],[603,209],[611,265],[702,300],[690,345],[580,355],[548,387],[585,420],[678,439],[555,460],[681,484],[556,507],[477,536],[452,510],[452,416],[598,408],[757,419],[760,548],[652,585],[650,620]];
   const anchor=(name,V={ox:0,oy:0,s:1})=>F.pt(anchors[name]||anchors.small,V);
@@ -50,10 +50,30 @@
     organs.forEach(([id,fn],i)=>P.part(ctx, id, 'region', () => (H.item(ctx,q,i,organs.length,()=>{
       fn();if(K.hot(q.highlight,{id})){const a=anchors[id];ctx.strokeStyle=F.rgba(C.coral,K.hot(q.highlight,{id}));ctx.lineWidth=4;ctx.beginPath();ctx.arc(a[0],a[1],29+Math.sin(q.t*2)*2,0,F.TAU);ctx.stroke();}
     }))));
-    if(P.build(q.p)>0.95){
-      const u=F.clamp(K.number(o.flow,{fallback:F.mod(q.t/14,1)})), a=F.at(F.poly(F.sample(route,false,12)),u);
-      P.leaf(ctx, "dot", 'mark', () => (K.marker(ctx,{...H.dotInk,x:a[0],y:a[1],rx:7,fill:C.amber})));P.leaf(ctx, "glow", 'mark', () => (F.glow(ctx,a[0],a[1],29,C.amber,0.3)));
-    }
+    // One bolus follows the actual lumen, with a pause at each organ.
+    // Local data is the authored route and its itinerary; motion owns all ink.
+    const itinerary=[
+      {start:1.2,end:3.3,from:0,to:3,at:anchors.stomach},
+      {start:4,end:6.2,from:3,to:7,at:[585,420]},
+      {start:6.9,end:10.2,from:7,to:12,at:[477,536]},
+      {start:10.9,end:14.5,from:12,to:19,at:[650,620]}
+    ];
+    const lumen=F.sample(route,false,12);
+    P.leaf(ctx, "dot", 'mark', () => {
+      if(Number.isFinite(o.flow)){
+        M.mover(ctx,q.clock,{point:M.moverPoint(lumen,F.clamp(o.flow)),echoes:0});
+        return;
+      }
+      for(const leg of itinerary){
+        const path=lumen.slice(leg.from*12,leg.to*12+1);
+        M.mover(ctx,q.clock,{start:leg.start,end:leg.end,path});
+        M.mover(ctx,q.clock,{start:leg.end,end:leg.end+.6,point:path.at(-1),echoes:0});
+      }
+    });
+    P.leaf(ctx, "glow", 'mark', () => {
+      if(Number.isFinite(o.flow))return;
+      for(const leg of itinerary)M.arrival(ctx,F.seg(q.clock,leg.end,leg.end+.6),{x:leg.at[0],y:leg.at[1],r:28});
+    });
     const labels=[
       ['mouth',64,180,'Mouth',null],['oesophagus',900,185,'Oesophagus',null],
       ['liver',64,309,'Liver','Makes bile'],['stomach',900,294,'Stomach',null],
@@ -101,6 +121,7 @@
 })));
   }
   function draw(ctx,V,o={}){const q=K.state(o,{labels:'boolean'});
+    if(o.mode!=='absorption'){q.clock=F.clamp(q.t,0,16);q.p=1;q.t=16;}
     return K.view(ctx,{view:V,alpha:q.alpha,skip:P.build(q.p)<=0||q.alpha<=0},()=>{if(o.mode==='absorption')absorption(ctx,q);else tract(ctx,q,o);});}
   K.register('digestion',{draw,anchor,anchors});
 })();

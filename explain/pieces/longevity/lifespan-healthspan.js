@@ -5,8 +5,11 @@
    Parts: lifespan, healthspan, comparison; each owns band/healthy/limited/label.
    t pulses emphasis, p builds/fades, labels:false keeps content and colour keys, and suppresses annotations. */
 (function(){
-  'use strict';const EX=window.EXPLAIN,H=EX.longevityKit,C=window.FLAT.C,K=EX.kit;
+  'use strict';const EX=window.EXPLAIN,H=EX.longevityKit,F=window.FLAT,C=F.C,K=EX.kit;
   H.register('longevityHealthspan',(ctx,S)=>{
+    const clock=K.unit(S.p)*16;
+    S={...S,p:1};
+    const elapsed=F.smooth(F.seg(clock,1.5,14));
     const compare=S.mode==='compare';
     H.header(ctx,S,compare?'Healthspan within an equal lifespan':'Lifespan and healthspan','Concept diagram | illustrative lengths, not measured years');
     function lane(id,y,fraction,label,split){
@@ -14,8 +17,8 @@
         if(id !== 'comparison' || S.labels !== false) H.text(ctx,S,'label',S.labels === false ? label.split(':')[0] : label,80,y-25);
         H.mark(ctx,S,'band','bar',(q,hot)=>H.box(ctx,80,y,1120,55,C.indigo,hot?C.coral:undefined),id);
         if(split){
-          H.mark(ctx,S,'healthy','bar',(q,hot)=>{ctx.fillStyle=hot?C.coral:C.teal;ctx.fillRect(80,y,1120*fraction,55);},id);
-          H.mark(ctx,S,'limited','bar',(q,hot)=>{ctx.fillStyle=hot?C.coral:C.amber;ctx.fillRect(80+1120*fraction,y,1120*(1-fraction),55);},id);
+          H.mark(ctx,S,'healthy','bar',(q,hot)=>{ctx.fillStyle=hot?C.coral:C.teal;ctx.fillRect(80,y,1120*Math.min(fraction,elapsed),55);},id);
+          H.mark(ctx,S,'limited','bar',(q,hot)=>{ctx.fillStyle=hot?C.coral:C.amber;ctx.fillRect(80+1120*fraction,y,1120*Math.max(0,elapsed-fraction),55);},id);
         }else H.mark(ctx,S,'lived','bar',(q,hot)=>H.box(ctx,80,y,1120,55,hot?C.coral:C.blue),id);
       });
     }
@@ -35,5 +38,9 @@
       H.text(ctx,S,'limited-label','Poor health / limitations',476,634);
     });
     H.annotation(ctx,S,'limits','Simplified continuous spans; health can improve or fluctuate.',48,694,{color:C.textDim});
+    // Total lifetime remains fixed above. This one time cursor lays down the
+    // illustrative health history: good health stops, time alive continues.
+    EX.motion.mover(ctx,clock,{start:1.5,end:14,path:[[80,392.5],[1200,392.5]]});
+    EX.motion.arrival(ctx,F.seg(clock,14,14.7),[80,365,1120,55]);
   });
 })();

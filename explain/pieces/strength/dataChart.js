@@ -54,12 +54,12 @@
     if (o.subtitle||'Linear axes | supplied data') K.text(ctx,{...H.ink,text:o.subtitle||'Linear axes | supplied data',x:60,y:112,p:K.progress(K.number(s.p,H.unit),{i:1,n:2,spread:.42}),color:C.textDim});
 })));
     K.scope(ctx,H.labelPart,()=> (K.text(ctx,{...H.ink,text:o.yLabel||'Value',x:145,y:190,p:P.progress(s.p),color:C.textDim})));
-    plot(ctx,[145,235,980,300],o.data||[],o);
+    const points=plot(ctx,[145,235,980,300],o.data||[],o);
     K.scope(ctx,H.labelPart,()=> (K.text(ctx,{...H.ink,text:o.xLabel||'Time',x:635,y:625,p:P.progress(s.p),align:'center',color:C.textDim})));
     P.leaf(ctx, "note", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     if (s.labels===false) return;
     K.text(ctx,{...H.ink,text:o.note||'Values come from the supplied dataset.',x:60,y:683,p:K.progress(K.number(s.p,H.unit),{i:2,n:3,spread:.42}),color:C.textDim});
-})));});
+})));return points;});
   }
   K.register('dataChart',{draw,plot,clean});
 P.attach(window.EXPLAIN.dataChart, 'dataChart', 3, ['plot']);

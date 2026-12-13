@@ -37,11 +37,15 @@
     return protons;
   }
   function draw(ctx, V, o = {}) {
+    const clock = K.progress(o) * 16;
+    // Build progress is this page's playback input; the complete atom stays put.
+    o = Object.assign({}, o, { p: 1, t: 0 });
     if (!K.enter(ctx, V, o)) return;
     const cloud = o.view === 'cloud', d = cloud ? data({ z: 1, mass: 1 }) : data(o);
     if (d.error) { window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.heading(ctx, d.error, o))); ctx.restore(); return d; }
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (K.heading(ctx, cloud ? 'An atom · the probability picture' : 'An atom · shell bookkeeping', o)));
     const cx = 405, cy = 355;
+    const counted = d.shells.reduce((sum, count, i) => sum + count * F.smooth(F.seg(clock, 3.1 + i * 3.15, 3.8 + i * 3.15)), 0);
     if (cloud) {
       // Exact radial sampling for hydrogen 1s: r/a0 ~ Gamma(3, scale=1/2).
       // Project three-dimensional samples; fixed sample, no electron trajectories.
@@ -56,10 +60,10 @@
        {
         window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, 746, 213, 8, C.tealLt, K.progress(o))));
         window.EXPLAIN.parts.leaf(ctx, "label-hydrogen-1s", 'label', () => (K.label(ctx, 'Hydrogen 1s', 775, 225, window.EXPLAIN.parts.progress(K.stage(o)))));
-        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-probability-density", 'label', () => (K.label(ctx, 'Probability density', 775, 277, window.EXPLAIN.parts.progress(K.stage(o)), { size: 32, color: C.textDim })));
+        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-probability-density", 'label', () => (K.label(ctx, 'Probability density', 775, 277, window.EXPLAIN.parts.progress(K.stage(o)), { size: 36, color: C.textDim })));
         window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, 746, 398, 8, C.coral, K.progress(o))));
         window.EXPLAIN.parts.leaf(ctx, "label-one-proton", 'label', () => (K.label(ctx, 'One proton', 775, 410, window.EXPLAIN.parts.progress(K.stage(o)), { color: C.coral })));
-        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-one-electron-in-this-state", 'label', () => (K.label(ctx, 'One electron in this state', 775, 462, window.EXPLAIN.parts.progress(K.stage(o)), { size: 32, color: C.textDim })));
+        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-one-electron-in-this-state", 'label', () => (K.label(ctx, 'One electron in this state', 775, 462, window.EXPLAIN.parts.progress(K.stage(o)), { size: 36, color: C.textDim })));
       }
       window.EXPLAIN.parts.leaf(ctx, "label-more-accurate-model-no-fixed-electron-path", 'label', () => (K.note(ctx, 'More accurate model: no fixed electron path.', o, 612)));
       window.EXPLAIN.parts.leaf(ctx, "label-dots-sample-probability-not-many-electrons-not-to-scale", 'label', () => (K.note(ctx, 'Dots sample probability, not many electrons. Not to scale.', o)));
@@ -84,13 +88,23 @@
         window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, 748, 251, 8, C.blue, K.progress(o))));
         window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, d.neutrons + ' neutrons (0)', 780, 263, window.EXPLAIN.parts.progress(K.stage(o)))));
         window.EXPLAIN.parts.leaf(ctx, "disc", 'mark', () => (K.disc(ctx, 748, 398, 8, C.tealLt, K.progress(o))));
-        window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, d.electrons + ' electrons (−)', 780, 410, window.EXPLAIN.parts.progress(K.stage(o)))));
-        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-neutral-atom", 'label', () => (K.label(ctx, 'Neutral atom', 780, 462, window.EXPLAIN.parts.progress(K.stage(o)), { size: 32, color: C.textDim })));
+        window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, Math.round(counted) + ' electrons (−)', 780, 410, window.EXPLAIN.parts.progress(K.stage(o)))));
+        if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-neutral-atom", 'label', () => (K.label(ctx, 'Neutral atom', 780, 462, window.EXPLAIN.parts.progress(K.stage(o)), { size: 36, color: C.textDim })));
         if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, (o.symbol ? o.symbol + ' · ' : '') + 'Z = ' + d.z + ' · A = ' + d.mass, 52, 125, window.EXPLAIN.parts.progress(K.stage(o)))));
         if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, 'Shells: ' + d.shells.join(' · '), 65, 603, window.EXPLAIN.parts.progress(K.stage(o, 1, 2)))));
         if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-label", 'label', () => (K.label(ctx, d.illustrative ? 'Illustrative isotope' : 'Selected isotope', 780, 575, window.EXPLAIN.parts.progress(K.stage(o, 1, 2)))));
       }
       window.EXPLAIN.parts.leaf(ctx, "label-bohr-style-simplification-circles-are-not-real-paths", 'label', () => (K.note(ctx, 'Bohr-style simplification · circles are not real paths.', o)));
+      // A shell subtotal travels to the electron tally, not around an orbit.
+      d.shells.forEach((count, i) => {
+        const start = 1.2 + i * 3.15, radius = 73 + 41 * i;
+        const source = [cx + radius * Math.sin(i * .19), cy - radius * Math.cos(i * .19)];
+        EX.motion.arrival(ctx, F.seg(clock, start, start + .3), { x: source[0], y: source[1], r: 23 });
+        EX.motion.mover(ctx, clock, { start, end: start + 1.9,
+          path: [source, [680, source[1]], [680, 398], [748, 398]], label: String(count) });
+        EX.motion.arrival(ctx, F.seg(clock, start + 1.9, start + 2.2), [732, 374, 470, 54]);
+      });
+      EX.motion.arrival(ctx, F.seg(clock, 13.4, 13.7), [768, 429, 300, 50]);
     }
     ctx.restore(); return d;
   }

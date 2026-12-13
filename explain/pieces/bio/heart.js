@@ -57,6 +57,45 @@
       window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (B.line(ctx,[[-8,-18],[7,-7]],B.color(o,id,C.amberCore),5)));
       window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (B.line(ctx,[[-8,18],[7,7]],B.color(o,id,C.amberCore),5))); ctx.restore();
     }))));
+    if(loop&&flow>0){
+      // Two laps of the connected circuits. Existing route dots are fixed
+      // landmarks; a single shared tracer follows their original arrows.
+      const legs=[
+        {at:0,end:1.25,path:[[-90,236],...F.sample(routes[0].pts,false,12),[-110,-75]],target:[-110,-75]},
+        {at:1.25,end:1.95,path:[[-110,-75],...routes[1].pts,[-110,115]],target:[-110,115]},
+        {at:1.95,end:3.05,path:[[-110,115],...F.sample(routes[2].pts,false,12)],target:[-74,-217]},
+        {at:3.05,end:3.65,path:[[-90,-217],[-70,-174],[70,-174],[90,-217]],exchange:'lungs'},
+        {at:3.65,end:4.65,path:[...F.sample(routes[3].pts,false,12),[110,-75]],target:[110,-75]},
+        {at:4.65,end:5.35,path:[[110,-75],...routes[4].pts,[110,115]],target:[110,115]},
+        {at:5.35,end:6.15,path:[[110,115],...F.sample(routes[5].pts,false,12)],target:[74,236]},
+        {at:6.15,end:6.8,path:[[90,236],[70,181],[-70,181],[-90,236]],exchange:'body'},
+      ];
+      // At tight outer bends, keep the larger tracer on the inner edge of
+      // the wide vessel rail, clear of labels and within the original plate.
+      legs.forEach((leg,i)=>{leg.path=leg.path.map(([x,y])=>[
+        i===0?F.clamp(x,-350,0):i===4?F.clamp(x,0,268):x,F.clamp(y,-230,248)]);});
+      for(let lap=0;lap<2;lap++){
+        const start=1+lap*6.8,u=o.clock-start;
+        for(const leg of legs){
+          const travelEnd=leg.end-(leg.target ? .2 : 0),q=F.smooth(F.seg(u,leg.at,travelEnd));
+          const point=EX.motion.moverPoint(leg.path,q);
+          EX.motion.mover(ctx,o.clock,{start:start+leg.at,end:start+leg.end,
+            position:t=>EX.motion.moverPoint(leg.path,F.smooth(F.seg(t-start,leg.at,travelEnd))),
+            alpha:lap===0&&leg.at===0?F.smooth(F.seg(u,0,.25)):
+              lap===1&&leg.end===6.8?1-F.smooth(F.seg(u,6.55,6.8)):1});
+          if(u>=leg.at&&u<leg.end){
+            const rich=leg.exchange==='lungs'?q:leg.exchange==='body'?1-q:+(leg.at>=3.65);
+            // not yet in EXPLAIN.motion: a blood tracer needs an oxygenation
+            // inset; the amber carrier and all travel remain the shared mover.
+            EX.parts.unowned(ctx,()=>K.marker(ctx,{x:point[0],y:point[1],rx:6,
+              fill:EX.motion.mixColor(C.blue,C.coral,rich),
+              alpha:lap===0&&leg.at===0?F.smooth(F.seg(u,0,.25)):
+                lap===1&&leg.end===6.8?1-F.smooth(F.seg(u,6.55,6.8)):1}));
+          }
+          if(leg.target)EX.motion.arrival(ctx,F.seg(u,travelEnd,leg.end),{x:leg.target[0],y:leg.target[1],r:23});
+        }
+      }
+    }
     ctx.restore();
     const edge=(id,target,side)=>{
       const path=F.sample(routes.find(r=>r.id===id).pts,false,12);
@@ -190,7 +229,9 @@
     ]);
   }
   function draw(ctx,V,o) {
-    o=B.state(o);if (!window.EXPLAIN.parts.build(o.p) ||!o.alpha)return;
+    o=B.state(o);
+    if(o.style!=='anatomy'&&o.mode==='circulation')o={...o,clock:F.clamp(o.t,0,16),p:1,t:16};
+    if(!EX.parts.build(o.p)||!o.alpha)return;
     if(o.style==='anatomy')anatomy(ctx,V,o);else map(ctx,V,o);
   }
   K.register('heart',{draw,routes,valves,anatomyRoutes,anatomyValves});

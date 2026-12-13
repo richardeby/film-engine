@@ -33,6 +33,16 @@
       xLabel: 'Frequency (GHz)', yLabel: 'Relative intensity Bν',
       series: [{id:"spectrum",points, color: K.hot(s.highlight,{id:'spectrum',arrays:'map'}) ? C.coral : C.amber}]})));
     const q = xy(peak, 1);
+    // One frequency sample climbs the existing spectrum, then returns its peak
+    // frequency to the readout. The curve and fixed peak value stay visible.
+    // not yet in EXPLAIN.motion: Planck-curve sampling and peak itinerary.
+    const approach=points.filter(p=>p[0]<peak).map(p=>xy(...p));approach.push(q);
+    EX.motion.mover(ctx,s.clock,{start:1.3,end:8.8,path:approach});
+    EX.motion.arrival(ctx,F.seg(s.clock,8.8,9.5),{x:q[0],y:q[1],r:28});
+    EX.motion.mover(ctx,s.clock,{start:8.8,end:9.5,point:q,echoes:0});
+    EX.motion.mover(ctx,s.clock,{start:9.5,end:14,path:[q,[q[0],365],[990,365]],
+      label:s.labels?`${Math.round(peak)} GHz`:undefined,size:36});
+    EX.motion.arrival(ctx,F.seg(s.clock,14,14.5),{x:990,y:365,r:28});
     K.scope(ctx,{...O.region,id:"peak"},() => (A.pop(ctx, q[0], q[1], K.progress(s.p || bd(s.p),{...O.progress,i:1,n:2}), () => { F.glow(ctx, q[0], q[1], 28, C.amber, 0.35); K.marker(ctx,{...O.disk,x:q[0],y:q[1],rx:5,ry:5,fill:C.amberCore,part:O.ellipse}); })));
     K.scope(ctx,O.callout,() => (A.callout(ctx, s, `≈${T.toFixed(1)} K`, 'Blackbody spectrum', q[0], q[1], 830, 267, {color: C.amber})));
     K.scope(ctx,O.callout,() => (A.callout(ctx, s, `Peak ≈${Math.round(peak)} GHz`, 'For intensity per Hz', ...xy(peak * 1.9, planckNu(peak * 1.9, T) / norm), 830, 447, {color: C.coral, i: 1, n: 2})));
@@ -77,6 +87,8 @@
     K.scope(ctx,{...O.label,id:"Synthetic sky pattern; contrast greatly exaggerated."},() => (A.note(ctx, s, 'Synthetic sky pattern; contrast greatly exaggerated.')));
   }
   function draw(ctx, V, o = {}) { const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    // This page supplies build progress, not elapsed time, as its mechanism clock.
+    if(s.mode !== 'sky'){s.clock=16*K.number(o.p,{fallback:1,min:0,max:1});s.p=1;s.t=16;}
     K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
       skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{s.mode === 'sky' ? sky(ctx, s) : spectrum(ctx, s);}); }
   K.register('cmb',{draw, planckNu, peakGHz, field});

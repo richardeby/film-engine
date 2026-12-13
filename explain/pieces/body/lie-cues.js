@@ -7,6 +7,8 @@
 (function(){
   'use strict';const EX=window.EXPLAIN,H=EX.bodyKit,F=window.FLAT,C=F.C;
   H.register('bodyLieCues',(ctx,S)=>{
+    const clock=EX.kit.number(S.t,{min:0,max:16});
+    S={...S,p:1,t:16};
     H.header(ctx,S,'No single reliable lie cue','Bond & DePaulo (2006): pooled judgment accuracy');
     if(S.mode==='cues') {
       [['gaze','Gaze aversion',220],['fidgeting','Fidgeting',640],['posture','Posture',1060]].forEach(([id,label,x],i)=>{
@@ -14,6 +16,12 @@
           H.person(ctx,T,'person',x,443,.86,{gaze:i===0?-1:0,openness:i===2?0:.5,lean:i===1?Math.sin(S.t*2)*.3:0});
           H.text(ctx,T,'caption',label,x,505,{align:'center'});
           H.annotation(ctx,T,'limit','No reliable verdict',x,550,{align:'center',color:C.amberCore});
+          const start=1+i*4.6,side=i===2?-1:1;
+          EX.motion.mover(ctx,clock,{start,end:start+2.9,path:[[x+side*78,245],[x+side*96,315],[x+side*96,455],[x+side*210,455],[x+side*210,540]]});
+          if(S.labels)EX.parts.unowned(ctx,()=>EX.kit.path(ctx,{
+            points:[[x+side*150,562],[x-side*150,562]],stroke:C.amberCore,width:3,trim:true,
+            p:F.smooth(F.seg(clock,start+2.9,start+3.5))*(1-F.smooth(F.seg(clock,start+3.8,start+4.3)))
+          }));
         });
       });
       H.footer(ctx,S,'About 54% correct overall does not validate these cues.');

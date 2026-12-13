@@ -43,7 +43,7 @@
   }
   function payoff(o = {}) { const M = inputs(o); return M.ok ? Object.assign(M, { minimum: schedule(M, 'minimum'), fixed: schedule(M, 'fixed') }) : M; }
   function draw(ctx, V, o = {}) {
-    const S = K.state(o,{labels:'boolean'}), comparison = o.mode === 'payoff', M = comparison ? payoff(o) : compound(o);
+    const time = K.unit(o.p)*16, S = K.state({...o,p:1,t:16},{labels:'boolean'}), comparison = o.mode === 'payoff', M = comparison ? payoff(o) : compound(o);
     H.stage(ctx, V, S, () => {
       if (!M.ok) return H.problem(ctx, S, M);
       if (!comparison) {
@@ -52,14 +52,24 @@
           H.icon(ctx, 'card', 157, 214, C.teal, S.t);
           H.text(ctx, K.format(M.apr,H.percent) + ' APR / 12 = ' + K.format(M.rate,{...H.percent,digits:3}) + ' per month', 270, 221, S, { size: 42 });
         })));
-        const amounts = [M.balance, M.balance * (1 + M.rate), M.balance * Math.pow(1 + M.rate, 2)], names = ['Start', 'After 1 month', 'After 2 months'];
+        const amounts = [M.balance, M.balance + M.firstInterest*F.smooth(F.seg(time,6.5,7.5)), M.balance*(1+M.rate) + M.secondInterest*F.smooth(F.seg(time,12.5,13.5))], names = ['Start', 'After 1 month', 'After 2 months'];
         amounts.forEach((v, i) => K.scope(ctx,{id:String(['initial','after-month-1','after-month-2'][i]),kind:'group'},()=> (H.part(ctx, S, i + 1, 4, () => {
           const x = 60 + i * 410;
           H.panel(ctx, x, 326, 340, 158, i ? C.amber : C.teal, i === 2 && window.EXPLAIN.parts.hot(null,S.highlight === 'interest') ? S.emphasis : 0);
           H.text(ctx,names[i],x + 170,372,S,H.center);
-          H.text(ctx, K.format(v,{...H.moneyFixed,digits:2,minDigits:2}), x + 170, 441, S, { align: 'center', size: 44, color: i ? C.amber : C.tealLt });
-          if (i < 2) H.flow(ctx, [x + 349, 408], [x + 398, 408], S, C.amber, i * .3);
+          // not yet in EXPLAIN.kit: an uncomputed balance has an empty full-size result slot.
+          const reveal=i ? F.smooth(F.seg(time,i===1?6.5:12.5,i===1?7:13)) : 1;
+          ctx.save();if(reveal<1){ctx.beginPath();ctx.rect(x+15,400,310,55*reveal);ctx.clip();}
+          H.text(ctx, K.format(v,{...H.moneyFixed,digits:2,minDigits:2}), x + 170, 441, S, { align: 'center', size: 44, color: i ? C.amber : C.tealLt });ctx.restore();
+          if (i < 2) K.scope(ctx,{id:'flow',kind:'edge',mode:'leaf'},()=>F.arrow(ctx,[[x+349,408],[x+398,408]],1,{color:C.amber,width:3,head:9}));
         }))));
+        for(let i=0;i<2;i++){
+          const at=1.5+i*6,x=60+i*410,target=640+i*410;
+          EX.motion.mover(ctx,time,{start:at,end:at+2.8,path:[[x+325,408],[x+398,408],[x+405,280],[1090,280],[1090,248]]});
+          EX.motion.arrival(ctx,F.seg(time,at+2.8,at+3.2),{x:270,y:177,w:920,h:67});
+          EX.motion.mover(ctx,time,{start:at+3.2,end:at+5,path:[[1090,275],[target,275],[target,300]],label:K.format(i?M.secondInterest:M.firstInterest,{...H.moneyFixed,digits:2,minDigits:2})});
+          EX.motion.arrival(ctx,F.seg(time,at+5,at+6),{x:470+i*410,y:326,w:340,h:158});
+        }
         H.call(ctx, S, { x: 810, y: 484, lx: 500, ly: 550, side: 'left', text: 'Month 1 interest: ' + K.format(M.firstInterest,{...H.moneyFixed,digits:2,minDigits:2}) });
         H.call(ctx, S, { x: 1220, y: 484, lx: 1210, ly: 550, side: 'left', text: 'Month 2 interest: ' + K.format(M.secondInterest,{...H.moneyFixed,digits:2,minDigits:2}) });
         H.note(ctx, 'Unpaid interest joins the balance; the next charge includes it.', 625, S);

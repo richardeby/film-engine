@@ -28,19 +28,28 @@
     return { parents: cross.slice(), rows, cols, cells, genotypes, phenotypes, total: rows.length * cols.length, di };
   }
   function draw(ctx, V, options = {}) {
-    H.draw(ctx, V, options, (o) => {
+    H.draw(ctx, V, { ...options, p:1, t:16 }, (o) => {
+      const F=window.FLAT, M=window.EXPLAIN.motion, time=K.unit(options.p,1)*16;
       const fallback = o.mode === 'di' ? ['AaBb', 'AaBb'] : ['Aa', 'Aa'];
       let data; try { data = square(o.cross || fallback); } catch (_) { data = square(fallback); }
       const di = data.di, n = data.rows.length, size = di ? 112 : 170, x0 = 155, y0 = di ? 214 : 257;
+      const span=12.8/(n*n);
       const colors = { dominant: C.teal, recessive: C.blue, both: C.teal, first: C.blue, second: C.dusk, neither: C.tealDk };
       window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, di ? 'A two-gene Punnett square' : 'Dominant and recessive alleles', data.parents.join(' × ') + '  |  Expected probabilities, not a guaranteed litter')));
       data.cols.forEach((g, i) => window.EXPLAIN.parts.part(ctx, "column-gamete-" + g, 'label', () => (window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.content(ctx, o, g, x0 + (i + 0.5) * size, y0 - 20, { align: 'center' }))))));
       data.rows.forEach((g, j) => window.EXPLAIN.parts.part(ctx, "row-gamete-" + g, 'label', () => (window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.content(ctx, o, g, x0 - 24, y0 + (j + 0.5) * size + 12, { align: 'right' }))))));
       data.cells.forEach((row, j) => window.EXPLAIN.parts.part(ctx, 'row-' + (j + 1), 'row', () => (row.forEach((cell, i) => {
         const p = H.build(o, j * n + i, n * n), x = x0 + (i + 0.5) * size, y = y0 + (j + 0.5) * size;
+        const start=1.2+(j*n+i)*span, at=start+span*.7;
+        const growth=F.smooth(F.seg(time,at,at+span*.16));
         window.EXPLAIN.parts.leaf(ctx, cell.phenotype, 'group', () => (H.pop(ctx, x, y, p, () => {
           window.EXPLAIN.parts.leaf(ctx, cell.phenotype, 'mark', () => (H.box(ctx, -size / 2 + 3, -size / 2 + 3, size - 6, size - 6, colors[cell.phenotype], H.level(o, cell.phenotype) || H.level(o, cell.genotype) ? C.coral : C.blueLt, 17)));
+          // not yet in EXPLAIN.kit: reveal a computed full-size genotype
+          // through its cell's rising clip, without shrinking the lettering.
+          ctx.save();
+          if(growth<1){ctx.beginPath();ctx.rect(-size/2+3,-size/2+3,size-6,(size-6)*growth);ctx.clip();}
           window.EXPLAIN.parts.leaf(ctx, "label-genotype", 'label', () => (H.content(ctx, Object.assign({}, o, { p: 1 }), cell.genotype, 0, 13, { align: 'center', size: di ? 36 : 46 })));
+          ctx.restore();
         })));
       }))));
       const traitAnchor = (id) => {
@@ -70,6 +79,19 @@
         window.EXPLAIN.parts.leaf(ctx, "label", 'label', () => (H.text(ctx, o, 'Genotypes: ' + Object.entries(data.genotypes).map(([g, c]) => g + ' ' + c + '/4').join('   '), 48, 642)));
         window.EXPLAIN.parts.leaf(ctx, "label-dominant-does-not-mean-better-stronger-or-more-common", 'label', () => (H.note(ctx, o, 'Dominant does not mean better, stronger or more common.')));
       }
+      // Pair one column and row heading, then carry that combination into its
+      // result slot. Fixed probabilities and the whole grid remain readable.
+      data.cells.forEach((row,j)=>row.forEach((cell,i)=>{
+        const x=x0+(i+.5)*size,y=y0+(j+.5)*size,start=1.2+(j*n+i)*span;
+        const rail=y-(di?34:57), left=x0-71;
+        M.mover(ctx,time,{start,end:start+span*.28,
+          path:[[x,y0-80],[left,y0-80],[left,rail]]});
+        M.mover(ctx,time,{start:start+span*.28,end:start+span*.38,point:[left,rail],echoes:0});
+        M.mover(ctx,time,{start:start+span*.38,end:start+span*.7,
+          path:[[left,rail],[x,rail]],label:cell.genotype});
+        M.arrival(ctx,F.seg(time,start+span*.7,start+span*.86),
+          {x:x-size/2+3,y:y-size/2+3,w:size-6,h:size-6});
+      }));
     });
   }
   K.register('genetics', { draw, gametes, square });

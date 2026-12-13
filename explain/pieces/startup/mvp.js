@@ -4,8 +4,10 @@
    Parts: assumption, product (owns request/button), manual-service, evidence,
    request-service, service-evidence, title, note. No invented conversion rate. */
 (function(){'use strict';
-  const E=window.EXPLAIN,C=window.FLAT.C,H=E.startupKit, K=E.kit;
+  const E=window.EXPLAIN,F=window.FLAT,C=F.C,H=E.startupKit, K=E.kit,M=E.motion;
   function draw(ctx,V,o={}){H.stage(ctx,V,o,S=>{
+    const time=S.p*16;
+    S={...S,p:1,t:16};
     H.heading(ctx,S,'Minimum viable product','Enough product to test one important assumption.');
     H.part(ctx,S,'assumption','card',(q,h)=>{
       H.panel(ctx,56,160,1168,76,C.amber,q,h,S.t);
@@ -39,5 +41,15 @@
     H.arrow(ctx,S,'request-service',[[420,440],[450,440]]);
     H.arrow(ctx,S,'service-evidence',[[826,440],[856,440]]);
     H.note(ctx,S,['Fictional experiment; agree on a useful measure in advance.','Minimum scope does not excuse unsafe or unusable service.']);
+    // The request passes through the two original arrows. Stage arrivals
+    // show handling and observation; no fictional conversion tally is added.
+    const legs=[{start:1.2,end:4,path:[[104,432],[236,432]]},
+      {start:5,end:8.5,path:[[236,432],[405,432],[405,440],[450,440],[468,440],[468,520],[640,520]]},
+      {start:9.5,end:13.5,path:[[640,520],[812,520],[812,440],[856,440],[874,440],[874,520],[1044,520]]}];
+    legs.forEach((leg,i)=>{
+      M.mover(ctx,time,leg);
+      M.mover(ctx,time,{start:leg.end,end:leg.end+1,point:leg.path.at(-1),echoes:0});
+      M.arrival(ctx,F.seg(time,leg.end,leg.end+.65),i===0?[80,455,312,70]:i===1?[458,278,364,312]:[864,278,360,312]);
+    });
   });}K.register('startupMVP',{draw});
 })();

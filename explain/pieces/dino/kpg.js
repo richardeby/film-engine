@@ -37,6 +37,8 @@
     ctx.restore();
   }
   function draw(ctx,V,o={}){
+    const clock=K.number(o.t,{min:0,max:16});
+    o={...o,p:1,t:16};
     if(!H.begin(ctx,V,o))return;
     const p=H.progress(o),t=H.time(o),phase=K.unit(o.phase,1);
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'K–Pg extinction · 66 million years ago',o.view==='survivors'?'Some lineages survived; survival was selective.':'Chicxulub impact → worldwide environmental disruption',o)));
@@ -80,10 +82,29 @@
         const q=window.EXPLAIN.parts.progress(F.stagger(p,i,4)),x=630,y=160+i*119;
         window.EXPLAIN.parts.leaf(ctx, a[0], 'group', () => (H.pop(ctx,x,y,q,()=>{
           window.EXPLAIN.parts.leaf(ctx, "box", 'mark', () => (H.box(ctx,0,0,585,94,F.rgba(C.ink,0.45))));window.EXPLAIN.parts.leaf(ctx, a[0], 'mark', () => (H.emphasis(ctx,0,0,585,94,H.hi(o,a[0]),t)));
-          {window.EXPLAIN.parts.leaf(ctx, "label-a-1", 'label', () => (H.label(ctx,a[1],22,37,1)));window.EXPLAIN.parts.leaf(ctx, "label-a-2", 'label', () => (H.label(ctx,a[2],22,79,1,{color:C.textDim})));}
+          {window.EXPLAIN.parts.leaf(ctx, "label-a-1", 'label', () => (H.label(ctx,a[1],22,37,1)));window.EXPLAIN.parts.leaf(ctx, "label-a-2", 'label', () => {
+            // not yet in EXPLAIN.kit: full-size consequence text clipped by its arrival clock.
+            const growth=F.smooth(F.seg(clock,4.4+i*2.6,5.2+i*2.6));
+            ctx.save();
+            if(growth<1){ctx.beginPath();ctx.rect(16,45,560*growth,46);ctx.clip();}
+            H.label(ctx,a[2],22,79,1,{color:C.textDim});ctx.restore();
+          });}
           if(i<3)window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,[[290,98],[290,115]],1,{color:C.tealLt,width:3,head:7})));
         })));
       }); });
+      // The causal signal lands at each card before its consequence grows.
+      // In the card it takes the empty right margin; between cards it follows
+      // the original central arrows, keeping both text lines unobstructed.
+      E.motion.mover(ctx,clock,{start:1.2,end:2.6,path:[[130,155],[210,285]]});
+      E.motion.arrival(ctx,F.seg(clock,2.6,3.2),{x:210,y:285,r:65});
+      E.motion.mover(ctx,clock,{start:3.2,end:4.4,path:[[245,300],[590,300],[610,270],[630,250]]});
+      for(let i=0;i<4;i++){
+        const arrival=4.4+i*2.6,y=160+i*119;
+        E.motion.arrival(ctx,F.seg(clock,arrival,arrival+.8),{x:630,y,w:585,h:94});
+        if(i<3)E.motion.mover(ctx,clock,{start:arrival+.8,end:arrival+2.6,
+          path:[[1224,y+47],[1224,y+106],[920,y+106],[920,y+112],
+            [1224,y+112],[1224,y+166]]});
+      }
       if(o.labels!==false){
         window.EXPLAIN.parts.leaf(ctx, "label-chicxulub", 'label', () => (H.label(ctx,'Chicxulub',350,185,p)));window.EXPLAIN.parts.leaf(ctx, "label-yucat-n-mexico", 'label', () => (H.label(ctx,'Yucatán, Mexico',350,233,p,{color:C.textDim})));
         window.EXPLAIN.parts.leaf(ctx, "leader", 'mark', () => (H.leader(ctx,[[210,285],[325,270],[340,248]],p,C.amber)));

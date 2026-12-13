@@ -39,14 +39,28 @@
       ctx.save(); ctx.setLineDash([8, 7]);
       K.scope(ctx,{...O.ref,id:'photon'},() => (K.marker(ctx,{...O.disk,x:cx,y:cy,rx:r * 1.5,ry:r * 1.5,fill:null,stroke:C.coral,width:3 + 3 * K.hot(s.highlight,{id:'photon',arrays:'map'})})));
       ctx.restore();
-      const a = s.t * 0.7; // a symbolic light marker, not a stable photon population.
-      F.glow(ctx, cx + r * 1.5 * Math.cos(a), cy + r * 1.5 * Math.sin(a), 15, C.amber, 0.5);
+      // The former orbiting glow is replaced by the shared, unowned light mover.
     })));
     K.scope(ctx,{...O.region,id:"horizon"},() => (A.pop(ctx, cx, cy, K.progress(s.p || bd(s.p),{...O.progress,i:2,n:4}), () => {
       K.scope(ctx,{...O.ref,id:'horizon'},() => (K.marker(ctx,{...O.disk,x:cx,y:cy,rx:r,ry:r,fill:C.ink,stroke:K.hot(s.highlight,{id:'horizon',arrays:'map'}) ? C.coral : C.tealLt})));
       K.scope(ctx,{...O.route,id:'radius'},() => (A.line(ctx, [[cx, cy], [cx + r, cy]], K.hot(s.highlight,{id:'radius',arrays:'map'}) ? C.coral : C.tealLt, 3)));
       K.marker(ctx,{...O.disk,x:cx,y:cy,rx:3,ry:3,part:O.ellipse});
     })));
+    // not yet in EXPLAIN.motion: Schwarzschild coordinate itinerary (schematic,
+    // not a ray trace). One near-circular passage then inward crossing; no reset.
+    const lightPath = Array.from({length:97},(_,i)=>{
+      const u=i/96, angle=-Math.PI/2+u*F.TAU;
+      return [cx+1.5*r*Math.cos(angle),cy+1.5*r*Math.sin(angle)];
+    });
+    EX.motion.mover(ctx,s.clock,{start:1.4,end:4,path:[[cx-170,cy-100],[cx-115,cy-100],lightPath[0]]});
+    EX.motion.arrival(ctx,F.seg(s.clock,4,4.4),{x:cx,y:cy,r:1.5*r});
+    EX.motion.mover(ctx,s.clock,{start:4,end:10.5,path:lightPath,ease:'linear'});
+    EX.motion.mover(ctx,s.clock,{start:10.5,end:11.7,path:[lightPath.at(-1),[cx,cy-r]]});
+    EX.motion.mover(ctx,s.clock,{start:11.7,end:14.3,sample:time=>({
+      point:EX.motion.moverPoint([[cx,cy-r],[cx+12,cy-12]],F.smooth(F.seg(time,11.7,14.3))),
+      scale:1-F.smooth(F.seg(time,12.8,14.3))
+    })});
+    EX.motion.arrival(ctx,F.seg(s.clock,11.7,12.3),{x:cx,y:cy,r});
     K.scope(ctx,{...O.ref,id:"Accretion disk"},() => (A.callout(ctx, s, 'Accretion disk', 'Hot orbiting gas', 294, 263, 56, 188, {color: C.amber, i: 0, n: 4})));
     K.scope(ctx,{...O.ref,id:"Event horizon"},() => (A.callout(ctx, s, 'Event horizon', 'No escape to outside', cx + 0.6 * r, cy - 0.8 * r, 820, 190, {i: 1, n: 4})));
     K.scope(ctx,{...O.ref,id:"Photon sphere"},() => (A.callout(ctx, s, 'Photon sphere', 'r = 1.5 Rs; unstable', cx + 78, cy, 820, 345, {color: C.coral, i: 2, n: 4})));
@@ -79,6 +93,8 @@
     K.scope(ctx,{...O.label,id:"Deformation and arrows exaggerated; not to scale."},() => (A.note(ctx, s, 'Deformation and arrows exaggerated; not to scale.')));
   }
   function draw(ctx, V, o = {}) { const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    // The page clock drives one light path; the anatomy is complete and still.
+    if(s.mode !== 'tides'){s.clock=K.number(o.t,{min:0,max:16});s.p=1;s.t=16;}
     K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
       skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{s.mode === 'tides' ? tides(ctx, s) : structure(ctx, s);}); }
   K.register('blackHole',{draw, radii, tidalRatio});

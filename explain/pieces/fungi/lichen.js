@@ -4,8 +4,10 @@
    lower-cortex,rhizines}, light, title, qualification.
    t moves direction dots. Not all lichens share these layers; not just two species. */
 (function(){
-  'use strict';const C=window.FLAT.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
-  function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
+  'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
+  function draw(ctx,V,o={}){H.draw(ctx,V,{...o,p:1,mechanism:true},a=>{
+    const M=window.EXPLAIN.motion,time=K.number(a.t,{min:0,max:16});
+    const rounds=[1.2,5.6,10];
     H.title(ctx,a,'Lichens: living partnerships','A fungus with a photosynthetic alga or cyanobacterium');
     H.part(ctx,a,'thallus','group',b=>{
       H.part(ctx,b,'upper-cortex','region',d=>{
@@ -25,6 +27,12 @@
         H.call(ctx,d,'label','Anchoring hyphae',594,551,810,540);});
     });
     H.flow(ctx,a,'light',[[379,168],[379,221]],'Light',457,196,C.amber);
+    for(const start of rounds){
+      M.mover(ctx,time,{start,end:start+1.4,path:[[379,168],[379,221],[362,303]]});
+      M.arrival(ctx,F.seg(time,start+1.4,start+2),{x:362,y:330,r:30});
+      M.mover(ctx,time,{start:start+2,end:start+3.3,path:[[362,330],[390,390],[515,416]],label:a.labels?'Sugars':null});
+      M.arrival(ctx,F.seg(time,start+3.3,start+4.1),[145,360,535,130]);
+    }
     H.note(ctx,a,'Partner supplies sugars; fungus gives structure and shelter.','Layered example, not to scale; other microbes may occur.');
   });}K.register('fungiLichen',{draw});
 })();

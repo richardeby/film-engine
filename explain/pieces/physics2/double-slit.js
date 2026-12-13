@@ -31,7 +31,9 @@
     return out;
   }
   function draw(ctx, V, o = {}) {
-    const s = H.begin(ctx, V, o), m = model(o);
+    const clock=K.unit(o.p)*16;
+    const s = H.begin(ctx, V, {...o,p:1,t:16}), m = model(o), samples=hits(o);
+    const first=Math.max(0,samples.length-3);
     H.leaf(ctx, "title", 'title', () => (H.header(ctx, s, 'Two slits, one detection at a time', m.D === 1 ? 'Distinguishable paths: no interference cross term' : m.D === 0 ? 'Indistinguishable paths: interference remains' : 'Partial path information reduces fringe visibility')));
     H.part(ctx, s, 0, 4, () => {
       H.reference(ctx, "source", 'region', () => (H.box(ctx, 85, 325, 80, 65, C.teal)));
@@ -53,12 +55,30 @@
       for (let i = 0; i <= 200; i++) { const u = -1 + i / 100; pts.push([810 + intensity(u, o) * 160, 365 + u * 150]); }
       H.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[810, 215], [810, 515]], C.blueLt, 2)));
       H.leaf(ctx, "line", 'edge', () => (H.line(ctx, pts, C.amber, 4)));
-      for (const [u, x] of hits(o)) H.leaf(ctx, "dot", 'region', () => (H.dot(ctx, 630 + x * 100, 365 + 150 * u, 2.5, C.amberCore)));
+      samples.forEach(([u,x],i)=>H.leaf(ctx,"dot",'region',()=>{
+        const at=4.3+(i-first)*4.5;
+        const radius=i<first?2.5:2.5*F.smooth(F.seg(clock,at,at+.4));
+        if(radius>0)H.dot(ctx,630+x*100,365+150*u,radius,C.amberCore);
+      }));
     })));
     H.reference(ctx, "call", 'label', () => (H.call(ctx, s, m.D > 0 ? 'path tags' : 'two slits', 345, 308, 60, 570)));
     H.reference(ctx, "screen hits", 'label', () => (H.call(ctx, s, 'screen hits', 680, 480, 515, 570)));
     H.reference(ctx, "intensity", 'label', () => (H.call(ctx, s, 'intensity', 970, 365, 965, 570)));
     H.leaf(ctx, "Far-field model; path information matters, not human awareness.", 'label', () => (H.note(ctx, s, 'Far-field model; path information matters, not human awareness.')));
+    // Three samples of the combined intensity become individual screen hits.
+    // This is the distribution-to-detection calculation, not a hidden path
+    // taken by a particle through either slit. The complete wave field stays.
+    for(let i=first;i<samples.length;i++){
+      const start=1.2+(i-first)*4.5,at=start+3.1,[u,x]=samples[i];
+      const curve=Array.from({length:81},(_,j)=>{
+        const v=u*j/80;return [810+intensity(v,o)*160,365+150*v];
+      });
+      window.EXPLAIN.motion.mover(ctx,clock,{start,end:start+1.6,path:curve,ease:'linear'});
+      const pick=curve[curve.length-1],hit=[630+x*100,365+150*u];
+      window.EXPLAIN.motion.arrival(ctx,F.seg(clock,start+1.6,start+2),{x:pick[0],y:pick[1],r:22});
+      window.EXPLAIN.motion.mover(ctx,clock,{start:start+2,end:at,path:[pick,hit],label:'+1'});
+      window.EXPLAIN.motion.arrival(ctx,F.seg(clock,at,at+.6),{x:hit[0],y:hit[1],r:18});
+    }
     ctx.restore();
   }
   H.register('doubleSlit', { draw, model, intensity, hits });

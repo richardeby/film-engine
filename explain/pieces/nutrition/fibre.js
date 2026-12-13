@@ -6,11 +6,13 @@
    No claim that either category acts identically in everyone. */
 (function(){
   'use strict';
-  const {nutritionHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
+  const {nutritionHelpers:H,kit:K,parts:P,motion:M}=window.EXPLAIN, F=window.FLAT, C=F.C;
   function draw(ctx,V,o={}){
     const q=K.state(o,{labels:'boolean'});
+    const clock=F.clamp(q.t,0,16);q.p=1;q.t=16;
     return K.view(ctx,{view:V,alpha:q.alpha,skip:P.build(q.p)<=0||q.alpha<=0},()=>{
-    const gel=F.clamp(K.number(o.gel,{fallback:1})),bulk=F.clamp(K.number(o.bulk,{fallback:1}));
+    const gel=F.clamp(K.number(o.gel,{fallback:1}))*(F.smooth(F.seg(clock,3,3.8))+F.smooth(F.seg(clock,6.5,7.3)))/2,
+      bulk=F.clamp(K.number(o.bulk,{fallback:1}))*(F.smooth(F.seg(clock,10,10.8))+F.smooth(F.seg(clock,13.5,14.3)))/2;
     K.scope(ctx,H.titlePart,()=> (K.scope(ctx,H.titlePart,()=>{
     if (q.labels===false) return;
     K.text(ctx,{...H.titleInk,text:'Fibre: different properties, different jobs',p:P.progress(q.p)});
@@ -48,6 +50,15 @@
       K.text(ctx,{...H.ink,x:x+24,p:P.progress(p),...caption})));
       }
     }))));
+    // Four water encounters, one at a time: two gel changes, then two bulk changes.
+    // These are qualitative blends, never a numerical dose-response claim.
+    for(let round=0;round<4;round++){
+      const start=1.2+round*3.5,x=round<2?48:656;
+      const path=[[x+156,385],[x+190,367],[x+230,345],[x+290,328]];
+      M.mover(ctx,clock,{start,end:start+1.8,path:F.sample(path,false,12)});
+      M.arrival(ctx,F.seg(clock,start+1.8,start+2.6),round<2?
+        {x:x+122,y:251,w:332,h:151}:{x:x+241,y:288,w:120,h:82});
+    }
     P.leaf(ctx, "label-many-fibres-feed-gut-microbes-foods-contain-mixtures", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     if (q.labels===false) return;
     K.text(ctx,{...H.noteInk,text:'Many fibres feed gut microbes; foods contain mixtures.',p:P.progress(q.p)});

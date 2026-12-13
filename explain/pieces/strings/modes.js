@@ -22,7 +22,11 @@
   }
   function draw(ctx, V, o = {}) {
     K.stage(ctx, V, o, s => {
-      const closed = o.kind === 'closed', phase = H.num(o.phase, s.t * 2);
+      const clock = F.clamp(s.t,0,16), closed = o.kind === 'closed';
+      s.p = 1;
+      // Rest in the original 16-second pose. One excitation, then two cycles
+      // of one schematic standing wave; the other two patterns stay still.
+      const rest = H.num(o.phase,32);
       K.title(ctx, s, 'The string idea: modes look like particles', closed ?
         'Closed strings form loops; patterns here are schematic' : 'Open strings have two ends; patterns here are schematic');
       ['a', 'b', 'c'].forEach((id, i) => K.part(ctx, s, 'mode-' + id, 'card', q => {
@@ -30,6 +34,8 @@
         K.box(ctx, q, x, 172, 364, 346, C.indigo);
         K.content(ctx, q, 'name', 'Mode ' + id.toUpperCase(), cx, 222, { align: 'center', size: 40 });
         K.part(ctx, q, 'string', 'region', r => {
+          const start = 1.1 + i * 4.5;
+          const phase = rest + (Number.isFinite(o.phase) ? 0 : 2*F.TAU*F.smooth(F.seg(clock,start+1.4,start+3.9)));
           const pts = points(closed ? 'closed' : 'open', i + 1, phase, cx, 354);
           K.line(ctx, r, pts, [C.tealLt, C.blueLt, C.amber][i], 7);
           if (!closed) for (const index of [0, pts.length - 1]) K.dot(ctx, r, ...pts[index], 6, C.text);
@@ -39,6 +45,15 @@
       K.label(ctx, s, 'idea', 'Different states can give different particle properties.', 56, 576);
       K.note(ctx, s, 'Vibration analogy; no physical size or speed is shown.');
       K.status(ctx, s);
+      ['a','b','c'].forEach((id,i) => {
+        const start = 1.1+i*4.5, cx = 238+i*402;
+        const route = points(closed?'closed':'open',i+1,rest,cx,354).slice(0,49);
+        EX.motion.mover(ctx,clock,{start,end:start+1.4,sample:time => ({
+          point:EX.motion.moverPoint(route,F.smooth(F.seg(time,start,start+1.4))),
+          alpha:F.smooth(F.seg(time,start,start+.18)) * (1-F.smooth(F.seg(time,start+1.25,start+1.4)))
+        })});
+        EX.motion.arrival(ctx,F.seg(clock,start+1.4,start+1.7),{x:cx-151,y:238,w:302,h:232});
+      });
     });
   }
   H.register('stringsModes', { draw, points });

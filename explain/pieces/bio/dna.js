@@ -24,16 +24,30 @@
     });
   }
   function draw(ctx,V,o) {
-    o=B.state(o); if (!window.EXPLAIN.parts.build(o.p) ||!o.alpha) return;
+    o=B.state(o); const clock=F.clamp(o.t,0,16);
+    // Keep the complete helix at its original 16-second pose. Three readings
+    // of a template base produce its complement; this is not replication.
+    o={...o,p:1,t:16,turn:B.number(o.turn,7.2)};
+    if (!o.alpha) return;
     const rows=model(o); B.begin(ctx,V,o);
+    const pairs=rows.filter(r=>Math.abs(r.y)>60&&r.open===0).filter((r,i)=>i===1||i===2||i===3);
     // Rungs behind backbones; the half at the viewer's side is drawn last.
     rows.forEach((r,i)=>window.EXPLAIN.parts.items(ctx, String('bases'), 'region', i, () => (B.part(ctx,o,i,rows.length,r.x,0,()=>{
       const y0=r.y,y1=-r.y;
-      const halves=[{y:y0,b:r.base},{y:y1,b:r.mate}];
+      const halves=[{y:y0,b:r.base},{y:y1,b:r.mate,mate:true}];
       if(r.z<0) halves.reverse();
       for(const h of halves) { const _partToken2 = window.EXPLAIN.parts.begin(ctx, String('bases'), 'group'); try {
         const sign=h.y<0?-1:1, tip=F.lerp(0,h.y-sign*35,r.open);
-        EX.parts.semantic(ctx,"bases",()=>(window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (B.line(ctx,[[r.x,h.y],[r.x,tip]],B.color(o,'bases',colors[h.b]),8)))));
+        EX.parts.semantic(ctx,"bases",()=>window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => {
+          const index=pairs.indexOf(r),start=1.4+index*4.4;
+          const growth=h.mate&&index>=0?F.smooth(F.seg(clock,start+2.4,start+3.4)):1;
+          // Guanine is already coral, so its native highlight needs contrast.
+          const color=h.b==='G'?F.mixHex(colors[h.b],C.amber,0.8*B.hot(o,'bases')):B.color(o,'bases',colors[h.b]);
+          // The full rung is a quiet scaffold from frame one. The returning
+          // complementary base causes its own half to fill from the join.
+          if(growth<1)B.line(ctx,[[r.x,h.y],[r.x,tip]],F.rgba(color,.28),8);
+          if(growth>0)B.line(ctx,[[r.x,F.lerp(tip,h.y,growth)],[r.x,tip]],color,8);
+        }));
         if (Math.abs(y0)>52) window.EXPLAIN.parts.leaf(ctx, "label-h-b", 'label', () => (B.text(ctx,h.b,r.x+22,h.y*0.65+12,colors[h.b],36)));
       } finally { window.EXPLAIN.parts.end(_partToken2); } }
       if(r.open>0 && r.open<1) {
@@ -64,6 +78,22 @@
       if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-a-pairs-with-t", 'label', () => (B.text(ctx,'A pairs with T',-225,235,C.text,36)));
       if (o.labels !== false) window.EXPLAIN.parts.leaf(ctx, "label-c-pairs-with-g", 'label', () => (B.text(ctx,'C pairs with G',225,235,C.text,36)));
     }
+    pairs.forEach((r,i)=>{
+      const start=1.4+i*4.4,x=r.x-34,from=[x,r.y*.65],to=[x,-r.y*.65];
+      ctx.save();ctx.font=F.font(36,600);const width=ctx.measureText(r.mate).width+24;ctx.restore();
+      EX.motion.mover(ctx,clock,{start,end:start+3.4,
+        alpha:1-F.smooth(F.seg(clock,start+3.15,start+3.4)),sample:t=>{
+        const move=F.smooth(F.seg(t,start+.6,start+2.4));
+        return {point:EX.motion.moverPoint([from,[x,0],to],move),
+          label:t<start+.6?null:r.mate,
+          width:F.lerp(28,width,F.smooth(F.seg(t,start+.6,start+.9))),
+          height:F.lerp(28,46,F.smooth(F.seg(t,start+.6,start+.9))),
+          scale:F.smooth(F.seg(t,start,start+.25))*(1-F.smooth(F.seg(t,start+3.1,start+3.4))),
+          textAlpha:F.smooth(F.seg(t,start+.6,start+.9))*(1-F.smooth(F.seg(t,start+2.9,start+3.1)))};
+      }});
+      EX.motion.arrival(ctx,F.seg(clock,start+.6,start+.95),{x:r.x,y:r.y*.65,r:22});
+      EX.motion.arrival(ctx,F.seg(clock,start+2.4,start+2.85),{x:r.x,y:-r.y*.65,r:22});
+    });
     ctx.restore();
     const opened=K.unit(o.unzip,0)>0, first=rows[0], last=rows[rows.length-1];
     const paired=rows.find(r=>r.open<0.05);

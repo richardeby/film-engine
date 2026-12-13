@@ -14,9 +14,15 @@
     ctx.restore();
   }
   function draw(ctx,V,o={}){
+    const clock=H.progress(o)*16;
+    o={...o,p:1,t:16};
     if(!H.begin(ctx,V,o))return;
     const p=H.progress(o),t=H.time(o),stage=F.clamp(K.num(o.stage,2),0,4);
     const burial=F.seg(stage,0,1),mineral=F.seg(stage,1,2),lift=F.seg(stage,2,3),expose=F.seg(stage,3,4);
+    // Three deliveries progressively fill the existing pore groups. The fixed
+    // stage-2 cutaway and scattered groundwater remain a schematic context.
+    const filling=[0,1,2].map(round=>F.smooth(F.seg(clock,4+round*4,5+round*4)));
+    const filled=(filling[0]*6+filling[1]*5+filling[2]*5)/16;
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.heading(ctx,'How a body fossil can form','One possible pathway · cutaway, not a time scale',o)));
     stages.forEach((name,i)=>{ return window.EXPLAIN.parts.part(ctx, name.toLowerCase(), 'node', () => {
       const x=130+i*250,q=window.EXPLAIN.parts.progress(F.stagger(p,i,5));
@@ -45,11 +51,11 @@
       }
       window.EXPLAIN.parts.part(ctx, "bone", 'region', () => (H.pop(ctx,355,by,window.EXPLAIN.parts.progress(F.stagger(p,1,3)),()=>{
         // Original bone outline stays visible while mineral-filled pores appear.
-        bone(ctx,0,0,0.88,F.mixHex(C.blueLt,C.tealLt,mineral*0.65));
+        bone(ctx,0,0,0.88,F.mixHex(C.blueLt,C.tealLt,mineral*filled*0.65));
         for(let i=0;i<16;i++){const _scopeA2600 = window.EXPLAIN.parts.begin(ctx, 'pore-' + (i + 1), 'mark', undefined); try {
 
           const x=-102+(i%8)*29,y=-9+Math.floor(i/8)*18;
-          window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (H.ellipse(ctx,x,y,5,5,mineral>(i/16)?C.teal:C.navy)));
+          window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (H.ellipse(ctx,x,y,5,5,F.mixHex(C.navy,mineral>(i/16)?C.teal:C.navy,filling[i<6?0:i<11?1:2]))));
         
 } finally { window.EXPLAIN.parts.end(_scopeA2600); }
 }
@@ -63,6 +69,13 @@
           const u=F.mod(t*0.18+i/12,1),x=210+i*21;
           window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (H.ellipse(ctx,x,F.lerp(top,by,u),3,3,F.rgba(C.tealLt,mineral))));
         }
+      }
+      if(mineral>0)for(let round=0;round<3;round++){
+        const start=1.4+round*4,px=253+round*87;
+        E.motion.mover(ctx,clock,{start,end:4+round*4,
+          path:[[px-50,top+18],[px-25,top+62],[px,by-22]]});
+        E.motion.arrival(ctx,F.seg(clock,4+round*4,5+round*4),
+          {x:190,y:by-42,w:330,h:84});
       }
       if(lift>0)window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (F.arrow(ctx,[[660,270],[660,95]],lift,{color:C.tealLt,width:4})));
       if(expose>0){

@@ -5,7 +5,8 @@
    Arrows encode selected material routes, not energy recycling or real rates. */
 (function(){
   'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
-  function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
+  function draw(ctx,V,o={}){H.draw(ctx,V,{...o,p:1,mechanism:true},a=>{
+    const M=window.EXPLAIN.motion,time=K.number(a.t,{min:0,max:16}),rounds=[1.1,8];
     H.title(ctx,a,'Fungi recycle nutrients','Decomposer fungi digest outside, then absorb');
     H.part(ctx,a,'litter','region',b=>{
       H.box(ctx,b,125,236,300,99,H.color(b,'litter',C.tealDk),C.tealLt,20);
@@ -32,6 +33,18 @@
     H.linkText(ctx,a,'plant','Plant',980,175,{align:'center'});
     H.flow(ctx,a,'root-uptake',[[1105,482],[1105,406],[1043,406]],'Uptake',1156,457);
     H.flow(ctx,a,'litter-return',[[858,212],[550,212],[467,268]],'Litter returns',655,188);
+    // Keep the original arrows; bypass captions where they occupy a route.
+    const routes=[[[180,488],[180,440],[204,440],[204,360],[180,360],[180,300]],[[390,329],[382,390],[435,390]],
+      [[427,405],[427,431],[342,473],[274,488]],[[435,539],[731,539]],
+      [[1105,482],[1076,482],[1076,406],[1105,406],[1043,406],[980,350]],[[858,212],[550,212],[467,268],[424,286]]];
+    const targets=[[125,236,320,92],[407,374,61,48],[150,450,290,80],[775,492,402,16],
+      [910,205,140,150],[125,236,320,92]];
+    for(const start of rounds)for(let i=0;i<6;i++){
+      const at=start+i*1.1;
+      M.mover(ctx,time,{start:at,end:at+.7,path:routes[i]});
+      if(i===3)M.mover(ctx,time,{start:at+.7,end:at+1.05,point:[640,580],label:a.labels?'Nutrients':null,echoes:0});
+      M.arrival(ctx,F.seg(time,at+.7,at+1.05),targets[i]);
+    }
     H.note(ctx,a,'Some nutrients enter fungal biomass; some return to soil.','Selected routes only. Matter cycles; energy dissipates.');
   });}K.register('fungiDecomposition',{draw});
 })();

@@ -22,13 +22,17 @@
     return { separation, flux: 1 - area / Math.PI, depth: r * r };
   }
   function draw(ctx, V, input = {}) {
-    const o = K.state({...input,p:pr(input.p || bd(input.p))},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
-    const phase = K.number(o.phase,{fallback:F.mod(o.t / 8, 1),min:0,max:1}), r = ratio(o.radiusRatio), s = sample(phase, r);
+    const o = K.state({...input,p:1},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    const phase = K.number(o.phase,{fallback:F.seg(o.t,1.5,14),min:0,max:1}), r = ratio(o.radiusRatio), s = sample(phase, r);
     K.scope(ctx,O.heading,() => (H.heading(ctx, o, 'Finding planets: transit', 'A planet blocks part of the star’s light')));
     H.item(ctx, o, 0, 3, 360, 310, () => {
       K.scope(ctx,{...O.mark,id:"glow"},() => (F.glow(ctx, 0, 0, 175, C.amber, 0.2)));
       K.marker(ctx,{x:0,y:0,rx:105,fill:F.rgba(C.amberCore,1),isolate:false,part:{...O.ref,id:"star"}}); // uniform surface brightness, as in sample()
       K.path(ctx,{points:[[-185, 0], [185, 0]],stroke:F.rgba(C.blueLt,0.35),width:2,part:{...O.route,id:"track"}});
+      // The dark occulting disc keeps its scientific meaning. The shared
+      // token rides just below it; its trail is the single input's motion.
+      EX.motion.mover(ctx,o.t,{start:1.5,end:14,position:sampleTime=>
+        [105*sample(F.seg(sampleTime,1.5,14),r).separation,105*r+18]});
       K.marker(ctx,{x:105 * s.separation,y:0,rx:105 * r,fill:F.rgba(C.ink,1),isolate:false,part:{...O.ref,id:"planet"}});
       if (H.hot(o,'planet')) K.marker(ctx,{x:105 * s.separation,y:0,rx:105 * r + 6,fill:null,isolate:false,stroke:F.rgba(C.coral,1),part:O.ring});
     });

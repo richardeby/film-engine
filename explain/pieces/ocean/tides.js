@@ -9,7 +9,8 @@
   const {oceanHelpers:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C=F.C;
   const radius=(theta,kind)=>145+26*Math.cos(2*(theta-(kind==='neap'?-Math.PI/2:0)))+12*Math.cos(2*(theta-Math.PI));
   function draw(ctx,V,options={}) {
-    const o=K.state(options,{labels:'boolean'}), neap=o.kind==='neap', ex=650,ey=420,mx=neap?650:1080,my=neap?170:420;
+    const clock=K.number(options.t,{min:0,max:16}),M=EXPLAIN.motion;
+    const o=K.state({...options,p:1,t:16},{labels:'boolean'}), neap=o.kind==='neap', ex=650,ey=420,mx=neap?650:1080,my=neap?170:420;
     return K.view(ctx,{view:V,alpha:o.alpha,skip:P.build(o.p)<=0||o.alpha<=0},()=>{
     H.title(ctx,o,neap?'Tides · neap':'Tides · spring');
     H.text(ctx,o,neap?'Quarter Moon · smaller range':'Full or new Moon · larger range',60,122);
@@ -21,7 +22,10 @@
       fill:null,stroke:F.rgba(C.tealLt,0.25),width:2});
       K.marker(ctx,{...H.ellipseInk,x:ex,y:ey,rx:45,ry:98,
       fill:null,stroke:F.rgba(C.tealLt,0.35),width:2});
-      const a=o.t*0.35;H.dot(ctx,ex+92*Math.cos(a),ey+92*Math.sin(a),7,C.amber);
+      // The original small coast mark is the reading/hold pose of the shared
+      // mover. During travel only that mover is painted; the Earth stays still.
+      const a=16*0.35;
+      if(clock<=1.2||clock>=14.8)H.dot(ctx,ex+92*Math.cos(a),ey+92*Math.sin(a),7,C.amber);
       H.text(ctx,o,'Earth',ex,ey+12,{align:'center'});});
     })));
     P.part(ctx,String("sun"),'region',()=> (H.item(ctx,o,1,3,140,ey,()=> {
@@ -44,6 +48,21 @@
     H.call(ctx,o,'high',neap?[650,579]:[833,420],[930,585],'High water');
     H.call(ctx,o,'high',neap?[650,261]:[467,420],neap?[305,255]:[290,585],'High water');
     H.text(ctx,o,'Most coasts: two highs per lunar day (≈24 h 50 min).',60,642);
+    // Two rotations cross the two opposed high-water regions four times.
+    M.mover(ctx,clock,{start:1.2,end:14.8,sample:time=>{
+      const u=F.smooth(F.seg(time,1.2,14.8)),a=5.6+2*F.TAU*u;
+      return {point:[ex+92*Math.cos(a),ey+92*Math.sin(a)],
+        scale:.5+.5*F.smooth(F.seg(time,1.2,1.7))*(1-F.smooth(F.seg(time,14.3,14.8)))};
+    }});
+    const travel=F.smooth(F.seg(clock,1.2,14.8)),a=5.6+2*F.TAU*travel;
+    for(let turn=0;turn<5;turn++) {
+      const crossing=(neap?1.5*Math.PI:2*Math.PI)+turn*Math.PI;
+      if(crossing<=5.6||crossing>=5.6+2*F.TAU)continue;
+      // The water at the travelling coast reaches a high at each lunar axis.
+      const r=radius(crossing,o.kind);
+      M.arrival(ctx,F.seg(a,crossing-.22,crossing+.22),
+        {x:ex+r*Math.cos(crossing),y:ey+r*Math.sin(crossing),r:30});
+    }
     H.note(ctx,o,'Tidal-force arrows; bulges exaggerated; local tides vary.');});
   }
   K.register('tides',{draw,radius});

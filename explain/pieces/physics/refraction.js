@@ -14,8 +14,8 @@
     const ratio=n1*Math.sin(thetaI)/n2,tir=ratio>1;
     return {n1,n2,thetaI,thetaT:tir?null:Math.asin(F.clamp(ratio,-1,1)),tir,critical:n1>n2?Math.asin(n2/n1):null};
   }
-  function draw(ctx,V,o={}){o=K.state(o);K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
-      skip:bd(pr(o.p))<=0||o.alpha<=0},()=>{
+  function draw(ctx,V,o={}){const clock=K.unit(o.p)*16;o=K.state({...o,p:1});K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
+      skip:o.alpha<=0},()=>{
     const s=solve(o),x=525,y=350;
     K.scope(ctx,O.heading,() => (H.title(ctx,s.tir?'Total internal reflection':'Refraction: Snell’s law','n₁ sin θ₁ = n₂ sin θ₂ • angles from the normal',o)));
     H.part(ctx,o,0,3,450,395,()=>{
@@ -30,6 +30,16 @@
       ctx.beginPath();ctx.arc(x,y,60,-Math.PI/2-s.thetaI,-Math.PI/2);ctx.strokeStyle=C.amber;ctx.lineWidth=3;K.scope(ctx,O.outline,() => (ctx.stroke()));
       if(!s.tir){ctx.beginPath();ctx.arc(x,y,75,Math.PI/2-s.thetaT,Math.PI/2);ctx.strokeStyle=C.tealLt;K.scope(ctx,O.outline,() => (ctx.stroke()));}
     });
+    // One light pulse changes direction at the boundary. Travel durations
+    // use distance times refractive index, keeping the slower medium slower.
+    const src=[x-195*Math.sin(s.thetaI),y-195*Math.cos(s.thetaI)];
+    const end=s.tir?[x+195*Math.sin(s.thetaI),y-195*Math.cos(s.thetaI)]:
+      [x+250*Math.sin(s.thetaT),y+250*Math.cos(s.thetaT)];
+    const travel=11.7,ratio=s.tir?1:250*s.n2/(195*s.n1),incoming=travel/(1+ratio),bend=1.2+incoming;
+    EX.motion.mover(ctx,clock,{start:1.2,end:bend,path:[src,[x,y]],ease:'linear'});
+    EX.motion.arrival(ctx,F.seg(clock,bend,bend+.4),{x,y,r:22});
+    EX.motion.mover(ctx,clock,{start:bend+.4,end:13.3,path:[[x,y],end],ease:'linear'});
+    EX.motion.arrival(ctx,F.seg(clock,13.3,13.8),{x:end[0],y:end[1],r:22});
     K.scope(ctx,O.text,() => (H.content(ctx,`n₁ = ${H.fmt(s.n1,2)}`,85,240,o)));K.scope(ctx,O.text,() => (H.content(ctx,`n₂ = ${H.fmt(s.n2,2)}`,85,545,o)));
     K.scope(ctx,{...O.ref,id:'normal'},() => (H.call(ctx,o,'normal',x,180,840,185,{color:C.textDim,name:'normal'})));
     K.scope(ctx,O.text,() => (H.text(ctx,`θ₁ = ${H.fmt(s.thetaI*180/Math.PI)}°`,880,295,o,{color:C.amber})));

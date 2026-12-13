@@ -29,8 +29,12 @@
     window.EXPLAIN.parts.leaf(ctx, "line", 'edge', () => (B.line(ctx,pts,C.blueLt,3,true)));
   }
   function draw(ctx,V,o) {
-    o=B.state(o); if (!window.EXPLAIN.parts.build(o.p) || !o.alpha) return;
+    o=B.state(o); const clock=o.p*16;
+    // This page is build-controlled: p is its clock, never o.t. Keep the
+    // complete cutaway, its detail and all callouts still from frame one.
     const isPlant=o.variant==='plant', A=isPlant?plant:animal;
+    if(!isPlant)o={...o,p:1,t:16};
+    if((isPlant&&!EX.parts.build(o.p))||!o.alpha)return;
     B.begin(ctx,V,o);
     B.part(ctx,o,0,12,0,0,()=>{
       if(isPlant) {
@@ -101,6 +105,33 @@
       const [x,y]=A.ribosomes;
       for(let i=0;i<11;i++) window.EXPLAIN.parts.leaf(ctx, "ellipse", 'mark', () => (B.ellipse(ctx,x+(i%4)*15-15,y+Math.floor(i/4)*12-12,3.5,3.5,B.color(o,'ribosomes',C.amber))));
     })));
+    if(!isPlant){
+      // RNA arrives at a rough-ER ribosome; translation yields cargo. Golgi
+      // sorting sends that cargo to a lysosome, where it is broken down.
+      // All three operations share one carrier, including the stage holds.
+      ctx.save();ctx.font=F.font(36,600);
+      const rnaWidth=ctx.measureText('RNA').width+24,cargoWidth=ctx.measureText('cargo').width+24;
+      ctx.restore();
+      EX.motion.mover(ctx,clock,{start:1.2,end:14.8,
+        alpha:1-F.smooth(F.seg(clock,14.55,14.8)),sample:t=>{
+        let point,label='RNA',scale=1,textAlpha=1,width;
+        width=F.lerp(rnaWidth,cargoWidth,F.smooth(F.seg(t,3.8,5)));
+        if(t<4.4){
+          point=EX.motion.moverPoint([[-104,-110],[-155,-110],[-155,-89]],F.smooth(F.seg(t,1.2,3.2)));
+          scale=F.smooth(F.seg(t,1.2,1.5));
+          textAlpha=F.smooth(F.seg(t,1.5,1.8))*(1-F.smooth(F.seg(t,3.8,4.4)));
+        }else{
+          label='cargo';textAlpha=F.smooth(F.seg(t,4.4,5))*(1-F.smooth(F.seg(t,13.2,13.5)));
+          point=t<9.6?EX.motion.moverPoint([[-155,-89],[-165,-132],[-110,-155],[10,-125],[75,-90],[145,-90]],F.smooth(F.seg(t,5.1,8.6))):
+            EX.motion.moverPoint([[145,-90],[202,-60],[213,5],[185,55],[85,65],[60,150]],F.smooth(F.seg(t,9.6,13.2)));
+          scale=1-F.smooth(F.seg(t,13.5,14.8));
+        }
+        return {point,label,scale,textAlpha,width};
+      }});
+      EX.motion.arrival(ctx,F.seg(clock,3.2,3.8),{x:-155,y:-89,r:24});
+      EX.motion.arrival(ctx,F.seg(clock,8.6,9.3),{x:145,y:-90,r:42});
+      EX.motion.arrival(ctx,F.seg(clock,13.2,13.8),{x:60,y:150,r:23});
+    }
     ctx.restore();
     const specs=isPlant ? [
       ['wall','Cell wall',-294,-174,-590,-200],

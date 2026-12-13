@@ -14,8 +14,12 @@
   const phaseAt = (o = {}) => F.mod(K.number(o.phase,{fallback:K.number(o.t) / Math.max(.1,K.number(o.period,{fallback:12}))}),1);
   const illuminated = u => (1 - Math.cos(u * F.TAU)) / 2;
   function draw(ctx,V,o = {}) {
-    const s=H.begin(ctx,V,o); if(!s)return;
-    const u=phaseAt(o), a=u*F.TAU, idx=Math.floor(F.mod(u+.0625,1)*8);
+    const s=H.begin(ctx,V,{...o,p:1,t:16}); if(!s)return;
+    const clock=K.number(o.t,{min:0,max:16});
+    // not yet in EXPLAIN.motion: the lunar viewing-angle model is phaseAt.
+    // Two lunations, with a calm lead-in and final hold at the old end pose.
+    const phase = time => phaseAt({...o,t:16}) + 2*F.smooth(F.seg(time,1.2,14.5));
+    const u=F.mod(phase(clock),1), a=u*F.TAU, idx=Math.floor(F.mod(u+.0625,1)*8);
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,s,'Moon phases: one light source, two views','Sunlight illuminates half the Moon; our viewing angle changes.')));
     H.reference(ctx, "above-view-title", 'label', () => (H.text(ctx,s,'From above',56,178))); H.reference(ctx, "Earth-view-title", 'label', () => (H.text(ctx,s,'From Earth',990,178,pr(s.p || bd(s.p)),{align:'center'})));
     for(let j=0;j<3;j++) H.scope(ctx, "ray-" + j, 'region', () => (F.arrow(ctx,[[575,275+j*60],[490,275+j*60]],F.ease.out(pr(s.p || bd(s.p))),{color:C.amber,width:2,alpha:.3})));
@@ -41,6 +45,12 @@
       H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,w[0],x,603,p,{size:36,align:'center'}))); H.leaf(ctx, "text", 'label', () => (H.text(ctx,s,w[1],x,644,p,{size:36,align:'center'})));
     }); });
     H.leaf(ctx, "Not to scale. North up. Phases are not eclipses.", 'label', () => (H.text(ctx,s,'Not to scale. North up. Phases are not eclipses.',56,696,pr(s.p || bd(s.p)),{color:C.textDim})));
+    if(!Number.isFinite(o.phase)) EX.motion.mover(ctx,clock,{
+      start:1.2,end:14.5,position:time=>{
+        const angle=phase(time)*F.TAU;
+        return [315+125*Math.cos(angle),335-125*Math.sin(angle)];
+      }
+    });
     H.end(ctx);
   }
   K.register('moonPhases',{draw,names,phaseAt,illuminated});

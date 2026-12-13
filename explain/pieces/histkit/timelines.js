@@ -19,8 +19,9 @@
     { id: 'inca', name: 'Andes', scope: 'Inca expansion', start: 1438, end: 1533, approx: true },
   ];
   function draw(ctx, V, o = {}) {
-    if (!H.begin(ctx, V, o)) return;
-    const S = H.state(o), d = H.domain(o.domain, [-3500, 1600]);
+    if (!H.begin(ctx, V, {...o,p:1})) return;
+    const time=K.unit(o.p)*16;
+    const S = H.state({...o,p:1,t:16}), d = H.domain(o.domain, [-3500, 1600]);
     const valid = H.list(o.data, data).filter(r => H.validYear(r.start) && H.validYear(r.end) && H.year(r.end) >= H.year(r.start));
     const count = Math.max(1, Math.min(5, Math.floor(K.num(o.pageSize, 5))));
     const page = Math.max(0, Math.floor(K.num(o.page))), rows = valid.slice(page * count, (page + 1) * count);
@@ -45,6 +46,21 @@
         H.text(ctx, H.range(r.start, r.end, r.approx), x, y + 39, p, { color: hot ? C.coral : C.textDim });
       }
     }); });
+    // Three calendar readings: the same position selects every overlapping span.
+    // Dates and measured bar lengths remain fixed; this does not imply influence.
+    const readings=[-2600,-1600,-800],beats=[1.2,5.5,9.8];
+    readings.forEach((year,j)=>{
+      const start=beats[j],at=start+2.4;
+      const from=H.yearX(j?readings[j-1]:d[0],d,x,w),to=H.yearX(year,d,x,w);
+      if(to<x||to>x+w)return;
+      EX.motion.mover(ctx,time,{start,end:at,path:[[from,axisY],[to,axisY]]});
+      EX.motion.mover(ctx,time,{start:at,end:at+1.5,point:[to,axisY],echoes:0});
+      rows.forEach((r,i)=>{
+        if(H.year(year)<H.year(r.start)||H.year(year)>H.year(r.end))return;
+        const left=Math.max(x,H.yearX(r.start,d,x,w)),right=Math.min(x+w,H.yearX(r.end,d,x,w));
+        if(right>left)EX.motion.arrival(ctx,F.seg(time,at,at+1.5),[left,237+i*79,right-left,22],{inset:2,width:2,radius:8});
+      });
+    });
     if (S.labels) {
       // A separate two-year inset: its leader is anchored to an actual mark.
       H.line(ctx, [[778, 628], [812, 628]], C.amber, 3, S.p);

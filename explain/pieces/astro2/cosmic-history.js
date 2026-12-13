@@ -37,10 +37,12 @@
       }); }
     } else if (kind === 'atoms') {
       // Symbolic neutral hydrogen; diffuse electron cloud, not a classical orbit.
-      K.marker(ctx,{...O.disk,x:x - 28,y,rx:55,ry:55,fill:F.rgba(C.blue, 0.2),stroke:F.rgba(C.blueLt, 0.5),part:O.ellipse});
+      // not yet in EXPLAIN.kit: neutral-cloud illustration contracts on arrival.
+      const cloud=F.lerp(1.35,1,F.smooth(F.seg(s.clock,10.6,12.1)));
+      K.marker(ctx,{...O.disk,x:x - 28,y,rx:55*cloud,ry:55*cloud,fill:F.rgba(C.blue, 0.2),stroke:F.rgba(C.blueLt, 0.5),part:O.ellipse});
       K.marker(ctx,{...O.disk,x:x - 28,y,rx:11,ry:11,fill:C.coral,part:O.ellipse});
       for (let j = 0; j < 34; j++) { K.scope(ctx,{...O.region,id:"ring-" + j},() => {
-        const a = R() * F.TAU, r = Math.sqrt(R()) * 49;
+        const a = R() * F.TAU, r = Math.sqrt(R()) * 49*cloud;
         K.marker(ctx,{...O.disk,x:x - 28 + Math.cos(a) * r,y:y + Math.sin(a) * r,rx:1.7,ry:1.7,fill:C.blueLt,part:O.ellipse});
       }); }
       for (let j = -1; j <= 1; j++) K.scope(ctx,{...O.region,id:"ray-" + j},() => (F.arrow(ctx, [[x + 45, y + j * 45], [x + 124, y + j * 45]], 1, {color: C.amber, width: 3})));
@@ -62,6 +64,9 @@
   }); }
   function draw(ctx, V, o = {}) {
     const s=K.state({...o,p:pr(o.p || bd(o.p)),t:K.number(o.t,O.n2)},{labels:'boolean'});
+    // Keep the caller's phase override; the site's phase is its 16-second clock.
+    s.clock=16*K.number(o.phase,{fallback:K.number(o.t)/16,min:0,max:1});s.p=1;s.t=16;
+    s.phase=F.smooth(F.seg(s.clock,2.3,4.1));
     K.view(ctx,{view:V,scaleMax:100,alpha:s.alpha*F.ease.out(pr(s.p || bd(s.p))),
       skip:pr(s.p || bd(s.p))<=0||s.alpha<=0},()=>{
       const custom = Array.isArray(s.events) && s.events.length > 0;
@@ -74,6 +79,21 @@
         K.scope(ctx,{...O.region,id:"timeline-marker"},() => (A.pop(ctx, x, 415, b, () => K.marker(ctx,{...O.disk,x,y:415,rx:9,ry:9,fill:K.hot(s.highlight,{id:e.key,arrays:'map'}) ? C.coral : C.tealLt}))));
         K.scope(ctx,O.callout,() => (A.nameCall(ctx, s, e.label, e.sub || '', x, 415, x - 160, 480, {i, n: ev.length})));
       }); });
+      // A single itinerary visits each complete landmark. The plasma leg scatters;
+      // after the neutral cloud settles, the same radiation can leave freely.
+      // not yet in EXPLAIN.motion: authored landmark route and causal stage timing.
+      const xs=ev.map((_,i)=>ev.length===1?640:230+i*820/(ev.length-1));
+      for(let i=0;i<ev.length;i++){
+        const x=xs[i],start=1.2+i*4.2,at=start+1.1;
+        EX.motion.mover(ctx,s.clock,{start,end:at,path:[[i?xs[i-1]:100,415],[x,415]]});
+        EX.motion.arrival(ctx,F.seg(s.clock,at,at+.4),{x:x-155,y:180,w:310,h:224});
+        if(i===1)EX.motion.mover(ctx,s.clock,{start:at,end:start+3.8,
+          path:[[x,415],[x-70,345],[x+60,260],[x-65,225],[x+35,335],[x,415]]});
+        else if(i===ev.length-1){
+          EX.motion.mover(ctx,s.clock,{start:at,end:at+1.5,path:[[x,415],[x-28,347]]});
+          EX.motion.mover(ctx,s.clock,{start:at+1.5,end:14.7,path:[[x-28,347],[x+45,292],[x+124,292]]});
+        }
+      }
       K.scope(ctx,{...O.label,id:"Sequence schematic; spacing is not elapsed time."},() => (A.note(ctx, s, 'Sequence schematic; spacing is not elapsed time.', 638)));
       K.scope(ctx,{...O.label,id:"note"},() => (A.note(ctx, s, s.note || (custom ? 'Symbols are illustrative.' : s.mode === 'late' ? 'First-star timing is estimated; symbols are illustrative.' : 'Inflation is proposed; atoms let CMB light travel freely.'))));
     });

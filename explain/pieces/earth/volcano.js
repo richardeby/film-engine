@@ -31,13 +31,26 @@
       K.scope(ctx,{...O.ref,id:'vent'},() => (H.ellipse(ctx,640,292,14,7,H.color(o,'vent',C.amberCore))));
       K.scope(ctx,{...O.route,id:'crater'},() => (H.line(ctx,[[602,261],[619,278],[632,296],[648,296],[662,277],[678,261]],H.color(o,'crater',C.tealLt),6)));
     })));
-    K.scope(ctx,{...O.route,id:'conduit'},() => (H.flow(ctx,o,'conduit',[[637,535],[632,491],[643,410],[640,309]],{color:C.amberCore,energy:true,count:4})));
+    K.scope(ctx,{...O.route,id:'conduit'},() => (H.flow(ctx,o,'conduit',[[637,535],[632,491],[643,410],[640,309]],{quiet:true,color:C.amberCore,energy:true,count:4})));
     K.scope(ctx,{...O.ref,id:'crater'},() => (H.call(ctx,o,'crater','Crater',...A.crater,58,181,{sub:'Bowl at the summit'})));
     K.scope(ctx,{...O.ref,id:'vent'},() => (H.call(ctx,o,'vent','Vent',...A.vent,966,181,{sub:'Surface opening'})));
     K.scope(ctx,{...O.ref,id:'conduit'},() => (H.call(ctx,o,'conduit','Conduit',...A.conduit,58,379)));
     K.scope(ctx,{...O.ref,id:'chamber'},() => (H.call(ctx,o,'chamber','Magma chamber',...A.chamber,58,571)));
     K.scope(ctx,{...O.ref,id:'layers'},() => (H.call(ctx,o,'layers','Layers',...A.layers,946,455,{sub:'Lava + fragments'})));
     K.scope(ctx,O.note,() => (H.note(ctx,o,'Simplified plumbing; magma storage can be a crystal-rich mush.')));
+    const M=EX.motion,t=o.clock;
+    // Successive transport events lay three lava traces on the existing cone.
+    // All plumbing and older layers remain visible throughout each event.
+    for(let round=0;round<3;round++){
+      const start=1.1+round*4.4;
+      const lava=[[640,292],[678,261],[725+round*4,328],[829+round*4,431],[930,515+round*5]];
+      M.mover(ctx,t,{start,end:start+2,path:[[637,555],[630,490],[643,409],[640,292]]});
+      M.arrival(ctx,F.seg(t,start+2,start+2.4),{x:640,y:292,r:24});
+      K.scope(ctx,{...O.ref,id:'layers'},()=>K.path(ctx,{points:lava,
+        stroke:H.color(o,'layers',C.amber),width:5,trim:true,p:F.smooth(F.seg(t,start+2.4,start+3.9))}));
+      M.mover(ctx,t,{start:start+2.4,end:start+3.9,path:lava});
+      M.arrival(ctx,F.seg(t,start+3.9,start+4.3),{x:930,y:515+round*5,r:24});
+    }
   }
   function types(ctx,o) {
     K.scope(ctx,O.heading,() => (H.title(ctx,o,'Volcano types · characteristic shapes')));
@@ -69,7 +82,7 @@
     K.scope(ctx,O.note,() => (H.note(ctx,o,'Idealized profiles; heights exaggerated and sizes not comparable.')));
   }
   function draw(ctx,V,o={}) {
-    o=K.state({...o,p:pr(o.p || bd(o.p))});return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    o=K.state({...o,clock:K.number(o.t,{min:0,max:16}),t:0,p:pr(o.p || bd(o.p))});return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
     if(o.mode==='types')types(ctx,o);else section(ctx,o);
     });
   }

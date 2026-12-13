@@ -6,7 +6,8 @@
    No recipe, kinetic model, nuclear division, or universal yeast morphology. */
 (function(){
   'use strict';const F=window.FLAT,C=F.C,H=window.EXPLAIN.fungiKit,K=window.EXPLAIN.kit;
-  function draw(ctx,V,o={}){H.draw(ctx,V,o,a=>{
+  function draw(ctx,V,o={}){H.draw(ctx,V,{...o,p:1,mechanism:true},a=>{
+    const M=window.EXPLAIN.motion,time=K.number(a.t,{min:0,max:16});
     const bud=K.unit(a.bud,.6),radius=67*bud,bx=330+radius*.4,by=280-radius*.45;
     H.title(ctx,a,'Yeasts and fermentation','Budding yeast example: Saccharomyces cerevisiae');
     H.part(ctx,a,'yeast','cell',b=>{
@@ -30,12 +31,20 @@
     });
     H.part(ctx,a,'carbon-dioxide','group',b=>{
       for(let i=0;i<3;i++)H.part(ctx,b,'bubble-'+i,'mark',d=>{
-        const phase=F.mod(d.t*.18+i/3,1);H.oval(ctx,d,1002+i*58,342-phase*95,10,10,null,H.color(d,'carbon-dioxide',C.amber));
+        H.oval(ctx,d,1002+i*58,342-F.mod(16*.18+i/3,1)*95,10,10,null,H.color(d,'carbon-dioxide',C.amber));
       });
       H.content(ctx,b,'label','2 CO₂',1070,209,{align:'center'});
     });
     H.flow(ctx,a,'to-co2',[[926,403],[1041,326]],null);
     H.flow(ctx,a,'to-ethanol',[[926,410],[968,445]],null);
+    M.mover(ctx,time,{start:1.4,end:4,path:[[715,283],[715,407],[922,407]]});
+    M.arrival(ctx,F.seg(time,4,4.8),{x:922,y:407,r:18});
+    M.mover(ctx,time,{start:4.8,end:6.4,path:[[926,410],[968,445]]});
+    M.mover(ctx,time,{start:6.4,end:7,point:[1070,414],label:a.labels?'2 ethanol':null,echoes:0});
+    M.arrival(ctx,F.seg(time,7,8.2),[941,454,259,87]);
+    // The selected co-product follows the other branch of the same input.
+    M.mover(ctx,time,{start:9,end:12,path:[[926,403],[1041,326],[1070,254]],label:a.labels?'2 CO\u2082':null});
+    M.arrival(ctx,F.seg(time,12,13.4),[980,235,170,110]);
     H.note(ctx,a,'Per glucose: 2 ethanol + 2 CO₂; energy yield omitted.','Schematic, not to scale. Bud growth only; division omitted.');
   });}K.register('fungiYeast',{draw});
 })();

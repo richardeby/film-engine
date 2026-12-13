@@ -64,6 +64,11 @@
     window.EXPLAIN.parts.leaf(ctx, "label-one-t-dependent-response-antigen-recognition-and-signalling-simp", 'label', () => (H.note(ctx, o, 'One T-dependent response; antigen recognition and signalling simplified.')));
   }
   function vaccineView(ctx, o) {
+    const time=K.unit(o.playback,1)*16, M=window.EXPLAIN.motion;
+    // All cells, memory rings, labels and branch arrows exist at the outset.
+    // Colour records activation/maturation, never a change of cell identity.
+    const bActive=F.smooth(F.seg(time,2.7,3.5)), tActive=F.smooth(F.seg(time,5.4,6.2));
+    const bMemory=F.smooth(F.seg(time,8.8,9.6)), tMemory=F.smooth(F.seg(time,12.4,13.2));
     const r = K.unit(o.response, 1), primed = o.p * F.seg(r, 0, 0.55), memory = o.p * F.seg(r, 0.4, 1);
     const a = Object.assign({}, o, { p: primed }), b = Object.assign({}, o, { p: memory });
     window.EXPLAIN.parts.leaf(ctx, "title", 'title', () => (H.title(ctx, o, 'Vaccination prepares immune memory', 'Vaccine antigens prime specific B- and T-cell responses')));
@@ -72,24 +77,34 @@
     })));
     window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx, a, [[242, 345], [344, 345]], { color: C.tealLt })));
     window.EXPLAIN.parts.part(ctx, "priming", 'card', () => (H.pop(ctx, 600, 365, primed, () => window.EXPLAIN.parts.leaf(ctx, "box", 'mark', () => (H.box(ctx, -230, -163, 460, 326, C.navy, C.dusk))))));
-    window.EXPLAIN.parts.link(ctx, 'b', 'cell', "priming", () => (immuneCell(ctx, o, 'b', 485, 305, primed)));
-    window.EXPLAIN.parts.link(ctx, 'helper', 'cell', "priming", () => (immuneCell(ctx, o, 'helper', 708, 427, primed, C.blue)));
+    window.EXPLAIN.parts.link(ctx, 'b', 'cell', "priming", () => (immuneCell(ctx, o, 'b', 485, 305, primed, F.mixHex(C.dusk,C.teal,bActive))));
+    window.EXPLAIN.parts.link(ctx, 'helper', 'cell', "priming", () => (immuneCell(ctx, o, 'helper', 708, 427, primed, F.mixHex(C.dusk,C.blue,tActive))));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "priming/b", () => (H.content(ctx, a, 'B cells', 485, 217, { align: 'center' })));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "priming/helper", () => (H.content(ctx, a, 'T cells', 708, 521, { align: 'center' })));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "priming", () => (H.content(ctx, a, 'Recognition +', 554, 310)));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "priming", () => (H.content(ctx, a, 'presentation', 402, 452)));
     window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx, b, [[847, 295], [950, 262]], { color: C.tealLt })));
     window.EXPLAIN.parts.leaf(ctx, "arrow", 'edge', () => (H.arrow(ctx, b, [[847, 435], [950, 482]], { color: C.blueLt })));
-    immuneCell(ctx, o, 'memoryB', 1045, 262, memory);
-    immuneCell(ctx, o, 'memoryT', 1045, 482, memory, C.blue);
+    immuneCell(ctx, o, 'memoryB', 1045, 262, memory, F.mixHex(C.dusk,C.teal,bMemory));
+    immuneCell(ctx, o, 'memoryT', 1045, 482, memory, F.mixHex(C.dusk,C.blue,tMemory));
     window.EXPLAIN.parts.link(ctx, "label", 'label', 'antigen', () => (H.cardName(ctx, o, 'antigen', 160, 345, 48, 544, 'Vaccine antigen')));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "memoryB", () => (H.content(ctx, b, 'Memory B cells', 1045, 165, { align: 'center' })));
     window.EXPLAIN.parts.link(ctx, "label", 'label', "memoryT", () => (H.content(ctx, b, 'Memory T cells', 1045, 605, { align: 'center' })));
     window.EXPLAIN.parts.leaf(ctx, "label-memory-can-speed-later-responses", 'label', () => (H.note(ctx, o, 'Memory can speed later responses.', 637)));
     window.EXPLAIN.parts.leaf(ctx, "label-priming-simplified-protection-varies-by-vaccine-and-person", 'label', () => (H.note(ctx, o, 'Priming simplified; protection varies by vaccine and person.')));
+    const beats=[
+      {start:1.2,at:2.7,path:[[198,345],[242,345],[344,345],[390,345],[425,305]],target:[485,305]},
+      {start:3.5,at:5.4,path:[[485,365],[620,365],[620,377],[660,400]],target:[708,427]},
+      {start:6.2,at:8.8,path:[[525,265],[545,245],[818,245],[847,295],[950,262],[976,262]],target:[1045,262]},
+      {start:9.6,at:12.4,path:[[768,427],[810,435],[847,435],[950,482],[976,482]],target:[1045,482]},
+    ];
+    for(const beat of beats){
+      M.mover(ctx,time,{start:beat.start,end:beat.at,path:beat.path});
+      M.arrival(ctx,F.seg(time,beat.at,beat.at+.8),{x:beat.target[0],y:beat.target[1],r:57});
+    }
   }
   K.register('adaptiveImmune', {
-    draw(ctx, V, o = {}) { H.draw(ctx, V, o, (a) => a.mode === 'vaccine' ? vaccineView(ctx, a) : responseView(ctx, a)); },
+    draw(ctx, V, o = {}) { H.draw(ctx, V, o.mode==='vaccine'?{...o,playback:K.unit(o.p,1),p:1,t:16}:o, (a) => a.mode === 'vaccine' ? vaccineView(ctx, a) : responseView(ctx, a)); },
     drawAntibody: H.antibody,
   });
 })();

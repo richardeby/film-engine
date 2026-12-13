@@ -17,7 +17,10 @@
       at:x=>H.shadow(R,r,bx-sx,x-bx)};
   }
   function draw(ctx,V,o={}) {
-    const s=H.begin(ctx,V,o);if(!s)return;
+    const s=H.begin(ctx,V,{...o,p:1,t:16});if(!s)return;
+    const clock=K.number(o.t,{min:0,max:16});
+    const arrivals=[3.5,7.7,11.9];
+    const coverage=arrivals.reduce((sum,at)=>sum+F.smooth(F.seg(clock,at,at+1.1)),0)/3;
     const g=geometry(o),{lunar,sx,bx,R,r,tx,cy}=g,end=1135,q0=g.at(bx),qe=g.at(end);
     H.leaf(ctx, "title", 'title', () => (H.title(ctx,s,lunar?'Lunar eclipse: Earth blocks sunlight':'Solar eclipse: the Moon blocks sunlight','Alignment near an orbital node is required.')));
     // A reserved right caption column keeps all typography outside the cones.
@@ -41,10 +44,23 @@
     // Clip the physically computed shadow section onto the receiving body.
     ctx.save();ctx.beginPath();ctx.arc(tx,targetY,tr,0,F.TAU);ctx.clip();
     H.leaf(ctx, "poly", 'region', () => (H.poly(ctx,[[bx,cy-q0.penumbra],[end,cy-qe.penumbra],[end,cy+qe.penumbra],[bx,cy+q0.penumbra]],C.ink,.3*F.ease.out(tp))));
-    H.leaf(ctx, "poly", 'region', () => (H.poly(ctx,[[bx,cy-q0.umbra],[ux,cy-ue],[ux,cy+ue],[bx,cy+q0.umbra]],C.ink,.85*F.ease.out(tp))));ctx.restore(); });
+    H.leaf(ctx, "poly", 'region', () => {
+      // not yet in EXPLAIN.kit: reveal the receiving body's computed umbra
+      // section as successive blocked light samples establish its coverage.
+      ctx.save();
+      if(coverage<1){ctx.beginPath();ctx.rect(tx-tr,targetY-tr,(Math.min(tx+tr,ux)-(tx-tr))*coverage,2*tr);ctx.clip();}
+      H.poly(ctx,[[bx,cy-q0.umbra],[ux,cy-ue],[ux,cy+ue],[bx,cy+q0.umbra]],C.ink,.85*F.ease.out(tp));
+      ctx.restore();
+    });ctx.restore(); });
     // Small light packets only travel on the unobstructed incoming segment.
     for(let i=0;i<3;i++) { H.scope(ctx, "particle-" + i, 'region', () => {
-      const u=F.mod(s.t*.35+i/3,1);H.leaf(ctx, "circle", 'region', () => (H.circle(ctx,F.lerp(sx+R+10,bx-r-10,u),cy-25,2.5,C.amberCore,.7*p)));
+      const at=arrivals[i],yy=cy+(i-1)*22;
+      // Light stops at the blocker: never send a photon through the shadow.
+      const hit=bx-Math.sqrt(r*r-(yy-cy)**2);
+      ctx.save();ctx.scale(1/.7,1/.7);
+      EX.motion.mover(ctx,clock,{start:at-2.1,end:at,path:[[(sx+R+10)*.7,yy*.7],[hit*.7,yy*.7]]});
+      EX.motion.arrival(ctx,F.seg(clock,at,at+.4),{x:bx*.7,y:cy*.7,r:(r+8)*.7});
+      ctx.restore();
     }); }
     const ua=[790,365],pa=[1085,cy+g.at(1085).penumbra*.75];
     for(const [name,x,y,rad] of [['Sun',sx,cy,R],[lunar?'Earth':'Moon',bx,cy,r],[lunar?'Moon':'Earth',tx,targetY,tr],['umbra',ua[0],ua[1],10],['penumbra',pa[0],pa[1],10]]) { H.scope(ctx, name, 'region', () => {

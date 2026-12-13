@@ -29,8 +29,8 @@
     return spans;
   }
   function draw(ctx, V, o = {}) {
-    if (!H.begin(ctx, V, o)) return;
-    const S = H.state(o);
+    if (!H.begin(ctx, V, o.mode==='dynasty'?{...o,p:1}:o)) return;
+    const S = H.state(o.mode==='dynasty'?{...o,p:1,t:16}:o);
     if (o.mode === 'dynasty') strip(ctx, o, S); else extent(ctx, o, S);
     ctx.restore();
   }
@@ -74,6 +74,7 @@
     if (!rows.length) H.empty(ctx, S.p, S.labels);
   }
   function strip(ctx, o, S) {
+    const time=K.unit(o.p)*16;
     const d = H.domain(o.domain, [550, 1300]);
     const page = Math.max(0, Math.floor(K.num(o.page)));
     const rows = H.list(o.bands, bands).filter(r => H.validYear(r.start) && H.validYear(r.end) && H.year(r.end) > H.year(r.start)).slice(page * 3, page * 3 + 3);
@@ -97,6 +98,30 @@
         H.nameCallout(ctx, S, { x: (a + b) / 2, y: y + (i === 1 ? 28 : -28), lx, ly, text: r.name || r.id, sub: H.range(r.start, r.end), color: hot ? C.coral : C.amber }, p, S.t);
       }
     }); });
+    // The calendar cursor crosses real empty intervals as well as painted rule.
+    // Extra reading time at 690 and 705 makes the Wu Zhou interruption visible.
+    const stops=[581,618,690,705,907,960,1279];
+    const beats=[1,2.7,5.2,7.6,10,12,14.4];
+    stops.forEach((year,i)=>{
+      const x=H.yearX(year,d,90,1100);
+      if(x<90||x>1190)return;
+      if(i&&i!==3){
+        const left=H.yearX(stops[i-1],d,90,1100);
+        EX.motion.mover(ctx,time,{start:beats[i-1]+.65,end:beats[i],path:[[left,344],[x,344]]});
+      }
+      EX.motion.mover(ctx,time,{start:beats[i],end:beats[i]+.65,point:[x,344],echoes:0});
+      EX.motion.arrival(ctx,F.seg(time,beats[i],beats[i]+.65),{x,y:344,r:26});
+    });
+    // The interval readout leaves the empty Tang gap and returns to its end.
+    // Shared sample interpolation opens the pill without shrinking its text.
+    const gapA=H.yearX(690,d,90,1100),gapB=H.yearX(705,d,90,1100);
+    ctx.save();ctx.font=F.font(36,600);
+    const pillWidth=ctx.measureText('690\u2013705').width+24;ctx.restore();
+    if(gapA>=90&&gapB<=1190)EX.motion.mover(ctx,time,{start:5.85,end:7.6,sample:t=>{
+      const q=F.seg(t,5.85,7.6),open=F.smooth(F.seg(q,0,.28))*(1-F.smooth(F.seg(q,.72,1)));
+      return {point:EX.motion.moverPoint([[gapA,344],[gapA,390],[gapB,390],[gapB,344]],F.smooth(q)),
+        label:S.labels?'690\u2013705':null,width:28+(pillWidth-28)*open,height:28+18*open,textAlpha:open};
+    }});
     if (S.labels) H.text(ctx, o.note || 'Tang gap: Wu Zhou (690–705); regional rivals omitted', 56, 677, S.p, { color: C.textDim });
     if (!rows.length) H.empty(ctx, S.p, S.labels);
   }

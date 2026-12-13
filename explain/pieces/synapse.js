@@ -15,7 +15,7 @@
    ========================================================================== */
 (function () {
   'use strict';
-  const F = window.FLAT, EX = window.EXPLAIN, C = F.C;
+  const F = window.FLAT, EX = window.EXPLAIN, C = F.C, M = EX.motion;
   const MX = 24;   // membranes at x = -MX (terminal) and +MX (next neuron)
   const TERM = [[-760, -70], [-600, -200], [-380, -290], [-150, -275], [-46, -170], [-MX, -60], [-MX, 60], [-46, 170], [-150, 275], [-380, 290], [-600, 200], [-760, 70]];
   const POST = [[MX, -60], [MX, 60], [44, 175], [150, 300], [420, 360], [800, 360], [800, -360], [420, -360], [150, -300], [44, -175]];
@@ -51,7 +51,10 @@
   function draw(ctx, V, o = {}) {
     const t = o.t || 0, A = o.alpha !== undefined ? o.alpha : 1; if (A <= 0) return;
     const s = V.s, P = (p) => [V.ox + p[0] * s, V.oy + p[1] * s], sp = o.speed || 1;
-    const arrived = o.arrive !== undefined ? t - o.arrive : -1;
+    // One representative handoff, slowed to a readable 16-second chain.
+    // Calcium entry and transmitter clearance remain omitted, as on the page.
+    const active=o.arrive!==undefined, clock=active?t-o.arrive+.6:-1;
+    const arrived = clock-2.8;
     ctx.save(); ctx.globalAlpha = A; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     const _parts0=EX.parts.begin(ctx, 'cleft', 'region', undefined);
     // the cleft's fluid (a faint band) and ambient flecks
@@ -59,7 +62,7 @@
     ctx.fillStyle = F.rgba('#0a1a44', 0.45); ctx.beginPath(); F.rrect(ctx, c0[0], c0[1], (2 * MX + 8) * s, 300 * s, 10 * s); ctx.fill();
     EX.parts.end(_parts0);
     // the next neuron
-    const tb = o.arrive !== undefined ? firstBind(o) : Infinity, postOn = F.clamp((t - tb) / 0.5);
+    const postOn = F.smooth(F.seg(clock,9.5,10.1));
     const _parts1=EX.parts.begin(ctx, 'next', 'region', undefined);
     const pg = ctx.createLinearGradient(P([MX, 0])[0], 0, P([500, 0])[0], 0);
     pg.addColorStop(0, F.mixHex('#4a74d6', C.amber, postOn * 0.55)); pg.addColorStop(0.3, '#3a5fc2'); pg.addColorStop(1, '#2a4596');
@@ -70,7 +73,7 @@
     // the terminal
     const _parts2=EX.parts.begin(ctx, 'terminal', 'region', undefined);
     const tg = ctx.createRadialGradient(P([-300, -120])[0], P([-300, -120])[1], 20 * s, P([-260, 0])[0], P([-260, 0])[1], 420 * s);
-    tg.addColorStop(0, F.mixHex('#3cb8ae', C.amber, F.clamp(arrived / 0.3) * 0.25 * (arrived < 3 ? 1 : 0.5))); tg.addColorStop(1, '#1d7c80');
+    tg.addColorStop(0, F.mixHex('#3cb8ae', C.amber, F.smooth(F.seg(arrived,0,.5)) * .125)); tg.addColorStop(1, '#1d7c80');
     ctx.fillStyle = tg; ctx.beginPath(); F.spline(ctx, F.map(TERM, V), true); ctx.fill();
     ctx.strokeStyle = F.rgba(C.tealLt, 0.55); ctx.lineWidth = Math.max(2, 5 * s);
     ctx.beginPath(); F.spline(ctx, F.map(TERM.slice(3, 9), V)); ctx.stroke();
@@ -78,10 +81,8 @@
     ctx.fillStyle = F.rgba('#0f4d55', 0.8); ctx.beginPath(); F.rrect(ctx, P([-MX - 12, -126])[0], P([-MX - 12, -126])[1], 12 * s, 252 * s, 6 * s); ctx.fill();
     EX.parts.end(_parts2);
     // receptors: two-part channels in the next neuron's membrane, facing the cleft
-    const bound = REC.map(() => Infinity);
-    for (const m of MOL) if (m.bind && o.arrive !== undefined) { const i = REC.indexOf(m.rec), tm = molT(o, m) + m.dur / sp; if (tm < bound[i]) bound[i] = tm; }
     REC.forEach((y, i) => {const _parts3=EX.parts.begin(ctx,'receptor-'+i,'region',undefined,'next');try{
-      const on = F.clamp((t - bound[i]) / 0.25), open = 2.5 * on;
+      const on = i===4?F.smooth(F.seg(clock,7,7.6)):0, open = 2.5 * on;
       const col = F.mixHex('#9fd8ff', C.amber, on);
       for (const sg of [-1, 1]) {
         const q = P([MX + 2, y + sg * (6 + open)]);
@@ -89,57 +90,53 @@
       }
       if (on > 0) {
         const q = P([MX + 6, y]); F.glow(ctx, q[0], q[1], 36 * s, C.amber, 0.55 * on * A);
-        for (let k = 0; k < 3; k++) {   // ions flowing in through the open channel
-          const u = F.mod((t - bound[i]) * 1.4 + k / 3, 1), x = F.lerp(MX - 8, MX + 70, u);
-          ctx.fillStyle = F.rgba(C.amberCore, 0.85 * (1 - u)); ctx.beginPath(); ctx.arc(P([x, y])[0], P([x, y])[1], Math.max(1.5, 3.4 * s), 0, F.TAU); ctx.fill();
-        }
+
       }
 }finally{EX.parts.end(_parts3);}    });
     // vesicles (docked ones fuse and empty after the impulse arrives)
     for (let vi = 0; vi < VES.length; vi++) {const _parts4=EX.parts.begin(ctx, 'vesicle-' + vi, 'region', undefined, 'terminal');try {
       const v = VES[vi]; let fx = 0, open = 0, rr = v.r;
-      if (v.docked && o.arrive !== undefined) {
-        const f = (t - fuseT(o, vi)) * sp; if (f > 0) { fx = Math.min(1, f / 0.12) * 8; open = F.clamp(f / 0.3); rr = v.r * (1 - 0.85 * F.clamp((f - 0.2) / 0.5)); }
+      if (vi===2 && active) {
+        const f=clock-3.3;
+        fx=8*F.smooth(F.seg(f,0,.35));open=F.smooth(F.seg(f,0,.7));
+        rr=v.r*(1-F.smooth(F.seg(f,.35,.9)));
       }
+      // Resting vesicles keep their seeded, scattered positions; no ambient jiggle.
       const jig = v.docked ? 0 : 3;
-      const c = P([v.x + fx + Math.sin(t * 0.9 + v.ph) * jig, v.y + Math.cos(t * 0.8 + v.ph) * jig]);
-      if (rr < 6) continue;
+      const c = P([v.x + fx + Math.sin(16 * .9 + v.ph) * jig, v.y + Math.cos(16 * .8 + v.ph) * jig]);
+      if (rr < .01) continue;
       const va = F.clamp((rr / v.r - 0.15) / 0.5);   // a fused vesicle flattens into the membrane and fades
       ctx.strokeStyle = F.rgba('#d6f3ff', 0.9 * va); ctx.lineWidth = Math.max(1.5, 4 * s);
       ctx.fillStyle = F.rgba('#0f5d64', 0.55 * va);
       ctx.beginPath(); ctx.arc(c[0], c[1], rr * s, open * 0.9, F.TAU - open * 0.9); ctx.fill(); ctx.stroke();
-      if (open < 0.5) for (const m of v.mol) { ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(c[0] + m[0] * rr * s, c[1] + m[1] * rr * s, Math.max(1.2, 3.6 * s), 0, F.TAU); ctx.fill(); }
+      if (open < 0.5) for (const m of v.mol) { ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(c[0] + m[0] * rr * s, c[1] + m[1] * rr * s, Math.max(1.2, 3.6 * s)*(1-F.smooth(F.seg(open,0,.5))), 0, F.TAU); ctx.fill(); }
     }finally{EX.parts.end(_parts4);}}
-    // neurotransmitter molecules crossing the cleft
-    if (o.arrive !== undefined) for (const m of MOL) {const _parts5=EX.parts.begin(ctx, 'transmitter-' + MOL.indexOf(m), 'mark', undefined);try {
-      const u = (t - molT(o, m)) * sp / m.dur; if (u <= 0) continue;
-      let x, y;
-      if (m.bind) {
-        const e = F.ease.inOut(Math.min(1, u));
-        x = F.lerp(-MX - 4, MX - 4, e); y = F.lerp(m.y0, m.rec, e) + Math.sin(u * 9 + m.ph) * m.amp * 0.35 * (1 - e) * Math.min(1, u * 3);
-        if (u > 1) { x = MX - 4; y = m.rec; }
-      } else {   // the rest wander in the cleft
-        const e = Math.min(1, u), w = Math.sin(u * 5 + m.ph);
-        x = F.lerp(-MX - 4, -2 + w * 12, F.ease.out(e)); y = m.y0 + (m.y1 - m.y0) * F.ease.out(e) * 0.5 + Math.cos(u * 4 + m.ph) * m.amp;
-        y = F.clamp(y, -230, 230);
-      }
-      const q = P([x, y]);
-      F.glow(ctx, q[0], q[1], 12 * s, C.amber, 0.45 * A);
-      ctx.fillStyle = C.amber; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(1.5, 4.6 * s), 0, F.TAU); ctx.fill();
-      ctx.fillStyle = F.rgba(C.amberCore, 0.9); ctx.beginPath(); ctx.arc(q[0] - 1.2 * s, q[1] - 1.2 * s, Math.max(0.8, 1.8 * s), 0, F.TAU); ctx.fill();
-    }finally{EX.parts.end(_parts5);}}
-    const _parts6=EX.parts.begin(ctx, 'impulse', 'mark', undefined, 'terminal');
-    // the impulse arriving in the terminal
-    if (arrived > 0 && arrived < 1.2) { const q = P([-420, 0]); F.glow(ctx, q[0] + arrived * 260 * s, q[1], 260 * s, C.amber, 0.45 * (1 - arrived / 1.2) * A); }
-    EX.parts.end(_parts6);
-    const _parts7=EX.parts.begin(ctx, 'signal', 'mark', undefined, 'next');
-    // the next neuron carries the signal away
-    if (postOn > 0) {
-      const path = F.poly(F.map(F.sample([[MX + 30, 0], [200, 20], [420, 70], [820, 120]], false, 10), V));
-      for (let k = 0; k < 3; k++) { const u = (t - tb - 0.3 - k * 0.45) / 1.1; if (u > 0 && u < 1.3) F.spark(ctx, path, u, 0.3, C.amber, Math.max(2, 6 * s), A); }
-      const q = P([MX + 10, 0]); F.glow(ctx, q[0], q[1], 160 * s, C.amber, 0.3 * postOn * A * (0.8 + 0.2 * Math.sin(t * 4)));
+    // One messenger takes a crooked diffusion path to one receptor. The
+    // bound messenger is lasting receptor occupancy; the travelling token is
+    // unowned, so no fleeting dot becomes a selectable part.
+    const _parts5=EX.parts.begin(ctx, 'transmitter-16', 'mark', undefined);
+    if(clock>=7){
+      const q=P([MX-4,REC[4]]),u=F.smooth(F.seg(clock,7,7.35));
+      EX.kit.marker(ctx,{x:q[0],y:q[1],rx:Math.max(1.5,4.6*s)*u,fill:C.amber});
     }
-EX.parts.end(_parts7);
+    EX.parts.end(_parts5);
+    const _parts6=EX.parts.begin(ctx, 'impulse', 'mark', undefined, 'terminal');
+    M.mover(ctx,clock,{start:.8,end:2.8,path:F.map([[-700,0],[-430,0],[-170,0],[-51,28]],V)});
+    const dock=P([-51,28]);
+    M.arrival(ctx,F.seg(clock,2.8,3.3),{x:dock[0],y:dock[1],r:23});
+    EX.parts.end(_parts6);
+    M.mover(ctx,clock,{start:4.2,end:7,path:F.map([[-28,28],[-12,10],[-18,43],[4,32],[-1,60],[20,66]],V)});
+    const receptor=P([MX+6,66]);
+    M.arrival(ctx,F.seg(clock,7,7.6),{x:receptor[0],y:receptor[1],r:19});
+    // A separate ion enters only after the messenger has bound. The messenger
+    // stays outside; it is not the ion passing through the membrane.
+    M.mover(ctx,clock,{start:7.8,end:9.5,path:F.map([[0,100],[8,66],[30,66],[94,66]],V)});
+    const _parts7=EX.parts.begin(ctx, 'signal', 'mark', undefined, 'next');
+    const ion=P([94,66]);
+    M.arrival(ctx,F.seg(clock,9.5,10.1),{x:ion[0],y:ion[1],r:25});
+    // The resulting local electrical change spreads into the receiving cell.
+    M.mover(ctx,clock,{start:10.1,end:14.8,path:F.map(F.sample([[94,66],[200,70],[420,90],[730,120]],false,10),V)});
+    EX.parts.end(_parts7);
         ctx.restore();
   }
   const ANCH = { terminal: [-330, -170], vesicle: [VES[5] ? VES[5].x : -200, VES[5] ? VES[5].y : 0], transmitter: [0, -40], cleft: [0, 138], receptor: [MX + 2, 66], next: [260, 220], dock: [-MX - 27, DOCK[1]] };

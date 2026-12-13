@@ -10,7 +10,7 @@
    transfer animates one elimination, conserving integer ballot counts. */
 (function () {
   'use strict';
-  const {kit:K,govKit:H,parts:P}=window.EXPLAIN,F=window.FLAT,C=F.C;
+  const {kit:K,govKit:H,parts:P,motion:M}=window.EXPLAIN,F=window.FLAT,C=F.C;
   const candidates=['A','B','C'];
   const ballots=[{n:42,rank:['A','B','C']},{n:33,rank:['B','C','A']},{n:25,rank:['C','B','A']}];
   const sum=a=>a.reduce((v,n)=>v+n,0);
@@ -56,6 +56,9 @@
   }
   function draw(ctx,V,o={}) {
     const s=K.state(o,{labels:'boolean'}),ids=o.candidates||candidates,profile=o.ballots||ballots,nSeats=o.seats===undefined?10:o.seats;
+    // The site supplies build progress. Keep its clock, but draw the whole plate.
+    const clock=s.p*16;
+    s.p=1;s.t=0;
     s.highlight=H.selection(s.highlight);
     return K.view(ctx,{view:V},()=>{
     let result,error='';
@@ -97,11 +100,11 @@
       P.leaf(ctx,"label-first-past-the-post-1-seat",'label',() => K.scope(ctx,{...H.row,label:'First-past-the-post · 1 seat'},()=>
         K.text(ctx,{text:'First-past-the-post · 1 seat',x:468,y:195,p:P.progress(p)})));
       ids.forEach((id,i)=>{ return P.part(ctx,'vote-'+id,'group',() => {
-        const y=246+i*56,q=K.progress(s.p,{i:i+3,n:8}),w=300*result.first[id]/result.total;
-        K.box(ctx,{x:534,y:y-24,w:w*F.ease.out(q),h:24,radius:10,fill:col[i],isolate:false});
+        const y=246+i*56,q=K.progress(s.p,{i:i+3,n:8}),w=300*result.first[id]/result.total, counted=F.smooth(F.seg(clock,2.5+i*3.6,2.9+i*3.6));
+        K.box(ctx,{x:534,y:y-24,w:w*counted,h:24,radius:10,fill:col[i],isolate:false});
         {[
         ["label-text",id,474,y,q,{}],
-        ["label-text",String(result.first[id]),850,y,q,{align:'right'}]
+        ["label-text",String(Math.round(result.first[id]*counted)),850,y,q,{align:'right'}]
       ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
         K.scope(ctx,{...H.row,label:text},()=>
           K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
@@ -115,16 +118,49 @@
         K.box(ctx,{...H.cards[C.teal][(K.hot(s.highlight,{id:'pr'}))?1:0],x:-396,y:-101,w:792,h:202})));
       P.leaf(ctx,"label-text",'label',() => K.scope(ctx,{...H.row,label:'List PR · '+nSeats+' seats'},()=>
         K.text(ctx,{text:'List PR · '+nSeats+' seats',x:468,y:y+45,p:P.progress(p)})));
+      const quotaCounts=ids.map(id=>Math.floor(result.first[id]*nSeats/result.total));
       let seat=0;ids.forEach((id,i)=>{ return P.part(ctx,'seats-'+id,'group',() => {for(let j=0;j<result.pr.seats[id];j++){ K.scope(ctx,{id:'seat-' + j},()=>{
         const q=P.progress(F.stagger(K.progress(s.p,{i:5,n:8}),seat,nSeats,0.35));
-        if(q>0){ctx.save();ctx.globalAlpha*=F.ease.out(q);K.marker(ctx,{x:482+seat*700/Math.max(1,nSeats-1),y:y+100,rx:Math.min(15,280/nSeats)*(0.9+0.1*F.ease.back(q)),fill:col[i],isolate:false});ctx.restore();}seat++;
+        const base=j<quotaCounts[i],at=base?4.1+i*3.6+j*.18:13.8;
+        const fill=F.smooth(F.seg(clock,at,at+(base?.18:.6)));
+        const x=482+seat*700/Math.max(1,nSeats-1),radius=Math.min(15,280/nSeats);
+        // All seat sockets are present. Only this party's allocation fills
+        // after its first-choice count arrives; the remainder seat comes last.
+        if(fill<1) K.marker(ctx,{x,y:y+100,rx:radius,fill:C.dusk,stroke:col[i],width:1});
+        if(fill>0) K.marker(ctx,{x,y:y+100,rx:radius*fill,fill:col[i],isolate:false});
+        seat++;
       }); }}); });
       if (s.labels) {[
-        ["label-text",ids.map(id=>id+' '+result.pr.seats[id]).join('   ·   '),468,y+162,K.progress(s.p,{i:6,n:8}),{}],
+        ["label-text",ids.map((id,i)=>id+' '+Math.round(quotaCounts[i]*F.smooth(F.seg(clock,4.1+i*3.6,4.82+i*3.6))+(result.pr.seats[id]-quotaCounts[i])*F.smooth(F.seg(clock,13.8,14.4)))).join('   ·   '),468,y+162,K.progress(s.p,{i:6,n:8}),{}],
         ["label-hare-quota",'Hare quota',1204,y+162,K.progress(s.p,{i:6,n:8}),{align:'right',...H.dim}]
       ].forEach(([id,text,x,y,p,style])=>P.leaf(ctx,id,'label',()=>
         K.scope(ctx,{...H.row,label:text},()=>
           K.text(ctx,{text,x,y,p:P.progress(p),...style}))));}
+    }
+    if(method==='compare'||method==='pr') {
+      const y=method==='pr'?164:423;
+      for(let i=0;i<3;i++){
+        const start=1.4+i*3.6,first=2.5+i*3.6,allocated=4.1+i*3.6;
+        M.mover(ctx,clock,{start,end:first,path:[[390,265+i*95],[425,265+i*95],[425,246+i*56],[534,246+i*56]],label:String(result.first[ids[i]])});
+        M.arrival(ctx,F.seg(clock,first,first+.3),[462,215+i*56,410,49]);
+        M.mover(ctx,clock,{start:first+.5,end:first+1,path:[[850,246+i*56],[1040,246+i*56],[1040,y+73]],label:String(result.first[ids[i]])});
+        const firstSeat=ids.slice(0,i).reduce((n,id)=>n+result.pr.seats[id],0);
+        M.mover(ctx,clock,{start:first+1.1,end:allocated,path:[[1040,y+73],[482+firstSeat*700/Math.max(1,nSeats-1),y+100]],label:String(Math.floor(result.first[ids[i]]/result.pr.quota))});
+        M.arrival(ctx,F.seg(clock,allocated,allocated+.3),[453,y+76,758,49]);
+      }
+      // The largest unused first-choice remainder earns the final seat.
+      const winner=ids.slice().sort((a,b)=>result.pr.remainders[b]-result.pr.remainders[a]||ids.indexOf(a)-ids.indexOf(b))[0];
+      const wi=ids.indexOf(winner),seatIndex=ids.slice(0,wi+1).reduce((n,id)=>n+result.pr.seats[id],0)-1;
+      M.mover(ctx,clock,{start:12.6,end:13.8,path:[[110+wi*100,590],[425,590],[425,y+73],[482+seatIndex*700/Math.max(1,nSeats-1),y+73],[482+seatIndex*700/Math.max(1,nSeats-1),y+100]],label:String(result.pr.remainders[winner]/nSeats)});
+      M.arrival(ctx,F.seg(clock,13.8,14.2),{x:482+seatIndex*700/Math.max(1,nSeats-1),y:y+100,r:25});
+      if(s.labels) {
+        P.fragment(ctx,'box','card',null,()=>{
+          K.text(ctx,{text:'Unused votes',x:76,y:547,size:36,color:C.textDim});
+          ids.forEach((id,i)=>K.text(ctx,{text:id+' '+K.format(result.pr.remainders[id]/nSeats*F.smooth(F.seg(clock,4.1+i*3.6,4.82+i*3.6)),{digits:0}),x:76+i*100,y:590,size:36,color:C.textDim}));
+        });
+        P.fragment(ctx,method==='compare'?'box~3':'box~2','card',null,()=>K.text(ctx,{
+          text:result.total+' / '+nSeats+' = '+result.pr.quota,x:880,y:y+45,size:36,color:C.textDim}));
+      }
     }
     if(method==='irv') {
       const rounds=result.irv.rounds,ri=F.clamp(Math.floor(K.number(o.round,{fallback:0})),0,rounds.length-1),a=rounds[ri],b=rounds[ri+1]||a;

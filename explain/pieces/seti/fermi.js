@@ -18,11 +18,12 @@
     { id: 'timing', lines: ['We may not', 'overlap in time'] },
   ];
   function draw(ctx, V, input = {}) {
-    const o = K.state({...input,p:pr(input.p || bd(input.p))},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    const o = K.state({...input,p:1},{labels:'boolean'}); return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    const time=16*K.unit(input.p);
     const branches = Array.isArray(o.branches) && o.branches.length ? o.branches.slice(0, 6) : BRANCHES;
     K.scope(ctx,O.heading,() => (H.heading(ctx, o, 'The Fermi paradox', '“Where is everybody?”')));
     K.scope(ctx,{...O.region,id:"question"},() => (H.item(ctx, o, 0, 7, 640, 210, () => {
-      K.marker(ctx,{x:0,y:0,rx:46,fill:F.rgba(C.tealDk,1),isolate:false,part:O.circle}); K.marker(ctx,{x:0,y:0,rx:47,fill:null,isolate:false,stroke:F.rgba(C.tealLt,0.7 + 0.1 * Math.sin(o.t * 1.5)),part:O.ring});
+      K.marker(ctx,{x:0,y:0,rx:46,fill:F.rgba(C.tealDk,1),isolate:false,part:O.circle}); K.marker(ctx,{x:0,y:0,rx:47,fill:null,isolate:false,stroke:F.rgba(C.tealLt,0.7 + 0.1 * Math.sin(16 * 1.5)),part:O.ring});
       K.scope(ctx,{...O.label,id:"?"},() => (H.content(ctx, o, '?', 0, 18, { size: 54, align: 'center' })));
     })));
     branches.forEach((raw, i) => { return K.scope(ctx,{...O.region,id:raw.id},() => {
@@ -38,8 +39,15 @@
         K.marker(ctx,{x:0,y:-55,rx:6,fill:F.rgba(col,1),isolate:false,part:O.circle});
         const lines = Array.isArray(d.lines) ? d.lines.slice(0, 2) : ['Possible answer', 'Unconfirmed'];
         lines.forEach((line, j) => K.scope(ctx,{...O.region,id:"line-" + j},() => (H.content(ctx, o, line, 0, -4 + j * 45, { align: 'center' }))));
-        if (H.hot(o,d.id)) K.path(ctx,{...O.path12,points:[[-150, 57], [150, 57]],stroke:F.rgba(col,0.8 + 0.1 * Math.sin(o.t * 2))});
+        if (H.hot(o,d.id)) K.path(ctx,{...O.path12,points:[[-150, 57], [150, 57]],stroke:F.rgba(col,0.8 + 0.1 * Math.sin(16 * 2))});
       })));
+      // One question visits each existing proposal rail, then returns still
+      // a question. Arrival means attention, never confirmation or probability.
+      const start=1.1+i*2.25;
+      EX.motion.mover(ctx,time,{start,end:start+.95,path:route});
+      EX.motion.arrival(ctx,F.seg(time,start+.95,start+1.3),[x-185,y-55,370,125]);
+      // Stop below the central glyph so the full-size result pill stays clear.
+      EX.motion.mover(ctx,time,{start:start+1.3,end:start+2.15,path:[...route.slice(1).reverse(),[640,270]],label:'?'});
     }); });
     K.scope(ctx,{...O.label,id:"Proposals, not findings • unranked, overlapping, incomplete"},() => (H.note(ctx, o, 'Proposals, not findings • unranked, overlapping, incomplete')));
     });

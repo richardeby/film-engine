@@ -16,7 +16,7 @@
     { id: 'exponential', label: 'O(2^n)', f: (n) => Math.pow(2, n), color: C.coral, dash: [] },
   ];
   function draw(ctx, V, options = {}) {
-    const o = K.state(options), log = o.scale === 'log';
+    const o = K.state({...options,p:1}), time=K.number(options.t), log = o.scale === 'log';
     return K.view(ctx,{view:V,alpha:o.alpha,scaleMin:.01},()=>{
     const minN = log ? 2 : 1, maxN = F.clamp(K.number(o.nMax,{fallback:log ? 16 : 8}), minN + 1, 32);
     const maxY = F.clamp(K.number(o.yMax,{fallback:log ? 65536 : 256}), 16, Math.pow(2, 32));
@@ -54,12 +54,27 @@
       if (p > 0 && points.length > 1) { ctx.beginPath(); P.leaf(ctx, "line", 'edge', () => (F.line(ctx, points))); P.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); }
       ctx.setLineDash([]);
       if (clipped && points.length) { const q = points[points.length - 1]; P.leaf(ctx, "link", 'edge', () => (H.link(ctx, [[q[0], y1 + 16], [q[0], y1 - 8]], p, curve.color))); }
-      const sampleN = minN + (stop - minN) * F.mod(o.t / 8, 1), value = curve.f(sampleN);
+      const sampleN = minN + (stop - minN) * 0, value = curve.f(sampleN);
       if (p > 0 && value <= maxY) { ctx.fillStyle = curve.color; ctx.beginPath(); ctx.arc(X(sampleN), Y(value), 5, 0, F.TAU); P.leaf(ctx, "surface", 'mark', () => (ctx.fill())); }
       ctx.restore();
       P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(curve.label),x:965,y:237 + i * 60,p:P.progress(Object.assign({}, o, { p }).p),shadow:true, color: curve.color }))));
       ctx.save(); ctx.globalAlpha *= p; ctx.strokeStyle = curve.color; ctx.lineWidth = 4; ctx.setLineDash(curve.dash); ctx.beginPath(); ctx.moveTo(912, 225 + i * 60); ctx.lineTo(950, 225 + i * 60); P.leaf(ctx, "outline", 'mark', () => (ctx.stroke())); ctx.restore();
     } finally { P.end(_partC2635); } });
+    // The input advances through four representative functions, one evaluation at a time.
+    // Projection is authored graph geometry; the token and all transient ink use shared components.
+    curves.slice(2).forEach((curve,i)=>{
+      const start=1.2+i*3.4,end=start+2.7;
+      const n=F.lerp(minN,maxN,F.smooth(F.seg(time,start,end))),value=curve.f(n);
+      if(time>=start&&time<end+.45&&value<=maxY){
+        const alpha=1-F.smooth(F.seg(time,end,end+.45));
+        P.unowned(ctx,()=>K.path(ctx,{points:[[X(n),y0],[X(n),Y(value)],[x0,Y(value)]],stroke:curve.color,width:2,alpha:.55*alpha,dash:[5,5]}));
+      }
+      EXPLAIN.motion.mover(ctx,time,{start,end,position:sampleTime=>{
+        const input=F.lerp(minN,maxN,F.smooth(F.seg(sampleTime,start,end)));
+        return [X(input),Y(Math.min(maxY,curve.f(input)))];
+      }});
+      EXPLAIN.motion.arrival(ctx,F.seg(time,end,end+.3),{x:965,y:202+(i+2)*60,w:240,h:48});
+    });
     P.leaf(ctx, "note", 'label', () => (H.footer(ctx, log ? 'Log base 2; K = 1024. Big-O is an asymptotic upper bound, not an equality.' : 'Log base 2. Near the axis, slow growth is compressed; use the log view.', o)));
     });
   }

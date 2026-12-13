@@ -16,8 +16,8 @@
     const di=Math.abs(den)<1e-9?null:1/den,m=di===null?null:-di/distance;
     return {f,distance,height,di,m,hi:m===null?null:m*height,kind:di===null?'infinity':di>0?'real':'virtual'};
   }
-  function draw(ctx,V,o={}){o=K.state(o);K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
-      skip:bd(pr(o.p))<=0||o.alpha<=0},()=>{
+  function draw(ctx,V,o={}){const clock=K.unit(o.p)*16;o=K.state({...o,p:1});K.view(ctx,{view:V,scaleMax:100,alpha:o.alpha,
+      skip:o.alpha<=0},()=>{
     const s=solve(o),bounded=s.di!==null&&Math.abs(s.di)<200;
     const xmin=Math.min(-s.distance,-Math.abs(s.f),bounded?s.di:0)-1,xmax=Math.max(Math.abs(s.f),bounded?s.di:0)+2;
     const k=Math.min(990/(xmax-xmin),160/Math.max(s.height,bounded?Math.abs(s.hi):0,1)),x0=140-xmin*k,y0=380,P=(x,y)=>[x0+x*k,y0-y*k];
@@ -45,6 +45,24 @@
         K.scope(ctx,{...O.route,id:'image'},() => (H.arrow(ctx,P(s.di,0),P(s.di,s.hi),H.color(o,'image',C.blueLt),K.progress(pr(o.p || bd(o.p)),{i:3,n:4,spread:.45}),5,s.di<0?[6,6]:undefined)));
       }
     });
+    // Follow the two principal rays in turn. Their arrivals at the same
+    // inverted image point explain the image; every original ray stays drawn.
+    if(bounded&&s.di>0){
+      const object=P(-s.distance,s.height),lens=P(0,s.height),image=P(s.di,s.hi);
+      // not yet in EXPLAIN.kit: an inverse text mask keeps the existing F
+      // label readable where either outgoing ray passes behind it. No label moves.
+      ctx.save();ctx.beginPath();ctx.rect(0,0,1280,720);
+      ctx.rect(P(Math.abs(s.f),0)[0]-19,y0+6,38,49);ctx.clip('evenodd');
+      EX.motion.mover(ctx,clock,{start:1.2,end:4.1,path:[object,lens],ease:'linear'});
+      EX.motion.arrival(ctx,F.seg(clock,4.1,4.5),{x:lens[0],y:lens[1],r:22});
+      EX.motion.mover(ctx,clock,{start:4.5,end:7.1,path:[lens,image],ease:'linear'});
+      EX.motion.arrival(ctx,F.seg(clock,7.1,7.7),{x:image[0],y:image[1],r:24});
+      EX.motion.mover(ctx,clock,{start:8.2,end:11.3,path:[object,P(0,0)],ease:'linear'});
+      EX.motion.arrival(ctx,F.seg(clock,11.3,11.7),{x:x0,y:y0,r:22});
+      EX.motion.mover(ctx,clock,{start:11.7,end:13.8,path:[P(0,0),image],ease:'linear'});
+      EX.motion.arrival(ctx,F.seg(clock,13.8,14.5),{x:image[0],y:image[1],r:24});
+      ctx.restore();
+    }
     K.scope(ctx,{...O.label,id:"object"},() => (H.text(ctx,'object',P(-s.distance,0)[0],590,o,{align:'center',color:C.tealLt})));
     if(bounded)K.scope(ctx,O.annotation,() => (H.call(ctx,o,`${s.kind} image`,...P(s.di,s.hi),850,590,{color:C.blueLt,name:'image'})));
     else K.scope(ctx,O.text,() => (H.text(ctx,s.kind==='infinity'?'Image at infinity':'Image beyond view',850,590,o,{color:C.blueLt})));

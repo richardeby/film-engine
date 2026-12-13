@@ -116,8 +116,9 @@
           H.line(ctx,[[-25+lean,-143],[25+lean,-143]],C.blueLt,5);
         });
         ['left','right'].forEach((side,i)=>H.group(ctx,T,'arm-'+side,'group',U=>{
-          const sg=i?1:-1,sh=[sg*40+lean,-153],el=[sg*F.lerp(53,70,open)+lean,-111];
-          const ha=[F.lerp(-sg*24,sg*109,open)+lean,F.lerp(-132,-110,open)];
+          const armOpen=K.unit(o[i?'opennessRight':'opennessLeft'],open);
+          const sg=i?1:-1,sh=[sg*40+lean,-153],el=[sg*F.lerp(53,70,armOpen)+lean,-111];
+          const ha=[F.lerp(-sg*24,sg*109,armOpen)+lean,F.lerp(-132,-110,armOpen)];
           H.paint(ctx,U,'upper','region',A=>H.capsule(ctx,sh,el,11,H.color(A,o.color||C.teal)));
           H.paint(ctx,U,'forearm','region',A=>H.capsule(ctx,el,ha,9,H.color(A,C.tealLt)));
           H.paint(ctx,U,'hand','region',A=>H.ellipse(ctx,ha[0],ha[1],11,11,H.color(A,C.tealLt)));

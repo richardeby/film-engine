@@ -10,7 +10,7 @@
   const {progress:pr,build:bd}=Q;
   const O=H.optionsData;
   function draw(ctx,V,o={}) {
-    o=K.state({...o,p:pr(o.p || bd(o.p))});return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
+    o=K.state({...o,clock:K.number(o.t,{min:0,max:16}),t:16,p:pr(o.p || bd(o.p))});return K.view(ctx,{view:V,alpha:o.alpha,skip:pr(o.p || bd(o.p))<=0||o.alpha<=0},()=>{
     const alternate=o.mode==='pathways';
     K.scope(ctx,O.heading,() => (H.title(ctx,o,alternate?'The rock cycle · more than one route':'The rock cycle · one connected route')));
     if(alternate) {
@@ -43,8 +43,25 @@
         {id:'metamorphism',pts:[[838,567],[432,567]],text:'Heat + pressure',lx:634,ly:537},
         {id:'melting',pts:[[185,490],[185,301]],text:'Melting',at:[185,399],lx:245,ly:422,color:C.amber}
       ];
+      const M=EX.motion,t=o.clock,order=[1,2,3,4,0];
+      // The second circuit transforms another sample. Node fills accumulate
+      // in two equal teaching beats, not geological quantities or durations.
+      nodes.forEach((node,index)=>{
+        const stage=order.indexOf(index);
+        node.level=(index===0?.2:0)+[0,1].reduce((sum,round)=>sum+
+          (index===0?.4:.5)*F.smooth(F.seg(t,.9+round*7+stage*1.4+1.05,.9+round*7+(stage+1)*1.4)),0);
+      });
+      edges.forEach(edge=>{edge.static=true;});
       K.scope(ctx,O.graph,() => (H.graph(ctx,o,nodes,edges)));
       K.scope(ctx,O.note,() => (H.note(ctx,o,'Processes repeat and branch; no fixed order or timescale.')));
+      // Follow the full process arrows; arrivals hand the sample to each node.
+      // Keeping travel in the inter-node lanes leaves every node label clear.
+      const paths=edges.map(edge=>edge.pts);
+      for(let round=0;round<2;round++)for(let stage=0;stage<5;stage++){
+        const start=.9+round*7+stage*1.4,target=nodes[order[stage]];
+        M.mover(ctx,t,{start,end:start+1.05,path:paths[stage]});
+        M.arrival(ctx,F.seg(t,start+1.05,start+1.4),[target.x,target.y,target.w,target.h]);
+      }
     }
     });
   }

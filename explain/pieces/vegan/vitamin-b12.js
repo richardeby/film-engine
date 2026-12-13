@@ -6,13 +6,15 @@
    For other topics replace ALL text fields including headings and note. */
 (function () {
   'use strict';
-  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, C = window.FLAT.C;
+  const {veganKit:H,kit:K,parts:P}=window.EXPLAIN, F=window.FLAT, C = F.C;
   const SOURCES = [
     { id: 'fortified', icon: 'carton', label: 'Fortified foods', detail: 'Check B12 on label' },
     { id: 'supplement', icon: 'bottle', label: 'Supplement', detail: 'Use a reliable schedule' },
   ];
   function draw(ctx, V, o = {}) {
-    o=K.state(o,{labels:'boolean'});
+    const clock=K.number(o.p,{fallback:1,min:0,max:1})*16;
+    // Freeze incidental artwork at its original final pose; only the shared mover runs.
+    o=K.state({...o,p:1,t:16},{labels:'boolean'});
     const {title='B12 needs a reliable source',
       subtitle='Supports nerves, DNA and red blood cell formation.',
       note='Unfortified plant foods are not a reliable B12 source.'}=o;
@@ -40,6 +42,16 @@ K.scope(ctx,{id:"benefits",kind:'card'},()=>{
       }
 
 });
+      // Repeated dependable intake, not a dose or absorption simulation.
+      for(let round=0;round<3;round++){
+        const start=1.2+round*4.4,right=round===1;
+        const route=right?[[1060,265],[880,244],[742,276]]:[[220,265],[400,244],[538,276]];
+        window.EXPLAIN.motion.mover(ctx,clock,{start,end:start+1.8,path:F.sample(route,false,8)});
+        window.EXPLAIN.motion.arrival(ctx,F.seg(clock,start+1.8,start+2.4),{x:640,y:280,r:88});
+        window.EXPLAIN.motion.mover(ctx,clock,{start:start+2.4,end:start+3.6,
+          path:[[640,382],[592,410],[592,510],[640,515]],label:o.nutrient||'B12'});
+        if(o.labels)window.EXPLAIN.motion.arrival(ctx,F.seg(clock,start+3.6,start+4.2),{x:400,y:535,w:480,h:108});
+      }
       P.leaf(ctx, "label-unfortified-plant-foods-are-not-a-reliable-b12-source", 'label', () => (K.scope(ctx,H.labelPart,()=>{
     if (!o.labels) return;
     K.text(ctx,{...H.noteInk,text:note,p:K.progress(o.p,H.timing[8][7])});

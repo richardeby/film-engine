@@ -41,27 +41,45 @@
   const runs = presets.map(simulate);
   function at(run, time) { return run.samples[Math.min(run.samples.length - 1, Math.max(0, Math.round(K.number(time) / run.dt)))]; }
   function draw(ctx, V, options = {}) {
-    const o = K.state(options);
+    const clock=K.number(options.t),M=EXPLAIN.motion;
+    const o = K.state({...options,p:1,t:0});
     if(P.build(P.progress(o.p))<=0||o.alpha<=0)return;
     return K.view(ctx,{view:V,alpha:o.alpha*FLAT.ease.out(P.build(P.progress(o.p)))},()=>{
     if (o.mode === 'terms') {
-      const s = at(runs[2], K.number(o.time,{fallback:o.t})), items = [
+      // Hold one real model sample while its three signed contributions are evaluated.
+      const s = at(runs[2], K.number(o.time,{fallback:10})), items = [
         ['P', 'Present error', 'Kp × e', s.P, C.blueLt], ['I', 'Accumulated error', 'Ki × ∫e dt', s.I, C.tealLt], ['D', 'Output rate', '−Kd × dy/dt', s.D, C.coral],
       ];
       P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('e = target − output = ' + s.e.toFixed(3)),x:72,y:191,p:P.progress(o.p),shadow:true}))));
       P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('t = ' + s.t.toFixed(2) + ' s'),x:1208,y:191,p:P.progress(o.p),shadow:true, align: 'right', color: C.textDim }))));
       const max = Math.max(1, ...items.map(d => Math.abs(d[3])));
       items.forEach((d, i) => P.part(ctx, d[0], 'card', () => (H.part(ctx, o, i, 3, 240 + 400 * i, 400, () => {
+        const computed=F.smooth(F.seg(clock,3+i*4,3.65+i*4));
         const x = 240 + 400 * i; P.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, x - 180, 236, 360, 320, C.ink, 24, 0.45)));
+        // not yet in EXPLAIN.kit: full-size computed glyphs grow into a reserved numeric row.
+        ctx.save();if(computed<1){ctx.beginPath();ctx.rect(x-180,250,360,55*computed);ctx.clip();}
         P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[0] + ': ' + d[3].toFixed(3)),x,y:293,p:P.progress(o.p),shadow:true, align: 'center', color: d[4] }))));
+        ctx.restore();
         P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[1]),x,y:352,p:P.progress(o.p),shadow:true, align: 'center' }))));
         P.leaf(ctx, "caption", 'label', () => (K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String(d[2]),x,y:407,p:P.progress(o.p),shadow:true, align: 'center' }))));
         P.leaf(ctx, "line", 'edge', () => (H.line(ctx, [[x, 442], [x, 518]], C.textDim, 2, 0.5)));
-        const w = d[3] / max * 138;
+        const w = d[3] / max * 138 * computed;
         P.leaf(ctx, "rect", 'mark', () => (H.rect(ctx, Math.min(x, x + w), 464, Math.max(1, Math.abs(w)), 28, d[4], 9)));
         P.leaf(ctx, "focus", 'mark', () => (H.focus(ctx, x, 478, 48, P.hot(null, o.highlight === d[0]), o.t)));
       }))));
+      const summed=F.smooth(F.seg(clock,14.2,14.9));
+      ctx.save();if(summed<1){ctx.beginPath();ctx.rect(220,575,840,55*summed);ctx.clip();}
       P.leaf(ctx, "caption", 'label', () => ((H.annotationEnabled(o, "output-summary") ? K.scope(ctx,H.captionPart,()=>K.text(ctx,{text:String('u = P + I + D = ' + s.u.toFixed(3)),x:640,y:620,p:P.progress(o.p),shadow:true, align: 'center', color: C.amber })) : undefined)));
+      ctx.restore();
+      // One running sum collects P, then I, then D; only the completed sum is called u.
+      M.mover(ctx,clock,{start:1.2,end:3,path:[[90,214],[90,226],[240,226]]});
+      items.forEach((d,i)=>M.arrival(ctx,F.seg(clock,3+i*4,3.5+i*4),[60+i*400,236,360,320]));
+      M.mover(ctx,clock,{start:4,end:7,path:[[240,540],[240,581],[640,581],[640,540]],label:s.P.toFixed(3)});
+      M.mover(ctx,clock,{start:8,end:11,path:[[640,540],[640,581],[1040,581],[1040,540]],label:(s.P+s.I).toFixed(3)});
+      if(H.annotationEnabled(o,'output-summary')){
+        M.mover(ctx,clock,{start:12,end:14.2,path:[[1040,581],[640,581]],label:s.u.toFixed(3)});
+        M.arrival(ctx,F.seg(clock,14.2,14.7),[280,585,720,38]);
+      }
     } else {
       const x0 = 100, y0 = 570, w = 660, h = 370, ymax = 1.6;
       const point = s => [x0 + s.t / 10 * w, y0 - s.y / ymax * h];

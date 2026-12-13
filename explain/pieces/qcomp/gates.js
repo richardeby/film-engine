@@ -8,7 +8,7 @@
    These gates alone are NOT a universal gate set. Real examples, no noise.
 */
 (function(){
-  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,C=window.FLAT.C,R=EX.kit;
+  'use strict';const EX=window.EXPLAIN,K=EX.qcompKit,F=window.FLAT,C=F.C,R=EX.kit;
   function evaluate(gate,a){
     const n=gate==='CNOT'?4:2;
     if(!['X','H','Z','CNOT'].includes(gate)||!Array.isArray(a)||a.length!==n||a.some(v=>!Number.isFinite(v))||Math.abs(a.reduce((s,v)=>s+v*v,0)-1)>1e-9)return {error:'Use a normalized real state and X, H, Z or CNOT.'};
@@ -16,7 +16,7 @@
     return {amplitudes:b,probabilities:b.map(v=>v*v)};
   }
   function draw(ctx,V,o={}){
-    o=o||{};const s=K.begin(ctx,V,o);try{
+    o=o||{};const time=16*R.unit(o.p,1),s=K.begin(ctx,V,{...o,p:1});try{
       const alt=o.example===1;
       K.header(ctx,s,'Gates change amplitudes','Four separate circuits • left to right • ideal operations');
       const data=alt?[
@@ -34,8 +34,21 @@
           if(i===3)K.line(ctx,r,[[319,y+38],[550,y+38]],C.blueLt,3);
         });
         if(i===3)K.cnot(ctx,q,'gate',430,y,y+38);else K.gate(ctx,q,'gate',row[1],430,y);
-        K.content(ctx,q,'output',row[3],620,y+12,40,C.amberCore,'center');
+        const start=1.1+i*3.35,arrive=start+2.55,growth=F.smooth(F.seg(time,arrive,arrive+.5));
+        // not yet in EXPLAIN.kit: reveal a computed glyph at full font size
+        // by clipping its result slot, without fading the finished diagram.
+        if(growth>0){
+          ctx.save();
+          if(growth<1){ctx.beginPath();ctx.rect(560,y-34,120,60*growth);ctx.clip();}
+          K.content(ctx,q,'output',row[3],620,y+12,40,C.amberCore,'center');
+          ctx.restore();
+        }
         K.content(ctx,q,'effect',row[4],720,y+12,36,C.textDim);
+        EX.motion.mover(ctx,time,{start,end:start+1.05,path:[[319,y],[382,y]]});
+        EX.motion.arrival(ctx,F.seg(time,start+1.05,start+1.45),{x:396,y:y-34,w:68,h:i===3?97:68});
+        EX.motion.mover(ctx,time,{start:start+1.45,end:arrive,
+          path:[[495,y],[550,y],[620,y+42]],label:row[3]});
+        EX.motion.arrival(ctx,F.seg(time,arrive,arrive+.5),{x:560,y:y-34,w:120,h:60});
       }));
       K.content(ctx,s,'definition','|±⟩ = (|0⟩ ± |1⟩)/√2',56,638,36,C.textDim);
       K.note(ctx,s,'CNOT: top wire is the control; bottom wire is the target.');

@@ -17,6 +17,8 @@
   function draw(ctx,V,o={}){return H.stage(ctx,V,o,()=>{
     const mode=o.mode===undefined?'meter':o.mode;if(!['meter','values'].includes(mode))return H.error(ctx,o,'mode: meter or values.');
     if(mode==='values'){
+      const time=K.unit(o.p)*16; o={...o,p:1};
+      const starts=[1.2,7.3,10.6,12.5,13.7];
       H.title(ctx,o,'Note values','Durations in quarter-note units • no tempo assumed.');
       [['whole',4,'4'],['half',2,'2'],['quarter',1,'1'],['eighth',.5,'1/2'],['sixteenth',.25,'1/4']].forEach(([name,value,label],i)=>H.part(ctx,o,'value-'+name,'card',(p,hot)=>{
         const x=80+i*235;
@@ -24,6 +26,14 @@
         H.text(ctx,o,'name',name,x+100,385,{align:'center'});
         H.text(ctx,o,'duration',label,x+100,453,{align:'center',size:44,color:C.amber});
         H.part(ctx,o,'bar','bar',(q,h)=>H.box(ctx,x,500,value*50,28,H.color(C.blueLt,Math.max(hot,h)),q,4));
+        const start=starts[i],end=start+value*1.4;
+        // Equal travel speed on the common scale makes each duration half as long.
+        const swept=F.seg(time,start,end),release=1-F.smooth(F.seg(time,end,end+.45));
+        EXPLAIN.parts.unowned(ctx,()=>{
+          if(swept>0&&release>0)K.box(ctx,{x,y:500,w:value*50*swept,h:28,radius:4,fill:C.amber,fillAlpha:release});
+        });
+        EXPLAIN.motion.mover(ctx,time,{start,end,path:[[x,514],[x+value*50,514]],ease:'linear'});
+        EXPLAIN.motion.arrival(ctx,F.seg(time,end,end+.3),{x:x+100,y:300,r:36});
       }));
       H.annotation(ctx,o,'bar-scale','Relative duration: each value is half the previous one.',640,600,{align:'center'});
       H.note(ctx,o,'Whole note = 4 quarters; measure lengths vary.');return;
