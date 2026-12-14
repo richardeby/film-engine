@@ -813,12 +813,42 @@
     const phase=time<enter?'read':time<arrive?'in':time<run?'settle':time<done?'run':time<leave?'settle':time<home?'out':'hold';
     const s={...clock,p,innerTime:F.clamp(time-run,0,done-run),camera,phase};
     const inside=painter(o.inside,'zoom inside');
+    if(o.direct){state(ctx,()=>{directZoom(ctx,s,o,inside);if(o.overlay)painter(o.overlay,'zoom overlay')(ctx,s);});return s;}
     state(ctx,()=>{
       M.zoomIntoPart(ctx,number(o.W,ctx.canvas.width),number(o.H,ctx.canvas.height),camera,
         {...o,to:c=>inside(c,s),t:0});
       if(o.overlay)painter(o.overlay,'zoom overlay')(ctx,s);
     });return s;
   };
+  // Page-safe zoom (added 2026-12-14 for encyclopedia pages): `direct:true`
+  // paints on the caller's own canvas, in its current coordinates (inside a
+  // page view), with no scratch layers, so semantic parts, highlights and page
+  // framing keep working. Options: from:{draw(c,base),base}, focus:{x,y,w,h}
+  // (the part, in the caller's coordinates), frame:{x,y,w,h} (default 0,0,W,H),
+  // zoom (default fits focus into frame), ground (default FLAT ink). The outer
+  // picture is redrawn through a zooming view; past `reveal` (default .35) of
+  // the camera trip a hard-edged iris centred on the part opens onto the inner
+  // shot, clipped to the frame. At camera 0 only from.draw runs, unclipped, so
+  // the opening and final pictures are the exact source drawing.
+  function directZoom(ctx,s,o,inside){
+    const from=o.from||{};if(typeof from.draw!=='function')fail('direct zoom needs from.draw');
+    const fr=box(o.frame||{x:0,y:0,w:number(o.W,1280),h:number(o.H,720)}),fb=box(o.focus);
+    if(s.camera<=0){from.draw(ctx,from.base);return;}
+    const cx=fr.x+fr.w/2,cy=fr.y+fr.h/2,W=2*cx,H=2*cy,fx=fb.x+fb.w/2,fy=fb.y+fb.h/2;
+    const z=o.zoom===undefined?Math.max(1,Math.min(fr.w/fb.w,fr.h/fb.h)):positive(o.zoom);
+    const e=ease(s.camera,o.ease),V=F.zoomView(F.view(cx,cy,1,W,H),F.view(fx,fy,z,W,H),e,W,H);
+    const frame=()=>{ctx.beginPath();ctx.rect(fr.x,fr.y,fr.w,fr.h);ctx.clip();};
+    const q=ease(F.seg(s.camera,number(o.reveal,.35),1),o.ease);
+    state(ctx,()=>{frame();
+      if(q<1)state(ctx,()=>{ctx.translate(V.ox,V.oy);ctx.scale(V.s,V.s);from.draw(ctx,from.base);});
+      if(q<=0)return;
+      const x=V.ox+fx*V.s,y=V.oy+fy*V.s;
+      const far=Math.max(...[[fr.x,fr.y],[fr.x+fr.w,fr.y],[fr.x,fr.y+fr.h],[fr.x+fr.w,fr.y+fr.h]].map(([a,b])=>Math.hypot(a-x,b-y)));
+      if(q<1){ctx.beginPath();ctx.arc(x,y,Math.max(.001,far*q),0,F.TAU);ctx.clip();}
+      ctx.fillStyle=o.ground||C.ink;ctx.fillRect(fr.x,fr.y,fr.w,fr.h);
+      state(ctx,()=>inside(ctx,s));
+    });
+  }
   M.comparison = function(ctx,t,o={}) {
     const clock=typeClock(t,o), start=number(o.start,2*clock.duration/16), end=number(o.end,14*clock.duration/16);
     const steps=number(o.steps,5), setting=o.setting;

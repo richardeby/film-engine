@@ -874,6 +874,16 @@
     'explain/pieces/decipher/ai-decipher.js',
     'explain/pieces/decipher/voynich.js',
     'explain/pieces/decipher/conlang.js',
+    // [craft pack, 2026-12-14] Arts and stories mechanisms on the shared motion types
+    'explain/pieces/craft/_helpers.js',
+    'explain/pieces/craft/iambic.js',
+    'explain/pieces/craft/consonance.js',
+    'explain/pieces/craft/dramatic-irony.js',
+    'explain/pieces/craft/time-signature.js',
+    'explain/pieces/craft/frame-rate.js',
+    'explain/pieces/craft/auto-tune.js',
+    'explain/pieces/craft/aperture.js',
+    'explain/pieces/craft/chiaroscuro.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

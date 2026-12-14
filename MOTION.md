@@ -162,6 +162,20 @@ phases are `read/in/settle/run/out/hold`, `camera` is raw adapter progress and
 `p` is linear mechanism progress. There is no second camera level. The final
 outer picture uses the exact original source callback.
 
+**Page mode (added 2026-12-14 for the craft pack).** `direct:true` paints on the
+caller's own canvas in its current coordinates, so it works inside an
+encyclopedia page view, with no scratch layers: semantic parts, highlights and
+the site's page framing keep working (the layered path hides all paint from part
+capture). Options: `from:{draw(c,base),base}`, `focus:{x,y,w,h}` (the part, in
+the caller's coordinates), `frame:{x,y,w,h}` (clip rectangle, default
+`0,0,W,H`), `zoom` (default fits focus into frame), `ground` (default ink) and
+`reveal` (default .35 of the camera trip). The outer drawing is redrawn through
+an `F.zoomView`; after `reveal` a hard-edged iris centred on the part opens onto
+`inside`, which paints over a ground fill clipped to the frame. At camera 0 only
+`from.draw` runs, unclipped, so the opening and final pictures are the exact
+source drawing. Timing, state and the camera/mechanism separation are the same as
+the layered mode. Used by `craftTimeSignature` and `craftFrameRate`.
+
 ### Comparison — `M.comparison(ctx, t, options)`
 
 ```js
