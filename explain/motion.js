@@ -823,30 +823,38 @@
   // Page-safe zoom (added 2026-12-14 for encyclopedia pages): `direct:true`
   // paints on the caller's own canvas, in its current coordinates (inside a
   // page view), with no scratch layers, so semantic parts, highlights and page
-  // framing keep working. Options: from:{draw(c,base),base}, focus:{x,y,w,h}
-  // (the part, in the caller's coordinates), frame:{x,y,w,h} (default 0,0,W,H),
-  // zoom (default fits focus into frame), ground (default FLAT ink). The outer
-  // picture is redrawn through a zooming view; past `reveal` (default .35) of
-  // the camera trip a hard-edged iris centred on the part opens onto the inner
-  // shot, clipped to the frame. At camera 0 only from.draw runs, unclipped, so
-  // the opening and final pictures are the exact source drawing.
+  // framing keep working. Options: from:{draw(c,base),focus(c),base},
+  // focus:{x,y,w,h} (the part, in the caller's coordinates), frame:{x,y,w,h}
+  // (default 0,0,W,H), ground (default FLAT ink), lit and border (the card's edge
+  // colour at the part, default amber, and at full frame, default blue),
+  // dim (default 1). The camera is a panel that grows from the part's box to
+  // the frame: the rest of the picture stays where it is and steps back first; inside
+  // the panel the part alone (from.focus, else the source clipped to the part)
+  // is scaled whole to fit, then hands over to the inner shot, which is itself
+  // scaled whole into the panel. Nothing is drawn through a moving clip, so no
+  // element is cut by the frame or by a mask; the panel is an opaque card.
+  // At camera 0 only from.draw runs, so the opening and final pictures are the
+  // exact source drawing; at camera 1 only the full-frame inner shot shows.
   function directZoom(ctx,s,o,inside){
     const from=o.from||{};if(typeof from.draw!=='function')fail('direct zoom needs from.draw');
     const fr=box(o.frame||{x:0,y:0,w:number(o.W,1280),h:number(o.H,720)}),fb=box(o.focus);
     if(s.camera<=0){from.draw(ctx,from.base);return;}
-    const cx=fr.x+fr.w/2,cy=fr.y+fr.h/2,W=2*cx,H=2*cy,fx=fb.x+fb.w/2,fy=fb.y+fb.h/2;
-    const z=o.zoom===undefined?Math.max(1,Math.min(fr.w/fb.w,fr.h/fb.h)):positive(o.zoom);
-    const e=ease(s.camera,o.ease),V=F.zoomView(F.view(cx,cy,1,W,H),F.view(fx,fy,z,W,H),e,W,H);
-    const frame=()=>{ctx.beginPath();ctx.rect(fr.x,fr.y,fr.w,fr.h);ctx.clip();};
-    const q=ease(F.seg(s.camera,number(o.reveal,.35),1),o.ease);
-    state(ctx,()=>{frame();
-      if(q<1)state(ctx,()=>{ctx.translate(V.ox,V.oy);ctx.scale(V.s,V.s);from.draw(ctx,from.base);});
-      if(q<=0)return;
-      const x=V.ox+fx*V.s,y=V.oy+fy*V.s;
-      const far=Math.max(...[[fr.x,fr.y],[fr.x+fr.w,fr.y],[fr.x,fr.y+fr.h],[fr.x+fr.w,fr.y+fr.h]].map(([a,b])=>Math.hypot(a-x,b-y)));
-      if(q<1){ctx.beginPath();ctx.arc(x,y,Math.max(.001,far*q),0,F.TAU);ctx.clip();}
-      ctx.fillStyle=o.ground||C.ink;ctx.fillRect(fr.x,fr.y,fr.w,fr.h);
-      state(ctx,()=>inside(ctx,s));
+    // First the rest of the picture steps back (fully, so the growing card never
+    // half-covers it); then the card grows; the part hands over to the inner
+    // shot in sequence, never as a double exposure.
+    const e=s.camera,g=F.smooth(F.seg(e,.2,1)),L=(a,b)=>F.lerp(a,b,g);
+    const P={x:L(fb.x,fr.x),y:L(fb.y,fr.y),w:L(fb.w,fr.w),h:L(fb.h,fr.h)};
+    const fit=(src,dst,draw)=>state(ctx,()=>{const k=Math.min(dst.w/src.w,dst.h/src.h);
+      ctx.translate(dst.x+(dst.w-src.w*k)/2,dst.y+(dst.h-src.h*k)/2);ctx.scale(k,k);ctx.translate(-src.x,-src.y);draw();});
+    const out=F.smooth(F.seg(g,.4,.6)),into=F.smooth(F.seg(g,.6,.85)),rest=1-number(o.dim,1)*F.smooth(F.seg(e,0,.2));
+    if(rest>0)state(ctx,()=>{ctx.globalAlpha*=rest;from.draw(ctx,from.base);});
+    state(ctx,()=>{
+      ctx.fillStyle=o.ground||C.ink;ctx.strokeStyle=M.mixColor(o.lit||C.amber,o.border||C.blue,g);ctx.lineWidth=3;
+      ctx.beginPath();F.rrect(ctx,P.x,P.y,P.w,P.h,14*(1-g)+6);ctx.fill();ctx.stroke();
+      if(out<1)state(ctx,()=>{ctx.globalAlpha*=1-out;
+        fit(fb,P,()=>{if(typeof from.focus==='function')from.focus(ctx);
+          else{ctx.beginPath();ctx.rect(fb.x,fb.y,fb.w,fb.h);ctx.clip();from.draw(ctx,from.base);}});});
+      if(into>0)state(ctx,()=>{ctx.globalAlpha*=into;fit(fr,P,()=>inside(ctx,s));});
     });
   }
   M.comparison = function(ctx,t,o={}) {

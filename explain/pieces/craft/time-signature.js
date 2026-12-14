@@ -22,7 +22,7 @@
     });
     H.part(c,o,'signature','label',hot=>{H.text(c,'4',128,TOP+38,{size:44,weight:700,color:hot||C.text,align:'center'});H.text(c,'4',128,TOP+79,{size:44,weight:700,color:hot||C.text,align:'center'});});
     for(let b=0;b<4;b++)H.part(c,o,'bar-'+(b+1),'bar',hot=>{
-      if(b===1)K.box(c,{x:BAR0+BW+6,y:TOP-74,w:BW-12,h:4*GAP+104,radius:14,fill:null,stroke:hot||C.amber,width:3,isolate:true});
+      if(b===1)K.box(c,{x:BAR0+BW+6,y:TOP-74,w:BW-12,h:4*GAP+152,radius:14,fill:null,stroke:hot||C.amber,width:3,isolate:true});
       pitch[b].forEach((s,i)=>note(c,BAR0+b*BW+42+i*56,TOP+4*GAP-s*GAP/2-GAP,hot||C.tealLt));
       H.text(c,'1 2 3 4',BAR0+b*BW+BW/2,TOP+136,{align:'center',color:hot||C.textDim});
     },b);
@@ -31,6 +31,14 @@
       H.text(c,'Bottom 4: each beat is a quarter note',80,610,{color:hot||C.text});
     });
   }
+  // Bar 2 alone, whole: what the camera carries into the frame.
+  function focus(c,o){H.part(c,o,'bar-zoom','bar',hot=>{
+    const x0=BAR0+BW;
+    for(let i=0;i<5;i++)K.path(c,{points:[[x0,TOP+i*GAP],[x0+BW,TOP+i*GAP]],stroke:hot||C.blueLt,width:2,isolate:true});
+    for(const x of [x0,x0+BW])K.path(c,{points:[[x,TOP],[x,TOP+4*GAP]],stroke:hot||C.blueLt,width:3,isolate:true});
+    pitch[1].forEach((st,i)=>note(c,x0+42+i*56,TOP+4*GAP-st*GAP/2-GAP,hot||C.tealLt));
+    H.text(c,'1 2 3 4',x0+BW/2,TOP+136,{align:'center',color:hot||C.textDim});
+  });}
   function inside(c,o,s){
     // One bar, close up. The active beat is the only mover; its light shows its strength.
     const beat=s.phase==='run'?Math.min(7,Math.floor(s.p*8)):-1;
@@ -44,13 +52,13 @@
       K.marker(c,{x,y:452,rx:18+34*strength[i],fill:on?H.mix(C.tealDk,C.amber,.35+.65*strength[i]):C.navy,stroke:hot||(on?C.amberCore:C.blue),width:3,isolate:true});
       H.text(c,String(i+1),x,568,{size:48,weight:700,align:'center',color:hot||(on?C.amber:C.text)});
     },i);
-    H.part(c,o,'three-four','label',hot=>H.text(c,'3/4 groups three: 1 2 3, beat 1 strongest',120,626,{color:hot||C.textDim}));
+    H.part(c,o,'three-four','label',hot=>H.text(c,'3/4 counts three: 1 2 3, 1 strongest',120,618,{color:hot||C.textDim}));
   }
   const labels={read:'A line in 4/4: four bars of four beats',in:'Into bar 2',settle:'Bar 2: count the beats',
     run:'Strong, weak, medium, weak',out:'Back out: every bar repeats it',hold:'Every bar: strong, weak, medium, weak'};
   function draw(ctx,V,options={}){H.draw(ctx,V,options,o=>{
-    M.zoom(ctx,o.clock,{direct:true,from:{draw:c=>line(c,o)},focus:{x:BAR0+BW,y:TOP-74,w:BW,h:4*GAP+104},
-      frame:{x:48,y:150,w:1184,h:490},inside:(c,s)=>inside(c,o,s),
+    M.zoom(ctx,o.clock,{direct:true,from:{draw:c=>line(c,o),focus:c=>focus(c,o)},focus:{x:BAR0+BW,y:TOP-74,w:BW,h:4*GAP+152},
+      frame:{x:48,y:150,w:1184,h:482},inside:(c,s)=>inside(c,o,s),
       overlay:(c,s)=>{H.title(c,o,'What 4/4 means');H.stage(c,o,labels[s.phase]);}});
   });}
   K.register('craftTimeSignature',{draw});

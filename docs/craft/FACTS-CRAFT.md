@@ -20,6 +20,8 @@ Eight reusable diagrams for Arts & Stories questions, each built on one shared m
 - [W-MM] Wikipedia, "Metre (music)" (metre as a recurring pattern of strong and weak beats).
 - [W-FR] Wikipedia, "Frame rate" (silent-era rates, the 24 fps sound standard, two- and three-blade shutters, motion perception).
 - [W-SF] Wikipedia, "Silent film", projection speed (12 to 40 frames per second; no actual standard; sound standardised 1926-1930).
+- [W-35] Wikipedia, "35 mm movie film" (4-perf: 16 frames per foot; 24 frames per second is 90 feet per minute; optical soundtrack on a strip between the sprocket holes and the image).
+- [W-SOF] Wikipedia, "Sound-on-film" (sound recorded on the same strip as the picture; read by shining a lamp through a slit onto the track and a light-sensitive cell).
 - [W-AT] Wikipedia, "Auto-Tune" (Antares, 1997, Andy Hildebrand; nearest semitone; autocorrelation; Cher's "Believe", 1998).
 - [ANT] Antares Audio Technologies blog, "The Science Behind Auto-Tune" (compare with a scale, shift to nearest note; Retune Speed in milliseconds; FFT description).
 - [W-DOF] Wikipedia, "Depth of field" (definition; aperture, focal length, distance and circle of confusion; narrower light cones when stopped down).
@@ -68,7 +70,7 @@ Search title "Why do some notes sound good together?" altTitles: "Why do some ch
 | C016 | Consonance is often associated with simple ratios of low whole numbers, such as 2:1, 3:2 and 4:3; dissonance is more generally defined by the amount of beating between partials (after Helmholtz). | [W-CD]. |
 | C017 | The distinction also depends on timbre (it holds mainly for harmonic sounds) and on familiarity and musical expertise; Wikipedia calls it subjective, conventional, cultural and style-dependent. | [W-CD]. |
 | C018 | In a 2016 Nature study, Tsimane listeners in Bolivia with little exposure to Western music rated consonant and dissonant chords as equally pleasant; the authors concluded that the preference depends on exposure to Western musical culture. | [MIT16]. |
-| C019 | Drawing contents: two copies share one time axis showing 17 cycles of A at 440 Hz (about 39 ms, computed). Top: A with E at 660 Hz. Bottom: A with A#4 at 466.16 Hz. One playhead crosses both; each moment where the two waves start a cycle together lights amber. The fifth is back in step 8 times after the start; the semitone once, at the end. | Authored teaching drawing; counts computed from C012 and C015. |
+| C019 | Drawing contents: two copies share one time axis showing 17 cycles of A at 440 Hz (about 39 ms, computed). Top: A with E at 660 Hz. Bottom: A with A#4 at 466.16 Hz. Each note has its own row, with the combined wave below. One playhead crosses both; each moment where the two waves start a cycle together lights amber. The fifth is back in step 8 times after the start; the semitone once, at the end. | Authored teaching drawing; counts computed from C012 and C015. |
 | C020 | The waves are pure sine pictures. Real instruments add overtones, and the drawing shows the physics of alignment and beating, not whether a listener finds a sound pleasant (see C017-C018). | Explicit drawing simplification. |
 
 ## What is dramatic irony?
@@ -82,8 +84,8 @@ Search title "What is dramatic irony?" altTitles: "What is an example of dramati
 | C023 | Wikipedia describes three stages of dramatic irony: installation, exploitation and resolution; tragic irony is a specific type of dramatic irony. | [W-IR]. |
 | C024 | In Romeo and Juliet, Juliet drinks a potion to appear dead and Romeo never receives the message about the plan; the audience knows she is merely sleeping, but Romeo believes she is truly gone. | [LD-DI] example. |
 | C025 | Dramatic irony creates suspense: the audience anticipates the consequences and, in the Romeo and Juliet scene, watches helplessly as the characters stumble toward disaster. In film, suspense is achieved through dramatic irony when the audience holds knowledge that the characters do not. | [LD-DI] effects; [W-SU] Psycho example. |
-| C026 | Drawing contents: two copies of the same tomb scene run on one clock. Left: the audience's view, with the hidden fact visible ("Potion: she is asleep, not dead"). Right: Romeo's view, where the same card is blank. Romeo moves through four beats (enters, sees her still, believes she is dead, lifts the poison). A bar in each copy, "Sees the mistake coming", fills only in the audience's copy; the difference between the bars is the tension. | Authored teaching drawing of C024. |
-| C027 | The figures, the four beats and the bar are schematic. The bar is a picture of the knowledge gap, not a measured emotion, and the scene leaves out the play's dialogue and staging. | Explicit drawing simplification. |
+| C026 | Drawing contents: two large copies of the same tomb scene run on one clock. Left, the audience's view: Juliet breathes, with a warm outline, captioned "Asleep: the audience knows". Right, Romeo's view: the same Juliet is completely still, captioned "Still: to him, she is dead". Each of four beats is one breath (left copy only), then one step of Romeo toward the poison (both copies): enters, sees her still, believes she is dead, lifts the poison. A count of breaths seen ends at 4 versus 0. | Authored teaching drawing of C024. |
+| C027 | The breathing is a drawing device that makes the audience's knowledge visible; in the play the audience knows from earlier scenes (the potion plan), not by seeing Juliet breathe. The figures and beats are schematic, and the scene leaves out the play's dialogue and staging. | Explicit drawing simplification. |
 
 ## What does a time signature like 4/4 mean?
 
@@ -112,8 +114,11 @@ Search title "Why are movies 24 frames per second?" altTitles: "Why is film 24 f
 | C039 | 24 fps became the standard for 35 mm sound film between about 1926 and 1930 as studios converted (Wikipedia's frame-rate article gives 1927 to 1930; its silent-film article gives 1926 to 1930). | [W-FR]; [W-SF]. Range stated. |
 | C040 | Projectors use two- or three-blade shutters, so each frame is flashed two or three times, raising the flicker rate to 48 or 72 per second. | [W-FR]; [W-SF]. |
 | C041 | At 24 frames per second, each frame occupies 1/24 of a second, about 42 milliseconds (computed). | Arithmetic. |
-| C042 | Drawing contents: a projector screen showing a ball's arc beside a schematic film strip and a dated rate timeline. The camera goes into six frames of the strip; a gate lights one frame at a time and the small screen shows only that frame, so the ball jumps in still steps. The camera returns to the whole picture. | Authored teaching drawing. |
-| C043 | The ball's frames are schematic, the timeline simplifies a gradual, uneven change, and the page leaves out later rates such as 25 fps television in some countries and high-frame-rate films. | Explicit drawing simplification. |
+| C042 | Drawing contents: a 35 mm strip with six picture frames and a soundtrack band beside them, a screen showing a ball's arc and a dated history. The camera goes into two frames of the strip. Inside, the strip runs at one fixed speed past a picture gate and a sound reader: the screen shows only the frame in the gate, so the ball moves in still steps, while the reader turns the passing soundtrack into a steady tone. The camera returns to the whole picture. | Authored teaching drawing of C035-C040 and C067-C069. |
+| C043 | The ball's frames and the soundtrack wave are schematic, the motion is shown slowed down and simplified to one smooth run past the gate and the reader (projector mechanics are left out), the timeline simplifies a gradual, uneven change, and the page leaves out later rates such as 25 fps television in some countries and high-frame-rate films. | Explicit drawing simplification. |
+| C067 | On 4-perf 35 mm film there are 16 frames per foot, so 24 frames per second is 90 feet of film per minute. | [W-35]. |
+| C068 | With sound on film, the soundtrack is recorded on the same strip as the pictures, on a band between the sprocket holes and the image. The projector reads it by shining a small lamp through a slit onto the track and measuring the light that passes with a light-sensitive cell. | [W-35]; [W-SOF]. |
+| C069 | Because the sound is read from the moving strip itself, the strip's speed sets the sound: the ear notices speed changes (C038), so sound film needed one fixed, standard speed. 24 frames a second is 1.5 feet a second (computed: 24 / 16). | [W-FR] (C038) with [W-35] and [W-SOF]; arithmetic. |
 
 ## How does Auto-Tune work?
 

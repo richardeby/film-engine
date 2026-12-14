@@ -166,15 +166,21 @@ outer picture uses the exact original source callback.
 caller's own canvas in its current coordinates, so it works inside an
 encyclopedia page view, with no scratch layers: semantic parts, highlights and
 the site's page framing keep working (the layered path hides all paint from part
-capture). Options: `from:{draw(c,base),base}`, `focus:{x,y,w,h}` (the part, in
-the caller's coordinates), `frame:{x,y,w,h}` (clip rectangle, default
-`0,0,W,H`), `zoom` (default fits focus into frame), `ground` (default ink) and
-`reveal` (default .35 of the camera trip). The outer drawing is redrawn through
-an `F.zoomView`; after `reveal` a hard-edged iris centred on the part opens onto
-`inside`, which paints over a ground fill clipped to the frame. At camera 0 only
-`from.draw` runs, unclipped, so the opening and final pictures are the exact
-source drawing. Timing, state and the camera/mechanism separation are the same as
-the layered mode. Used by `craftTimeSignature` and `craftFrameRate`.
+capture). Options: `from:{draw(c,base),focus(c),base}`, `focus:{x,y,w,h}` (the
+part, in the caller's coordinates), `frame:{x,y,w,h}` (default `0,0,W,H`),
+`ground` (default ink), `lit`/`border` (the card edge at the part, default
+amber, and at full frame, default blue) and `dim` (default 1). The camera trip
+runs in sequence on the linear camera progress: the rest of the picture steps
+back (0 to .2), then an opaque card grows from the part's box to the frame,
+carrying the part alone (`from.focus`, else the source clipped to the part)
+scaled whole to fit; at .4 to .6 of the growth the part steps back and at .6 to
+.85 the inner shot, scaled whole into the card, steps in. Nothing is drawn
+through a moving clip or mask, so no element is cut by the frame edge, and the
+two shots never overlap as a double exposure. At camera 0 only `from.draw` runs,
+so the opening and final pictures are the exact source drawing; at camera 1 only
+the full-frame card and inner shot show. Timing, state and the camera/mechanism
+separation are the same as the layered mode. Used by `craftTimeSignature` and
+`craftFrameRate`.
 
 ### Comparison — `M.comparison(ctx, t, options)`
 

@@ -38,7 +38,7 @@ Each piece is an IIFE registered through `EXPLAIN.kit.register`. Named parts own
 - One motion type per piece, chosen by the shape of the idea: becoming (transformation), inside (zoom), versus (comparison).
 - Transformation pieces keep the same parts through every stage and change them in place (move, grow, recolour, split). Sub-steps inside one change run one at a time (`craftKit.sub`).
 - Comparison pieces call one `drawCopy` for both copies on one clock; only the difference uses amber, and the final hold states the gap.
-- Zoom pieces use `EXPLAIN.motion.zoom` with `direct:true` (added for encyclopedia pages, see MOTION.md): the outer picture is redrawn through the zooming view and the inner shot is revealed by a hard-edged iris, all on the page's own canvas, so parts, highlights and page framing keep working. Camera and mechanism never move together. The opening and final pictures are the exact outer drawing.
+- Zoom pieces use `EXPLAIN.motion.zoom` with `direct:true` (added for encyclopedia pages, see MOTION.md): the rest of the picture steps back, a card grows from the part to the frame carrying the part whole, then hands over to the inner shot, all on the page's own canvas, so parts, highlights and page framing keep working and nothing is cut by a moving clip. Camera and mechanism never move together. The opening and final pictures are the exact outer drawing.
 
 ## Pieces and named parts
 
@@ -50,27 +50,27 @@ Parts: `title`, `stage`, `source`, `feet`, `baseline`, `syllable-1` to `syllable
 
 ### 2. craftConsonance (comparison)
 
-A at 440 Hz with E at 660 Hz (3:2) above A with A#4 at 466.16 Hz, both over 17 cycles of A. Each copy shows the two waves and their sum. One playhead per copy on the shared clock; each moment the pair is back in step lights amber. Ends: in step 8 times versus once.
+A at 440 Hz with E at 660 Hz (3:2) above A with A#4 at 466.16 Hz, both over 17 cycles of A. Each copy shows each note on its own row and their sum below, in thick lines that stay readable at phone width. One playhead per copy on the shared clock; each moment the pair is back in step lights amber. Ends: in step 8 times versus once.
 
 Parts: `title`, `setting`, `schematic`, `fifth` and `semitone`, each with `name`, `waves`, `sum`, `marks`, `playhead`, `count`; `gap`.
 
 ### 3. craftDramaticIrony (comparison)
 
-The Romeo and Juliet tomb scene twice: the audience's view shows the hidden fact (a potion: she is asleep), Romeo's view shows a blank card. Romeo moves through four beats in both copies; only the audience's "sees the mistake coming" bar fills. Ends: gap 4 of 4.
+The Romeo and Juliet tomb scene twice, with large figures. The hidden fact is shown, not told: in the audience's copy Juliet breathes (a warm outline brightens with each breath); in Romeo's copy she is completely still. Each beat is one breath (audience copy only), then one step of Romeo toward the poison (both copies). Ends: breaths seen 4 versus 0. The breathing is a drawing device for the audience's knowledge.
 
-Parts: `title`, `stage`, `audience` and `romeo`, each with `heading`, `scene`, `juliet`, `romeo`, `hidden-fact`, `meter`; `gap`.
+Parts: `title`, `stage`, `audience` and `romeo`, each with `heading`, `scene`, `juliet`, `romeo`, `caption`, `count`; `gap`.
 
 ### 4. craftTimeSignature (zoom)
 
 A schematic line of four 4/4 bars with bar 2 lit. Inside bar 2 the beats count 1-2-3-4 twice; beat 1 lights fully, beat 3 half, beats 2 and 4 stay dim. A 3/4 note line sits inside for comparison.
 
-Outer parts: `title`, `stage`, `staff`, `signature`, `bar-1` to `bar-4`, `meaning`. Inner parts (during the zoom only): `bar-close`, `beat-1` to `beat-4`, `three-four`.
+Outer parts: `title`, `stage`, `staff`, `signature`, `bar-1` to `bar-4`, `meaning`. Zoom card: `bar-zoom`. Inner parts (during the zoom only): `bar-close`, `beat-1` to `beat-4`, `three-four`.
 
 ### 5. craftFrameRate (zoom)
 
-A six-frame film strip, a screen with a smooth ball arc and a dated rate timeline. Inside the strip, a gate lights one still frame at a time and a small screen shows only that frame.
+A 35 mm strip with six picture frames and a soundtrack band beside them, a screen with a smooth ball arc and a dated history. Inside, the strip runs at one fixed speed (the single mover) between two end covers, past a picture gate and a sound reader: the screen shows only the frame in the gate, and the reader turns the passing soundtrack into a steady tone. The answer to why 24: sound on the same strip needed one fixed speed.
 
-Outer parts: `title`, `stage`, `film-strip`, `screen`, `timeline`. Inner parts: `frames`, `frame-1` to `frame-6`, `projected`, `counter`.
+Outer parts: `title`, `stage`, `film-strip`, `strip-labels`, `screen`, `timeline`. Zoom card: `strip-zoom`. Inner parts: `projector`, `gate`, `reader`, `projected`, `sound-out`, `speed`.
 
 ### 6. craftAutoTune (transformation)
 
