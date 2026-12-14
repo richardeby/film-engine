@@ -15,6 +15,8 @@ Eight reusable diagrams for Arts & Stories questions, each built on one shared m
 - [W-IR] Wikipedia, "Irony", section "Dramatic irony".
 - [LD-DI] LiteraryDevices.net, "Dramatic Irony" (definition; the Romeo and Juliet tomb example; suspense and audience engagement).
 - [W-SU] Wikipedia, "Suspense" (Psycho example: suspense through dramatic irony).
+- [W-RJ] Wikipedia, "Romeo and Juliet", plot (the Friar's potion plan, the undelivered message, Balthasar's news, the poison and the tomb).
+- [MIT-RJ] William Shakespeare, Romeo and Juliet, The Complete Works of William Shakespeare (shakespeare.mit.edu): Act 4, Scene 1; Act 5, Scene 1; Act 5, Scene 2.
 - [W-TS] Wikipedia, "Time signature" (upper and lower numerals; 4/4 common time; 3/4 three beats, waltzes).
 - [W-BM] Wikipedia, "Beat (music)" (downbeat; strongest and next-strongest beats in 4/4; backbeat).
 - [W-MM] Wikipedia, "Metre (music)" (metre as a recurring pattern of strong and weak beats).
@@ -84,8 +86,13 @@ Search title "What is dramatic irony?" altTitles: "What is an example of dramati
 | C023 | Wikipedia describes three stages of dramatic irony: installation, exploitation and resolution; tragic irony is a specific type of dramatic irony. | [W-IR]. |
 | C024 | In Romeo and Juliet, Juliet drinks a potion to appear dead and Romeo never receives the message about the plan; the audience knows she is merely sleeping, but Romeo believes she is truly gone. | [LD-DI] example. |
 | C025 | Dramatic irony creates suspense: the audience anticipates the consequences and, in the Romeo and Juliet scene, watches helplessly as the characters stumble toward disaster. In film, suspense is achieved through dramatic irony when the audience holds knowledge that the characters do not. | [LD-DI] effects; [W-SU] Psycho example. |
-| C026 | Drawing contents: two large copies of the same tomb scene run on one clock. Left, the audience's view: Juliet breathes, with a warm outline, captioned "Asleep: the audience knows". Right, Romeo's view: the same Juliet is completely still, captioned "Still: to him, she is dead". Each of four beats is one breath (left copy only), then one step of Romeo toward the poison (both copies): enters, sees her still, believes she is dead, lifts the poison. A count of breaths seen ends at 4 versus 0. | Authored teaching drawing of C024. |
-| C027 | The breathing is a drawing device that makes the audience's knowledge visible; in the play the audience knows from earlier scenes (the potion plan), not by seeing Juliet breathe. The figures and beats are schematic, and the scene leaves out the play's dialogue and staging. | Explicit drawing simplification. |
+| C026 | Drawing contents: a route map with Friar Laurence, Juliet's tomb, Friar John's sealed house on the road to Mantua, Romeo in Mantua, an audience block and two panels, "You know" and "Romeo knows". One fact token at a time: the Friar's plan reaches the audience ("She only seems dead"); his letter to Romeo is stopped at Friar John's house ("Stopped", "Never reaches Romeo"); Balthasar's news reaches Romeo ("Juliet is dead"); Romeo walks to the tomb. Final line: "You know what he doesn't. That gap is dramatic irony." | Authored teaching drawing of C024 and C070-C074. |
+| C027 | The map, figures, routes and panels are schematic. The beats are shown in a teaching order: in the play, Balthasar's news (Act 5, Scene 1) comes before Friar John explains the failed letter (Act 5, Scene 2). The audience learns the plan by watching Act 4, Scene 1. | Explicit drawing simplification. |
+| C070 | Act 4, Scene 1: Friar Laurence gives Juliet a vial of distilled liquor; she will appear "like death" for "two and forty hours" and then "awake as from a pleasant sleep". | [MIT-RJ] Act 4, Scene 1; [W-RJ] plot. |
+| C071 | In the same scene the Friar promises that Romeo will learn the plan by his letters, sent to Mantua ("Shall Romeo by my letters know our drift"). | [MIT-RJ] Act 4, Scene 1; [W-RJ] plot (Friar John as messenger). |
+| C072 | Act 5, Scene 2: Friar John could not deliver the letter. The town's searchers, suspecting he had been in a house where "the infectious pestilence did reign", sealed up the doors and would not let him out. | [MIT-RJ] Act 5, Scene 2; [W-RJ] plot (plague makes travel impossible). |
+| C073 | Act 5, Scene 1, in Mantua: Balthasar, Romeo's servant, tells him that Juliet's body "sleeps in Capel's monument"; asked whether he brings letters from the friar, he answers "No, my good lord". | [MIT-RJ] Act 5, Scene 1; [W-RJ] plot. |
+| C074 | Romeo buys poison from an apothecary and goes to the Capulet tomb. | [MIT-RJ] Act 5, Scene 1; [W-RJ] plot. |
 
 ## What does a time signature like 4/4 mean?
 

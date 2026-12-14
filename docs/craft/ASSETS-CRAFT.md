@@ -1,13 +1,13 @@
 # Craft: reusable explainer assets (Arts & Stories mechanisms)
 
-Eight mechanism drawings for arts and storytelling questions, one shared helper and a 24-frame showcase. These are the first encyclopedia pieces built on the shared motion types in `EXPLAIN.motion` (see [MOTION.md](../../MOTION.md), "Motion types"): each piece hands its timeline to exactly one of `transformation`, `zoom` or `comparison`, and draws the complete calm picture at p=0.
+Eight mechanism drawings for arts and storytelling questions, one shared helper and a 24-frame showcase. Seven pieces hand their timeline to one of the shared motion types in `EXPLAIN.motion` (see [MOTION.md](../../MOTION.md), "Motion types"): `transformation`, `zoom` or `comparison`; dramatic irony uses Flow (`motion.mover`). Every piece draws the complete calm picture at p=0.
 
 ## Files and loading
 
 - `explain/pieces/craft/_helpers.js`: `EXPLAIN.craftKit`, pack-local state, part and text helpers (no motion code), loaded first.
 - `explain/pieces/craft/iambic.js`: `EXPLAIN.craftIambic` (transformation).
 - `explain/pieces/craft/consonance.js`: `EXPLAIN.craftConsonance` (comparison).
-- `explain/pieces/craft/dramatic-irony.js`: `EXPLAIN.craftDramaticIrony` (comparison).
+- `explain/pieces/craft/dramatic-irony.js`: `EXPLAIN.craftDramaticIrony` (flow).
 - `explain/pieces/craft/time-signature.js`: `EXPLAIN.craftTimeSignature` (zoom).
 - `explain/pieces/craft/frame-rate.js`: `EXPLAIN.craftFrameRate` (zoom).
 - `explain/pieces/craft/auto-tune.js`: `EXPLAIN.craftAutoTune` (transformation).
@@ -35,7 +35,7 @@ Each piece is an IIFE registered through `EXPLAIN.kit.register`. Named parts own
 
 ## Motion rules as built
 
-- One motion type per piece, chosen by the shape of the idea: becoming (transformation), inside (zoom), versus (comparison).
+- One motion type per piece, chosen by the shape of the idea: travel (flow), becoming (transformation), inside (zoom), versus (comparison).
 - Transformation pieces keep the same parts through every stage and change them in place (move, grow, recolour, split). Sub-steps inside one change run one at a time (`craftKit.sub`).
 - Comparison pieces call one `drawCopy` for both copies on one clock; only the difference uses amber, and the final hold states the gap.
 - Zoom pieces use `EXPLAIN.motion.zoom` with `direct:true` (added for encyclopedia pages, see MOTION.md): the rest of the picture steps back, a card grows from the part to the frame carrying the part whole, then hands over to the inner shot, all on the page's own canvas, so parts, highlights and page framing keep working and nothing is cut by a moving clip. Camera and mechanism never move together. The opening and final pictures are the exact outer drawing.
@@ -54,11 +54,11 @@ A at 440 Hz with E at 660 Hz (3:2) above A with A#4 at 466.16 Hz, both over 17 c
 
 Parts: `title`, `setting`, `schematic`, `fifth` and `semitone`, each with `name`, `waves`, `sum`, `marks`, `playhead`, `count`; `gap`.
 
-### 3. craftDramaticIrony (comparison)
+### 3. craftDramaticIrony (flow)
 
-The Romeo and Juliet tomb scene twice, with large figures. The hidden fact is shown, not told: in the audience's copy Juliet breathes (a warm outline brightens with each breath); in Romeo's copy she is completely still. Each beat is one breath (audience copy only), then one step of Romeo toward the poison (both copies). Ends: breaths seen 4 versus 0. The breathing is a drawing device for the audience's knowledge.
+How a writer builds dramatic irony, with the plot of Romeo and Juliet, Act 4 to Act 5, drawn as Flow with the shared `EXPLAIN.motion.mover`. One fact token at a time: the Friar's plan reaches the audience ("She only seems dead"); his letter to Romeo is stopped at Friar John's sealed house (a held coral "Stopped" pill, "Never reaches Romeo"); Balthasar's news reaches Romeo ("Juliet is dead"); then Romeo walks to the tomb, acting on his panel. Each landing fills the panel where it lands. Ends: "You know what he doesn't. That gap is dramatic irony."
 
-Parts: `title`, `stage`, `audience` and `romeo`, each with `heading`, `scene`, `juliet`, `romeo`, `caption`, `count`; `gap`.
+Parts: `title`, `stage`, `letter-road` (road, Friar John's house), `news-road`, `friar`, `tomb`, `romeo`, `audience`, `audience-knows`, `romeo-knows`, `stopped`, `gap`. Tokens in flight are transient ink, not parts.
 
 ### 4. craftTimeSignature (zoom)
 
