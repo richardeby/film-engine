@@ -1,0 +1,135 @@
+{
+  "fps": 30,
+  "duration": 280,
+  "note": "The library frame list skips the grade, archival and composition segments: they read pixels with getImageData, which the call-tracing canvas used to build LIBRARY.md cannot supply. scenes/_assets-style.js is the full visual showcase.",
+  "frames": [
+    {
+      "frame": 90,
+      "label": "night / palette"
+    },
+    {
+      "frame": 270,
+      "label": "night / ground"
+    },
+    {
+      "frame": 450,
+      "label": "night / light"
+    },
+    {
+      "frame": 630,
+      "label": "night / rim"
+    },
+    {
+      "frame": 810,
+      "label": "night / haze"
+    },
+    {
+      "frame": 990,
+      "label": "night / life"
+    },
+    {
+      "frame": 1170,
+      "label": "night / rays"
+    },
+    {
+      "frame": 1530,
+      "label": "night / label"
+    },
+    {
+      "frame": 2190,
+      "label": "abstract / palette"
+    },
+    {
+      "frame": 2370,
+      "label": "abstract / ground"
+    },
+    {
+      "frame": 2550,
+      "label": "abstract / light"
+    },
+    {
+      "frame": 2730,
+      "label": "abstract / rim"
+    },
+    {
+      "frame": 2910,
+      "label": "abstract / haze"
+    },
+    {
+      "frame": 3090,
+      "label": "abstract / life"
+    },
+    {
+      "frame": 3270,
+      "label": "abstract / rays"
+    },
+    {
+      "frame": 3630,
+      "label": "abstract / label"
+    },
+    {
+      "frame": 4290,
+      "label": "bright / palette"
+    },
+    {
+      "frame": 4470,
+      "label": "bright / ground"
+    },
+    {
+      "frame": 4650,
+      "label": "bright / light"
+    },
+    {
+      "frame": 4830,
+      "label": "bright / rim"
+    },
+    {
+      "frame": 5010,
+      "label": "bright / haze"
+    },
+    {
+      "frame": 5190,
+      "label": "bright / life"
+    },
+    {
+      "frame": 5370,
+      "label": "bright / rays"
+    },
+    {
+      "frame": 5730,
+      "label": "bright / label"
+    },
+    {
+      "frame": 6390,
+      "label": "archival / palette"
+    },
+    {
+      "frame": 6570,
+      "label": "archival / ground"
+    },
+    {
+      "frame": 6750,
+      "label": "archival / light"
+    },
+    {
+      "frame": 6930,
+      "label": "archival / rim"
+    },
+    {
+      "frame": 7110,
+      "label": "archival / haze"
+    },
+    {
+      "frame": 7290,
+      "label": "archival / life"
+    },
+    {
+      "frame": 7470,
+      "label": "archival / rays"
+    },
+    {
+      "frame": 7830,
+      "label": "archival / label"
+    }
+  ]
+}

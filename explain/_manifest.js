@@ -841,6 +841,10 @@
     // [reactions pack, 2026-12-05] flat effects, shared moments and same-draw anchors
     'explain/pieces/reactions/effects.js',
     'explain/pieces/reactions/reactions.js',
+    // [style pack, 2026-12-06] measured palettes, source light and opt-in finishing
+    'explain/pieces/style/style.js',
+    // [cosmos pack, 2026-12-13] cinematic space drawings (needs the style pack)
+    'explain/pieces/cosmos/cosmos.js',
     // [hiring pack] Interview practice
     'explain/pieces/hiring/_helpers.js',
     'explain/pieces/hiring/structured.js',

@@ -1,0 +1,32 @@
+[
+  {
+    "frame": 0,
+    "label": "cosmos",
+    "piece": "cosmos"
+  },
+  {
+    "frame": 1,
+    "label": "cosmos: the survey (orbitField, filmLabel, spectrum, lightWave, surveyMap old and new)",
+    "piece": "cosmos"
+  },
+  {
+    "frame": 2,
+    "label": "cosmos: looking closer (nightSky, horizonSilhouette, observatoryDome, rockyPlanet, starBirth, foamPoints)",
+    "piece": "cosmos"
+  },
+  {
+    "frame": 3,
+    "label": "cosmos: old light (lightRoad, earth deepTime, dinosaur, voidPatch, young galaxy, lattice, deepLayers)",
+    "piece": "cosmos"
+  },
+  {
+    "frame": 4,
+    "label": "cosmos: the web (surveyWedge, web3d, drawZel, drawZelCube)",
+    "piece": "cosmos"
+  },
+  {
+    "frame": 5,
+    "label": "cosmos: home (milkyBand, flowField, drawMilkyWay, cityLights, street, litWindow)",
+    "piece": "cosmos"
+  }
+]
