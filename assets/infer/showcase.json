@@ -1,0 +1,14 @@
+[
+  {
+    "frame": 0,
+    "label": "An identical prompt start is computed once, then reused for less input cost. (finished picture, p=1)"
+  },
+  {
+    "frame": 1,
+    "label": "An identical prompt start is computed once, then reused for less input cost. (opening picture, p=0)"
+  },
+  {
+    "frame": 2,
+    "label": "An identical prompt start is computed once, then reused for less input cost. (mid-mechanism, p=0.5)"
+  }
+]
