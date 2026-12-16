@@ -898,6 +898,8 @@
     'explain/pieces/aiwork/_helpers.js',
     'explain/pieces/aiwork/interview.js',
     'explain/pieces/aiwork/job-exposure.js',
+    // [signin pack, 2026-12-16] Passwordless sign-in
+    'explain/pieces/signin/passkey.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

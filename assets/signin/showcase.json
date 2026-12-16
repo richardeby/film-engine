@@ -1,0 +1,5 @@
+[
+  {"frame":0,"label":"A challenge reaches a phone, a signature returns to the real site, and the browser stops a lookalike request. (finished picture, p=1)"},
+  {"frame":1,"label":"Keys, devices, address check and inactive result slots are present before the challenge travels. (opening picture, p=0)"},
+  {"frame":2,"label":"The signature has returned; the real site checks it with the public key. (mid-mechanism, p=0.5)"}
+]
