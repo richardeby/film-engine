@@ -898,6 +898,7 @@
     'explain/pieces/aiwork/_helpers.js',
     'explain/pieces/aiwork/interview.js',
     'explain/pieces/aiwork/job-exposure.js',
+    'explain/pieces/aiwork/forward-deployed.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

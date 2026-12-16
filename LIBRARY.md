@@ -2,7 +2,7 @@
 
 `labels: true` (the default) preserves the original drawing. `labels: false` keeps depicted content, symbols and values, all table/grid/checklist cells, names and card/node/tile bodies, axes/ticks and real colour keys; callout-style names stay as plain text. It hides titles, subtitles, footnotes, qualifications, detail/explanation callouts and their decoration, detached captions/readouts/commentary, and annotation-only boxes; see [Labels in PARTS.md](PARTS.md#labels) for the full contract, bare review scenes and the two-pass recall recipe.
 
-Generated from the loaded source header comments, checked registrations, and actual public method signatures. The library has **1044 registered pieces** (6 base + 1038 pack pieces), **81 pack helper/data entries**, and **79 packs**. The manifest contains 876 scripts: 21 base entries and 855 pack entries. All 859 manifest files under explain/pieces/ are included.
+Generated from the loaded source header comments, checked registrations, and actual public method signatures. The library has **1045 registered pieces** (6 base + 1039 pack pieces), **81 pack helper/data entries**, and **79 packs**. The manifest contains 877 scripts: 21 base entries and 856 pack entries. All 860 manifest files under explain/pieces/ are included.
 
 Load [explain/_manifest.js](explain/_manifest.js) once before your scene. A piece is available as both `EXPLAIN.<name>` and `EXPLAIN.pieces.<name>`. The call column gives the callable JavaScript signature; the options column preserves the header’s options, states, coordinate conventions and limits. Defaults in headers sometimes use documentation shorthand such as `p=1`; use `p: 1` in JavaScript object literals. Many pieces accept `p`, `t`, `alpha`, `labels` and `highlight`; the per-piece contract takes precedence. Views generally use `{ox, oy, s}`; molecular and base pieces can use different local units.
 
@@ -20,7 +20,7 @@ The encyclopedia [page kit](docs/page-kit/API.md) in [page-kit.js](explain/page-
 
 ## Parts kit
 
-Use [PARTS.md](PARTS.md) for capture, only/except, independent build, transforms, hierarchy, diagnostics and the 1044-entry survey.
+Use [PARTS.md](PARTS.md) for capture, only/except, independent build, transforms, hierarchy, diagnostics and the 1045-entry survey.
 
 ## Motion kit
 
@@ -1865,7 +1865,7 @@ Jump to: [base](#base) · [movers](#movers) · [connect](#connect) · [bio](#bio
 
 ## aiwork
 
-2 pieces, 1 helper/data exports.
+3 pieces, 1 helper/data exports.
 
 [Showcase scene](scenes/_assets-aiwork.js) · [Frame list](assets/aiwork/showcase.json) · [Pack guide](docs/aiwork/ASSETS-AIWORK.md)
 
@@ -1874,3 +1874,4 @@ Jump to: [base](#base) · [movers](#movers) · [connect](#connect) · [bio](#bio
 | `EXPLAIN.aiworkKit`<br>helper/data | [_helpers.js](explain/pieces/aiwork/_helpers.js) | Pack helper methods: `state`, `draw`, `part`, `text`, `title`, `stage`, `note`, `mix`, `sub`. | AI and work compatibility alias for the shared encyclopedia page kit. Design frame 1280 x 720; 16-second phase/p clock; named highlights. | — |
 | `EXPLAIN.aiwInterview` | [interview.js](explain/pieces/aiwork/interview.js) | `EXPLAIN.aiwInterview.draw(ctx, V, input={})` | EXPLAIN.aiwInterview.draw(ctx,V,{p,t,alpha,labels,highlight}) Flow: speech reaches a transcript, words reach one skill model, a score reaches a report, and the report reaches a person. HireVue's documented pipeline; fictional answer and score. Ledger W001-W010. | [_assets-aiwork.js frame 0](scenes/_assets-aiwork.js)<br>`title` (title; 0 / 0)<br>`stage` (label; 0 / 0)<br>`answer` (card; 0 / 0)<br>`answer-name` (label; 0 / 0)<br>`transcript` (card; 0 / 0)<br>`transcript-name` (label; 0 / 0)<br>`skill-model` (card; 0 / 0)<br>`skill-model-name` (label; 0 / 0)<br>`report` (card; 0 / 0)<br>`report-name` (label; 0 / 0)<br>`recruiter` (card; 0 / 0)<br>`recruiter-name` (label; 0 / 0)<br>`skill-name` (label; 0 / 0)<br>`route` (group; 0 / 0)<br>`not-scored` (group; 0 / 0)<br>`decision` (group; 0 / 0) |
 | `EXPLAIN.aiwJobExposure` | [job-exposure.js](explain/pieces/aiwork/job-exposure.js) | `EXPLAIN.aiwJobExposure.draw(ctx, V, input={})` | EXPLAIN.aiwJobExposure.draw(ctx,V,{p,t,alpha,labels,highlight}) Zoom into a job's tasks, test each, return to the same job with its share. Example scoring only; no prediction or measured occupational score. Shared direct page zoom and arrival outlines. Ledger W011-W020. | [_assets-aiwork.js frame 1](scenes/_assets-aiwork.js)<br>`job` (card; 0 / 0)<br>`legend` (legend; 0 / 0)<br>`meaning` (label; 0 / 0)<br>`title` (title; 0 / 0)<br>`stage` (label; 0 / 0)<br>`note` (label; 0 / 0) |
+| `EXPLAIN.aiwForwardDeployed` | [forward-deployed.js](explain/pieces/aiwork/forward-deployed.js) | `EXPLAIN.aiwForwardDeployed.draw(ctx, V, options={})` | EXPLAIN.aiwForwardDeployed.draw(ctx,V,{p,phase,t,alpha,labels,highlight,parts,only,except}) A customer's example billing step becomes a production AI system; tests precede shipping, then the working pattern fills the employer's reusable slot. Shared transformation, four retained states, sixteen seconds. Schematic workflow and tests; duties vary. Basis: aiwork ledger W021-W032. | [_assets-aiwork.js frame 6](scenes/_assets-aiwork.js)<br>`title` (title; 0 / 0)<br>`stage` (label; 0 / 0)<br>`customer` (region; 0 / 0)<br>`customer-name` (label; 0 / 0)<br>`example` (label; 0 / 0)<br>`requests` (card; 0 / 0)<br>`requests-name` (label; 0 / 0)<br>`done` (card; 0 / 0)<br>`done-name` (label; 0 / 0)<br>`input-link` (group; 0 / 0)<br>`output-link` (group; 0 / 0)<br>`system` (card; 0 / 0)<br>`system-name` (label; 0 / 0)<br>`human-check` (group; 0 / 0)<br>`status` (group; 0 / 0)<br>`test-1` (mark; 0 / 0)<br>`test-2` (mark; 0 / 0)<br>`test-3` (mark; 0 / 0)<br>`test-4` (mark; 0 / 0)<br>`test-5` (mark; 0 / 0)<br>`tests-name` (label; 0 / 0)<br>`fde` (group; 0 / 0)<br>`fde-name` (label; 0 / 0)<br>`company` (card; 0 / 0)<br>`company-name` (label; 0 / 0)<br>`product-team` (label; 0 / 0)<br>`reusable` (group; 0 / 0)<br>`reusable-name` (label; 0 / 0)<br>`gaps` (label; 0 / 0)<br>`note` (label; 0 / 0)<br>`limits` (label; 0 / 0) |

@@ -69,3 +69,45 @@ Full source addresses for the bibliographic keys above.
 - [ILO25] ILO, Generative AI and Jobs: A 2025 Update, 20 May 2025: https://www.ilo.org/publications/generative-ai-and-jobs-2025-update
 - [ILO140] ILO Working Paper 140, refined global index: https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure
 - [S26] Stanford Digital Economy Lab, 12 August 2026 update: https://digitaleconomy.stanford.edu/news/canariesaug26/
+
+
+## What is a forward-deployed engineer?
+
+### Bibliography for this page
+
+All sources below were opened on 16 December 2026. Job postings show no publication date; salary ranges describe individual US roles, base pay only.
+
+- [ANT-FDE] Anthropic, Forward Deployed Engineer posting, undated; read 16 December 2026: https://job-boards.greenhouse.io/anthropic/jobs/5302966008
+- [OAI-FDE] OpenAI, Forward Deployed Engineer, San Francisco posting, undated; read 16 December 2026: https://openai.com/careers/forward-deployed-engineer-%28fde%29-sf-san-francisco/
+- [OAI-INFRA] OpenAI, FDE AI Infrastructure posting, undated; read 16 December 2026: https://openai.com/careers/forward-deployed-engineer-%28fde%29-ai-infra-sf-san-francisco/
+- [OAI-FIELD] OpenAI, What FDE means at OpenAI, 22 October 2026: https://openai.com/index/forward-deployed-engineering-means/
+- [OAI-ROLES] OpenAI, careers search, live postings read 16 December 2026: https://openai.com/careers/search/?q=forward+deployed+engineer
+- [PAL-FDE] Palantir, Forward Deployed Software Engineer, Chicago posting, undated; read 16 December 2026: https://jobs.lever.co/palantir/7ea66860-ae93-4139-9388-b7284cb33f37
+- [FORT-LC] Fortune, Lightcast US posting data, 3 September 2026: https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/
+- [TC-CT] TechCrunch, Christian & Timbers search-firm survey, 30 July 2026: https://techcrunch.com/2026/07/30/forward-deployed-engineers-are-the-ai-industrys-latest-talent-obsession/
+- [CNBC-AWS] CNBC, AWS forward-deployed engineering unit, 30 June 2026: https://www.cnbc.com/2026/06/30/aws-amazon-ai-forward-deployed-engineers.html
+- [A16Z-PRODUCT] a16z, investor commentary on product adoption and consulting, 16 January 2026: https://a16z.com/the-palantirization-of-everything/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| W021 | A forward-deployed engineer is a software engineer employed by a product company, working within a customer's organization to make that product work on its real systems. | [ANT-FDE], [OAI-FDE], [PAL-FDE]. The blue company card and matching FDE badge distinguish employer from working location. AI company is the example employer, not a limit on the role. |
+| W022 | Embed, discover and scope the workflow, build on real data and tools, evaluate, then ship to production. | [ANT-FDE], [OAI-FDE], [OAI-INFRA], [OAI-FIELD]. Anthropic says embeds directly; OpenAI lists discovery, technical scoping, system design, build, and production rollout. The four stages compress a recurring loop. |
+| W023 | Both OpenAI and Anthropic list repeatable patterns; working pieces return to the employer and gaps feed product and research teams. | [ANT-FDE], [OAI-FDE], [OAI-FIELD]. Filling the company's retained slot represents a reusable pattern derived from the tested system, not a literal transfer of customer data or a claim that every deployment succeeds. |
+| W024 | Palantir says it pioneered the role; the title is more than a decade old. | [PAL-FDE], [CNBC-AWS]. No origin year is asserted. Recent expansion concerns scale rather than invention of the job. |
+| W025 | Lightcast US FDE postings rose more than 1,000% in January-August 2026 versus the same months of 2025, from a small base; tech postings overall rose 13%. | Lightcast data reported by [FORT-LC], 3 September 2026. Reported data, not an official job count; a large percentage does not establish a large absolute market. |
+| W026 | A Christian & Timbers search-firm survey counts roughly 17,000 US FDEs. | [TC-CT], 30 July 2026. A search firm's own survey, not official government data; this count is a different measure from postings. |
+| W027 | AWS put $1 billion into a forward-deployed engineering unit. | [CNBC-AWS], 30 June 2026. One dated news example, not a forecast or a count of completed customer projects. |
+| W028 | US postings read 16 December 2026 list base pay from about $135,000 to $320,000, depending on employer and role. | Individual ranges: [PAL-FDE] $135,000-$200,000; [OAI-FDE] $185,000-$300,000; [ANT-FDE] $280,000-$320,000. The combined span is not one posting or market rate. Base only, excluding equity and bonuses. |
+| W029 | Duties vary by employer; OpenAI lists FDEs across many fields. | [OAI-ROLES]: cyber, legal, life sciences, financial services, physical engineering and AI infrastructure. No live count is asserted. |
+| W030 | The consultant distinction is who employs the engineer and that the work feeds that employer's product; the postings describe engineering: build, test, ship. | [ANT-FDE], [OAI-FDE], [OAI-INFRA]; [A16Z-PRODUCT] is investor commentary on product adoption rather than a universal rule for every consulting engagement. |
+| W031 | Requests, Copy into billing, Done; the seated manual step becomes AI system with model and tools chips; five tests fill before prototype becomes in production. | Entire workflow and test count are schematic teaching examples, explicitly labelled example and tests (example). [ANT-FDE], [OAI-FDE] support building on models and tools. A smaller person/check represents continued human involvement, not a staffing claim. Neither the tests nor their results are a real evaluation. |
+| W032 | A dim dashed connector from the AI system lights after production, before the empty reusable slot fills; gaps line then lights. The FDE badge has a static employed by line to the AI company. Schematic; example workflow and tests; duties vary by employer. | [OAI-FIELD], [ANT-FDE], [OAI-FDE] motivate the dependency and employment relationship; shapes, timing and four teaching stages simplify them. The connector represents a reusable pattern, not customer-data transfer. Reuse and reporting may recur throughout real work. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Sixteen seconds, four retained states | Teaching time; not a project schedule. Shared transformation reshapes the same customer step, then fills an already visible reusable slot. |
+| Blue company and blue FDE badge | Employment relationship, not a company logo or comparison. Amber marks the active mechanism and retained test results. |
+| Whole picture at the opening | Customer cards, person, desk, neutral tests, prototype tag, dashed company slot and dim gaps text are already present. Zero-length connection overlays and zero-width slot fill are start states of those retained objects. |
+| Labels | Minimum 36 design pixels, title 44, frame 1280 by 720. Title, current stage and bottom note honor labels:false; depicted content remains. |

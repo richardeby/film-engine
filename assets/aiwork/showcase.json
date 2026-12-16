@@ -4,5 +4,8 @@
   {"frame":2,"label":"The five stations wait for one answer. (opening picture, p=0)"},
   {"frame":3,"label":"One example job has eight tasks and an unknown exposure. (opening picture, p=0)"},
   {"frame":4,"label":"The example skill meter reaches level three. (middle picture, p=0.5)"},
-  {"frame":5,"label":"Inside the job, tasks are tested individually. (middle picture, p=0.5)"}
+  {"frame":5,"label":"Inside the job, tasks are tested individually. (middle picture, p=0.5)"},
+  {"frame": 6, "label": "An example workflow is in production; its working pattern becomes reusable. (finished picture, p=1)"},
+  {"frame": 7, "label": "The customer's manual billing step waits for the FDE. (opening picture, p=0)"},
+  {"frame": 8, "label": "The connected AI system is being tested before production. (middle picture, p=0.5)"}
 ]

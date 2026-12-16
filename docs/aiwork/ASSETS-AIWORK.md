@@ -34,3 +34,12 @@ All task assignments are fictional. The full rubric also includes E2, explained 
 ## Showcase
 
 The showcase scene draws each piece at p=1 (frames 0-1), p=0 (2-3), and p=.5 (4-5). The frame list names those six pictures. The fact ledger provides the bibliography, conventions and per-page claim tables. Command checks establish deterministic geometry and ownership; rendered appearance and watched playback require separate inspection.
+
+
+## Forward-deployed engineer: aiwForwardDeployed
+
+A third piece uses EXPLAIN.pageKit directly and EXPLAIN.motion.transformation. The four retained states show one example customer workflow: embed and find the manual billing step (0-3 seconds); reshape it into an AI system and grow its two connections sequentially (3-6); light five example tests, then change prototype to in production (6.5-10); light the retained system-to-company connector (10.5-11.2), fill the existing reusable slot (11.2-13.05), then light the gaps line (13.05-13.5). The completed picture holds through 16 seconds. A custom reading clock supplies long holds and sequential substeps to the shared component; no private motion helper is used.
+
+Parts: title, stage, customer, customer-name, example, requests, requests-name, done, done-name, input-link, output-link, system, system-name, human-check, status, test-1 through test-5, tests-name, fde, fde-name, company, company-name, product-team, reusable, reusable-name, gaps, note, limits. All persistent paint is owned. The 165-pixel FDE wears a 28 by 36 blue lanyard badge; company owns its static employment line and fde-name includes employed by. The 105-pixel seated person and desk become a small human check beside model and tools chips, all retained within system. The reusable part owns the dim dashed system-to-slot connector and the initially empty slot. Existing part IDs are retained.
+
+A film scene can place this piece beside a customer story, seek its build progress, select the real-system connections or tests, and end on the production system plus the reusable piece. labels:false removes title, stage and the two-line note while depicted words remain. The existing showcase frames 0-5 retain their indices; frames 6, 7 and 8 append this piece at p=1, p=0 and p=.5. Factual basis: W021-W032.
