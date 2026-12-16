@@ -899,6 +899,8 @@
     'explain/pieces/aiwork/interview.js',
     'explain/pieces/aiwork/job-exposure.js',
     'explain/pieces/aiwork/forward-deployed.js',
+    // [infer pack, 2026-12-16] Running AI models
+    'explain/pieces/infer/prompt-cache.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();
