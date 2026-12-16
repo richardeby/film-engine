@@ -9,6 +9,7 @@
     'explain/parts.js',
     'explain/motion.js',
     'explain/kit.js',
+    'explain/page-kit.js',
     'scenes/musicvideo/figure.js',
     'scenes/musicvideo/pair.js',
     'scenes/musicvideo/crowd.js',
