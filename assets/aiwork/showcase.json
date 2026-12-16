@@ -1,0 +1,8 @@
+[
+  {"frame":0,"label":"An answer becomes words, a skill score and a report for a person. (finished picture, p=1)"},
+  {"frame":1,"label":"Three of eight example tasks pass; the whole job remains. (finished picture, p=1)"},
+  {"frame":2,"label":"The five stations wait for one answer. (opening picture, p=0)"},
+  {"frame":3,"label":"One example job has eight tasks and an unknown exposure. (opening picture, p=0)"},
+  {"frame":4,"label":"The example skill meter reaches level three. (middle picture, p=0.5)"},
+  {"frame":5,"label":"Inside the job, tasks are tested individually. (middle picture, p=0.5)"}
+]

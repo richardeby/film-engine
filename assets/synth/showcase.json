@@ -1,0 +1,50 @@
+[
+  {
+    "frame": 0,
+    "label": "A schematic spectrogram and wave show the example words see you soon. (finished picture, p=1)"
+  },
+  {
+    "frame": 1,
+    "label": "One sentence becomes spoken words, a spectrogram and a sound wave. (finished picture, p=1)"
+  },
+  {
+    "frame": 2,
+    "label": "A short clip becomes a voiceprint that changes the voice of the same new sentence. (finished picture, p=1)"
+  },
+  {
+    "frame": 3,
+    "label": "A face becomes a shared code, then another person's face with the same expression, blended into one frame. (finished picture, p=1)"
+  },
+  {
+    "frame": 4,
+    "label": "A schematic spectrogram and wave show the example words see you soon. (opening picture, p=0)"
+  },
+  {
+    "frame": 5,
+    "label": "One sentence becomes spoken words, a spectrogram and a sound wave. (opening picture, p=0)"
+  },
+  {
+    "frame": 6,
+    "label": "A short clip becomes a voiceprint that changes the voice of the same new sentence. (opening picture, p=0)"
+  },
+  {
+    "frame": 7,
+    "label": "A face becomes a shared code, then another person's face with the same expression, blended into one frame. (opening picture, p=0)"
+  },
+  {
+    "frame": 8,
+    "label": "A schematic spectrogram and wave show the example words see you soon. (mid-mechanism, p=0.5)"
+  },
+  {
+    "frame": 9,
+    "label": "One sentence becomes spoken words, a spectrogram and a sound wave. (mid-mechanism, p=0.5)"
+  },
+  {
+    "frame": 10,
+    "label": "A short clip becomes a voiceprint that changes the voice of the same new sentence. (mid-mechanism, p=0.5)"
+  },
+  {
+    "frame": 11,
+    "label": "A face becomes a shared code, then another person's face with the same expression, blended into one frame. (mid-mechanism, p=0.5)"
+  }
+]

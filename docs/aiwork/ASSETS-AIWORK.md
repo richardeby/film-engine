@@ -1,0 +1,36 @@
+# AI and work: reusable explanatory drawings
+
+Two public pieces, one small helper and six showcase frames. The pack answers two questions through Flow and Zoom. The two-piece scope uses these two types, as specified for this pack.
+
+## Loading and API
+
+Load the shared engine kit, then the aiwork manifest entries in order: the helper, interview and job-exposure pieces. The helper exports `EXPLAIN.aiworkKit`; pieces register through `EXPLAIN.kit.register` with the prefix `aiw`.
+
+```js
+EXPLAIN.aiwInterview.draw(ctx, {ox:0,oy:0,s:1}, {p:1,labels:true});
+EXPLAIN.aiwJobExposure.draw(ctx, {ox:0,oy:0,s:1}, {p:.5,highlight:'task-4'});
+```
+
+Both accept p (default 1), phase (optional progress alias), alpha (default 1), labels (default true), highlight, parts, only and except. Time is 16*p seconds; t is accepted but does not drive playback. Seek order does not matter. Turning labels off hides title, stage and the optional note while depicted words and numbers stay.
+
+Design size is 1280 by 720, minimum type 36 pixels, title 44 pixels. Colours come exclusively from FLAT.C. Pieces paint no background. Shared direct zoom paints its own camera card. Every persistent mark belongs to a named part; shared movers and arrival emphasis are transient unowned ink.
+
+## Interview: aiwInterview
+
+Five stations show HireVue's documented pipeline. At 1.2-3.2 seconds speech travels to the transcript; its placeholders become the example words. At 3.8-5.8 the words travel to one skill model. Its five-step meter lights three steps during 6-8. At 8.6-10.6 the fictional 3-of-5 score travels to the report. At 11.2-13.2 the report reaches the recruiter and the human-decision chip lights. The completed system holds through 16 seconds. No face, tone or background scoring is attributed to HireVue.
+
+Parts: title, stage, skill-name; answer-name, transcript-name, skill-model-name, report-name, recruiter-name; answer, transcript, skill-model, report, recruiter; route, not-scored, decision. Tokens and arrival outlines are not selectable parts.
+
+The example answer and score do not represent an applicant or a computed vendor score. A lit human chip is not an offer or rejection. Five stations compress transcription and scoring internals; only one of 19 competencies is depicted. Factual basis: W001-W010.
+
+## Job exposure: aiwJobExposure
+
+The outer job card remains the same shape. The shared direct zoom enters at 1-2.5 seconds and settles through 2.8. Eight 1.2-second tests occupy 2.8-12.4. Each shared arrival outline tests one tile; its question mark changes to E1 or E0 when the test finishes. The tally counts only E1 tiles. The camera exits at 12.6-14.5 and the completed three-of-eight bar holds to 16 seconds. Camera and task testing never run together.
+
+Outer parts: job, legend, meaning, title, stage, note. Inside parts: test-question, task-1 through task-8, count. The camera reveals inner parts; all eight neutral tiles are already present on arrival. Part availability follows the camera's visible scene. The final outer part set equals the opening set.
+
+All task assignments are fictional. The full rubric also includes E2, explained in prose. Equal bar segments count example tasks rather than their duration or importance. Capability estimates and employment outcomes stay separate. Factual basis: W011-W020.
+
+## Showcase
+
+The showcase scene draws each piece at p=1 (frames 0-1), p=0 (2-3), and p=.5 (4-5). The frame list names those six pictures. The fact ledger provides the bibliography, conventions and per-page claim tables. Command checks establish deterministic geometry and ownership; rendered appearance and watched playback require separate inspection.

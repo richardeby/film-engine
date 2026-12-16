@@ -1,0 +1,5 @@
+[
+  {"frame": 0, "label": "Same recorded traffic under two locks: the classic recording is readable, the hybrid one stays sealed by its ML-KEM lock. (finished picture, p=1)"},
+  {"frame": 1, "label": "A dim future quantum computer beside two rows, each with its lock and an empty recording. (opening picture, p=0)"},
+  {"frame": 2, "label": "Both recordings hold the same ciphertext, and the future computer is built. (mid-mechanism, p=0.5)"}
+]

@@ -884,6 +884,19 @@
     'explain/pieces/craft/auto-tune.js',
     'explain/pieces/craft/aperture.js',
     'explain/pieces/craft/chiaroscuro.js',
+    // [synth pack, 2026-12-16] AI voices and deepfakes
+    'explain/pieces/synth/_helpers.js',
+    'explain/pieces/synth/spectrogram.js',
+    'explain/pieces/synth/text-to-speech.js',
+    'explain/pieces/synth/voice-clone.js',
+    'explain/pieces/synth/deepfake.js',
+    // [pqc pack, 2026-12-16] Post-quantum encryption
+    'explain/pieces/pqc/_helpers.js',
+    'explain/pieces/pqc/handshake.js',
+    // [aiwork pack, 2026-12-16] AI and work
+    'explain/pieces/aiwork/_helpers.js',
+    'explain/pieces/aiwork/interview.js',
+    'explain/pieces/aiwork/job-exposure.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();

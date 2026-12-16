@@ -1,0 +1,71 @@
+# FACTS: AI and work
+
+Two explanatory drawings: one vendor's interview pipeline and a fictional task-scoring example. Capability, survey responses and employment outcomes are different measurements.
+
+## Bibliographic basis
+
+- [HV25] HireVue, 2025 AI Explainability Statement.
+- [HV21] HireVue, announcement of 12 January 2021.
+- [GH26] Greenhouse, vendor survey, 1 May 2026.
+- [RG26] Resume Genius, vendor survey, launched 4 June 2026.
+- [JH26] Jabarian and Henkel, working paper, September 2026 version.
+- [E23] Eloundou et al., 2023 capability study and task rubric.
+- [E23A] Eloundou et al., abstract and capability estimates.
+- [ILO25] ILO, Generative AI and Jobs: A 2025 Update, 20 May 2025.
+- [ILO140] ILO Working Paper 140, refined global index.
+- [S26] Stanford Digital Economy Lab, 12 August 2026 update.
+
+## General visual conventions
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Navy and blue structure; amber mechanism | The Night lab palette. Colour marks the active process or retained result, not likelihood or risk. |
+| Sixteen-second playback | Teaching time, not a measured processing time. Flow uses a single shared mover; zoom uses the shared direct page camera with its mechanism stationary during camera travel. |
+| Whole structures at the opening | Blank transcript bars, question marks, an unfilled meter and an empty exposure bar are starting states of retained objects. Inside tasks are revealed by the camera. |
+| Names, words and numbers | Design frame 1280 by 720; type at least 36 design pixels. Turning labels off hides title, stage and bottom note; depicted words and numbers remain. |
+| Example data | The answer, Communication score and eight-task allocation are fictional teaching examples. No displayed score measures an applicant or occupation. |
+
+## How do AI job interviews score your answers?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| W001 | A recorded spoken answer becomes a transcript, then a skill score, then a report read by a recruiter; the employer decides. | [HV25]. The best-documented vendor pipeline in the source material is HireVue's; other vendors differ and publish less detail. Five cards compress the workflow. |
+| W002 | Rev.ai transcription learned from 50,000+ hours of human-transcribed audio. Errors in the transcript flow into the score. | [HV25], as reported by HireVue. The model scores the words that reach it, so transcription is an input dependency. |
+| W003 | One RoBERTa-based model per competency, 19 in total, trained to copy expert human raters; five levels from novice to expert. | [HV25]. The drawing shows one skill model and three filled blocks out of five, not all 19 models. |
+| W004 | HireVue says it does not score face, body language, background or tone of voice; visual analysis was removed early in 2020, announced 12 January 2021. | [HV25], [HV21]. The struck-through face and calm panel name HireVue; the claim is not applied to all vendors. |
+| W005 | In Greenhouse's May 2026 vendor survey, 63% of job seekers said an AI had interviewed them. | [GH26]. Survey of 2,950 job seekers in five countries; a vendor survey, not a neutral population adoption estimate. |
+| W006 | In Resume Genius's June 2026 vendor survey, 18% of hiring managers used AI-assisted video interviews. | [RG26]. Together with W005 this is a range of survey findings with different definitions and respondents, not one comparable adoption rate. |
+| W007 | In a 70,000-applicant field experiment, AI voice interviews led to 12% more offers; humans made every decision. | [JH26]. Customer-service jobs in the Philippines: one country, one job type. Working paper, not yet published in a journal. This experiment is separate from HireVue's pipeline. |
+| W008 | Example transcript: I fixed / the bill. Communication meter and report: 3 of 5. | Fictional answer, skill illustration and score supplied for teaching; not a vendor output, recommendation or inference about those words. |
+| W009 | Tokens deliver speech, words and a score, then light A person decides. | Schematic dependencies based on [HV25]; the chip shows human responsibility, not a hiring outcome. The meter climbs to the fictional level only after the words arrive. |
+| W010 | One vendor's pipeline; example answer and score; transcription and scoring internals omitted. | Drawing limit. No claim that AI interviews all use this pipeline, that the model scores a face, or that software makes the hiring decision. |
+
+## Which jobs can AI do, task by task?
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| W011 | A job is a bundle of tasks. Eloundou et al. scored 19,265 tasks from the US O*NET database. | [E23]. Tasks, rather than whole jobs, are the assessment units. |
+| W012 | Could AI cut a task's time by at least half, at the same quality? E1: the model alone can; E2: extra software built on the model is needed; E0: neither passes. | [E23]. The drawing uses E1 and E0 only, simplifying the full rubric. The prose includes E2. |
+| W013 | A job's exposure is the share of its tasks that pass. Exposure is not job loss. Automation means doing a task; augmentation means helping a person do it. | [E23], [ILO25], [S26]. The job card stays in place when the task count changes. |
+| W014 | About 80% of US workers have at least 10% of tasks exposed and about 19% have at least half, in the 2023 estimate. | [E23A]. Capability estimates, not measured job losses or an estimate for current models. |
+| W015 | ILO's 2025 index: one in four jobs worldwide has some generative-AI exposure; 3.3% are in the highest group. Most jobs are expected to be transformed rather than made redundant. | [ILO25], [ILO140]. Capability index and the ILO's interpretation, not a prediction for an individual job. |
+| W016 | Stanford's August 2026 update: employment of 22-25-year-olds in the most exposed jobs is about 19% below where it would otherwise be. | [S26]. Relative to keeping pace with less-exposed peers; ADP payroll data through June 2026. Descriptive pattern, not proof AI caused it. |
+| W017 | The decline is concentrated where AI automates; where it complements workers, employment is flat or rising. | [S26]. Employment evidence is separate from capability estimates. The percentages must not be added or put on one scale. |
+| W018 | Customer support agent (example), eight tasks. Answer emails, Look up orders and Write notes receive E1; Calm a caller, Fix a refund, Train a new hire, Judge odd cases and Spot a scam call receive E0. | Fictional example scoring, not a study's result. Task names and tags explain the counting method, not actual capabilities, recommended staffing or occupational predictions. |
+| W019 | Three of eight example tasks are exposed; the unchanged job card has a three-of-eight amber bar. | Arithmetic on W018. Eight equal segments treat the example tasks equally; no claim about their actual duration, frequency or importance. |
+| W020 | The camera enters the job, tests one task at a time, and returns to the whole job. | Teaching simplification. Exposure estimates describe capability. The drawing omits E2 cases, task weights and changes in real workplaces. |
+
+## Bibliography URLs
+
+Full source addresses for the bibliographic keys above.
+
+- [HV25] HireVue, 2025 AI Explainability Statement: https://www.hirevue.com/wp-content/uploads/2025/10/HV_2025_AI-Explainability-Statement.pdf
+- [HV21] HireVue, announcement of 12 January 2021: https://www.hirevue.com/press-release/hirevue-leads-the-industry-with-commitment-to-transparent-and-ethical-use-of-ai-in-hiring
+- [GH26] Greenhouse, vendor survey, 1 May 2026: https://www.greenhouse.com/newsroom/63-of-job-seekers-have-faced-an-ai-interview-most-havent-had-a-good-one-yet
+- [RG26] Resume Genius, vendor survey, launched 4 June 2026: https://resumegenius.com/blog/job-hunting/ai-impact-on-hiring-2026
+- [JH26] Jabarian and Henkel, working paper, September 2026 version: https://arxiv.org/html/2607.28222v2
+- [E23] Eloundou et al., 2023 capability study and task rubric: https://ar5iv.labs.arxiv.org/html/2303.10130
+- [E23A] Eloundou et al., abstract and capability estimates: https://arxiv.org/abs/2303.10130
+- [ILO25] ILO, Generative AI and Jobs: A 2025 Update, 20 May 2025: https://www.ilo.org/publications/generative-ai-and-jobs-2025-update
+- [ILO140] ILO Working Paper 140, refined global index: https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure
+- [S26] Stanford Digital Economy Lab, 12 August 2026 update: https://digitaleconomy.stanford.edu/news/canariesaug26/
