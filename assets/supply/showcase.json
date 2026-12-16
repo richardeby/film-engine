@@ -1,0 +1,5 @@
+[
+  {"frame":0,"label":"A poisoned update enters a dependency tree, runs an install script and steals a token that publishes the next poisoned version. (finished picture, p=1)"},
+  {"frame":1,"label":"Example registry packages and a project dependency tree; tiny-log is the package to watch. (calm opening picture, p=0)"},
+  {"frame":2,"label":"Inside tiny-log, npm install runs the postinstall command in package.json. (mid-mechanism, p=0.5)"}
+]

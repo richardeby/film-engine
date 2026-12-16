@@ -898,6 +898,8 @@
     'explain/pieces/aiwork/_helpers.js',
     'explain/pieces/aiwork/interview.js',
     'explain/pieces/aiwork/job-exposure.js',
+    // [supply pack, 2026-12-16] Software supply chains
+    'explain/pieces/supply/chain-attack.js',
   ];
   for (const f of files) document.write('<script src="' + f + '" onerror="(window.MISSING_MODULES=window.MISSING_MODULES||[]).push(\'' + f + '\')"><\/script>');
 })();
