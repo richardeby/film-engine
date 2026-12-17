@@ -273,3 +273,56 @@ earlier warnings, as separate evidence. Round-2 checks also cover the supplied
 index hash/coverage, override semantics, every overview symbol/number and both
 detached row sequences. The table is complete; final table rendering and
 watched animation remain separate review gates.
+
+
+## Why does salt melt ice?
+
+### Bibliography for this page
+
+Sources below were opened on 17 December 2026. Frostburg texts were accessed in archived copies; their stated revision is 23 February 2018. The MnDOT handbook is the October 2012 edition; its melting table does not state test conditions.
+
+- [S-FROST] Frostburg State University, 23 February 2018; archive 28 May 2025; read 17 December 2026: //web.archive.org/web/20250528080339/antoine.frostburg.edu/chem/senese/101/solutions/faq/why-salt-melts-ice.shtml
+- [S-ENERGY] Frostburg State University, 23 February 2018; archive 23 December 2024; read 17 December 2026: //web.archive.org/web/20241223175203/antoine.frostburg.edu/chem/senese/101/solutions/faq/thermo-explanation-of-freezingpoint-depression.shtml
+- [S-COOL] Frostburg State University, 23 February 2018; archive 27 March 2025; read 17 December 2026: //web.archive.org/web/20250327171703/antoine.frostburg.edu/chem/senese/101/solutions/faq/why-salt-cools-icewater.shtml
+- [S-OS11] OpenStax Chemistry 2e, 14 February 2019, section 11.4; read 17 December 2026: //openstax.org/books/chemistry-2e/pages/11-4-colligative-properties
+- [S-OSION] OpenStax Chemistry 2e, 14 February 2019, section 11.2; read 17 December 2026: //openstax.org/books/chemistry-2e/pages/11-2-electrolytes
+- [S-CLUE] LibreTexts, Cooper and Klymkowsky, 3 April 2022; read 17 December 2026: //chem.libretexts.org/Bookshelves/General_Chemistry/CLUE%3A_Chemistry_Life_the_Universe_and_Everything/06%3A_Solutions/6.4%3A_Gibbs_Energy_and_Solubility
+- [S-MNDOT] MnDOT/LRRB, Minnesota Snow and Ice Control Field Handbook for Snowplow Operators, October 2012, pages 4-9, 14-16, 20-21; read 17 December 2026: //www.dot.state.mn.us/maintenance/files/salt_sustainability/Snow%20and%20Ice%20Handbook.pdf
+- [S-LTAP22] Minnesota LTAP, 1 December 2022; read 17 December 2026: //mnltap.umn.edu/ltapnews/2022/december/salt-chemistry
+- [S-LTAP] Minnesota LTAP SmartWinterSalt, undated, copyright 2026; read 17 December 2026: //mnltap.umn.edu/guides/smartwintersalt/property-managers/pavement/deicing-use
+- [S-USGS] USGS, Mineral Commodity Summaries, Salt, February 2026; read 17 December 2026: //pubs.usgs.gov/periodicals/mcs2026/mcs2026-salt.pdf
+- [S-IOWA] Iowa DOT, undated, copyright 2026; read 17 December 2026: //iowadot.gov/modes-travel/roads-highways/maintenance/winter-operations/roadway-deicing
+- [S-FILM] Physics Today, Robert Rosenberg, December 2005; read 17 December 2026: //aip.brightspotcdn.com/PTO.v58.i12.50_1.online.pdf
+- [S-SIZE] Purdue General Chemistry, ionic sizes, undated; read 17 December 2026.
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| S001 | At 0 °C (32 °F), equal leaving and joining hold the ice edge still. | S-FROST: pure water in contact with ice. The sequential swap depicts equal rates, not individual real-time events. |
+| S002 | Rock salt needs liquid water before it works; a thin water film is the zoom target. | S-IOWA, S-FILM, S-MNDOT: the salt must dissolve into brine. The film and road are schematic, with no thickness claim. |
+| S003 | Salt splits into sodium Na+ and chloride Cl− ions in liquid water. | S-OSION: ionic solids dissociate into hydrated ions. A touching pair stands for a much larger crystal. |
+| S004 | Fewer water molecules rejoin the ice; leaving continues at the same pace, so melting wins. | S-FROST: reduced water concentration reduces attachment; detachment is unchanged in this cartoon at the same temperature. |
+| S005 | Salt lowers the liquid film's freezing point; the ice edge retreats and the patch loosens into slush. | S-FROST, S-OS11, S-MNDOT: melting continues until dilution or cooling restores a balance at a lower freezing point. No single brine temperature is assigned. |
+| S006 | Dissolved particles count, not their identity; the fuller cause is lower chemical potential of liquid water. | S-OS11, S-ENERGY: particle concentration matters; the chemical-potential change is an entropy effect. The rate picture is a simplification. |
+| S007 | A two-row tally with 60-pixel numbers goes from leave 0 / join 0 to leave 1 / join 1, then leave 3 / join 1; each changed number briefly turns amber in place, then the edge steps back. | S-FROST: illustrative counters show a balance then unequal rates. Each departure has the same duration and distance; pauses allow the reader to follow. Counts are not measured rates. |
+| S008 | Schematic. Rock salt slows below about 15 °F (−9 °C). | S-LTAP22, S-MNDOT: a practical speed and cost threshold, rounded Celsius conversion; not a physical cutoff. |
+| S009 | One pound of salt melts 46.3 lb of ice in 5 minutes at 30 °F, but 6.3 lb in an hour at 15 °F. | S-MNDOT, October 2012, page 16. Test conditions are unstated; the time intervals differ. |
+| S010 | Rock salt works best above about 15 °F and stops at −6 °F (−21 °C), the lowest a salt brine stays liquid. | S-LTAP22, S-LTAP, S-FROST: practical performance versus the rounded sodium-chloride eutectic limit. No eutectic composition is given. |
+| S011 | Calcium chloride works to about −20 °F and magnesium chloride to −10 °F; each gives three dissolved particles per formula unit. | S-MNDOT October 2012, pages 20-21, practical limits; S-OS11 ideal dissociation counts, not measured van 't Hoff factors at every concentration. |
+| S012 | About 37% of US salt consumed in 2025 went to highway deicing, an estimate. | S-USGS, February 2026. A consumption share, not a forecast or a production share. |
+| S013 | Dissolving rock salt and melting ice both take in heat, cooling the brine: the ice-cream-maker trick. | S-CLUE, S-COOL. The heat statement is for NaCl; no heat-producing glow or warming is depicted. |
+| S014 | Dissolving rock salt is dissociation, not a chemical reaction. | S-OSION: the crystal separates into existing ions; the drawing does not create new substances. |
+| S015 | The ions do not block the ice. | S-FROST, S-ENERGY: fewer water molecules in the liquid is the cartoon's cause. Ions stay scattered in liquid, away from the edge and outside the lattice. |
+| S016 | Road crews mainly break the ice's bond with pavement so plows can clear it. | S-MNDOT, pages 4-9: bond-breaking is the goal, rather than melting all the ice. The patch changes in place; clearing is explained in prose. |
+| S017 | Na+ is clearly smaller than Cl−, whose drawn radius is about twice as large. | S-SIZE: relative ionic size only. Molecular spacing, water geometry and crystal arrangement are schematic. No absolute radius or hydration-shell count is claimed. |
+| S018 | One molecule at a time stands for billions each second; the counter is a cartoon of rates. | S-FROST, S-ENERGY: enormous simultaneous molecular exchange is represented by a few sequential events, not a molecular simulation. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| A 1152 by 330 road band, thick ice patch, four 40-pixel grains and a 101-pixel amber film circle exist from the opening; outer labels are 36 pixels. | One level of shared camera zoom uses a focus box matched to the enlarged circle; both trips last 0.6 seconds and the inner molecular frame stays fixed. Dimensions serve readability, not physical scale. |
+| An oxygen circle and two smaller hydrogen circles represent water. | Consistent cool palette; a regular lattice on the left and scattered liquid molecules on the right. Shapes are not to scale. |
+| Two touching ions separate as one dissociation event. | Both are retained throughout; neither enters the lattice, forms a wall, warms ice or pulls water from ice. |
+| Three equal-distance departures last 1.1 seconds each. | The same leaving pace is shown before and after dissociation. One join happens first; its former liquid position is then occupied by a scattered ion. |
+| A thin amber ice edge moves after the imbalance; the outer patch shrinks and darkens in place to a wet blue-grey. | A schematic macroscopic consequence, without melting the whole road or simulating plowing. |
+| Final road and slush hold from 12.4 to 16 seconds. | All persistent marks start present in their relevant view; labels name the current stage. Salt is never shown as a heat source. |

@@ -54,6 +54,9 @@
     ctx => EX.matter.draw(ctx, full, { temperature: 600, p: 1, t: 2, highlight: 'gas' }),
     ctx => EX.ph.draw(ctx, full, { value: 2, p: 1, t: 2, highlight: 'acid' }),
     ctx => EX.ph.draw(ctx, full, { value: 10, p: 1, t: 2, highlight: 'base' }),
+    ctx => EX.chemRoadSalt.draw(ctx, full, { p: 1, t: 0, labels: true }),
+    ctx => EX.chemRoadSalt.draw(ctx, full, { p: 0, t: 0, labels: true }),
+    ctx => EX.chemRoadSalt.draw(ctx, full, { p: 0.5, t: 0, labels: true }),
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: frames.length / 24,

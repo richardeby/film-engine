@@ -58,6 +58,7 @@
     'explain/pieces/chem/energy.js',
     'explain/pieces/chem/matter.js',
     'explain/pieces/chem/ph.js',
+    'explain/pieces/chem/road-salt.js',
     'explain/pieces/astro/_helpers.js',
     'explain/pieces/astro/solar-system.js',
     'explain/pieces/astro/moon-phases.js',
