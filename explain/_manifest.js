@@ -862,6 +862,7 @@
     'explain/pieces/hiring/pipeline.js',
     'explain/pieces/hiring/time-to-hire.js',
     'explain/pieces/hiring/adverse-impact.js',
+    'explain/pieces/hiring/candidate-fraud.js',
     // [aihiring pack] AI in hiring
     'explain/pieces/aihiring/_helpers.js',
     'explain/pieces/aihiring/resume-screening.js',

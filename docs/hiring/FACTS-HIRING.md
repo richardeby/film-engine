@@ -255,3 +255,46 @@ These lines are for checking the sources and are not cited by any page.
 - T2H: opm.gov, chcoc/transmittals/2020/attachments/Time-to-Hire Instructions.pdf
 - UG: 29 CFR 1607.4 and 1607.16 (eCFR or the Cornell Legal Information Institute copy)
 - UGQA: eeoc.gov, laws/guidance/questions-and-answers-clarify-and-provide-common-interpretation-uniform-guidelines
+
+
+## How do fake job candidates get hired?
+
+### Bibliography for this page
+
+All sources below were opened on 17 December 2026. Source labels omit personal and group attribution; URL path segments with attribution use standard percent encoding.
+
+- [CF-F22] FBI IC3, 28 June 2022; read 17 December 2026: //www.ic3.gov/PSA/2022/PSA220628
+- [CF-F24] FBI IC3, 16 May 2024; read 17 December 2026: //www.ic3.gov/PSA/2024/PSA240516
+- [CF-F25] FBI IC3, 23 January 2025; read 17 December 2026: //www.ic3.gov/PSA/2025/PSA250123
+- [CF-F26] FBI IC3, 13 October 2026; read 17 December 2026: //www.ic3.gov/PSA/2026/PSA261013
+- [CF-D26] Justice Department, 13 October 2026; read 17 December 2026: //www.justice.gov/opa/pr/justice-department-announces-coordinated-actions-combat-%6e%6f%72%74%68%2d%6b%6f%72%65%61%6e-remote-it-worker
+- [CF-D25] Justice Department, 24 July 2025; read 17 December 2026: //www.justice.gov/opa/pr/%61%72%69%7a%6f%6e%61%2d%77%6f%6d%61%6e-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue
+- [CF-NIST] NIST SP 800-63A-4, final 31 July 2025, sections 2.1, 2.5.1, 3.12 and 6; read 17 December 2026: //pages.nist.gov/800-63-4/sp800-63a.html
+- [CF-HR] HR Dive, 8 August 2025, reporting Gartner's forecast and survey; read 17 December 2026: //www.hrdive.com/news/fake-job-candidates-ai/757126/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F148 | The applicant uses a stolen, borrowed or invented identity; its owner is often a victim. | [CF-F22], [CF-F24], [CF-F26]. The borrowed ID is a schematic example, not a claim that its owner participates. |
+| F149 | A paid stand-in or real-time face swap can put the ID's face on the video call. Application passes, video interview passes, then an offer goes out. | [CF-F22], [CF-F26]. Two alternative methods; the drawing does not assert that all schemes use a face swap. |
+| F150 | A paid helper's home hosts company laptops: helpers received and hosted multiple laptop computers at their residences. The real worker logs in from elsewhere using remote-access software or a small KVM box. | [CF-F24], [CF-F26], [CF-D25], [CF-D26]. The quoted words are the Justice Department's; a home, not a warehouse. A laptop farm is a location for laptops, not necessarily the worker. |
+| F151 | Justice Department, 13 October 2026: 14 people charged in one indictment, two arrests; allegations in a scheme affecting more than 70 US companies. | [CF-D26]. Charges are allegations. These counts concern one indictment, not the separate Texas operation. |
+| F152 | Searches and other action at over 40 Texas residences known or suspected to be laptop farms, 21-25 September 2026. | [CF-D26], announced 13 October 2026. The release does not connect these homes to the indictment above. |
+| F153 | Justice Department, 24 July 2025: one ended case, one home laptop farm served 309 US companies using 68 stolen US identities. | [CF-D25]. One case, not a prevalence estimate. |
+| F154 | Gartner forecast: one in four candidate profiles worldwide could be fake by 2028, as reported by HR Dive on 8 August 2025. | [CF-HR]. Forecast, not a current measured rate; the primary release was inaccessible. |
+| F155 | Gartner survey: 6% of 3,000 candidates admitted interview fraud; self-reported, as reported by HR Dive on 8 August 2025. | [CF-HR]. Worldwide survey; fielding dates not given. Not an official rate or a count of confirmed fake candidates. |
+| F156 | NIST identity proofing validates the ID evidence, then verifies that the live person is the one it was issued to; remote biometric comparison uses liveness detection. | [CF-NIST], sections 2.1, 2.5.1 and 3.12. Resolution precedes these steps. Federal digital identity guidance supplies definitions, not hiring law. The drawing isolates the document-to-person comparison. |
+| F157 | The FBI advises identity checks during interviewing, hiring, onboarding and later employment. One check can be fooled: a lender's own face can match the ID. | [CF-F24], [CF-F25], [CF-F26]. A mismatch stops this example; no detection rate or certainty for all checks is asserted. |
+| F158 | The FBI says name filters and ban lists can be unreliable, exclude qualified applicants and harm identity-theft victims. | [CF-F26]. The page describes an identity mechanism, never a population. |
+| F159 | Schematic; example people. Checks can run at every step. The comparison catches face B behind face A's borrowed identity; the hire stops and the remote laptop link is cut. | [CF-F22], [CF-F24], [CF-F25], [CF-F26], [CF-NIST]. Teaching order, not a claim that laptops usually ship before a check. The same round, flat-cap face A is on the ID, call and ID-photo panel. The applicant, worker screen and live panel share the longer, side-parted face B with glasses, in identical neutral ink. |
+| F160 | The whole hiring track, applicant, ID, call screen, offer, two comparison faces, home, laptops and remote worker are present at the opening. | Authored schematic. Two laptops are held in the home; a third neutral laptop outline is a delivery slot. Result slots begin with dashes and record passed, passed, hired and no match. Short arrows join the applicant and four stations in order, with aligned heading starts. Only the offer connects down to the home. A face-B token comes from the worker screen to light the retained live face at 9.6 seconds; comparison then records no match. Amber remote access becomes dim dashed access after the mismatch. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Sixteen seconds; one travelling token at a time | Teaching time, not measured hiring duration. Shared Flow movers with soft trails and arrival glows. ID pills carry the identity; a laptop-shaped token delivers the device. A face-B token travels from the worker screen to the live panel at 8.4-9.6 seconds; comparison follows at 9.8-11.2, then the link-cut signal at 11.4-12.6. The compare and remote signal markers are 28 design pixels. |
+| Persistent result slots | Empty neutral dashes become passed, passed, hired and no match; calm text records earlier outcomes without competing amber highlights. |
+| Identical neutral ink for both faces | A round face with a flat hair cap differs visibly from a longer face with side-parted hair and glasses, without group cues. Comparison and call faces are 86 design pixels wide; applicant and worker faces are at least 64. The ID's owner is not depicted as the wrongdoer. |
+| Coral mismatch and stop mark | One causal interruption: the live person differs from the ID, so this hire and its remote link stop. The remote link's neutral dashes remain visible. |
+| Three retained laptop positions | Two hosted laptops plus a dim delivery position at the start; the third becomes occupied when the laptop arrives. Counts illustrate a home, not a measured farm size. |
+| Labels and parts | Text at least 36 design pixels, title 44, frame 1280 by 720. Headings start above the cards at y=164; Applicant is at y=234 and borrowed ID at y=540. The home captions are one line each to its left at y=604 and y=644. Face-panel captions sit above the faces. The ID result row is raised to y=380 and the card ends at y=428, leaving a three-line worker caption above its screen, clear of the remote and live-face links. Result text is inset vertically; the wider-font offer result sits below its card. Title, stage and note follow labels:false. Every lasting mark has a named part; tokens and arrival glows are transient. |
