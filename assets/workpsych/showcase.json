@@ -14,5 +14,8 @@
   {"frame":12,"label":"Selection / revised 2022 correlations"},
   {"frame":13,"label":"Selection / structured interview emphasis"},
   {"frame":14,"label":"Herzberg / dated and debated two-factor proposal"},
-  {"frame":15,"label":"Herzberg / motivators emphasis"}
+  {"frame":15,"label":"Herzberg / motivators emphasis"},
+  {"frame":16,"label":"Recency bias / same work, example ratings 3 vs 4 (finished picture, p=1)"},
+  {"frame":17,"label":"Recency bias / two orders, empty ratings (opening picture, p=0)"},
+  {"frame":18,"label":"Recency bias / older months dim as the year passes (middle picture, p=0.5)"}
 ]
