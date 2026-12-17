@@ -589,6 +589,7 @@
     'explain/pieces/workpsych/psychological-safety.js',
     'explain/pieces/workpsych/selection.js',
     'explain/pieces/workpsych/herzberg.js',
+    'explain/pieces/workpsych/recency-bias.js',
     'explain/pieces/survival/_helpers.js',
     'explain/pieces/survival/overview.js',
     'explain/pieces/survival/shelter-desert.js',

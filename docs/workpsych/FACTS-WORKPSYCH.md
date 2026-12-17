@@ -145,3 +145,45 @@ For review of `explain/pieces/workpsych/` and its 16 showcase stills. These are 
 ## Acceptance boundaries
 
 Code/part checks, source verification, rendered readability and artistic acceptance are separate. Mock command traces cannot establish any psychological claim. No source was accessed over the network, no participant data were analyzed, and no clinical or organizational conclusion about an actual person or workplace is drawn.
+
+
+## What is recency bias in performance appraisals?
+
+### Bibliography for this page
+
+Source contents were opened on 17 December 2026; the dates below distinguish publication from reading.
+
+- [R-OPM] OPM, Supervisor's Quick Guide to Rating an Employee's Performance, 24 July 2026; read 17 December 2026: //content.govdelivery.com/attachments/USOPM/2026/07/24/file_attachments/3725025/Quick%20Guide%20Rating%20Employee%20Performance%207-24-2026.pdf
+- [R-MANUAL] OPM, Performance Management Officer Manual, July 2026; read 17 December 2026: //www.opm.gov/chcoc/latest-memos/performance-management-officer-manual.pdf
+- [R-MEMORY] OpenStax, Psychology 2e, section 8.3, 22 April 2020; read 17 December 2026: //openstax.org/books/psychology-2e/pages/8-3-problems-with-memory
+- [R-KY] Kentucky Personnel Cabinet, Types of Rater Bias, file modified 13 March 2026; read 17 December 2026: //extranet.personnel.ky.gov/DHRA/PM-TypesRaterBias.pdf
+- [R-SR] Steiner and Rain, Journal of Applied Psychology 74(1), 136-142, February 1989, abstract; read 17 December 2026: //psycnet.apa.org/doiLanding?doi=10.1037%2F0021-9010.74.1.136
+- [R-HG] Highhouse and Gallo, Human Performance 10(1), 31-46, 1997, abstract; read 17 December 2026: //www.tandfonline.com/doi/abs/10.1207/s15327043hup1001_2
+- [R-TSG] Talent Strategy Group, 2026 Performance Management Report, 22 February 2026; read 17 December 2026: //talentstrategygroup.com/wp-content/uploads/2026/02/2026-Performance-Management-Report.pdf
+- [R-DART] Dartmouth HR, Common Rater Errors, updated 3 August 2022; read 17 December 2026: //www.dartmouth.edu/hr/professional_development/for_managers/performance_management/common_rater_errors.php
+- [R-DP] DeNisi and Peters, Journal of Applied Psychology 81(6), 717-737, December 1996, field-study abstract; read 17 December 2026: //pubmed.ncbi.nlm.nih.gov/9019122/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| R001 | An appraisal rates the whole period; recency bias overweights recent accomplishments or mistakes. | [R-OPM], July 2026: "Overemphasizing recent accomplishments or mistakes"; "Avoid placing excessive weight on recent events". Whole-period appraisal, not an instruction to count each month equally. |
+| R002 | Older memories fade; raters lean on what is easiest to recall. | [R-MEMORY], transience and storage decay; [R-KY], recent recollections unduly influence ratings. Schematic definition, not a measured year-long memory law. |
+| R003 | Two strips contain the same work in different orders. A: strong months early; B: strong months late. | [R-SR] changed only the position of one good or poor performance among average performances. Twelve month tiles, four tall and eight medium in each strip, are an authored example extending that order-only comparison to an annual appraisal. Fixed outline height means work; amber fill means schematic recall. |
+| R004 | Steiner and Rain (1989): 333 undergraduates in one session; recency when good performance came last. | [R-SR], first lab study, four videotaped lectures. Not a year of workplace observations. |
+| R005 | Steiner and Rain (1989): 208 participants over four days; recency significant when poor performance came last. | [R-SR], second lab study. Direction depended on study conditions; strong-late does not always win. |
+| R006 | Highhouse and Gallo (1997): 117 students; recency effects predominated. | [R-HG], lab, trained student raters, two role-play exercises; ratings after each exercise or at the end. Task features matter. |
+| R007 | Annual ratings were most common: 56.3% in Talent Strategy Group's 2026 benchmark of 250+ organizations. | [R-TSG], mixed countries, self-reported; data gathered November-December 2025. Selection and response bias, no US-only split. Not a representative estimate of all organizations. |
+| R008 | A late slip can sink a good year; first-impression error is the opposite error. | [R-OPM] covers accomplishments and mistakes; [R-SR] poor-last result; [R-DART] describes an early judgment filtering later information. Recency is not universal; the latest event is not necessarily judged perfectly either. |
+| R009 | OPM recommends documentation throughout the cycle and monthly or quarterly check-ins. Notes kept all year help recall early months. | [R-MANUAL], July 2026, sections 7.3 and 7.4; [R-DP] supports improved recall. Guidance, not a guarantee of unbiased ratings. |
+| R010 | DeNisi and Peters (1996), field study in two organizations: structured diaries improved recall and made ratings less inflated. | [R-DP], structured diary keeping and structured recall; ratings also better discriminated between and within people. Abstract does not measure recency itself; diaries help, they do not establish removal of bias. |
+| R011 | Schematic; example ratings. The fade is a picture of the definition, not a measured curve; 3 vs 4 is an example. | [R-OPM], [R-KY], [R-MEMORY] support the definition; [R-SR] supports order effects. The year-long fade and aligned horizontal 1-to-5 rating bars with A at 3 and B at 4 are invented illustrations, not measured effect sizes or a universal one-point gap. |
+| R012 | Lab studies measured minutes to days, not a year. | [R-SR] one session and four days; [R-HG] two exercises. No measured annual gap or annual fading curve is available here. Recent out-of-pattern events can also be pulled toward an established impression [R-SR]. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Same work, different order; January-December initials | Exactly one labelled setting differs. Both copies retain the same four tall and eight medium outlines, one layout and one clock. Work is illustrative; no measured monthly productivity values. |
+| Amber fills and a thin month cursor | One shared year passes during 1.6-10.4 seconds; fills begin as months happen, then dim with age. No fade percentages or fitted curve. Early outlines remain visible. Labels stay outside both cursor sections. |
+| Two empty horizontal rating bars; one numbered 1-to-5 scale | Both bars start at zero length, with the same origin and identical x positions for each score. They grow together during 10.8-13.4 seconds after the year finishes; the illustrative ratings settle at 3 and 4. Scale numbers appear once below the lower bar. |
+| B extends beyond A in coral; gap becomes 3 vs 4 (example) | The coral segment of B is the difference on the shared horizontal scale. The dim gap label is present from the opening frame and changes in place to the coral example label when both bars stop; the example label uses two lines. |
+| Finished picture held from 13.4 to 16 seconds | Both strips retain faint early and brighter late fills, unchanging work outlines, example ratings and the stated gap. Amber means recall, coral only the rating difference. |
