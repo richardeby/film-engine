@@ -181,3 +181,46 @@ all relevant net changes; the pack does not claim to provide one.
 The greenhouse mechanism applies to climate, but these assets do not supply
 climate trends, attribution statistics, forecasts or a distinction based on a
 specific averaging period. Additional data would be needed for those topics.
+
+
+## What is the polar vortex?
+
+### Bibliography for this page
+
+- [V-NWS] National Weather Service, December 2026; read 17 December 2026: //www.weather.gov/media/climateservices/PolarVortex-SSW.pdf
+- [V-LAYERS] NOAA Climate.gov, 5 March 2021; read 17 December 2026: //www.climate.gov/news-features/understanding-climate/understanding-arctic-polar-vortex
+- [V-WAVES] NOAA Climate.gov, 8 January 2024; read 17 December 2026: //www.climate.gov/news-features/blogs/polar-vortex/cooking-stratospheric-polar-vortex-disruption
+- [V-DELAY] NOAA Climate.gov, 30 January 2024; read 17 December 2026: //www.climate.gov/news-features/blogs/polar-vortex/stratosphere-talking-down-troposphere-will-it-listen
+- [V-RATE] NOAA Climate.gov, 13 February 2024; read 17 December 2026: //www.climate.gov/news-features/blogs/polar-vortex/polar-vortex-double-header
+- [V-CPC] NOAA Climate Prediction Center, 19 November 2026, repeated 30 November 2026; verbatim PMD30D text via Iowa Environmental Mesonet, read 17 December 2026: //mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=PMD30D&sdate=2026-11-01&edate=2026-12-17&limit=10&fmt=text
+- [V-TABLE] NOAA Chemical Sciences Laboratory, updated November 2026; read 17 December 2026: //csl.noaa.gov/groups/csl8/sswcompendium/majorevents.html
+- [V-ODDS] NOAA Climate.gov, 29 February 2024; read 17 December 2026: //www.climate.gov/news-features/blogs/polar-vortex/what-does-polar-vortex-breakdown-look-down-here
+- [V-SPIN] NOAA Climate.gov, 26 April 2024; read 17 December 2026: //www.climate.gov/news-features/blogs/polar-vortex/were-going-stop-saying-polar-vortex-reversal
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| V001 | The polar vortex is a strong west-to-east wind band circling the Arctic each winter, 10-30 miles up in the stratosphere, holding very cold air over the pole. | [V-NWS], December 2026. This page uses the stratospheric sense of polar vortex. Strong winds tend to confine the cold to the Arctic. |
+| V002 | The jet stream is a separate, lower band, 5-9 miles up. | [V-LAYERS], 5 March 2021. Two heights appear on one schematic map; they are not one wind band. |
+| V003 | Atmospheric waves from below can break against the vortex and slow it. | [V-WAVES], 8 January 2024. Air over mountains and land-sea temperature contrasts can generate waves; only sufficiently large waves reach the stratosphere. Two clear bulges in the ring's own outline stand for this pressure, not measured wave paths or an account of every warming. |
+| V004 | In a sudden stratospheric warming, the polar stratosphere heats rapidly, sometimes by as much as 50 °C (90 °F) in a few days. | [V-NWS], December 2026. The drawing says up to 90 °F in days: an upper range, not a typical increase. The amber patch belongs to the upper layer, not the ground. |
+| V005 | The ring slows and can be knocked off the pole, stretched, or split. | [V-NWS], [V-SPIN]. The retained ring here becomes a displaced oval; splitting is a possible disruption, not the state depicted. |
+| V006 | Over the following weeks, up to about six, changes can work downward and the lower jet stream can bend, letting Arctic air spill south. | [V-DELAY], 30 January 2024; [V-RATE], 13 February 2024. Coupling can be intermittent or absent. The visible weeks later beat separates upper warming from the lower dip. The vortex itself does not descend to the ground. |
+| V007 | Major sudden stratospheric warmings occur about every other year, roughly six per decade since 1958. | [V-RATE], 13 February 2024; [V-TABLE], updated November 2026. Approximate historical frequency, not an annual schedule. |
+| V008 | NOAA's Climate Prediction Center on 19 November 2026 reported an unusual November sudden stratospheric warming in which the polar vortex was displaced. | [V-CPC]. Its exact words: An unusual November sudden stratospheric warming (SSW) was observed, as the polar vortex was displaced. It did not say split. |
+| V009 | NOAA's table had no major warming earlier than late November: 27-29 November 1968 and 28 November 2025. | [V-TABLE], updated November 2026. The 1968 dates vary by dataset; 30 November 1958 appears in one dataset. The November 2026 event was not yet included. No exact 2026 reversal date or record ranking is claimed. |
+| V010 | Across 42 major warmings during 1958-2023, the following month's average cold was strongest over northern Europe and Asia, moderate to weak over the eastern US; eastern Canada was warmer. | [V-ODDS], 29 February 2024. Composite regional averages, not a prediction for this winter or any one event. |
+| V011 | A major warming loads the dice, not a forecast; not every warming changes surface weather. | [V-ODDS], 29 February 2024; [V-NWS], December 2026. A North American cold lobe is one possible outcome; cold can instead land in Europe or Asia. No local cold, snow or storm is guaranteed. |
+| V012 | The ring's remnants keep turning the same way; a strong vortex tends to keep cold over the Arctic. | [V-SPIN], 26 April 2024; [V-NWS], December 2026. The average wind around 60 degrees north can reverse without reversing the remnant ring. Arrowheads point counterclockwise in this view; shorter heads schematize slowing, without a numerical speed. |
+| V013 | Schematic, looking down on the North Pole; North America at the bottom, Europe at the right, Asia at the upper left. | [V-LAYERS], [V-SPIN] support the polar schematic. Rim names locate possible regions, not boundaries or weather forecasts. Circle sizes and displacement are illustrative, not geographic measurements. |
+| V014 | Whole system at the opening; warming patch starts at zero size; upper ring deforms before the lower blue cold-air lobe; higher odds of cold, not a forecast. | [V-NWS], [V-DELAY], [V-ODDS]. Four retained states and a final hold compress the mechanism. The patch travels with the upper oval; the lower blue region follows its own jet stream. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two loops on one map | Separate atmospheric heights, not perspective depth or a vortex falling to the ground. Labels sit beside their objects; short attachments identify the bands, warm patch and possible cold dip, rather than transporting air. |
+| Pale blue enclosure and upper amber patch | Lower Arctic cold-air region and warming high in the polar stratosphere. Flat schematic colors encode no temperature scale. |
+| Four stages over sixteen seconds | Two bulges press on the ring's outline, upper air warms, the ring shifts, then weeks later the lower jet stream can dip. Real timing is compressed; no instantaneous surface response is implied. |
+| Can and higher odds | The North American dip is one possible location, not a forecast; regional outcomes differ and surface changes are not guaranteed. |
+| Same ring, same arrow direction | A displaced oval stands for one disruption. Neither a reverse-spinning ring nor a hurricane eye is shown. |
+| Persistent parts and text | Complete calm opening; the zero-size warming fill is the start state of a retained upper-layer part with a short attachment. A 260-pixel hemisphere rim leaves gaps around adjacent captions. The pole is a dot, named in the note. Minimum text 36 design pixels, title 44; annotations honor labels:false. |

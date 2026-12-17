@@ -14,5 +14,8 @@
   {"frame":12,"label":"Carbon reservoirs: approximate preindustrial stocks in Pg C"},
   {"frame":13,"label":"Carbon flows: gross natural exchanges, burial and added fossil carbon"},
   {"frame":14,"label":"Weather: cold and warm fronts plus high and low pressure in vertical section"},
-  {"frame":15,"label":"Greenhouse effect: sunlight, infrared absorption and upward/downward re-emission"}
+  {"frame":15,"label":"Greenhouse effect: sunlight, infrared absorption and upward/downward re-emission"},
+  {"frame":16,"label":"Polar vortex: displaced upper ring and a possible lower cold-air dip"},
+  {"frame":17,"label":"Polar vortex: calm centred upper ring and separate lower jet stream"},
+  {"frame":18,"label":"Polar vortex: upper ring slowing and moving off the pole"}
 ]

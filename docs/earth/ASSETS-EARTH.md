@@ -132,3 +132,12 @@ EXPLAIN.rockCycle.draw(ctx, {ox:0, oy:0, s:1}, {
 Use the IDs returned for the active mode/data. Labels are child parts; decorative strokes stay with their teaching object. No control options means the original command stream. The [review scene](../../scenes/_parts-earth.js) and [frame list](../../assets/earth/parts.json) provide nine stills: outlined, exploded and pulled out for three pieces.
 
 Node checks passed; browser pixels, fonts and visual layout remain pending Claude's review. See the [group B receipt](../../review/parts-final-b.json) and [scoped survey](../../review/parts-survey-b.json).
+
+
+## What is the polar vortex? earthPolarVortex
+
+Transformation using EXPLAIN.pageKit and EXPLAIN.motion.transformation directly. A calm polar map holds from 0 to 2.6 seconds. Two 48-pixel bulges in the upper ring itself show waves pressing from below, from 2.6 to 4. After a pause, the upper warming patch grows from 4.2 to 6. The ring and its retained patch move off the pole and stretch from 6.4 to 9.6; shorter counterclockwise chevrons indicate slowing without reversing direction. From 10 to 13.2 the separate lower jet stream and the enclosed Arctic air develop one southward dip. The finished picture holds to 16. These are compressed teaching beats, not a weather simulation.
+
+Parts: title, stage, hemisphere, arctic-air, jet-stream, polar-vortex, stratospheric-warming, north-pole, vortex-leader, jet-leader, cold-leader, vortex-name, waves-name, warming-name, jet-name, cold-name, asia, europe, north-america, note. The hemisphere has a 260-pixel design radius. Captions sit beside their objects, with four short attachments of about 32-100 design pixels; the wave caption is beside the ring's two bulges. The geographic rim leaves measured gaps around captions. The warming patch starts at zero size inside an already drawn system; its short attachment ends at the growing patch and gives that part a measurable opening box. A dot locates the pole, named in the bottom note. The two atmospheric layers share a schematic map; their labels state different heights. The North American dip is one possible outcome, labelled can. No measured wind speed is implied.
+
+A film scene can seek the shared build progress, select either atmospheric band, or highlight the delayed lower dip. labels:false hides only title, stage and bottom note. Showcase frames 16, 17 and 18 append the finished, opening and halfway states at p=1, p=0 and p=.5. Factual basis: V001-V014.

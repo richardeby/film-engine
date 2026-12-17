@@ -20,15 +20,18 @@
     ['carbonCycle','stocks',2.5,'ocean'],
     ['carbonCycle','flows',3.1,'combustion'],
     ['weatherClimate','weather',2.6,'warmFront'],
-    ['weatherClimate','greenhouse',2.9,'gases']
+    ['weatherClimate','greenhouse',2.9,'gases'],
+    ['earthPolarVortex','',0,null,1],
+    ['earthPolarVortex','',0,null,0],
+    ['earthPolarVortex','',0,null,.5]
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,
     draw(ctx,t,frame) {
       const index=Number.isFinite(frame)?Math.max(0,Math.min(frames.length-1,Math.floor(frame))):0;
-      const [name,mode,time,highlight]=frames[index];
+      const [name,mode,time,highlight,p=1]=frames[index];
       F.ground(ctx,1280,720,time,{motes:{n:32,seed:81,alpha:0.35}});
-      EX[name].draw(ctx,{ox:0,oy:0,s:1},{p:1,t:time,mode,labels:true,highlight,waveAge:0.72});
+      EX[name].draw(ctx,{ox:0,oy:0,s:1},{p,t:time,mode,labels:true,highlight,waveAge:0.72});
     }
   };
 })();
