@@ -4,11 +4,11 @@
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
   const FOCUS={x:427,y:352,w:76,h:76};
-  const stages=[[0,'A burst of colored stars'],[1.2,"Inside one red star's flame"],
-    [2,'Heat lifts an electron up a level'],[3.4,'It drops back and gives off light'],
-    [4.5,'A small drop: red light'],[5.9,'Copper chloride: a bigger gap'],
-    [7.3,'A bigger drop: blue light'],[10.6,'Back out'],
-    [11.4,'Many drops at once make each color']];
+  const stages=[[0,'A burst of colored stars'],[0.8,"Inside one red star's flame"],
+    [1.6,'Heat lifts an electron up a level'],[3.2,'It drops back and gives off light'],
+    [4.5,'A small drop: red light'],[6.1,'Copper chloride: a bigger gap'],
+    [7.7,'A bigger drop: blue light'],[11.2,'Back out'],
+    [11.8,'Many drops at once make each color']];
   const groups=[['red',C.coral,[[590,245],[680,203],[790,185],[570,310],[720,288],[850,252]]],
     ['green',H.mix(C.teal,C.amber,.35),[[1120,290],[1190,370],[1175,450],[1090,400],[1030,320]]],
     ['blue',C.blue,[[700,600],[820,630],[940,600],[1050,540],[1140,500]]]];
@@ -23,6 +23,21 @@
   function focus(c,o){H.part(c,o,'burning-star','star',hot=>{
     K.marker(c,{x:465,y:390,rx:37,fill:C.navy,stroke:hot||C.amber,width:3});
     pellet(c,465,390,34,hi(hot,C.coral));
+  });}
+  // The growing card opens the flame around the pellet before the inner shot.
+  function flameFocus(c,o){H.part(c,o,'burning-star','star',hot=>{
+    K.path(c,{points:[[431,409],[434,390],[443,374],[446,385],[453,361],
+      [459,373],[470,355],[474,377],[484,366],[487,388],[498,399],
+      [493,418],[478,425],[451,425],[438,420]],closed:true,
+      fill:hi(hot,C.coral),stroke:null});
+    K.path(c,{points:[[446,411],[451,393],[457,402],[463,382],[470,396],
+      [480,386],[481,406],[488,416],[472,422],[453,420]],closed:true,
+      fill:C.amber,stroke:null});
+    [[449,388],[465,372],[481,395],[474,408]].forEach(([x,y])=>{
+      K.marker(c,{x,y,rx:4.5,fill:C.coral,alpha:.3});
+      K.marker(c,{x,y,rx:1.8,fill:C.amberCore});
+    });
+    K.marker(c,{x:465,y:417,rx:15,ry:9,fill:C.navy,stroke:hot||C.amber,width:2});
   });}
   function outer(c,o){
     groups.forEach(([id,tone,stars])=>H.part(c,o,id+'-stars','stars',hot=>{
@@ -60,9 +75,9 @@
       ease:'linear',label:'light',color:tone,outline:tone,trail:.16});
   }
   function inside(c,o){
-    const t=F.clamp(o.clock,2,9.6);
-    [['red',64,398,2,3.2,3.4,4.4,C.coral,'strontium chloride','(SrCl)'],
-     ['blue',662,318,5.9,7.1,7.3,8.3,C.blue,'copper chloride','(CuCl)']]
+    const t=F.clamp(o.clock,1.6,10.4);
+    [['red',64,398,1.6,3.0,3.2,4.4,C.coral,'strontium chloride','(SrCl)'],
+     ['blue',662,318,6.1,7.5,7.7,8.9,C.blue,'copper chloride','(CuCl)']]
       .forEach(([id,x,upper,up,upEnd,down,downEnd,tone,name,formula])=>{
         H.part(c,o,id+'-panel','panel',hot=>K.box(c,{x,y:154,w:554,h:424,radius:14,
           fill:C.navy,stroke:hot||C.dusk,width:2}));
@@ -98,16 +113,16 @@
           if(id==='red')H.text(c,'heat',x+270,444,{color});
         });
         H.part(c,o,id+'-result','label',hot=>H.text(c,id+' light',x+265,568,
-          {color:hot||(t>=(id==='red'?5.7:9.6)?tone:H.mix(C.ink,C.textDim,.55))}));
+          {color:hot||(t>=(id==='red'?5.9:10.4)?tone:H.mix(C.ink,C.textDim,.55))}));
       });
-    packet(c,t,4.5,5.7,64,C.coral);
-    packet(c,t,8.4,9.6,662,C.blue);
+    packet(c,t,4.5,5.9,64,C.coral);
+    packet(c,t,9.0,10.4,662,C.blue);
     H.part(c,o,'drop-caption','label',hot=>H.text(c,'bigger drop, bluer light',640,620,
-      {align:'center',size:44,color:hot||(t>=9.6?C.amber:C.textDim)}));
+      {align:'center',size:44,color:hot||(t>=10.4?C.amber:C.textDim)}));
   }
   function draw(ctx,V,input={}){H.draw(ctx,V,input,o=>{
-    M.zoom(ctx,o.clock,{direct:true,stops:[1.2,1.8,2,9.6,10.6,11.2],
-      from:{draw:c=>outer(c,o),focus:c=>focus(c,o)},focus:FOCUS,
+    M.zoom(ctx,o.clock,{direct:true,stops:[0.8,1.4,1.6,10.4,11.2,11.8],
+      from:{draw:c=>outer(c,o),focus:c=>flameFocus(c,o)},focus:FOCUS,
       frame:{x:48,y:150,w:1184,h:494},border:C.ink,inside:c=>inside(c,o),
       overlay:c=>{
         H.title(c,o,'How fireworks make color');
