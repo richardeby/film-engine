@@ -468,6 +468,7 @@
     'explain/pieces/physics2/heat-engine.js',
     'explain/pieces/physics2/schrodinger-cat.js',
     'explain/pieces/physics2/qubit.js',
+    'explain/pieces/physics2/static-shock.js',
     'explain/pieces/earth2/_helpers.js',
     'explain/pieces/earth2/chart.js',
     'explain/pieces/earth2/molecule.js',

@@ -27,7 +27,10 @@
     ['schrodingerCat', { measured: false }],
     ['schrodingerCat', { measured: true, outcome: 'alive', highlight: 'record' }],
     ['qubit', { theta: Math.PI / 2, phi: Math.PI / 4, highlight: 'state' }],
-    ['qubit', { theta: Math.PI / 2, phi: Math.PI / 4, measured: true, outcome: 1 }]
+    ['qubit', { theta: Math.PI / 2, phi: Math.PI / 4, measured: true, outcome: 1 }],
+    ['physics2StaticShock', { p: 1, t: 0, labels: true }],
+    ['physics2StaticShock', { p: 0, t: 0, labels: true }],
+    ['physics2StaticShock', { p: 0.5, t: 0, labels: true }]
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: frames.length / 24,
