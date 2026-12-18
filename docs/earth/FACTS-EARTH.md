@@ -224,3 +224,49 @@ specific averaging period. Additional data would be needed for those topics.
 | Can and higher odds | The North American dip is one possible location, not a forecast; regional outcomes differ and surface changes are not guaranteed. |
 | Same ring, same arrow direction | A displaced oval stands for one disruption. Neither a reverse-spinning ring nor a hurricane eye is shown. |
 | Persistent parts and text | Complete calm opening; the zero-size warming fill is the start state of a retained upper-layer part with a short attachment. A 260-pixel hemisphere rim leaves gaps around adjacent captions. The pole is a dot, named in the note. Minimum text 36 design pixels, title 44; annotations honor labels:false. |
+
+
+## How do snowflakes form?
+
+### Bibliography for this page
+
+- [C-NOAA] NOAA, 19 December 2016, updated 21 December 2022; read 18 December 2026: //www.noaa.gov/stories/how-do-snowflakes-form-science-behind-snow
+- [C-SCIENCE] Kenneth Libbrecht, Snowflake Science, undated; read 18 December 2026: //www.snowcrystals.com/science/science.html
+- [C-BRANCH] Kenneth Libbrecht, Branching, undated; read 18 December 2026: //www.snowcrystals.com/branching/branching.html
+- [C-MORPH] Kenneth Libbrecht, Morphology Diagram, undated; read 18 December 2026: //www.snowcrystals.com/morphology/morphology.html
+- [C-PENN] Penn State, METEO 300, section 5.9, William H. Brune, undated; read 18 December 2026: //courses.ems.psu.edu/meteo300/node/781
+- [C-UTAH] University of Utah College of Science, 13 January 2025; read 18 December 2026: //science.utah.edu/faculty/faculty-research/how-snowflakes-get-their-intricate-shape/
+- [C-ALIKE] Kenneth Libbrecht, Caltech, No Two Alike?, undated; read 18 December 2026: //www.its.caltech.edu/~atomic/snowcrystals/alike/alike.htm
+- [C-FAQ] Kenneth Libbrecht, Caltech, Frequently Asked Questions, undated; read 18 December 2026: //www.its.caltech.edu/~atomic/snowcrystals/faqs/faqs.htm
+- [C-MYTH] Kenneth Libbrecht, Caltech, Myths and Nonsense, undated; read 18 December 2026: //www.its.caltech.edu/~atomic/snowcrystals/myths/myths.htm
+- [C-NSSL] NOAA NSSL, Winter Weather Types, undated; read 18 December 2026: //www.nssl.noaa.gov/education/svrwx101/winter/types/
+- [C-GUIDE] Kenneth Libbrecht, Guide to Snowflakes, undated; read 18 December 2026: //www.snowcrystals.com/guide/guide.html
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| C001 | In a cloud below freezing, a tiny supercooled droplet freezes on dust or pollen. | [C-NOAA], updated 21 December 2022; [C-PENN]. Supercooled means liquid below freezing. A round cloud droplet holds a dust speck; no falling raindrop is depicted. |
+| C002 | Ice locks into six sides: water molecules form a hexagonal lattice; the initial crystal is a hexagonal prism. | [C-SCIENCE], [C-FAQ], undated. Sixfold molecular structure gives the crystal its symmetry. The face-on thin plate is a prism with two basal faces and six prism faces, not a thick star. The small molecular ring is a planar symbol, not a complete lattice model. |
+| C003 | Vapor builds ice directly, with no liquid step; nearby supercooled droplets evaporate and shrink. | [C-SCIENCE], [C-PENN], [C-UTAH]. The Bergeron-Findeisen process transfers water as vapor, not liquid drops striking the ice. Six droplets shrink in place during plate growth and arm extension; one persistent arrow beside each droplet points at its nearest growing corner and represents water arriving as vapor. |
+| C004 | Corners reach farther into moist air, collect vapor faster than flat edges and grow fastest into six arms. | [C-BRANCH], [C-FAQ], undated. All arms start at the six retained plate corners, first bulging then extending at the same rate. No face sprouts an arm. |
+| C005 | Shared changing temperature and humidity produce matching side branches on all six independent arms. | [C-SCIENCE], [C-BRANCH], undated. One humidity highlight accompanies simultaneous branching; matched branch positions and sizes have small differences. No arm sends a signal to another. |
+| C006 | Each crystal follows its own path through changing cloud conditions, producing different complex shapes. | [C-SCIENCE], [C-ALIKE], undated. Large complex crystals are practically unique; tiny crystals and simple prisms can look alike. No universal claim of absolute uniqueness is made. |
+| C007 | Thin plates near −2 °C (28 °F), slender columns near −6 °C (21 °F), large thin plates and stars near −15 °C (5 °F); branched forms at high humidity. | [C-MORPH], [C-SCIENCE], undated, read 18 December 2026. Approximate cloud temperatures from Libbrecht's morphology diagram, not ground temperatures or exact thresholds. The illustrated star stays at cloud: about −15 °C (5 °F), in humid air. |
+| C008 | A small crystal might contain about 10^18 water molecules. | [C-ALIKE], undated, read 18 December 2026. Libbrecht's estimate for a typical small snow crystal, not a count for this drawing or every crystal. |
+| C009 | About 100,000 droplets can supply a good-sized snowflake; growth can take about 30 to 45 minutes. | [C-UTAH], 13 January 2025. Droplet count is Libbrecht's quoted estimate; the article supplies the approximate time. These are estimates, not fixed rates or a one-crystal measurement. |
+| C010 | A snowflake is not a frozen raindrop; that is sleet. | [C-SCIENCE], [C-NSSL]. Sleet involves liquid freezing after melting aloft; the pictured start is a cloud droplet freezing on a speck. |
+| C011 | The arms do not communicate; irregular crystals are by far the most common. | [C-SCIENCE], [C-MYTH], undated. The on-screen note says most snow crystals are less regular. The classic star is selected to make the growth mechanism readable. |
+| C012 | A snowflake can mean one crystal or many crystals stuck together. | [C-SCIENCE], [C-NSSL]. This picture follows one ice crystal only, not an aggregate. |
+| C013 | Schematic, not to scale: a real crystal starts microscopic and grows to a few millimetres. A single crystal is clear like glass; stars are thin plates. | [C-FAQ], [C-GUIDE]. Pale translucent ice, face-on, without a physical ruler. Design-pixel dimensions do not indicate a coin-sized crystal. The cloud and molecular scales are combined for explanation. |
+| C014 | Calm whole picture, then freezing, vapor growth, corner arms and shared branching; finished picture holds. | [C001-C005] establish the sequence. Sixteen seconds compress growth; no physical rate, exact droplet count, or mass balance is encoded. Zero-length arms and branches are retained start states of the same crystal. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| One crystal in place | A 65-design-pixel supercooled droplet changes contour and color into a 130-pixel hexagonal plate before the same six corners extend. The final star keeps its 550-pixel span and position. All branches start at zero length on retained arms; dimensions are schematic. |
+| Dim arrows become amber | Vapor arrives from surrounding air; these are direction symbols, not liquid droplets or a literal molecular itinerary. Each 60-80-pixel arrow stays beside its source droplet, aims at the nearest growing corner, and is amber only during vapor uptake and arm extension. Arrows remain dim at the opening and after growth. |
+| Shrinking nearby droplets | Evaporation supplies vapor while ice grows. Six liquid circles shrink from 48-56 to 20-24 design pixels across during vapor uptake and arm extension, without moving or touching the crystal. Independent schematic scales encode no mass balance. |
+| Small ring of molecules | Six oxygen symbols with paired hydrogen symbols summarize hexagonal symmetry. It is enlarged independently of the crystal and is not a full three-dimensional lattice. |
+| Cloud temperature and humid air | Approximately −15 °C (5 °F) is a cloud condition suited to a large thin star. The humidity line lights once as shared conditions change; no numerical humidity is claimed. |
+| Similar branches, no connecting signals | Six arms meet shared conditions at the same moments. Small fixed variations avoid exact mirrored copies; irregular forms predominate in nature. |
+| Pale translucent shape and final hold | A flat face-on ideal star explains growth; natural size, shape, water supply and growth time are not represented by drawing dimensions or sixteen-second playback. |
