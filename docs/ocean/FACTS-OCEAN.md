@@ -152,3 +152,46 @@ The exact survey provenance and uncertainty of **10,935 m** are **UNVERIFIED her
 Offline executable checks verify zone mapping, the pressure approximation, pH ratio, spring/neap schematic extrema, hemisphere rotation signs, one-period particle closure and depth attenuation, library atom counts, and chart mapping. They also exercise every review frame and common build/label states against a strict Canvas API test double. Receipts are retained under `assets/ocean/validation-*.json`.
 
 These checks **do not verify textbook provenance, actual browser rendering, watched motion, aesthetics, ecological completeness or pedagogical effectiveness**. Claude's rendered review remains pending, particularly: leaders against silhouettes; Unicode subscripts/superscripts/equilibrium arrows in the local fonts; the frozen breaker reading clearly; distinction between tidal-force arrows and water motion; and the conveyor's nongeographic topology. No visual approval is claimed.
+
+
+## What is El Niño?
+
+### Bibliography for this page
+
+- [N-PMEL] NOAA PMEL, undated; read 18 December 2026: //www.pmel.noaa.gov/elnino/what-is-el-nino/
+- [N-JET] NOAA JetStream, updated 26 July 2023; read 18 December 2026: //www.noaa.gov/jetstream/tropical/enso/enso-patterns
+- [N-CPC] NOAA Climate Prediction Center, 10 December 2026; read 18 December 2026: //www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml
+- [N-REL] National Weather Service, 13 January 2026; read 18 December 2026: //www.weather.gov/media/notification/pdf_2026/pns26-05_Relative_ONI.pdf
+- [N-INFO] NOAA Climate Prediction Center, May 2026; read 18 December 2026: //www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/roni/pdf/roni-info-may-2026.pdf
+- [N-FAQ] NOAA Climate Prediction Center, updated 26 April 2012; read 18 December 2026: //www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensostuff/ensofaq.shtml
+- [N-WINTER] NOAA Climate Prediction Center, updated 20 November 2017; read 18 December 2026: //www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensocycle/nawinter.shtml
+- [N-SCHEM] NOAA Climate Prediction Center, updated 19 December 2005; read 18 December 2026: //www.cpc.ncep.noaa.gov/products/analysis_monitoring/ensocycle/enso_schem.shtml
+- [N-NOAA] NOAA, updated 10 June 2026; read 18 December 2026: //www.noaa.gov/understanding-el-nino
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| N001 | Normal equatorial Pacific trade winds blow east to west and pile warm surface water in the west. | [N-PMEL], [N-JET]. West is left, Asia; east is right, South America. No wind reversal is depicted. |
+| N002 | Normally the sea is about ½ m higher at Indonesia and the western surface about 8 °C warmer than the eastern surface. | [N-PMEL], undated; [N-JET], 26 July 2023. Rounded normal-state differences, not the relative index or current measured basin-wide warming. Sea-level tilt is exaggerated. |
+| N003 | The normal warm layer is deep in the west and thin in the east; cold water wells up near South America; rain falls over the warm west. | [N-PMEL], [N-JET]. JetStream gives about 150 m in the west and an eastern thermocline about 30 m deep. Layer depths and rainfall icons are schematic; the tall amber western wedge exaggerates the normal pile-up for legibility. |
+| N004 | In El Niño, the trades weaken and the warm layer spreads east as the western pile relaxes. | [N-PMEL], [N-JET], [N-FAQ]. Shape changes in place; no travelling river or calibrated current is shown. Wind is the single initial setting here, not a claim that winds always initiate the coupled process. |
+| N005 | The thermocline becomes less tilted and deeper in the east; upwelling weakens and the east surface warms. | [N-PMEL], [N-JET], [N-SCHEM]. The lower warm layer becomes thinner west and thicker east; its bright thermocline retains a slight slope and the smaller upwelling arrow remains nonzero. No complete shutoff or perfectly flat boundary is depicted. |
+| N006 | Rain moves east with the warm water; a warmer east further weakens the trades. | [N-PMEL], [N-FAQ]. Coupled positive feedback, also called Bjerknes feedback. One cloud shifts toward the central-east Pacific; it is rainfall distribution, not a tracked storm. |
+| N007 | NOAA's Climate Prediction Center issued an El Niño Advisory on 10 December 2026; its November Niño-3.4 index was +2.3 °C. | [N-CPC]. A monthly relative Niño-3.4 index, measured against the rest of the tropics, not raw warming of the ocean and not a three-month RONI value. The number stays dated November 2026. |
+| N008 | RONI became NOAA's official index on 1 February 2026; the El Niño threshold is +0.5 °C or more. | [N-REL], [N-INFO]. RONI subtracts the tropical-average anomaly and rescales amplitude, using three-month means. A historical episode requires five overlapping seasons; alert conditions also require atmospheric coupling and persistence expectations. The monthly number in N007 is not substituted for those tests. |
+| N009 | CPC forecasts a strong-to-very strong El Niño likely through January-March 2027, with more than an 81% chance. | [N-CPC], 10 December 2026. A named forecast, not a promised event or a forecast of individual storms. |
+| N010 | Episodes recur at intervals of 2 to 7 years. | [N-FAQ], 26 April 2012. Historical range for El Niño and La Niña episodes together; typically 3-5 years. [N-NOAA], 10 June 2026, describes El Niño as occurring on average every two to seven years. Not a schedule. |
+| N011 | El Niño tilts US winter odds toward stormier, wetter conditions across the South and milder conditions across the North. | [N-WINTER], [N-NOAA]. Long-standing tendencies, not a promise for this winter, a local forecast or snowfall amounts. |
+| N012 | No single storm is an El Niño; the name means the little boy or Christ child in Spanish, for its arrival near Christmas. | [N-FAQ] says individual storms should not be labelled El Niño events; [N-PMEL] supplies the name and Christmas connection, with no naming century asserted. |
+| N013 | Niño-3.4 area: 5°N-5°S, 170°W-120°W. The two copies start alike except for trade winds. | [N-REL], [N-INFO], [N-PMEL]. Dashed boxes schematically locate the east-central measurement region, not a scale map. Equal normal and initial El Niño index bars begin at zero. |
+| N014 | Schematic cross-section; not to scale. +2.3 °C: NOAA index, November 2026. | [N-PMEL], [N-JET], [N-CPC], [N-INFO]. Sea-level tilt and layer depths exaggerated. Bar growth is an unnumbered teaching sequence, not observed intermediate values or a forecast; the fixed zero reference is a schematic normal state. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two stacked sections, one labelled wind setting | Tall copies of the same ocean and initial rain, surface tilt, warm layer, upwelling and zero index bars; strong versus weak westward trades. Only the lower ocean changes; the clear gap separates their name rows. |
+| Light amber layer over blue water; a bright thin sloping line | Warm and cold layers separated by the thermocline. Flat palette colors encode no calibrated temperature or depth. The layer reshapes slowly in place, with residual surface and thermocline slopes. |
+| Shorter upward arrow and cloud shift | Reduced cold-water supply, then an eastward rainfall shift. No zero upwelling, wind reversal, fast basin current, storm track or US map. |
+| One aligned 0-3 °C scale, normal bar empty | Relative index comparison, not raw sea warming. Growing bar has no intermediate numeric readings; final coral +2.3 °C is the November 2026 monthly relative Niño-3.4 value. |
+| One clock, sequential changes and final hold | Read 0-2 s; layer 2-5 s; upwelling 5-8 s; rain 8-11 s; wind feedback 11-14 s; finished picture 14-16 s. Each moving interval lasts about 1.4 s inside its stage; geometry and its index consequence share one cause. |
+| Persistent owned shapes and words | Nothing enters by fading. An empty outlined meter is a retained zero state; its final text replaces index gap in place. Mechanism labels sit inside the upper sea with short attachments; geographic labels touch teal coast wedges. The meter heading stays on one line and the dated note stays below the lower sea. Annotations honor labels:false. |

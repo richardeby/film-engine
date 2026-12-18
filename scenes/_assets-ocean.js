@@ -21,6 +21,9 @@
     ['marineFoodWeb',{highlight:'phyto'}],
     ['oceanMolecule',{}],
     ['oceanChart',{}],
+    ['oceanElNino',{p:1}],
+    ['oceanElNino',{p:0}],
+    ['oceanElNino',{p:0.5}],
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,
