@@ -370,6 +370,7 @@
     'explain/pieces/ocean/acidification.js',
     'explain/pieces/ocean/vents.js',
     'explain/pieces/ocean/food-web.js',
+    'explain/pieces/ocean/el-nino.js',
     'explain/pieces/earth/_helpers.js',
     'explain/pieces/earth/layers.js',
     'explain/pieces/earth/tectonics.js',
