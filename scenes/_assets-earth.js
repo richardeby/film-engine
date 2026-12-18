@@ -23,7 +23,10 @@
     ['weatherClimate','greenhouse',2.9,'gases'],
     ['earthPolarVortex','',0,null,1],
     ['earthPolarVortex','',0,null,0],
-    ['earthPolarVortex','',0,null,.5]
+    ['earthPolarVortex','',0,null,.5],
+    ['earthSnowflake','',0,null,1],
+    ['earthSnowflake','',0,null,0],
+    ['earthSnowflake','',0,null,.5]
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,

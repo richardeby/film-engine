@@ -17,5 +17,8 @@
   {"frame":15,"label":"Greenhouse effect: sunlight, infrared absorption and upward/downward re-emission"},
   {"frame":16,"label":"Polar vortex: displaced upper ring and a possible lower cold-air dip"},
   {"frame":17,"label":"Polar vortex: calm centred upper ring and separate lower jet stream"},
-  {"frame":18,"label":"Polar vortex: upper ring slowing and moving off the pole"}
+  {"frame":18,"label":"Polar vortex: upper ring slowing and moving off the pole"},
+  {"frame": 19, "label": "Snowflake: one branched six-armed ice crystal grown from vapor"},
+  {"frame": 20, "label": "Snowflake: supercooled cloud droplet on a dust speck"},
+  {"frame": 21, "label": "Snowflake: corners reach moist air and grow into six arms"}
 ]
