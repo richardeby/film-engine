@@ -12,6 +12,8 @@
   const groups=[['red',C.coral,[[590,245],[680,203],[790,185],[570,310],[720,288],[850,252]]],
     ['green',H.mix(C.teal,C.amber,.35),[[1120,290],[1190,370],[1175,450],[1090,400],[1030,320]]],
     ['blue',C.blue,[[700,600],[820,630],[940,600],[1050,540],[1140,500]]]];
+  // A highlight moves toward amber, never into the coral a red part already has.
+  const hi=(hot,tone)=>hot?(tone===C.coral?C.amber:hot):tone;
   function pellet(c,x,y,r,tone){
     K.path(c,{points:[[x-r,y+r*.25],[x-r*.85,y-r*.4],[x-r*.3,y-r*.9],
       [x,y-r*.55],[x+r*.35,y-r],[x+r*.6,y-r*.3],[x+r,y+r*.2],
@@ -20,18 +22,18 @@
   }
   function focus(c,o){H.part(c,o,'burning-star','star',hot=>{
     K.marker(c,{x:465,y:390,rx:37,fill:C.navy,stroke:hot||C.amber,width:3});
-    pellet(c,465,390,34,hot||C.coral);
+    pellet(c,465,390,34,hi(hot,C.coral));
   });}
   function outer(c,o){
     groups.forEach(([id,tone,stars])=>H.part(c,o,id+'-stars','stars',hot=>{
       stars.forEach(([x,y])=>{
         const d=Math.hypot(x-835,y-410),dx=(x-835)/d,dy=(y-410)/d;
-        K.path(c,{points:[[x-dx*90,y-dy*90],[x-dx*20,y-dy*20]],stroke:hot||tone,width:5,alpha:.7});
-        pellet(c,x,y,15,hot||tone);
+        K.path(c,{points:[[x-dx*90,y-dy*90],[x-dx*20,y-dy*20]],stroke:hi(hot,tone),width:5,alpha:.7});
+        pellet(c,x,y,15,hi(hot,tone));
       });
     }));
     H.part(c,o,'red-trail','trail',hot=>K.path(c,{
-      points:[[560,395],[505,392]],stroke:hot||C.coral,width:5}));
+      points:[[560,395],[505,392]],stroke:hi(hot,C.coral),width:5}));
     H.part(c,o,'white-sparks','sparks',hot=>{
       [[810,389],[849,408],[871,374],[822,435]].forEach(([x,y])=>
         K.path(c,{points:[[x-4,y+9],[x+4,y-9]],stroke:hot||C.text,width:4}));
@@ -73,9 +75,9 @@
             {align:id==='blue'&&wide?'right':'left',color:hot||C.text});
         });
         H.part(c,o,id+'-flame','flame',hot=>{
-          K.marker(c,{x:x+103,y:352,rx:91,ry:54,fill:hot||tone,alpha:.12});
+          K.marker(c,{x:x+103,y:352,rx:91,ry:54,fill:hi(hot,tone),alpha:.12});
         });
-        H.part(c,o,id+'-molecule','molecule',hot=>molecule(c,x+80,350,hot||tone));
+        H.part(c,o,id+'-molecule','molecule',hot=>molecule(c,x+80,350,hi(hot,tone)));
         H.part(c,o,id+'-levels','levels',hot=>{
           [upper,478].forEach(y=>K.path(c,{points:[[x+236,y],[x+536,y]],stroke:hot||C.blueLt,width:6}));
         });
