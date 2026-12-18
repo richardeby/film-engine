@@ -10,7 +10,7 @@
     {label:'Six arms, grown in the same conditions'}
   ];
   // Reading beats map onto the shared component's three retained changes.
-  const beats=[0,1.4,6.6,6.8,10,10.2,13,16];
+  const beats=[0,0.6,6.6,6.8,10,10.2,13,16];
   const clock=[0,2,14/3,20/3,28/3,34/3,14,16];
   function beatTime(t){let i=0;while(i<beats.length-2&&t>beats[i+1])i++;
     return F.lerp(clock[i],clock[i+1],F.seg(t,beats[i],beats[i+1]));}
@@ -28,9 +28,9 @@
       const vapor=F.smooth(F.seg(first,2.8/5.2,1));
       const radius=F.lerp(32.5,65,frozen)+15*vapor,tip=radius+195*arms;
       const evaporated=.65*vapor+.35*arms;
-      const active=o.clock>=4.2&&o.clock<10?1:0;
+      const active=o.clock>=3.8&&o.clock<10?1:0;
       const branchLight=o.clock>=10.2&&o.clock<13?1:0;
-      const label=o.clock<1.4?stages[0].label:o.clock<4.2?stages[0].transition:
+      const label=o.clock<0.6?stages[0].label:o.clock<3.8?stages[0].transition:
         o.clock<6.8?stages[1].label:o.clock<10.2?stages[1].transition:
         o.clock<13?stages[2].transition:stages[3].label;
       H.stage(c,o,label,64,112);
