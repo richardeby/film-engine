@@ -326,3 +326,51 @@ Sources below were opened on 17 December 2026. Frostburg texts were accessed in 
 | Three equal-distance departures last 1.1 seconds each. | The same leaving pace is shown before and after dissociation. One join happens first; its former liquid position is then occupied by a scattered ion. |
 | A thin amber ice edge moves after the imbalance; the outer patch shrinks and darkens in place to a wet blue-grey. | A schematic macroscopic consequence, without melting the whole road or simulating plowing. |
 | Final road and slush hold from 12.4 to 16 seconds. | All persistent marks start present in their relevant view; labels name the current stage. Salt is never shown as a heat source. |
+
+
+## How do fireworks get their colors?
+
+### Bibliography for this page
+
+All sources below were opened on 18 December 2026.
+
+- [F-CONK] John A. Conkling, Scientific American, July 1990; republished 1 July 2016; read 18 December 2026: //www.scientificamerican.com/article/pyrotechnics/
+- [F-WORSEY] Paul N. Worsey, Scientific American, 5 July 2004; read 18 December 2026: //www.scientificamerican.com/article/what-are-the-physical-and/
+- [F-PBS] PBS NewsHour, 1 July 2016, quoting John Conkling; read 18 December 2026: //www.pbs.org/newshour/science/how-chemistry-lights-up-the-sky-for-the-fourth-of-july
+- [F-APS] American Physical Society, APS News, 30 June 2026; read 18 December 2026: //www.aps.org/apsnews/2026/06/the-showy-science-of-fireworks
+- [F-NIST] NIST SRD 108, sodium strong lines; data content November 2013, page updated 26 August 2026; read 18 December 2026: //physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm
+- [F-OS1] OpenStax Chemistry 2e, section 6.1, source date unstated in the supplied research; read 18 December 2026: //openstax.org/books/chemistry-2e/pages/6-1-electromagnetic-energy
+- [F-OS2] OpenStax Chemistry 2e, section 6.2, source date unstated in the supplied research; read 18 December 2026: //openstax.org/books/chemistry-2e/pages/6-2-the-bohr-model
+- [F-MORG] Morgridge Institute, Blue Sky Science, updated 26 June 2017; read 18 December 2026: //morgridge.org/blue-sky/how-do-fireworks-get-their-color-and-shape/
+- [F-DOE] US Department of Energy NNSA, 3 July 2016; read 18 December 2026: //www.energy.gov/nnsa/articles/facts-about-fireworks
+- [F-APA] American Pyrotechnics Association glossary, undated; read 18 December 2026: //www.americanpyro.com/glossary-of-pyrotechnic-terms
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| F001 | A firework's stars are pellets of fuel, an oxidizer and a metal compound, often with a chlorine source. | F-APA defines stars as compressed pellets or cubes; F-PBS gives fuel, oxidizer and color mixture; F-CONK explains chlorine sources. The burning star is not a metal atom. |
+| F002 | Burning makes hot gas: atoms or small molecules such as strontium chloride formed in the flame. | F-CONK, F-APS: the flame makes excited gas-phase atoms and small molecules. Chlorine sources break down and permit formation of the metal chloride emitters. SrCl is the small red molecule shown. |
+| F003 | Heat lifts an electron to a higher energy level, without light leaving. | F-OS2 and F-PBS quoting Conkling. The heat mark lights during each lift; no light packet is present. |
+| F004 | When the electron drops back, extra energy leaves as light. | F-OS2 and F-PBS: emitted light carries the energy difference. The cartoon separates the downward move from its departing light packet for sequential readability. |
+| F005 | The size of the drop sets the color: a smaller drop gives red, a bigger drop blue. | F-DOE, F-OS2: blue light has more energy than red. Two rung pairs compare the emitters; the doubled drawn gap is schematic, not measured energy data. |
+| F006 | Strontium compounds give red; barium gives green; copper chloride gives blue. | F-CONK, F-APS. Outside labels identify colorant families; inside labels explicitly identify SrCl and CuCl molecules. No bare strontium atom or plain copper blue emitter is drawn. |
+| F007 | Strontium hydroxide and strontium chloride give red at 605 to 682 nm. | F-CONK, Scientific American, July 1990, republished July 2016: bands of molecular emission, not one exact line on a molecule. |
+| F008 | Barium chloride gives green at 507 to 532 nm. | F-CONK, July 1990. This names the emitter in the flame, without claiming barium chloride is packed into the star. |
+| F009 | Sodium's yellow is about 589 nm; NIST lists 588.995 and 589.592 nm. | F-CONK, July 1990, rounded value; F-NIST, data November 2013, page updated August 2026, lists 5889.950 and 5895.924 angstroms, converted and rounded to nanometers. |
+| F010 | Copper chloride is the best blue emitter. | F-CONK, July 1990: the best blue emitter yet identified in that account. This is attributed to Conkling rather than a timeless ranking. |
+| F011 | Brilliant colors usually need flames above 2,000 degrees Celsius. | F-WORSEY, Scientific American, 5 July 2004: a general expert statement, not a blue-flame temperature or a guarantee. |
+| F012 | The color is not dye, and light leaves on the way down, not up. | F-CONK distinguishes light emission from dyes; F-OS2 distinguishes excitation and emission. The drawing uses rungs, not planetary orbits. |
+| F013 | A plain copper salt burns green; blue needs copper chloride. | F-MORG, June 2017, green copper-salt flame test; F-CONK and F-APS, June 2026, identify CuCl as the blue emitter. |
+| F014 | Blue is hardest: too much heat breaks copper chloride apart and other emissions wash the color toward white. | F-APS, June 2026, with F-CONK: no exact blue temperature is established here, and hotter is not always better. |
+| F015 | White and gold sparks are hot particles glowing, a different process called incandescence. | F-CONK: white-hot metal oxide particles and dimmer charcoal or iron gold sparks. The small white marks at the burst center are particles, not another molecular emission ladder. |
+| F016 | The rungs are a cartoon: one pair stands for many real energy levels; molecules give bands of color, not one line; huge numbers flash at once to make a star's color. | F-OS1, F-OS2, F-CONK: complex molecular spectra and many emitters in the flame. Circles distinguish the bonded atoms without asserting size, count, orbit or physical scale. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| The whole burst, three color groups, labels, white particles and outlined burning star are calm at the opening. | A schematic burst about 780 design pixels across; short trails are fixed marks. Coral and blue are shared palette subject colors; green mixes the shared teal toward amber to distinguish it from blue. Sixteen 30-pixel pellets span about 780 design pixels; the 76-pixel target has its own label, separate from the red group name. Amber singles out the mechanism. |
+| The camera makes one 0.6-second trip in and one 0.6-second trip out. | The inner layout, including both dim result labels, already exists in its starting state when reached; camera and electrons never move together. The panels, caption and bottom note have separate clear space. The blue panel is a different star for comparison. |
+| Each molecule has two joined circles; its full name and formula share the second line of a two-line star title. | Readable molecule identity with a soft unoutlined flame glow, without a planetary model, an atom count for the flame or an absolute molecular scale. Only red names the shared rung levels and heat; blue keeps its flame glyph. |
+| Both 300-pixel lower rungs align; all rungs are 6 pixels thick, the red gap is 80 pixels and the blue gap 160 pixels. | The relative gap explains the energy-color relationship without a measured energy scale or an exact wavelength label. |
+| Electrons move in four separate 1.0-1.2-second beats; packets follow in separate 1.2-second beats. | Heat acts before the drop and no packet leaves during a lift. Shared 30-pixel mover electrons light amber during travel; shared mover result pills labelled light, filled coral red or saturated blue, travel about 253 pixels outward and light the existing red light or blue light result label on arrival. Only transient packets are unowned. |
+| The caption lights after blue's packet finishes at 9.6 seconds; the camera departs at 10.6-11.2 and the outside burst then holds unchanged through 16 seconds. | No decorative end brightening. Huge numbers of simultaneous drops are represented sequentially, and the finished burst is the search picture. |
