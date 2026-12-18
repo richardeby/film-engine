@@ -20,5 +20,8 @@
   {"frame":18,"label":"Schrodinger cat thought experiment: symbolic correlated atom-cat alternatives"},
   {"frame":19,"label":"Schrodinger cat: selected alive outcome, with decoherence caveat"},
   {"frame":20,"label":"Pure qubit: superposition on a simplified Bloch sphere, equal Z probabilities"},
-  {"frame":21,"label":"Qubit Z measurement: selected outcome one; prior probabilities retained for comparison"}
+  {"frame":21,"label":"Qubit Z measurement: selected outcome one; prior probabilities retained for comparison"},
+  {"frame": 22, "label": "Winter static: charge has left in one small spark; carpet retains opposite charge; typical peak ladder"},
+  {"frame": 23, "label": "Winter static: calm complete diagram, neutral person and metal knob, typical voltage at zero"},
+  {"frame": 24, "label": "Winter static: hand approaches metal after sequential carpet charge transfers; typical dry-air example"}
 ]

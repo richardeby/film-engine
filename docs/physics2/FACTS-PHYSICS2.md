@@ -155,3 +155,48 @@ scene size and animation appearance require the requested render review. The spa
 qualitative analogy; it must not be reused as a quantitative gravitational model. The hydrogen constants and GPS
 parameters support the stated rounded classroom examples, not precision metrology or operational navigation.
 Nothing in this file records artistic acceptance or a completed video.
+
+
+## Why do you get shocked more in winter?
+
+### Bibliography for this page
+
+All sources below were opened on 18 December 2026. Dates identify the source, rather than a measurement of the depicted person. ESDA gives typical examples without a stated method or footwear. NBS's humidity calculation is a worked example from 1942.
+
+- [E-ESDA] ESD Association, Fundamentals of Electrostatic Discharge, Part One, copyright 2020; read 18 December 2026: //www.esda.org/esd-overview/esd-fundamentals/part-1-an-introduction-to-esd/
+- [E-NBS] National Bureau of Standards, Circular C438, Static Electricity, 10 June 1942, pages 2, 9-10, 13-14, 18, 28; read 18 December 2026: //nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular438.pdf
+- [E-NASA18] NASA Office of Safety and Mission Assurance, 10 January 2018; read 18 December 2026: //sma.nasa.gov/news/articles/newsitem/2018/01/10/esd-wireless-wrist-straps-the-shocking-truth
+- [E-NASA20] NASA Spinoff, originally published 2020; read 18 December 2026: //spinoff.nasa.gov/node/11061
+- [E-UK] University of Kentucky Physics and Astronomy, undated, server last modified 25 August 2015; read 18 December 2026: //www.pa.uky.edu/sciworks/THE/heat/static.htm
+- [E-PULSE] ESD Association, Fundamentals of Electrostatic Discharge, Part Five, copyright 2024; read 18 December 2026: //www.esda.org/esd-overview/esd-fundamentals/part-5-device-sensitivity-and-testing/
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| E001 | Each step contacts the carpet and separates; electrons are transferred, never made. | E-ESDA, E-NBS page 9: friction is incidental to contact and separation. The foot stays still while the moving token represents the transfer. |
+| E002 | The common case shown is carpet to person; the carpet keeps the opposite positive charge. | E-NASA20, E-ESDA, E-NBS pages 9-10: direction depends on the materials and surface conditions, and can change sign. The caption names a common case, not a universal rule. |
+| E003 | Rubber soles insulate, so charge stays on the person and spreads over the body's surface. | E-NBS page 18, E-ESDA: an isolated conductor retains charge, distributed across its surface. The sole-to-leg-to-body route is a schematic, not a microscopic account of transfer through an insulating shoe. |
+| E004 | In humidity a thin water film on surfaces drains charge; dry heated winter air lacks that film, letting charge build. | E-NBS pages 13-14, E-UK: the slightly conducting surface moisture is the path. No water or charge carrier in the open air is drawn. |
+| E005 | Near a grounded metal knob, the small air gap breaks down and the charge jumps as a spark into metal. | E-ESDA, E-NBS pages 10 and 28, E-NASA20. Metal conducts; the person holds the charge beforehand. No gap length or air-breakdown field is assigned. |
+| E006 | Typical carpet examples: about 35,000 V at 10-25% relative humidity and about 1,500 V at 65-90%. | E-ESDA, copyright 2020, typical-voltage table. No measurement method or footwear is supplied. About and typical qualify both the drawing and prose. |
+| E007 | Typical vinyl-tile examples: 12,000 V versus 250 V in the same dry and humid bands. | E-ESDA, copyright 2020: walking across vinyl tile, respectively 10-25% and 65-90% relative humidity. These are examples rather than predictions. |
+| E008 | Feeling a shock typically takes a discharge of more than 2,500 to 3,500 V; the ladder says about 3,000 V. | E-NASA18, 10 January 2018. The ladder uses a rounded point within the reported range, not an exact boundary for every person. Feeling is possible on discharge; no pain or reaction occurs while charge builds. |
+| E009 | Saturated 32 °F air heated to 70 °F has about 25% relative humidity. | E-NBS page 14, 10 June 1942: a worked example, not a current general indoor humidity measurement. The drawing names heated winter air as dry above the readout, without assigning a humidity number to the scene. |
+| E010 | Cold itself does not make static; dryness allows accumulation. | E-NBS pages 13-14, E-UK: warming winter air lowers relative humidity and removes the surface-film drainage path. |
+| E011 | It is not friction, and the doorknob does not supply the shock; it lets the person's charge leave. | E-NBS page 9, E-ESDA, E-NASA20. The knob stays neutral before discharge; no shoe heat or shoe spark is shown. |
+| E012 | Humid air is not the conductor in this explanation; the surface water film is. | E-NBS page 14 rejects water vapor making air conducting; E-UK identifies the film on surfaces. No bulk-air drainage is depicted. |
+| E013 | Voltage is high but charge and energy are small, and the pulse is brief; the everyday spark is harmless. | E-UK for small charge and energy; E-NBS page 2 and E-NASA20 for harmlessness in the everyday case; E-PULSE for the brief test-model pulse. No current magnitude, safety advice or injury is asserted. |
+| E014 | The readout starts at 0 V; three token arrivals select about 1,500 V, about 3,000 V and about 35,000 V in order; discharge returns it to 0 V. | E006 supplies the humid and dry carpet examples; E008 supplies the rounded feel-range example. These are sourced illustrative levels, not measured increments or a prediction for three actual steps. Zero idealizes completed discharge to ground, not a residual-voltage prediction. |
+| E015 | Three ladder rows remain present; each arrival selects the matching humid, feel or dry row, which lights as the number changes. | E006, E008. Row labels read 35,000 V dry air, 3,000 V you feel it and 1,500 V humid air; a narrower fallback font uses shorter approximate captions. The ladder is not to scale; rows retain the highest example after discharge. No literal leakage ceiling at exactly 1,500 V is claimed. |
+| E016 | One token stands for countless electrons; positive carpet patches accompany each of three transfers, and dim negative marks over legs, torso and arm turn amber in groups on arrival. | E001-E003: schematic populations, not an electron count or material-specific sign law. Matching patch groups express conservation; source positions remain dim afterward. The large marks make surface charge visible without a body glow. |
+| E017 | The hand approaches the neutral metal knob, three arm marks gather near the fingertip, and a visible coral spark travels into the metal before its jagged mark remains in the gap. | E005, E-ESDA. Charge remains spread over the body beforehand and the knob is never lit first. The slowed travel and retained spark record make direction legible, not physical duration or gap length. The person is unhurt. |
+| E018 | Reader note: schematic; direction depends on materials; typical examples are not a measurement of any one person. | E002, E003, E006, E014-E017. No physical scale, electron speed, pulse duration or per-step voltage is inferred from the drawing. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Whole person, carpet, rubber soles, neutral metal knob, dim charge marks, ladder and readout exist at the opening. | Flat Night lab shapes and 36-pixel labels; voltage digits are 60 pixels. The person is 463 pixels tall, knob 68 pixels across, negative strokes 26 pixels wide and held spark 52 pixels across. These are drawing dimensions only. The narrow door edge and arm stay clear of the right-hand ladder. No background is painted by the piece. |
+| Three sequential carpet-to-body Flow journeys and one arm transformation precede a short-gap spark. | Only one mechanism moves at a time. Transfers take 1.2, 1.3 and 1.2 seconds; the arm takes 1.4 seconds and the slowed spark takes 1.2 seconds. Each arrival selects one sourced example in place. Arm marks gather as part of the same arm transformation. These timings are for reading, not physical durations. |
+| Every lasting mark has a named part; travelling tokens are transient. | Dim source dots and positive and negative marks encode start states. Nothing fades into existence as a new diagram object. The source dots lose their electron emphasis after the corresponding transfer. |
+| Typical examples and a deliberately non-linear ladder sit to the right of the arm's full path, with heated winter air named above the readout. | Short one-line captions keep every label at least 36 pixels at both font widths. Charge and arrival changes use amber; coral names the single discharge, including its moving spark, retained mark and zero readout. Reached rows retain cool light afterward. |
+| Finished hand, visible jagged spark, separated positive carpet patches and direction caption, zero readout and reached rows hold from 10.8 to 16 seconds. | The final state preserves cause and outcome together. The longer hold follows the specified beat sheet. The real spark is brief; the held mark is a schematic record, not continuous arcing. |
