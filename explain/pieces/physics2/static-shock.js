@@ -5,19 +5,19 @@
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
   const TRANSFERS=[
-    {start:1.2,end:2.4,path:[[364,614],[400,584],[402,495],[411,344]]},
-    {start:2.8,end:4.1,path:[[424,614],[442,584],[434,482],[411,344]]},
-    {start:4.4,end:5.6,path:[[464,614],[449,584],[430,482],[411,344]]}];
+    {start:0.6,end:2.0,path:[[364,614],[400,584],[402,495],[411,344]]},
+    {start:3.3,end:4.7,path:[[424,614],[442,584],[434,482],[411,344]]},
+    {start:6.0,end:7.4,path:[[464,614],[449,584],[430,482],[411,344]]}];
   const SPARK=[[658,375],[670,363],[678,386],[688,364],[698,382],[710,375],[742,375]];
   const stages=[[0,'Dry winter air, rubber soles, carpet'],
-    [1.2,'1. Each step moves electrons onto you'],
-    [2.8,'2. Rubber soles keep the charge on you'],
-    [4.4,'3. No surface water film: charge builds'],
-    [7.6,'4. Your hand nears a metal knob'],
-    [9.2,'5. The air gap breaks down: a spark'],
-    [10.8,'The charge leaves in one brief spark']];
+    [0.6,'1. Each step moves electrons onto you'],
+    [3.3,'2. Rubber soles keep the charge on you'],
+    [6.0,'3. No surface water film: charge builds'],
+    [8.7,'4. Your hand nears a metal knob'],
+    [10.5,'5. The air gap breaks down: a spark'],
+    [12.0,'The charge leaves in one brief spark']];
   function draw(ctx,V,input={}){H.draw(ctx,V,input,o=>{
-    const t=o.clock,discharged=t>=10.4;
+    const t=o.clock,discharged=t>=11.9;
     ctx.save();ctx.font=F.font(36,500);
     const fit=(full,short,w)=>ctx.measureText(full).width<=w?full:short;
     const ladder=[
@@ -30,10 +30,14 @@
       'Schematic. Typical ESDA V; not to scale.'].find(s=>ctx.measureText(s).width<=1152);
     const numberX=650+ctx.measureText('about ').width;
     ctx.restore();
-    const level=discharged?0:t>=5.6?3:t>=4.1?2:t>=2.4?1:0;
+    // Each arrival lights the body's charge; the ladder marker then climbs to the next sourced example.
+    const MARK=[[2.1,3.1],[4.8,5.8],[7.5,8.5]],RUNGS=[610,580,526,472];
+    const arrived=t>=7.4?3:t>=4.7?2:t>=2.0?1:0;
+    const level=discharged?0:t>=8.5?3:t>=5.8?2:t>=3.1?1:0;
+    let markerY=RUNGS[0];MARK.forEach(([a,b],i)=>{if(t>=a)markerY=F.lerp(RUNGS[i],RUNGS[i+1],F.smooth(F.seg(t,a,b)));});
     const voltage=['0 V','1,500 V','3,000 V','35,000 V'][level];
-    const tick=TRANSFERS.some(({end})=>t>=end&&t<end+.4);
-    const reached=[t>=5.6,t>=4.1,t>=2.4];
+    const tick=MARK.some(([a,b])=>t>=a&&t<b+.4);
+    const reached=[t>=8.5,t>=5.8,t>=3.1];
     H.title(ctx,o,'Why winter shocks you');
     H.stage(ctx,o,stages.filter(([at])=>t>=at).at(-1)[1]);
     H.part(ctx,o,'winter-air','label',hot=>H.text(ctx,'heated winter air: dry',1216,180,{align:'right',color:hot||C.textDim}));
@@ -53,7 +57,7 @@
       [472,526,580].forEach(y=>K.path(ctx,{points:[[805,y],[820,y]],stroke:hot||C.blueLt,width:3}));
     });
     H.part(ctx,o,'ladder-marker','marker',hot=>K.marker(ctx,{x:812,
-      y:t>=5.6?472:t>=4.1?526:t>=2.4?580:610,rx:7,fill:hot||(tick?C.amber:C.text)}));
+      y:markerY,rx:7,fill:hot||(tick?C.amber:C.text)}));
     H.part(ctx,o,'door','door',hot=>{
       K.box(ctx,{x:760,y:340,w:24,h:262,radius:3,fill:C.navy,stroke:hot||C.blue,width:3});
       K.path(ctx,{points:[[742,375],[760,375]],stroke:hot||C.textDim,width:12});
@@ -87,12 +91,12 @@
         (t>=TRANSFERS[Math.floor(i/2)].start?C.text:C.blue)});
     });
     H.part(ctx,o,'sole-charge','charge',hot=>K.path(ctx,{points:[[434,572],[460,572]],
-      stroke:hot||(!discharged&&level?C.amber:C.blue),width:5}));
+      stroke:hot||(!discharged&&arrived?C.amber:C.blue),width:5}));
     H.part(ctx,o,'body-charge','charge',hot=>{
       [[376,555,1],[445,555,1],[389,478,2],[426,414,2],[394,308,3],[416,365,3]].forEach(([x,y,at])=>
-        K.path(ctx,{points:[[x-13,y],[x+13,y]],stroke:hot||(!discharged&&level>=at?C.amber:C.blue),width:5}));
+        K.path(ctx,{points:[[x-13,y],[x+13,y]],stroke:hot||(!discharged&&arrived>=at?C.amber:C.blue),width:5}));
     });
-    M.transformation(ctx,t-7.4,{duration:1.8,hold:.2,
+    M.transformation(ctx,t-8.5,{duration:1.8,hold:.2,
       stages:[{label:'Hand at side'},{label:'Hand near metal'}],draw(c,s){
         const q=s.from===1?1:s.p,angle=F.lerp(Math.PI/2,Math.atan2(95,183),q);
         const end=[463+Math.hypot(183,95)*Math.cos(angle),280+Math.hypot(183,95)*Math.sin(angle)];
@@ -104,7 +108,7 @@
           // Arm and its retained surface marks form one changing object.
           [0,1,2].forEach(i=>{
             const d=F.lerp(50+i*65,144+i*26,q),x=463+d*Math.cos(angle),y=280+d*Math.sin(angle);
-            K.path(c,{points:[[x-13,y],[x+13,y]],stroke:hot||(!discharged&&level>=i+1?C.amber:C.blue),width:5});
+            K.path(c,{points:[[x-13,y],[x+13,y]],stroke:hot||(!discharged&&arrived>=i+1?C.amber:C.blue),width:5});
           });
         });
       }});
@@ -114,7 +118,7 @@
       TRANSFERS.forEach(({path,start})=>K.marker(ctx,{x:path[0][0],y:path[0][1],rx:5,fill:hot||(t<start?C.textDim:C.blue)}));
     });
     TRANSFERS.forEach(transfer=>M.mover(ctx,t,{...transfer,label:'e−',echoes:0}));
-    M.mover(ctx,t,{start:9.2,end:10.4,path:SPARK,echoes:0,color:C.coral,outline:C.coral});
+    M.mover(ctx,t,{start:10.5,end:11.9,path:SPARK,echoes:0,color:C.coral,outline:C.coral});
     H.note(ctx,o,note);
   });}
   K.register('physics2StaticShock',{draw});
