@@ -195,3 +195,45 @@ These checks **do not verify textbook provenance, actual browser rendering, watc
 | One aligned 0-3 °C scale, normal bar empty | Relative index comparison, not raw sea warming. Growing bar has no intermediate numeric readings; final coral +2.3 °C is the November 2026 monthly relative Niño-3.4 value. |
 | One clock, sequential changes and final hold | Wind streaks run from 0 s; lower arrows shorten 0.3-2 s; layer 2-4.8 s; upwelling 5-7.8 s; rain 8-10.8 s; wind feedback 11-13.8 s; finished picture 14-16 s. Geometry and its unnumbered index consequence share one cause. Streak speed decreases continuously, with no wind reversal; positions are deterministic and all geometry holds from 14 s. |
 | Persistent owned shapes and words | Nothing enters by fading. An empty outlined meter is a retained zero state; its final text replaces index gap in place. Mechanism labels sit inside the upper sea with short attachments; geographic labels remain inside the upper water beside their teal coast wedges. The meter heading stays on one line and the dated note stays below the lower sea. Annotations honor labels:false. |
+
+
+## How do tsunamis form?
+
+### Bibliography for this page
+
+- [T-FAQ] NOAA/NWS tsunami.gov, undated; read 19 December 2026: //www.tsunami.gov/?page=tsunamiFAQ
+- [T-GEN] NOAA JetStream, updated 27 September 2023; read 19 December 2026: //www.noaa.gov/jetstream/tsunamis/tsunami-generation-earthquakes
+- [T-PROP] NOAA JetStream, updated 10 April 2023; read 19 December 2026: //www.noaa.gov/jetstream/tsunamis/tsunami-propagation
+- [T-LIFE] USGS Pacific Coastal and Marine Science Center, undated; read 19 December 2026: //www.usgs.gov/centers/pcmsc/science/life-a-tsunami
+- [T-QUAKE] USGS, undated; read 19 December 2026: //www.usgs.gov/faqs/what-it-about-earthquake-causes-a-tsunami
+- [T-HUMB] Cal Poly Humboldt, Redwood Coast Tsunami Work Group, undated; read 19 December 2026: //rctwg.humboldt.edu/about-tsunamis/faq
+- [T-NWS] National Weather Service, undated; read 19 December 2026: //www.weather.gov/safety/tsunami-about
+- [T-UW] University of Washington Earth and Space Sciences, undated; read 19 December 2026: //earthweb.ess.washington.edu/tsunami/general/physics/transform.html
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| T001 | A tsunami begins with a large, sudden displacement of the ocean, usually a big, shallow undersea earthquake on a thrust fault in a subduction zone. | [T-FAQ], [T-GEN], [T-QUAKE]. Most, without an earthquake-share percentage. |
+| T002 | The seafloor rises or drops and the whole water column above it moves, from floor to surface. | [T-LIFE], [T-HUMB], [T-GEN]. One vertically rising block stands for a fault that may lift some areas and drop others. The arrow is upward, with no sideways motion. |
+| T003 | Gravity lowers the hump; the disturbance splits seaward and coastward, spreading as a series of waves. | [T-LIFE], [T-NWS]. Sequential block and column motions separate the cause from its effect for teaching; they are coupled in nature. |
+| T004 | Speed = √(gravity × depth). Almost 475 mph (765 km/h) at 15,000 ft. | [T-PROP], updated 10 April 2023; [T-FAQ], undated, read 19 December 2026. A depth-dependent long-wave speed rule and its worked example. |
+| T005 | Over 500 mph (800 km/h) in deep ocean water. | [T-PROP], updated 10 April 2023; [T-FAQ], undated, read 19 December 2026. Deep-ocean capability, not the speed at every depth. On-screen mph and km/h readings carry the qualifier over. |
+| T006 | Deep-ocean height rarely exceeds 3 ft (1 m); wavelengths can be hundreds of miles. | [T-PROP], [T-FAQ]. The drawn deep-water wave is low and wide, with exaggerated height. |
+| T007 | In shallow water the wave slows to about 20-30 mph (30-50 km/h), shortens and grows taller. | [T-PROP], updated 10 April 2023; [T-NWS], undated, read 19 December 2026; [T-UW]. Nearly constant wave energy flux as depth and speed fall. The fixed shelf readout is a typical range, not an exact local measurement. |
+| T008 | Most tsunami-producing earthquakes have magnitude over 7.0 and depth less than 100 km (62 miles). | [T-FAQ], undated, read 19 December 2026; [T-GEN], updated 27 September 2023. These are common conditions, not a rule that every such earthquake makes a tsunami. |
+| T009 | Tsunamis are not tidal waves. | [T-FAQ]. No Moon or tidal cause is drawn. |
+| T010 | Most arrive like very strong, fast-moving tides; the coast-bound wave is shown as a rising surge rather than a curling breaker. | [T-LIFE]. A schematic gentle beach, without danger or damage imagery. |
+| T011 | A tsunami is a series of waves; later crests can be minutes to hours apart. | [T-NWS], [T-FAQ]. A smaller second crest follows. Drawing spacing and the clock are compressed, not a real period or a claim that later waves are smaller. |
+| T012 | The sea pulls back first only sometimes, when a trough arrives first. | [T-LIFE], [T-NWS], [T-HUMB]. This drawing shows a crest-first arrival, without initial retreat. |
+| T013 | Landslides, volcanoes and some weather systems can also cause tsunamis. | [T-FAQ], [T-NWS]. One clause, without percentages. |
+| T014 | Schematic cross-section: heights exaggerated, distances squashed. | [T-PROP], [T-LIFE], [T-HUMB]. The real wavelength is hundreds of miles against an ocean a few miles deep. The raised outline records the initial whole-column lift; a wave shape moves across the surface, with no tracked water parcel. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| One deep section and rising shelf | A schematic source-to-coast section, not a geographic map, bathymetric measurement or stacked temperature comparison. The solid sea surface is at y=300, deep floor at y=640, broad slope beneath the shallow-shelf name, and normal shoreline at x=1000 before a gentle beach and low land. |
+| Vertical block and full-depth band | The source and its displaced water. Horizontal marks inside the band move upward together and stop; the retained outline records that displacement after gravity lowers the surface hump. |
+| Blue water with rounded, amber-edged surface profiles | The shared Flow mover fills each bulge with the same blue as the sea beneath it. A continuous solid surface follows the water, without a baseline through a crest. The seaward branch leaves through the left edge; the coast-bound branch covers 480 design pixels in deep water, then 140 over shallower water as its height grows from 18 to 108 pixels. No water parcel is tracked. |
+| One speed readout, mph above km/h | A dash before travel, then a qualified deep-water capability and a typical shallow-water range; neither reading specifies every ocean depth. No interpolated speed numbers are observations. All three lines share a fixed left edge in the clear sky beside the taller coastal profiles. |
+| Second crest and beach sheet | A smaller rounded second crest remains behind the leading surge. At 11.4-13 seconds the leading hump spreads as a blue sheet with an amber surface and rounded wetting front, reaching 220 design pixels inland and remaining through the final hold. This is a flood of rising water without a curling breaker. Heights, widths, shelf slope, inland distance and the time clock are schematic. |
+| Complete calm opening and 13-16 second hold | Flat crests, column, terrain, labels, readout and shore sheet exist at the start. One causal event occupies each slot. The split and following profiles are one evolving wave disturbance. |
