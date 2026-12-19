@@ -17,5 +17,8 @@
   {"frame":15,"label":"Herzberg / motivators emphasis"},
   {"frame":16,"label":"Recency bias / same work, example ratings 3 vs 4 (finished picture, p=1)"},
   {"frame":17,"label":"Recency bias / two orders, empty ratings (opening picture, p=0)"},
-  {"frame":18,"label":"Recency bias / older months dim as the year passes (middle picture, p=0.5)"}
+  {"frame":18,"label":"Recency bias / older months dim as the year passes (middle picture, p=0.5)"},
+  {"frame":19,"label":"Impostor cycle: two successes, doubt reinforced; illustrative readouts"},
+  {"frame":20,"label":"Impostor cycle: calm complete clinical model, two routes"},
+  {"frame":21,"label":"Impostor cycle: second task meets doubt again"}
 ]

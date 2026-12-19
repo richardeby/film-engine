@@ -187,3 +187,41 @@ Source contents were opened on 17 December 2026; the dates below distinguish pub
 | Two empty horizontal rating bars; one numbered 1-to-5 scale | Both bars start at zero length, with the same origin and identical x positions for each score. They grow together during 10.8-13.4 seconds after the year finishes; the illustrative ratings settle at 3 and 4. Scale numbers appear once below the lower bar. |
 | B extends beyond A in coral; gap becomes 3 vs 4 (example) | The coral segment of B is the difference on the shared horizontal scale. The dim gap label is present from the opening frame and changes in place to the coral example label when both bars stop; the example label uses two lines. |
 | Finished picture held from 13.4 to 16 seconds | Both strips retain faint early and brighter late fills, unchanging work outlines, example ratings and the stated gap. Amber means recall, coral only the rating difference. |
+
+
+## What is imposter syndrome?
+
+### Bibliography for this page
+
+Source contents were opened on 18 December 2026. The clinical account is a model, not a timed or measured sequence.
+
+- [I-CI] Clance and Imes, Psychotherapy: Theory, Research and Practice 15(3), fall 1978; read 18 December 2026: //paulineroseclance.com/pdf/ip_high_achieving_women.pdf
+- [I-CO] Clance and O'Toole, Women & Therapy 6(3), 51-64, cited as 1987, PDF copyright 1988; read 18 December 2026: //paulineroseclance.com/pdf/ip_internal_barrier_to_empwrmnt_and_achv.pdf
+- [I-B] Bravata et al., J Gen Intern Med 35(4), 1252-1275, 2020, published online 17 December 2019; read 18 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC7174434/
+- [I-APA] APA Monitor, June 2021; read 18 December 2026: //www.apa.org/monitor/2021/06/cover-impostor-phenomenon
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| I001 | Clance and Imes named the impostor phenomenon in 1978: high achievers believe they are not capable and have fooled others. | [I-CI], internal experience despite achievements. Imposter syndrome is the common search term; impostor phenomenon is the research wording. |
+| I002 | A new task brings doubt and fear. The person over-prepares, or puts it off and then rushes. | [I-CO], clinical impostor cycle: doubt or fear, over-preparation or procrastination followed by frenzied preparation. Two alternative lanes share one outcome; no route frequencies are asserted. |
+| I003 | Success and praise arrive on both routes; success is credited to luck or effort rather than ability. | [I-CI], [I-CO], attribution to temporary causes and difficulty internalizing positive feedback. No route-specific effort-versus-luck rule. |
+| I004 | Praise does not sink in; doubt is reinforced for the next task. Repeated successes alone do not break the cycle. | [I-CI], [I-CO]. The praise pill deflects toward the credit card; two successful laps return the self token to the next task. A clinical model, not an inevitable fate. |
+| I005 | The 1978 observations involved more than 150 high-achieving women. | [I-CI], individual therapy, groups and college classes over five years. Clinical observations, not a representative survey or an estimate of population frequency. |
+| I006 | Bravata et al. (2020): 62 studies, 14,161 participants; rates from 9% to 82% across selected samples, largely depending on screening tool and cutoff. | [I-B]. The range is not a share of all people and is not drawn on the loop. Study populations, instruments and thresholds differed. |
+| I007 | Of 33 gender comparisons, 16 found higher rates in women and 17 found no difference. It is not only women. | [I-B]. Findings vary across studies; neither universal gender equality nor a universal female excess follows. |
+| I008 | Not a diagnosis: absent from the DSM and ICD-10; Clance calls it an experience. | [I-B], [I-APA]. A neutral self token avoids assigning a gender or a medical status. |
+| I009 | No primary source supports the widely repeated claim about most people. | The unsupported general-population percentage is omitted. No representative general-population estimate is established by [I-B]'s selected samples. |
+| I010 | The feeling does not prevent success. Bravata et al. (2020) found no published treatment studies. | [I-CO] explicitly states success is not prevented. [I-B]'s treatment finding is dated to that synthesis; it is not a claim about later research. No advice is supplied. |
+| I011 | Successes: 0, then 1, then 2; feels like a fraud starts high and rises slightly after each lap. | [I-CO]'s doubting is reinforced. Count and bar are illustrative, not questionnaire scores, measured increments or a clinical scale. A retained opening-level mark makes the increase legible. |
+| I012 | Clance's model, from therapy and groups. Not a diagnosis. | [I-CI], [I-CO], [I-B], [I-APA]. Schematic clinical account, not a measured sequence; one token stands for one person's sense of their ability. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Four station cards are centred on a smooth rounded rectangular clockwise loop (x 460-1200, y 190-600, radius 100); two parallel curves split after doubt and merge before success, all present at the opening. | Five dim arrowheads show direction on the 7-pixel track. Flat Night lab palette, 36-pixel depicted labels, 44-pixel title, 64-pixel success digits. No background is painted by the piece. |
+| One 30-pixel self token travels through the outer over-prepare curve on lap one and the inner put-it-off-then-rush curve on lap two. | Shared Flow movers and arc-length sampling; both routes share their split and merge. The token stops at card entry edges, crosses behind their opaque fills on departure, waits while praise travels and pauses at credit on the return. |
+| A dim well-done pill exists beside success at the opening, then approaches and is deflected toward the credit card. | One recurring feedback token illustrates difficulty internalizing praise. Its return on the next success reuses the same schematic feedback. No new diagram object fades into existence. |
+| Success count changes on arrival; the 260-pixel bar rises at the end of each completed lap and never drops. | Author-selected illustration of success accumulating while doubt is reinforced. One small opening-level tick shows the retained starting height; no numerical scale, percentages or diagnostic cutoff. |
+| Short leaders connect only the route labels to the two smooth curves, 70 pixels apart along their parallel runs; station ticks are removed, and each card masks its own track at the stop, with success 35 pixels clear of the note. | Wide fallback-font labels can shorten to delay then rush and overprepare; every label stays on one line. All lasting paint has named parts; travelling tokens are transient and not advertised. |
+| Final state holds from 13.2 to 16 seconds. | Two successes, both routes, higher doubt bar, feedback at the credit card and self token back at the new task. Reading times are not psychological durations. |
