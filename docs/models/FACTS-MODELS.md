@@ -191,7 +191,7 @@ The still scenes are review contact sheets, not narrated or watched videos.
 ### Bibliography for this page
 
 - [P-TIME] TIME, 28 March 1969; read 18 December 2026: //content.time.com/time/subscriber/article/0,33009,839972,00.html
-- [P-QJE] Alan Benson, Danielle Li and Kelly Shue, Quarterly Journal of Economics 134(4), 2085–2134, 2019, online 16 August 2019; read 18 December 2026: //danielle.li/assets/docs/PromotionsAndThePeterPrinciple.pdf
+- [P-QJE] Alan Benson, Danielle Li and Kelly Shue, Quarterly Journal of Economics 134(4), 2085–2134, 2019, online 16 August 2019; full text read 18 December 2026 on the second author's site: //doi.org/10.1093/qje/qjz022
 - [P-LAZEAR] Edward P. Lazear, Journal of Political Economy 112(S1), S141–S163, February 2004, abstract; read 18 December 2026: //doi.org/10.1086/379943
 - [P-IZA] Edward P. Lazear, IZA Discussion Paper 759, April 2003, earlier version, introduction; read 18 December 2026: //docs.iza.org/dp759.pdf
 
