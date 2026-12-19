@@ -21,6 +21,9 @@
     { piece: 'inputPractice', options: { highlight: 'feedback', phase: 0.82 } },
     { piece: 'cognates', options: { highlight: 'de' } },
     { piece: 'cognates', options: { mode: 'falseFriends', highlight: 'gift' } },
+    { piece: 'greatVowelShift', options: { p: 1 } },
+    { piece: 'greatVowelShift', options: { p: 0 } },
+    { piece: 'greatVowelShift', options: { p: 0.5 } },
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: shots.length / 24,

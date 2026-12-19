@@ -157,3 +157,18 @@ For example: `EXPLAIN.wordOrder.draw(ctx, V, {p:1, parts:{'SOV':{dx:90, dy:-25, 
 Review: [parts frame list](../../assets/lingo/parts.json) and [review scene](../../scenes/_parts-lingo.js), three pieces × outlined/exploded/pulled-out = nine stills. Selections: `wordOrder:SOV`, `sounds:i`, `buildingWords:prefix`.
 
 Offline receipts: [command parity](../../review/parts-trace-d-verified.json), [part/control checks](../../review/parts-check-d-final.json), [focused semantics](../../review/parts-semantics-d-final.json), [review-scene execution](../../review/parts-review-d-final.json), and [group survey](../../review/parts-survey-d.json). All default showcase commands remain unchanged. The original-lab comparison uses a retained local receipt because the supplied legacy script requires sibling folders. Browser rendering, pixel comparison, font/label readability, and artistic acceptance remain pending with Claude.
+
+
+## What was the Great Vowel Shift?
+
+`EXPLAIN.greatVowelShift.draw(ctx, V, options)` adds one 16-second Transformation, using the shared page kit and motion component directly. It reads vowel reference positions from `EXPLAIN.sounds.vowels` through one uniform chart transform. Frames 16, 17 and 18 are the finished, opening and halfway states; existing frames keep their order.
+
+| Parts | Meaning |
+|---|---|
+| title, stage, note | Standard annotations; hidden with labels:false |
+| date | Approximate period, then today; stays in place |
+| chart, guide-close, guide-close-mid, guide-open-mid, guide-open | Reference trapezoid and four row guides |
+| front, back, row-close, row-close-mid, row-open-mid, row-open | Orientation and reference height terms |
+| bite, meet, meat, name, boat, boot, house with -sound, -ipa, -word, -attachment, -ghost suffixes | Retained vowel shapes, IPA, unchanged spellings, short attachments and dashed 1400 rings |
+
+A film scene can seek p or phase from 0 to 1, highlight a named word or sound, or isolate the chart. It must supply the ground and, with labels:false, its own schematic and chronology caveats. Two-part sounds use thin arrows from separate start circles to clear arrowheads at their end qualities, stopping at the rim when another token occupies the end. IPA and unchanged words stay beside each start; the first two starts straddle mid-central, and the modern starts separate open-front bite from open-central house. The same close-front spot holds meet and meat after their late merger. Seven dim dashed rings mark the 1400 positions from the opening, underneath the sound tokens; a later token covers an occupied ring. No pronunciation audio is generated. Endpoints are General American; the order is a teaching sequence and the dates are approximate, not a settled causal account.

@@ -183,3 +183,47 @@ The role page displays the invented sentence “Maya eats rice” in SVO, then t
 ## Outstanding verification
 
 All content above has an explicit basis and simplification record, but the external references remain uninspected in this offline task. Native fonts/shaping, raster layout and motion quality also remain **UNVERIFIED** until Claude renders the showcase. The local execution check cannot turn these into artistic or publication acceptance. No exact moving result has been reviewed yet.
+
+
+## What was the Great Vowel Shift?
+
+### Bibliography for this page
+
+- [V-UMASS] UMass Amherst Linguistics, Joe Pater, 28 October 2013, chronology credited to Don Ringe; read 19 December 2026: //bpb-us-e2.wpmucdn.com/websites.umass.edu/dist/3/22484/files/2013/09/10-30-great-vowel-shift.pdf
+- [V-FURMAN] Furman University English Department, Melinda J. Menzer, 2000; read 19 December 2026: //eweb.furman.edu/~mmenzer/gvs/what.htm
+- [V-TERMS] Furman University English Department, Melinda J. Menzer, 2000; read 19 December 2026: //eweb.furman.edu/~mmenzer/gvs/
+- [V-OXFORD] Concise Oxford Companion to the English Language, via Encyclopedia.com, undated; read 19 December 2026: //www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/great-vowel-shift
+- [V-OREGON] University of Oregon Libraries, 11 September 2023; read 19 December 2026: //blogs.uoregon.edu/scua/?p=11058
+- [V-ROCHESTER] University of Rochester RBSCP, 1 August 2008; read 19 December 2026: //dr-rcldrupal.lib.rochester.edu/rbscp/blog/caxton
+- [V-SFU] Simon Fraser University Linguistics 407, Lecture 13, undated; read 19 December 2026: //www.sfu.ca/~mcrobbie/Ling407/Lecture%2313.pdf
+- [V-HNN] History News Network, Arika Okrent, 27 June 2021; read 19 December 2026: //historynewsnetwork.org/article/180579
+- [V-WIKI] Wikipedia, Great Vowel Shift, last edited 6 November 2026, reference cross-check; read 19 December 2026: //en.wikipedia.org/wiki/Great_Vowel_Shift
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| V001 | English long vowels only; around 1400 they sounded much like the same letters in Italian or French. | [V-UMASS], [V-FURMAN], [V-OXFORD]. Long stressed vowels; no short vowels are depicted. Bite had the vowel of beet, name the a of father. |
+| V002 | Seven starting sounds: bite /iː/, meet /eː/, meat /ɛː/, name /aː/, boat /ɔː/, boot /oː/, house /uː/. | [V-UMASS] chronology, [V-WIKI] word mappings, [V-TERMS] name. Teaching examples of the seven long-vowel qualities, not every regional form. |
+| V003 | The top two cannot rise; bite and house become two-part sounds, first /əi/ and /əu/, then /aɪ/ and /aʊ/ today. | [V-UMASS], [V-OXFORD]. The UMass/Ringe table has bəit and abəut about 1500 and 1600; the first starts are mid-central, not open. Modern endpoints are General American; no claim about all dialects. |
+| V004 | meet /eː/ and boot /oː/ rise one step to /iː/ and /uː/. | [V-UMASS] beet and boot; [V-WIKI] meet. The chart's close-mid to close movement is phonetic reference geometry. |
+| V005 | Lower vowels follow: meat /ɛː/ to /eː/, boat /ɔː/ to /oː/, name /aː/ toward /ɛː/ and later /eː/. | [V-UMASS], [V-WIKI], [V-TERMS]. Name rises in stages; the drawing omits intermediate qualities rather than assigning a separate date to each. |
+| V006 | meat rises again and merges with meet late; ee and ea usually spell one sound, with great, steak and break exceptions. | [V-UMASS] gives be:t alongside bi:t about 1600 and break as an exception; [V-WIKI] supplies great and steak. Both word labels remain beside one close-front sound spot. |
+| V007 | Today's General American name and boat show /eɪ/ and /oʊ/. | [V-UMASS] abate and boat chronology, [V-WIKI] endpoints. The final labels replace the long-monophthong symbols; these later glides are not attributed to one exact year. |
+| V008 | about 1400 to 1600, or into the 1700s counting later steps. | [V-UMASS], 2013, and [V-OXFORD], undated, give about 1400-1600; [V-FURMAN], 2000, spans the fifteenth to eighteenth centuries. Different definitions of which finishing steps count; no exact start or end asserted. |
+| V009 | Step by step over generations, with old and new pronunciations side by side. | [V-FURMAN], [V-UMASS]. The serial moves make changes readable, not a claim that the history proceeded in isolated nonoverlapping steps. |
+| V010 | Spelling was being standardized during the shift, so old letters stayed while sounds moved. | [V-UMASS], [V-FURMAN]. Every printed word retains its spelling while its sound changes; no claim that all historical spellings were identical to modern ones. |
+| V011 | Caxton established England's first press at Westminster in 1476; printing helped spelling settle. | [V-OREGON], 2023, [V-ROCHESTER], 2008. Earlier English-language printing in Bruges is distinct. Printing concerns spelling, not a cause of vowel movement; no overnight freezing in 1476. |
+| V012 | name lacks the a of father; the shift explains long-vowel letters, not every spelling oddity, such as debt's silent b. | [V-OXFORD], [V-TERMS], [V-UMASS]; [V-HNN], 2021, explains Latin-inspired silent letters by another process. No universal explanation of English spelling is claimed. |
+| V013 | Which vowel moved first, and why, remains debated. | [V-UMASS], [V-SFU]. No accepted explanation or settled order; the display selects a teaching order consistent with one published chronology and shows no push or drag account. |
+| V014 | Schematic chart; front left, back right, close above close-mid, open-mid and open. | [V-TERMS] chart conventions; existing IPA reference positions. The same trapezoid and exported symbol positions use one uniform map. Positions are conventional qualities, not measured tongue coordinates. |
+| V015 | about 1400, about 1500, about 1600, today; the sounds moved, the spellings stayed. | [V-UMASS] approximate table periods, [V-FURMAN], [V010]. Readouts mark broad overlapping periods, not exact dates for a token's move. The modern endpoints are labelled today. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| One reference trapezoid, seven word-and-sound tokens | The chart changes in place. Word spellings persist; only long-vowel sound qualities change. Thin row guides, orientation terms and tokens are present at the opening. |
+| Two glide arrows, with IPA circles and words at their starts | Arrowheads mark the end qualities of the two-part sounds, not a push or drag cause; an occupied end is met at its token rim. Separate schematic starts straddle mid-central, then lower to open-front bite and open-central house; the separation aids reading, not a measured difference. Name and boat show modern glide symbols in the final period. |
+| Seven dim dashed 1400 rings beneath the sound tokens | Original reference positions persist from the opening and are revealed as tokens leave. A later token covers a ring at the same spot; rings contain no additional vowel symbols. Thin historical trails are omitted for clarity. |
+| meet and meat at one sound spot, two separate unchanged words | A late merger, after meat has first reached close-mid. The shared sound shapes coincide deliberately; words occupy distinct baselines with short attachments. |
+| One serial clock, amber moving sound, large date | Moves run 0.6-1.7 bite, 1.7-2.8 house, 2.8-3.9 meet, 3.9-5 boot, 5-6.1 meat, 6.1-7.2 boat, 7.2-8.4 name, 8.4-9.5 meat, 9.5-10.6 name, 10.6-11.7 bite, 11.7-12.8 house. The final picture holds 12.8-16 seconds. These are playback times, not historical durations. |
+| Persistent parts and shared page annotations | No entrance fades or new objects. The title, stage and note obey labels:false; words, IPA, chart terms and date remain depicted content. Stage names and the wide-font version of the caveat are shortened to one line without changing the factual meaning. |
