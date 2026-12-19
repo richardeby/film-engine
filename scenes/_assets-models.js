@@ -13,7 +13,10 @@
     ['modelsBayes',{population:'common',highlight:'posterior'}],
     ['modelsMarginSafety',{extra:20}],['modelsMarginSafety',{extra:40,highlight:'actual/overflow'}],
     ['modelsIncentives',{mode:'count'}],['modelsIncentives',{mode:'quality',highlight:'review'}],
-    ['modelsRazors',{evidence:false}],['modelsRazors',{evidence:true,highlight:['occam/decision','hanlon/decision']}]
+    ['modelsRazors',{evidence:false}],['modelsRazors',{evidence:true,highlight:['occam/decision','hanlon/decision']}],
+    ['modelsPeterPrinciple',{p:1}],
+    ['modelsPeterPrinciple',{p:0}],
+    ['modelsPeterPrinciple',{p:.5}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

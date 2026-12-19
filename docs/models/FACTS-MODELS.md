@@ -184,3 +184,39 @@ Arithmetic, source loading, Canvas2D command calls, parts hierarchy and estimate
 text fit are checked offline. Real fonts, overlaps after browser rasterisation,
 colour perception, animated readability and artistic acceptance remain for Claude.
 The still scenes are review contact sheets, not narrated or watched videos.
+
+
+## What is the Peter principle?
+
+### Bibliography for this page
+
+- [P-TIME] TIME, 28 March 1969; read 18 December 2026: //content.time.com/time/subscriber/article/0,33009,839972,00.html
+- [P-QJE] Alan Benson, Danielle Li and Kelly Shue, Quarterly Journal of Economics 134(4), 2085–2134, 2019, online 16 August 2019; read 18 December 2026: //danielle.li/assets/docs/PromotionsAndThePeterPrinciple.pdf
+- [P-LAZEAR] Edward P. Lazear, Journal of Political Economy 112(S1), S141–S163, February 2004, abstract; read 18 December 2026: //doi.org/10.1086/379943
+- [P-IZA] Edward P. Lazear, IZA Discussion Paper 759, April 2003, earlier version, introduction; read 18 December 2026: //docs.iza.org/dp759.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| P001 | Peter and Hull's 1969 satire: “in a hierarchy, every employee tends to rise to his level of incompetence”. | [P-TIME], 28 March 1969, quotation as printed by TIME; [P-QJE], 2019, pp. 2090–2091. The serious tested mechanism is promotion on current performance when the next job needs different skills; the phrase is not a universal law. |
+| P002 | One study: 131 US firms, 38,843 sales workers, 1,553 promotions, 2005–2011. | [P-QJE], 2019, p. 2087. Published sample, not the earlier working-paper sample. On-screen note names sales, years and averages. |
+| P003 | Doubling relative sales raised monthly promotion probability by 32% over the base rate. | [P-QJE], 2019, pp. 2102–2104: 0.074 percentage points on a 0.23% monthly base. The short on-screen “odds” means this relative probability increase, not a logistic odds ratio. The animated count is a schematic transition to the estimate, not successive observations. |
+| P004 | A manager with double the pre-promotion sales went with 6.1% lower sales per subordinate. | [P-QJE], 2019, p. 2105. Cross-person comparison between managers, net of subordinate and firm-month effects; not a team's before/after change, a causal effect of promotion or a forecast for this person. The single-line ?team sales each, manager who sold 2x? qualifies the ?6.1% readout as a comparison between managers. |
+| P005 | Sales collaboration predicted better managers but was not consistently rewarded with promotion. | [P-QJE], 2019, p. 2089. Collaboration is sharing sales credit with colleagues; the authors could not pinpoint its channel. “Helping the team sell” is a plain-language skill schematic, not proof that collaboration caused better results. |
+| P006 | A best-manager policy would raise average manager quality by up to 30%, a model estimate. | [P-QJE], 2019, pp. 2089–2090, 2131. Counterfactual average value added to subordinate sales, not a per-manager loss of 30%; text only. |
+| P007 | Promotion also rewards those below; firms may accept the cost for incentives and fairness. | [P-QJE], 2019, pp. 2091, 2131. The authors caution against interpreting the results as evidence of mistaken beliefs or inefficiency. The page text explains the trade-off, without blame or advice; it is not an extra label in the drawing. |
+| P008 | Lazear (2004): regression to the mean can produce apparent decline after promotion. | [P-LAZEAR], February 2004, abstract; [P-IZA], April 2003, introduction. A promotion threshold selects partly temporary good performance, which need not persist. Theory, not another field study. |
+| P009 | Regression to the mean alone does not explain the sales study's negative relationship across managers. | [P-QJE], 2019, pp. 2122–2123. Lazear's model retains a positive cross-person link between prior sales and manager quality; the data's link is negative. No before/after decline is animated. |
+| P010 | Not a law; one study of sales workers; averages, not every top seller. | [P001–P005]. The same invented adult stands for an average across 1,553 promotions; the numbers are study averages, not a forecast for one person. The person stays unchanged while tasks and the job's relevant skill change. |
+| P011 | Four schematic teammates, unchanged bar heights, one desk becoming a manager's desk. | Authored example illustrating [P001–P005], not a measured team size or measured absolute sales. Whole picture exists at the opening; dim outlined teammates fill when the job gains team responsibility. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| One unchanged neutral adult at a large desk | No shrinking, sweating, blame or real person. The reader note identifies an invented person; the schematic job transition establishes no individual outcome. |
+| Own-sales bar becomes a stub | Personal sales selected the person but are no longer the new job's measure. Its shrinking is a change in relevance, not a drop in the person's sales or ability. |
+| Four seats fill into teammates | Retained outlines become filled figures; each fixed-height sales bar is present at the opening. Neither the count nor the bar heights reproduce raw study data. |
+| Closing deals and helping the team sell | Two retained skill signals hand attention from the selection criterion to team responsibility. Both row names use one line; the reader note states that collaboration predicted better managers, without establishing a cause. |
+| Large readout and retained underline | +32% gives way to −6.1%, explicitly between managers. The underline changes shape and color with the readout; it is an emphasis mark, not a sales series. |
+| One-line measure caption above the large number | The caption names promotion odds when sales double, then team sales each for a manager who sold 2x; the incentive benefit is explained in page text. |
+| Sixteen seconds and final hold | Authored reading time compresses a job change; no real elapsed time, individual trajectory or universal promotion rule is implied. |
