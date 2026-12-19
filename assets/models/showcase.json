@@ -18,5 +18,8 @@
   {"frame":16,"label":"Incentives - ticket count"},
   {"frame":17,"label":"Incentives - lasting fixes and outcome checks"},
   {"frame":18,"label":"Occam and Hanlon - starting heuristics"},
-  {"frame":19,"label":"Occam and Hanlon - evidence overrides shortcuts"}
+  {"frame":19,"label":"Occam and Hanlon - evidence overrides shortcuts"},
+  {"frame":20,"label":"Peter principle - team responsibility"},
+  {"frame":21,"label":"Peter principle - own sales"},
+  {"frame":22,"label":"Peter principle - different skills"}
 ]

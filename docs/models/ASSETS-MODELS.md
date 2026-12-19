@@ -134,3 +134,26 @@ This guide and the [parts catalog](../../assets/models/parts-catalog.json) suppl
 indexes without rewriting their historical records. No shared kit changes were
 needed; see [KIT-REQUESTS.md](KIT-REQUESTS.md). Rendering, real font fit and visual
 acceptance remain unverified. [Delivery report](REPORT.md) records final receipts.
+
+
+## What is the Peter principle?
+
+`EXPLAIN.modelsPeterPrinciple.draw(ctx,V,options)` uses `EXPLAIN.pageKit` directly
+and the shared `EXPLAIN.motion.transformation` timeline. The 16-second clock
+comes from `phase` or `p`; `labels:false` hides title, stage and bottom note.
+Showcase frames 20, 21 and 22 are the finished, opening and halfway states.
+
+The same large neutral adult stays at a desk while its shape, team responsibility and
+relevant skill transform in place. Four teammates and their fixed-height
+76 px sales bars begin as outlines; each teammate is about 100 px tall. The large
+number changes from a promotion-probability
+estimate to a comparison between managers; team sales never drop over time.
+Amber names the active measure or skill, then hands emphasis to the coral result.
+
+Parts: `title`, `stage`, `person`, `desk`, `own-sales`, `own-sales-name`,
+`teammate-1` through `teammate-4`, `measure`, `measure-name`,
+`closing-signal`, `closing-name`, `helping-signal`, `helping-name`,
+`note`. Labels use one line each; the reader note qualifies the skill predictor.
+A film scene can seek the same job change, isolate the stable person, or hold the
+comparison with the study qualifiers intact. The person and bar heights are
+schematic, not a prediction of any individual's performance.
