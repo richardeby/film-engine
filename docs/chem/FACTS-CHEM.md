@@ -374,3 +374,45 @@ All sources below were opened on 18 December 2026.
 | Both 300-pixel lower rungs align; all rungs are 6 pixels thick, the red gap is 80 pixels and the blue gap 160 pixels. | The relative gap explains the energy-color relationship without a measured energy scale or an exact wavelength label. |
 | Electrons move in four separate 1.2-1.4-second beats (red 1.6-3.0 and 3.2-4.4; blue 6.1-7.5 and 7.7-8.9); packets follow in separate 1.4-second beats (red 4.5-5.9; blue 9.0-10.4). | Heat acts before the drop and no packet leaves during a lift. Shared 30-pixel mover electrons light amber during travel; shared mover result pills labelled light, filled coral red or saturated blue, travel about 253 pixels outward and light the existing red light or blue light result label on arrival. Only transient packets are unowned. |
 | The caption lights after blue's packet finishes at 10.4 seconds; the inside result holds for 0.8 seconds, the camera departs at 11.2-11.8 and the outside burst then holds unchanged through 16 seconds (4.2 seconds). | No decorative end brightening. Huge numbers of simultaneous drops are represented sequentially, and the finished burst is the search picture. |
+
+
+## What is the difference between baking soda and baking powder?
+
+### Bibliography for this page
+
+All sources below were opened on 19 December 2026.
+
+- [B-NC] NC State University, Matt Shipman, 21 May 2014, updated 15 January 2026; read 19 December 2026: //news.ncsu.edu/2014/05/baking-soda-powder
+- [B-USDA] USDA AMS National Organic Program, Calcium Acid Pyrophosphate technical report, 19 August 2010; read 19 December 2026: //www.ams.usda.gov/sites/default/files/media/Calcium%20Acid%20Pyrophosphate%20TR.pdf
+- [B-ACS] American Chemical Society, ACS Axial, 3 August 2018; read 19 December 2026: //axial.acs.org/2018/08/03/the-science-of-baking-soda/
+- [B-NDSU] NDSU Extension, Julie Garden-Robinson, 12 December 2013; read 19 December 2026: //www.ag.ndsu.edu/news/columns/prairie-fare/prairie-fare-add-to-the-levity-of-baking-with-these-tips
+- [B-ILL] University of Illinois Extension, Jenna Smith, 6 December 2024; read 19 December 2026: //extension.illinois.edu/blogs/simply-nutritious-quick-and-delicious/2024-12-06-baking-soda-vs-baking-powder
+- [B-IPM] Indiana Public Media, Indiana University, A Moment of Science, 16 September 2019; read 19 December 2026: //www.ipm.org/show/amomentofscience/2019-09-16/baking-with-carbon-dioxide
+- [B-CID] USDA-authorized Commercial Item Description A-A-20094A, 4 December 1987, historical federal purchasing text via a mirror; read 19 December 2026: //condimentsrelatedproducts.emilspec.com/A-A-20094/index.html
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| B001 | Baking soda is one chemical, sodium bicarbonate, a base. | B-NC, B-ACS and B-ILL. Square grains stand for bicarbonate in wet batter, not a literal molecular structure. |
+| B002 | With an acid from the recipe, such as buttermilk, yogurt or lemon juice, soda makes carbon dioxide almost immediately. | B-NC gives the timing and buttermilk and yogurt; B-ILL includes lemon juice. A contains its acid partner; no new acid is added in the oven. |
+| B003 | Acid + sodium bicarbonate gives a salt + water + carbon dioxide. | B-USDA, 2010: HX + NaHCO3 → NaX + H2O + CO2; acid-base neutralization. Smaller hollow grey grains retain spent material separately beside their partners; the salt is generic. |
+| B004 | Baking powder is soda plus its own dry acids and cornstarch; water alone starts it. | B-CID lists bicarbonate, acid-reacting materials and cornstarch. B-IPM says the powdered acid is inactive until water is added. Cornstarch keeps ingredients apart in the can; it is omitted from the drawing and never reacts. |
+| B005 | Most US baking powder is double-acting: fast monocalcium phosphate acts when wet. | B-NC, updated January 2026; B-NDSU describes the two release times. Triangles stand for the fast acid. |
+| B006 | Sodium aluminum sulfate or sodium acid pyrophosphate is the slow acid, acting when the batter is wet and hot. | B-NC, updated January 2026. Diamonds stay untouched through the bowl beat and move only after heat; no trigger temperature is asserted. This is a schematic US double-acting example. |
+| B007 | Double-acting means two gas-release times, not twice the gas. | B-NC and B-NDSU. The strip counts bowl and oven releases; neither its spacing nor its marks measures gas amounts or shares. |
+| B008 | Gas swells air bubbles already made by mixing; oven heat sets the batter. | B-NDSU describes expansion of mixing bubbles; B-NC describes liquid foam becoming solid foam. Six 16-pixel mixing bubbles exist inside each opening batter; each meeting swells its neighboring bubble to 64 pixels across over about one second and lifts the soft top. No gas flies from dry grains into air. |
+| B009 | Some early gas can escape before baking. | B-USDA describes gas loss during mixing and holding. Two existing A bubbles rise and open one after the other at two separate surface points during 3.6-4.8 and 4.8-6.0 seconds, while its top settles 15 design pixels; this is not a measured loss fraction. |
+| B010 | Steam and thermal expansion also lift batter in the oven. | B-USDA distinguishes remaining leavening, dissolved carbon dioxide, steam and thermal expansion. A's existing bubbles expand slightly with heat, with no second reaction counted. Both copies rise and set. |
+| B011 | Soda and powder are not interchangeable; powder is soda diluted with its own acids and starch. | B-ILL and B-IPM explain noninterchangeability; B-CID gives the different composition. No substitution directions are supplied. |
+| B012 | Classic or homemade powder uses cream of tartar; the US double-acting example uses the acids above. | B-ILL describes cream of tartar; B-NC and the historical B-CID name the commercial acids. Cream of tartar is text context only and is not drawn. |
+| B013 | Heated without acid, soda gives only a little gas and typically a bitter taste. | B-ACS, 2018. No temperature is given. This separate situation is not the acid-containing A copy. |
+| B014 | Cooks treat soda as about three to four times as strong as powder: a rule of thumb, not a measurement. | B-NDSU, 2013 gives four; B-ILL, 2024 describes divide-by-four and triple conversions. The qualified range is text context only; no amounts or conversion advice are drawn. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Same plain batter, two leavener settings, one clock. | A also has buttermilk as its acid; B uses milk and carries its acids in the powder. The comparison isolates release timing, not a controlled recipe or a prediction of finished height. |
+| Two squares and two pointed drops in A; two squares, one fast-acid triangle and one slow-acid diamond in B. | Active grains are 44 design pixels tall; spent grains are hollow grey shapes 32 pixels tall. Six pre-existing mixing bubbles per copy include two large swelling bubbles. Grains, bubbles, distances, heights and time compression are schematic, not molecular proportions or gas yields. |
+| One acid approaches its soda at a time per copy; spent grains remain as separate hollow grey shapes. | A approaches run 0.6-1.8 and 1.8-2.8 seconds; adjacent bubbles swell at 1.8-2.8 and 2.8-3.6. B fast acid approaches at 0.6-1.8 and its bubble swells at 1.8-2.8; slow acid stays untouched until its 7.4-8.6 oven approach and 8.6-9.6 swelling. Products remain separately beside their partners. |
+| Empty release slots and unlit heat bars exist at the opening. | Bowl marks fill amber; only B's oven mark and its count of two use coral. Both strips share the same bowl and oven positions; large counts count release times only. |
+| Warm amber batter fills outlined pans with 300 design pixels of inside height and 120 pixels of opening headroom; both finish risen with darker domed crusts and hold at 13-16 seconds. | A rises 80 pixels in the bowl, settles 15, expands 6 with heat and rises 39 while setting; B rises 45 in the bowl, 60 in the oven and 5 while setting. The equal 110-pixel final rise avoids ranking recipes; all distances are schematic. The shared bottom note is authored at y 694. |
