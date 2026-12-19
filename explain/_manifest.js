@@ -458,6 +458,7 @@
     'explain/pieces/chem2/halfLife.js',
     'explain/pieces/chem2/fission.js',
     'explain/pieces/chem2/fusion.js',
+    'explain/pieces/chem2/soap.js',
     'explain/pieces/physics2/_helpers.js',
     'explain/pieces/physics2/light-clock.js',
     'explain/pieces/physics2/length-contraction.js',

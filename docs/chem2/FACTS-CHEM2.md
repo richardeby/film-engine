@@ -137,3 +137,45 @@ arithmetic, equal energy-profile endpoints, dependency/API execution and determi
 generation. They do not validate all chemistry by themselves. No browser still, watched playback,
 font-glyph audit, textbook-page audit or artistic approval is claimed. The failure and rerun receipts
 remain separate; the original failing run is not relabelled as passing.
+
+
+## How does soap work?
+
+### Bibliography for this page
+
+- [M-CHEM] OpenStax Chemistry 2e, 11.5, 14 February 2019; read 19 December 2026: //openstax.org/books/chemistry-2e/pages/11-5-colloids
+- [M-ORG] OpenStax Organic Chemistry, 27.2, 20 September 2023; read 19 December 2026: //openstax.org/books/organic-chemistry/pages/27-2-soap
+- [M-ILL] University of Illinois Physics Van, answer 22 October 2007; read 19 December 2026: //van.physics.illinois.edu/ask/listing/465
+- [M-TOK] University of Chicago course text, Andrei Tokmakoff, updated 7 September 2021; read 19 December 2026: //chem.libretexts.org/Bookshelves/Biological_Chemistry/Concepts_in_Biophysical_Chemistry_(Tokmakoff)/05%3A_Cooperativity/19%3A_Self-Assembly/19.01%3A_Micelle_Formation
+- [M-BR] University course text, Blandamer and Reis, updated 20 May 2024; read 19 December 2026: //chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Topics_in_Thermodynamics_of_Solutions_and_Liquid_Mixtures/01:_Modules/1.20:_Surfactants/1.20.2:_Surfactants_and_Micelles
+- [M-CDC] CDC, Handwashing Facts, 17 April 2024; read 19 December 2026: //www.cdc.gov/clean-hands/data-research/facts-stats/index.html
+- [M-MSU] Mississippi State University Extension, P3869, February 2023; read 19 December 2026: //extension.msstate.edu/publications/the-science-handwashing-how-soap-kills-the-coronavirus-and-other-germs
+- [M-SIM] Simon et al., Current Opinion in Colloid and Interface Science, 12 June 2021; read 19 December 2026: //www.ebi.ac.uk/europepmc/webservices/rest/PMC8196227/fullTextXML
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| M001 | Oil and water do not mix; water alone runs past grease, leaving the spot behind. | [M-ILL], [M-ORG]. A deep water layer touches the broad dish surface; its moving front passes over the attached flat grease spot. |
+| M002 | Soap has a charged head attracted to water and a long hydrocarbon tail that mixes into oil. | [M-CHEM], [M-ORG]. A minus sign represents the ionic carboxylate head; the wavy line is a schematic hydrocarbon chain. |
+| M003 | Tails push into grease while heads stay in water. | [M-CHEM], [M-ORG]. Push-in motion is a cartoon of molecules settling at the oil-water boundary, not a motor or a timed molecular path. |
+| M004 | Scrubbing helps break grease into coated droplets, tails in and heads out. | [M-CHEM], [M-ORG], [M-CDC]. An arrow sweeps along the plate boundary, prying two retained sections out of a continuous attached layer, leaving dents. Each rounded piece carries eight outward heads with tails inside. |
+| M005 | Water carries coated grease droplets and rinsing removes them. | [M-CHEM], [M-ORG], [M-ILL], [M-CDC]. Grease leaves as persistent coated pieces; outside, three drops travel within the water along the dish and toward its right rim. The last drops remain in the water at the rim. |
+| M006 | Soap is a sodium or potassium salt of long-chain fatty acids; sodium stearate has 18 carbons. | [M-CHEM], 2019; [M-ORG], 2023. The 18 follows the stearate formula C17H35CO2Na. No chain count is printed on the schematic. |
+| M007 | Saponification: fat plus a strong base such as sodium hydroxide gives soap and glycerol. | [M-ORG], 2023; [M-CHEM], 2019. A description of manufacture, not a recipe. |
+| M008 | Above a certain concentration, molecules also gather into micelles, tails inside; roughly 20 to 100 molecules. | [M-TOK], 2021, gives 30-100; [M-BR], 2024, gives generally 20-100. This is a broad teaching range for surfactant micelles, not a measured count for a particular soap or a grease-coated droplet. No concentration or size is supplied. |
+| M009 | Much of soap's germ removal is lifting: the surfactants in soap lift soil and microbes from skin. | [M-CDC], 2024. Rinsing removes the lifted material; this is not a claim that all microbes are killed. |
+| M010 | Tails can break the fatty outer coat of some viruses, including coronaviruses and flu. | [M-MSU], 2023, describes the coronavirus envelope; [M-SIM], 2021, covers enveloped viruses including influenza. Germs are described only in the prose. |
+| M011 | Soap does not dissolve grease away; it carries it off as coated droplets. | [M-CHEM], [M-ORG]. A suspended emulsified oil drop is distinct from an empty micelle. |
+| M012 | Detergents work similarly but do not form scum in hard water. | [M-CHEM], [M-ORG]. The contrast is the insoluble calcium and magnesium salts made by soaps; no product comparison is drawn. |
+| M013 | Schematic: molecules enlarged; real droplets hold many more. | [M-CHEM], [M-ORG]. Large charged heads, long wavy tails and eight-head rings make orientation readable; no molecular scale or droplet size is asserted. |
+| M014 | Heads out, tails in on the leaving droplets; water passes first, soap settles, grease lifts, then rinses away. | [M-CHEM], [M-ORG], [M-ILL], [M-CDC]. Sixteen enlarged working molecules include six sequential arrivals and ten already at the boundary. A separate structure example and a small empty micelle wait in the water. Timing and drawn counts are teaching conventions, not measurements. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Dark water and amber-brown grease on a broad plate | Water touches a solid dish with raised rims and an attached flat grease spot. The close-up fills its panel with water above a continuous wavy grease layer on a solid plate. Thickness and speed are schematic; the selected edge dims when clean. |
+| Round minus-marked head and long wavy tail | Charged heads face water; tails point into grease on every coated drop. One enlarged molecule has a head label and a tail label beside the two ends, each joined by a short leader. |
+| Six arrivals followed by two coated pieces | Ten molecules already line the layer; six singles settle one at a time over 3.2-9.2 s. A scrub pries out the first section 9.2-10.2 s, which drifts 10.2-11.2 s; a second section peels off 11.2-12.2 s. Each carries eight molecules. Each release leaves a dent; nothing fades away. |
+| Camera opens the amber edge, then returns | Shared direct Zoom, 2.6-3.2 s and 12.2-12.8 s. The complete inner picture is authored from the opening, rather than assembled by fading labels or shapes. |
+| Small coated drops leave the plate | Three retained tiles form the opening flat spot. During 12.8-13.8 s the rinse rounds and carries them along the plate to the right rim, with outward heads and inward tails. Drops stay in the water; the clean plate label sits beside the cleared surface. No germs, foam, brand, droplet size or chemistry timer is drawn. |
+| Large orientation caption and final hold | Caption is present dim from the opening, amber when the scrub begins lifting grease, and remains visible outside. Final picture holds 13.8-16 s. Title, stage and note honor labels:false. |
