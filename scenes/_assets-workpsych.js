@@ -22,7 +22,10 @@
     ['workpsychHerzberg',{highlight:'motivators'}],
     ['workpsychRecencyBias',{p:1}],
     ['workpsychRecencyBias',{p:0}],
-    ['workpsychRecencyBias',{p:.5}]
+    ['workpsychRecencyBias',{p:.5}],
+    ['workpsychImpostor',{p:1}],
+    ['workpsychImpostor',{p:0}],
+    ['workpsychImpostor',{p:.5}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
