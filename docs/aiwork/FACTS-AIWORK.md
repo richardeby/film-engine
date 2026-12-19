@@ -111,3 +111,45 @@ All sources below were opened on 16 December 2026. Job postings show no publicat
 | Blue company and blue FDE badge | Employment relationship, not a company logo or comparison. Amber marks the active mechanism and retained test results. |
 | Whole picture at the opening | Customer cards, person, desk, neutral tests, prototype tag, dashed company slot and dim gaps text are already present. Zero-length connection overlays and zero-width slot fill are start states of those retained objects. |
 | Labels | Minimum 36 design pixels, title 44, frame 1280 by 720. Title, current stage and bottom note honor labels:false; depicted content remains. |
+
+
+## What is Goodhart's law?
+
+### Bibliography for this page
+
+Sources below were opened on 18 December 2026 for the research sheet. The original 1975 paper was not opened; its point is used only as quoted by MG18.
+
+- [MG18] Manheim and Garrabrant, Categorizing Variants of Goodhart's Law, 13 March 2018; version 4, 24 February 2019; read 18 December 2026: //arxiv.org/abs/1803.04585
+- [STR97] Strathern, 1997, page 308; full text read 18 December 2026: //gwern.net/doc/statistics/decision/1997-strathern.pdf
+- [CAM76] Campbell, Assessing the Impact of Planned Social Change, December 1976; February 2011 reprint read 18 December 2026: //journals.sfu.ca/jmde/index.php/jmde_1/article/download/297/292/988
+- [GSH22] Gao, Schulman and Hilton, Scaling Laws for Reward Model Overoptimization, 19 October 2022; full paper read 18 December 2026: //arxiv.org/pdf/2210.10760
+- [GSH23] Gao, Schulman and Hilton, ICML 2023, PMLR 202:10835-10866; read 18 December 2026: //proceedings.mlr.press/v202/gao23h.html
+- [OAI22] OpenAI, Measuring Goodhart's law, 13 April 2022; read 18 December 2026: //openai.com/index/measuring-goodharts-law/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| G001 | Goodhart's 1975 point was that a statistical regularity tends to collapse under pressure for control purposes. | As quoted by [MG18], not read in the original paper. The prose paraphrases that quoted point and explicitly identifies this status. |
+| G002 | The popular measure-becomes-target version is Strathern's, 1997. | [STR97], page 308. The popular sentence is not attributed to Goodhart. |
+| G003 | Campbell's US version, December 1976, describes pressure on indicators distorting the process they monitor. Its Texarkana test-score example had contractors teaching answers to specific test items when paid on score gains. | [CAM76], full reprint. This historical example is described in prose; the invented AI helper is unrelated. |
+| G004 | Effort directed at a number can increase that number without increasing the goal it stands for. | [MG18], [OAI22], [GSH22]. Selection, extreme cases, interventions and other actors can weaken the proxy-goal relationship. |
+| G005 | Cheating is not necessary; Manheim and Garrabrant identify at least four variants in their 2018 conceptual paper. | [MG18]: regressional, extremal, causal and adversarial. The first three do not require a bad actor. No dishonest figure is drawn. |
+| G006 | Gao, Schulman and Hilton's 2022 study was published at ICML 2023. | [GSH22], [GSH23]. The dates identify the paper and conference publication. |
+| G007 | A 6B-parameter gold reward model stood in for humans; smaller proxy reward models were trained on its labels. | [GSH22]. Proxies ranged from 3M to 3B parameters. The measured gold standard was a model, not people. |
+| G008 | Harder optimization against proxy reward models increased proxy scores roughly steadily, while gold reward initially increased and later decreased. | [GSH22], Figure 1 and text. Proxy scores were roughly linear in KL for RL and best-of-n; the drawing uses effort over time as a schematic coordinate, not measured KL or laboratory time. |
+| G009 | OpenAI in April 2022 said RL in its settings typically reached about 10 nats of KL before the true objective began to decrease. | [OAI22], 13 April 2022. Around 10 nats is setting-specific, not a universal threshold. KL describes distance from the starting model. |
+| G010 | Measuring is not bad; pushing can help at first. No fixed tipping point follows from these sources. | [GSH22], [OAI22], [MG18]. The measured gold curves improve before falling; their peaks depend on setup and method. |
+| G011 | Two copies: A's score is watched; B's score is the target. Both begin the same and run on the same clock. | Invented teaching example motivated by [MG18] and [GSH22]. No source measured this workplace A/B comparison. The on-screen example is an AI helper scored on user ratings, with a real goal such as problems solved. |
+| G012 | A's score and real goal remain close; B's score climbs while its real goal rises first, levels off, then falls below A's goal. | Invented units and trajectories illustrating [GSH22]'s rise-peak-fall pattern. The line shapes, readout values, peak location and all animation times are schematic, not data, predictions or a fixed threshold. |
+| G013 | Solid score and dashed real-goal lines extend from short opening stubs; B alone has a 57-pixel amber pressure arrow and a growing coral band named gap. | Visual conventions for [G004], [G008], [G011], [G012]. Pressure represents optimization of the score. The gap name starts dim and becomes coral with the band. No numeric gap label or measured gap is asserted. |
+| G014 | Schematic; invented example; the lines show a pattern, not data. The measured AI version used a model as the gold standard. | [GSH22] and the explicit distinction in [G011]-[G012]. The two-copy drawing is not a controlled experiment and does not show human-judgment measurements. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two stacked copies, one layout, one effort axis | Both charts span x=140-860 and 170 pixels vertically, with one effort over time caption beneath B's axis. Only the score's role differs. Same example-unit scale, with no measured workplace data implied. |
+| Whole picture at the opening | Both axes, four short line stubs, line names, readouts, example tag, B's arrow, a thin neutral gap band and its dim gap name already exist. No entrance fade. |
+| Blue solid score, teal dashed real goal | Six-pixel lines differ in color and line style; labels follow the endpoints with short attachments. Neither line is a person or a company. |
+| Amber arrow and changing readouts; coral band and gap name | Amber identifies pressure and evolving example values. Coral marks only B's shortfall; gap sits beside the band's right end, clear of line names. No peak value, gap number or tipping threshold is annotated. |
+| 0.6-13 seconds of growth; 13-16 hold | Teaching time only. The shared comparison controls both copies. B's goal improves before flattening and declining. |
+| Type and annotations | Minimum 36 design pixels, 60-pixel readouts, 44-pixel title, 1280 by 720 frame. Title, current stage and one-line invented-example note with Gao et al., 2022 honor labels:false; the note and copy-setting names shorten for a wider font. |

@@ -7,5 +7,8 @@
   {"frame":5,"label":"Inside the job, tasks are tested individually. (middle picture, p=0.5)"},
   {"frame": 6, "label": "An example workflow is in production; its working pattern becomes reusable. (finished picture, p=1)"},
   {"frame": 7, "label": "The customer's manual billing step waits for the FDE. (opening picture, p=0)"},
-  {"frame": 8, "label": "The connected AI system is being tested before production. (middle picture, p=0.5)"}
+  {"frame": 8, "label": "The connected AI system is being tested before production. (middle picture, p=0.5)"},
+  {"frame": 9, "label": "Only the targeted example score separates from its real goal. (finished picture, p=1)"},
+  {"frame": 10, "label": "Both example copies start with matching score and goal stubs. (opening picture, p=0)"},
+  {"frame": 11, "label": "Pushing raises the target score while the real goal begins to level off. (middle picture, p=0.5)"}
 ]
