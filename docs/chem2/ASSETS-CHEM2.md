@@ -188,3 +188,25 @@ EXPLAIN.respiration.draw(ctx, {ox:0, oy:0, s:1}, {
 Use the IDs returned for the active mode/data. Labels are child parts; decorative strokes stay with their teaching object. No control options means the original command stream. The [review scene](../../scenes/_parts-chem2.js) and [frame list](../../assets/chem2/parts.json) provide nine stills: outlined, exploded and pulled out for three pieces.
 
 Node checks passed; browser pixels, fonts and visual layout remain pending Claude's review. See the [group B receipt](../../review/parts-final-b.json) and [scoped survey](../../review/parts-survey-b.json).
+
+
+## How does soap work?
+
+`chem2Soap` uses the shared page kit and direct Zoom motion, with a 16-second build clock.
+The solid shallow dish holds a deep water layer and a flat attached grease spot; its amber edge opens into a full-width attached grease layer on the plate.
+Water passes the spot, soap arrives, six molecules settle tails-first among ten already at the boundary; a scrub
+pries out a retained section, leaving a dent, then a second follows; each carries eight molecules. The camera returns to a clean
+plate and coated droplets staying inside the rinse as it crosses the right rim; the selected edge dims. The finished picture holds from 13.8 to 16 s.
+
+Parts: `plate`, `water-band`, `water-current`, `soap-drop`, `grease-edge`, `rinse-drop-1`
+through `rinse-drop-3`, `water-name`, `soap-name`, `grease-name`; inside: `inner-water`,
+`inner-grease`, `inner-plate`, `waiting-micelle`, `molecule-leaders`, `reference-molecule`, `head-name`, `tail-name`, `scrub`, `scrub-name`,
+`rinse-arrow`, `inner-drop-1`, `inner-drop-2`, `molecule-1` through `molecule-16`;
+shared annotations: `title`, `stage`, `orientation-caption`, `note`.
+
+A film scene can hold or seek the build with `p` or `phase`, select named parts, or hide the
+title, stage and note with `labels:false`. The orientation caption remains depicted content.
+Showcase frames 24, 25 and 26 show the finished, opening and halfway states respectively.
+Molecules are enlarged and few; each droplet stands for grease held by many more soap molecules.
+
+The outside coatings are separately selectable as `outer-coating-1` through `outer-coating-3`.

@@ -28,6 +28,9 @@
     {asset:'fission',label:'Fission: one balanced U-235 channel emits three neutrons',o:{u:0.7,highlight:'neutrons'}},
     {asset:'fission',label:'Chain reaction: two emitted neutrons cause further fissions',o:{u:1,highlight:'fragments'}},
     {asset:'fusion',label:'Solar fusion: the net multi-step proton-proton process',o:{u:1,highlight:'core'}},
+    {asset:'chem2Soap',label:"Soap: coated grease leaves with the rinse",o:{p:1}},
+    {asset:'chem2Soap',label:"Soap: water alone leaves grease behind",o:{p:0}},
+    {asset:'chem2Soap',label:"Soap: a coated piece lifts from the edge",o:{p:0.5}},
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,
     reviewFrames:frames,
