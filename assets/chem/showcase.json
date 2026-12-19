@@ -21,5 +21,8 @@
   {"frame":19,"label":"Inside the liquid film: scattered ions, fewer joins, and continuing departures. (middle picture, p=0.5)"},
   {"frame":20,"label":"Red, green and blue stars; the burning red star is outlined. (finished picture, p=1)"},
   {"frame":21,"label":"A calm burst of colored stars, with one burning star selected. (opening picture, p=0)"},
-  {"frame":22,"label":"Copper chloride's electron returns across a bigger energy gap. (middle picture, p=0.5)"}
+  {"frame":22,"label":"Copper chloride's electron returns across a bigger energy gap. (middle picture, p=0.5)"},
+  {"frame": 23, "label": "Both batters set; soda has one bowl release, powder a bowl and oven release. (finished picture, p=1)"},
+  {"frame": 24, "label": "The same wet batter with soda and recipe acid, or powder with fast and slow acids. (opening picture, p=0)"},
+  {"frame": 25, "label": "Oven heat reaches the slow acid in the powder copy. (middle picture, p=0.5)"}
 ]
