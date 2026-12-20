@@ -225,3 +225,45 @@ Source contents were opened on 18 December 2026. The clinical account is a model
 | Success count changes on arrival; the 260-pixel bar rises at the end of each completed lap and never drops. | Author-selected illustration of success accumulating while doubt is reinforced. One small opening-level tick shows the retained starting height; no numerical scale, percentages or diagnostic cutoff. |
 | Short leaders connect only the route labels to the two smooth curves, 70 pixels apart along their parallel runs; station ticks are removed, and each card masks its own track at the stop, with success 35 pixels clear of the note. | Wide fallback-font labels can shorten to delay then rush and overprepare; every label stays on one line. All lasting paint has named parts; travelling tokens are transient and not advertised. |
 | Final state holds from 13.2 to 16 seconds. | Two successes, both routes, higher doubt bar, feedback at the credit card and self token back at the new task. Reading times are not psychological durations. |
+
+
+## What is social loafing?
+
+### Bibliography for this page
+
+Source contents were opened on 20 December 2026. The classic comparison is a laboratory finding, not a universal rate.
+
+- [L-LWH] Latané, Williams and Harkins, JPSP 37(6), 822-832, June 1979, Experiments 1 and 2; read 20 December 2026: //web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/required_reading/4Latane_et_al_1979_Many_hands_make_light_the_work.pdf
+- [L-KW] Karau and Williams, JPSP 65(4), 681-706, October 1993, abstract; read 20 December 2026: //api.openalex.org/works/doi:10.1037/0022-3514.65.4.681
+- [L-KM] Kravitz and Martin, JPSP 50(5), 936-941, May 1986, author's abstract; read 20 December 2026: //mason.gmu.edu/~dkravitz/Pubs/JPSPv50p936.htm
+- [L-S] Shepperd, Psychological Bulletin 113(1), 67-81, January 1993; read 20 December 2026: //people.clas.ufl.edu/shepperd/files/Loafing-PsychBull.pdf
+- [L-K] Kerr, JPSP 44(1), 78-94, January 1983, abstract; read 20 December 2026: //api.openalex.org/works/doi:10.1037/0022-3514.44.1.78
+- [L-O] OpenStax, Psychology 2e, section 12.4, published 22 April 2020; read 20 December 2026: //openstax.org/books/psychology-2e/pages/12-4-conformity-compliance-and-obedience
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| L001 | Social loafing means less individual effort when work is pooled than when working individually. | [L-KW], definition in the abstract; [L-LWH], p. 823. Collective inputs are combined, unlike merely working alongside other people. |
+| L002 | A group's shortfall can include coordination loss and motivation loss: efforts fail to line up, or each person tries less. | [L-LWH], pp. 825-826. The pseudogroup isolates the second loss; no particular explanation of that motivation is established here. |
+| L003 | Latané, Williams and Harkins (1979), Experiment 2: 36 male Ohio State undergraduates, blindfolds, headphones and masking noise; alone versus believed partners, with nobody else shouting in the pseudogroup. | [L-LWH], pp. 826-828. Same person, task and apparatus; only the told number changes. Two schematic copies are two conditions, not two simultaneous participants or offices. |
+| L004 | Alone is 100%; one believed partner yielded 82%, five yielded 74% of the student's own alone effort. | [L-LWH], pp. 827-828. Study mean relative sound pressure, not a guaranteed individual outcome; the drawing uses alone versus five. |
+| L005 | Real groups of two and six reached 66% and 36% of their combined solo capacity, respectively; coordination loss is included. | [L-LWH], p. 827, Experiment 2. These values are prose context only, never the effort bars. |
+| L006 | French agricultural engineer Ringelmann gathered rope data in the 1880s and published in 1913; groups of eight pulled at 49% of summed solo efforts, as reported secondhand. | [L-KM], abstract for occupation and dates; [L-LWH], pp. 822-823, for the secondhand report through Moede's 1927 summary. This whole shortfall mixes coordination and effort loss; it is not the drawn loafing gap. |
+| L007 | Karau and Williams (1993) found loafing robust but strongly moderated by evaluation potential, expectations of coworkers, task meaningfulness and culture. | [L-KW], abstract. Synthesis of many studies; no effect size, subgroup numbers or universal prevalence is asserted. |
+| L008 | Social loafing is not the whole Ringelmann effect and is not identical to free-riding. | [L-LWH], pp. 825-828: separate losses. [L-K], abstract: dispensability reduced effort even with identifiable members; the author distinguishes this from social loafing. |
+| L009 | It is not universal and can reverse on difficult tasks. | [L-O], section 12.4, account of complex, difficult tasks; not a measured reversal size or a claim that every difficult task reverses it. |
+| L010 | Making individual output identifiable removed the drop in the shouting studies, as Shepperd (1993) describes. | [L-S], p. 71, account of Williams, Harkins and Latané (1981); the 1981 paper was not opened. Qualitative result only. Evaluation concerns, not identifiability alone in every task, matter. |
+| L011 | The classic rates come from small laboratory studies of male US college students. The picture depicts one person in two told conditions. | [L-LWH], Experiment 2, six groups of six at Ohio State; no office observation, character trait, mixed sample or universal result is implied. |
+| L012 | Effort vs alone: the bars start at zero, finish at 100% and 74%, and leave a 26-point effort gap. | [L-LWH], Experiment 2 sound-pressure measure. 100 minus 74 equals 26 percentage points; never decibels. Both 90-pixel meter outlines use the same 330-pixel height, zero baseline at y 640 and 100% line at y 310, with its effort-alone label on a dark backing. |
+| L013 | Five silent dashed outlines stand for believed partners who never shouted. Nobody else shouted: he just tried less. | [L-LWH], pseudogroup method, pp. 826-828. The five outlines never emit sound or approach him. The gap excludes coordination loss because only one participant actually shouted in each pseudogroup trial. |
+| L014 | Schematic: noise enters the headphones, the student shouts toward a sound meter, and the meter bar grows. | [L-LWH], apparatus and method. Sound pressure relative to each student's own alone level; wave sizes, spacing, shortened meter distance and playback times are illustrative. Real voices also fail to add up perfectly; the text keeps that loss apart from loafing. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Two identical large neutral young male profiles with blindfolds and headphones; told conditions above them. | One shared Comparison callback, one clock and one changed setting: believed partners. Five separate silent dashed neutral profiles, 122-131 pixels tall, stand in a loose arc behind and beside B at the opening, entirely below the 100% line with clear gaps and their backed label below the lower partners. Wider fonts use shorter complete setting and group labels. |
+| Two 72-pixel noise wavefronts enter each headset from 0.6 to 3.0 seconds, in successive 1.2-second moves; only A has the noise label, backed immediately left of its headphone and first wave. | Masking noise is identical across the comparison. Each retained wavefront exists before it travels, then rests as a faint steady hiss mark at the headphones. No sound comes from the five believed partners. Every backing uses the measured text width plus eight pixels on each side. |
+| Five outlines brighten successively from 3.0 to 5.0 seconds, each over 1.2 seconds. | Belief changes without moving people into the room or establishing actual sound contributors. Only this one outlined group changes during this beat. |
+| Three retained mouth wavefronts travel successively from 5.0 to 9.2 seconds; bars and large numbers rise together from 5.0 to 9.6 seconds. | Two copies of the same shout, 1.4 seconds per front. The aligned bars start at zero and stop at 100 and 74. Numbers stay in place, amber while changing; permanent meter outlines and zero marks exist from the opening. |
+| A small existing bracket extends down during 9.6-11.0 and its lower cap extends during 11.0-12.4 seconds; 26 points less effort sits immediately left of it, below the 100% line. | Coral names only the effort gap. An 11-pixel horizontal leader connects the backed label to the bracket. Before 9.6 seconds it is dim and says less effort without a number; positive points count in with the bracket, never displaying zero. Wider fonts shorten the numbered label to points less while preserving its number and the effort scale. |
+| The five silent outlines give one dim blue pulse at 12.4-13.6; the finished picture holds at 13.6-16.0. | Pulse duration is 1.2 seconds so it remains legible. Final state: both students, 100 and 74 on one scale, silent believed partners and the coral gap. No advice, stereotype or real-group bar. |
