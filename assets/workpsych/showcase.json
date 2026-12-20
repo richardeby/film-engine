@@ -20,5 +20,8 @@
   {"frame":18,"label":"Recency bias / older months dim as the year passes (middle picture, p=0.5)"},
   {"frame":19,"label":"Impostor cycle: two successes, doubt reinforced; illustrative readouts"},
   {"frame":20,"label":"Impostor cycle: calm complete clinical model, two routes"},
-  {"frame":21,"label":"Impostor cycle: second task meets doubt again"}
+  {"frame":21,"label":"Impostor cycle: second task meets doubt again"},
+  {"frame":22,"label":"Social loafing: 100% vs 74%, silent believed partners, 26-point effort gap"},
+  {"frame":23,"label":"Social loafing: same student and setup, two told conditions, zero effort bars"},
+  {"frame":24,"label":"Social loafing: the student shouts, both bars rise on the same scale"}
 ]

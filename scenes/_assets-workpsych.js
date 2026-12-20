@@ -25,7 +25,10 @@
     ['workpsychRecencyBias',{p:.5}],
     ['workpsychImpostor',{p:1}],
     ['workpsychImpostor',{p:0}],
-    ['workpsychImpostor',{p:.5}]
+    ['workpsychImpostor',{p:.5}],
+    ['workpsychSocialLoafing',{p:1}],
+    ['workpsychSocialLoafing',{p:0}],
+    ['workpsychSocialLoafing',{p:.5}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
