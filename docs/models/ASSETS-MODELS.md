@@ -157,3 +157,34 @@ Parts: `title`, `stage`, `person`, `desk`, `own-sales`, `own-sales-name`,
 A film scene can seek the same job change, isolate the stable person, or hold the
 comparison with the study qualifiers intact. The person and bar heights are
 schematic, not a prediction of any individual's performance.
+
+
+## What is the Dunning-Kruger effect?
+
+`EXPLAIN.modelsDunningKruger.draw(ctx,V,options)` calls `EXPLAIN.pageKit`
+directly and uses `EXPLAIN.motion.zoom` with `direct:true`. The shared clock is
+16 seconds; `phase` or `p` seeks it, and `labels:false` hides the title, stage
+and note. Showcase frames 23, 24 and 25 hold p=1, p=0 and p=0.5 respectively.
+
+The outside fills the frame with four quartiles of one test. Its actual-score
+line rises steeply; self-estimates rise gently. Only the lowest-scorer point has
+numeric ranks: approximately 12th actual and 62nd estimated, the four-study
+summary. An amber 180 px target beside the gap shows a student and four cards. Inside, a neutral student picks
+A and 7; a checker uses its own faulty check and passes the answer; then a
+needle rises toward high. Full-size check and lesson cards slide through a fixed lane; the lesson says A and 4, the checker exposes
+the error and the needle falls. This is explicitly the authors' explanation.
+Camera and mechanism run in sequence, one retained mover at a time. Back outside,
+coral singles out the measured gap and the statistical critique lights in three short lines below the self-estimate label.
+
+Parts: `title`, `stage`, `note`, `axes`, `axis-name`, `axis-high`, `axis-low`,
+`quartile-names`, `quartile-columns`, `actual-score`, `self-estimate`,
+`actual-name`, `estimate-name`, `series-leaders`, `bottom-gap`, `guessed-name`, `guessed-rank`,
+`scored-name`, `scored-rank`, `student`, `estimate-tracer`, `critics`,
+`explanation-name`, `puzzle-rule`, `card-A`, `card-7`, `card-B`, `card-4`,
+`selection-marker`, `shared-rule`, `checker-name`, `checker`, `gauge-name`,
+`gauge`, `estimate-needle`, `zoom-target`. The opening target is a text-free miniature; the full explanatory depth uses text of at least 36 design px. Low and high name the gauge's ends.
+
+A film scene can hold the measured chart, seek the same self-checking example,
+or isolate the bracket while retaining the study and statistical qualifiers.
+The gauge has no measured values. Neither this example nor the chart is a
+confidence curve against experience; nothing establishes universal blindness.

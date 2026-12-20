@@ -16,7 +16,10 @@
     ['modelsRazors',{evidence:false}],['modelsRazors',{evidence:true,highlight:['occam/decision','hanlon/decision']}],
     ['modelsPeterPrinciple',{p:1}],
     ['modelsPeterPrinciple',{p:0}],
-    ['modelsPeterPrinciple',{p:.5}]
+    ['modelsPeterPrinciple',{p:.5}],
+    ['modelsDunningKruger',{p:1}],
+    ['modelsDunningKruger',{p:0}],
+    ['modelsDunningKruger',{p:.5}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

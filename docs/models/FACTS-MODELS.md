@@ -220,3 +220,45 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | Large readout and retained underline | +32% gives way to −6.1%, explicitly between managers. The underline changes shape and color with the readout; it is an emphasis mark, not a sales series. |
 | One-line measure caption above the large number | The caption names promotion odds when sales double, then team sales each for a manager who sold 2x; the incentive benefit is explained in page text. |
 | Sixteen seconds and final hold | Authored reading time compresses a job change; no real elapsed time, individual trajectory or universal promotion rule is implied. |
+
+
+## What is the Dunning-Kruger effect?
+
+### Bibliography for this page
+
+- [D-KD] Kruger and Dunning, Journal of Personality and Social Psychology 77(6), December 1999, pp. 1121-1134; publisher PDF hosted by Gwern; read 20 December 2026: //www.gwern.net/doc/psychology/1999-kruger.pdf
+- [D-ABSTRACT] Kruger and Dunning, December 1999, PubMed abstract; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/10626367/
+- [D-KM] Krueger and Mueller, Journal of Personality and Social Psychology 82(2), February 2002, abstract; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/11831408/
+- [D-N16] Nuhfer and colleagues, Numeracy 9(1), article 4, 7 January 2016, abstract only; read 20 December 2026: //digitalcommons.usf.edu/numeracy/vol9/iss1/art4/
+- [D-N17] Nuhfer and colleagues, Numeracy 10(1), article 4, 3 January 2017, abstract only; read 20 December 2026: //digitalcommons.usf.edu/numeracy/vol10/iss1/art4/
+- [D-J21] Jansen, Rafferty and Griffiths, Nature Human Behaviour 5, 756-763, online 25 February 2021; author PDF, methods, results and discussion read 20 December 2026: //cocosci.princeton.edu/papers/DK_NHB_Final.pdf
+- [D-JABS] Jansen, Rafferty and Griffiths, 25 February 2021, PubMed abstract; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/33633375/
+- [D-D23] Dunkel, Nedelec and van der Linden, Intelligence 96, 101717, 2023; Erasmus University repository full text read 20 December 2026: //pure.eur.nl/ws/portalfiles/portal/146015357/1-s2.0-S0160289622000988-main.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| D001 | Four 1999 studies tested Cornell undergraduates on humor, logical reasoning and grammar, then asked how they had done. | [D-KD], pp. 1123-1128; [D-ABSTRACT]. One chart represents quartiles of one test, rather than change over time or experience. |
+| D002 | Bottom quarter: scored around the 12th percentile, guessed around the 62nd. | [D-KD], p. 1121; [D-ABSTRACT]. Summary across all four studies, not a reconstructed single-study dataset. Only these bottom-point ranks receive numeric labels. |
+| D003 | Self-estimates rose gently with actual skill; top scorers slightly underrated their rank. | [D-KD], pp. 1123-1128. The middle points and top endpoint are schematic and unlabelled. Low scorers are never drawn more confident than high scorers. The steep actual-percentile line follows the quartile sorting. |
+| D004 | The authors argued a dual burden: knowledge for a correct answer is also needed to recognize one. | [D-KD], pp. 1121-1122; [D-ABSTRACT]. A wrong selection passing its own faulty check illustrates an argued explanation, not an observed process inside a person's head. The inside caption explicitly identifies the authors' explanation and an example. |
+| D005 | In Study 4 a 10-minute logic lesson after the test led low scorers to lower self-estimates. | [D-KD], pp. 1128-1131; [D-ABSTRACT] confirms the direction. No re-taken score, numeric training effect or individual trajectory is shown. The lesson card lands before the checker exposes the mistake, then the needle falls toward low. |
+| D006 | Critics: much of this shape comes from statistics alone, including regression toward the mean plus a general better-than-average tilt. | [D-KM], 2002 abstract; [D-N16] and [D-N17], 2016-2017 abstracts. Quartile aggregation and noisy self-assessments can create much of the shape without the authors' proposed blind spot. This is a critique, not a finding that every gap is entirely mathematical. |
+| D007 | Jansen, Rafferty and Griffiths's 2021 large online replication, with thousands of participants, still found a real blind spot among low performers. | [D-J21], methods, results and discussion; [D-JABS]. Grammar and logic tasks; an account with poorer answer discrimination among low performers fit better. The size and interpretation remain disputed. No platform brand or exact sample count is needed. |
+| D008 | Dunkel, Nedelec and van der Linden's 2023 study of US survey data found a statistically significant but minimal effect. | [D-D23]. Self-estimated intelligence in US national survey data, a different domain from the original tests. No head count, age range or effect-size number is used. |
+| D009 | The popular confidence-over-experience curve is not in the 1999 paper. | [D-KD], Figures 1-4, pp. 1124-1129. Each figure compares perceived and actual percentiles by quartile of one test. No origin story for the popular curve is asserted. |
+| D010 | Four cards A, 7, B, 4; vowel on one side implies an odd number on the other. The correct cards to turn are A and 4. | [D-KD], p. 1128, footnote 4. This is the kind of logic item used in Study 4. Picking A and 7 is an authored wrong example, not a reported participant's answer. The card calls this the student's own check; the lesson identifies A and 4 as the correct selection. |
+| D011 | The chart is schematic; only its bottom point uses the four-study summary numbers. The zoom shows the authors' explanation. | [D001-D005, D010]. The gauge has low and high endpoints without numeric values; it shows only the direction of self-estimate changes. The student is neutral and represents performance on one test, not intelligence or a diagnosis. |
+| D012 | Measured: the gap. Argued: why. Large replications find a real but disputed share. | [D002, D004, D006-D008]. Measurement, proposed explanation and statistical critique are separate. The page asserts neither universal proof nor complete disproof. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Four quartile columns, a steep actual line and a gently rising self-estimate line | One test's sorted results. The lines already exist at the opening; a retained tracer follows the estimate line. Middle points are schematic and have no numbers. |
+| Large scored and guessed ranks beside the lowest-scorer bracket | Approximately 12th and 62nd are the four-study summary, not two raw scores or a new combined dataset. Axis endpoints are a percentile scale. |
+| Neutral student, card puzzle, own-check card and checker | An example of the authors' proposed self-checking mechanism. These are not measurements of someone's thoughts. No person is mocked or given a diagnostic label. |
+| Two sequential selections, then one checker, then the needle | The wrong A-and-7 pair passes the faulty shared rule before the self-estimate rises. Retained marks change in place; no score is inferred from the gauge. |
+| A full-size lesson card slides in, followed by re-checking A and 7 and a lower needle | The lesson names A and 4. The checker changes its tick to a cross over the original wrong picks before the needle falls. Training changed self-estimates after the original test; it does not make an earlier test score rise. |
+| Shared direct zoom into an amber box beside the lowest-scorer gap and back out | A text-free student-and-four-cards miniature marks one explanatory depth, with camera travel separated from the inside mechanism. The chart's final gap remains: training does not erase the original measured result. |
+| One coral bracket and a retained statistical-critique caption in the lower-right chart space | Coral emphasizes the measured gap only. Three short lines are present from the beginning in dim text and become clearer at the end, without an underline. |
+| Sixteen seconds with a final hold | Authored explanation timing, not a longitudinal learning curve or measured speed of thought. Title, stage and note can be hidden together; depicted words remain. |
