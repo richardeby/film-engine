@@ -233,7 +233,7 @@ Source contents were opened on 18 December 2026. The clinical account is a model
 
 Source contents were opened on 20 December 2026. The classic comparison is a laboratory finding, not a universal rate.
 
-- [L-LWH] Latané, Williams and Harkins, JPSP 37(6), 822-832, June 1979, Experiments 1 and 2; read 20 December 2026: //web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/required_reading/4Latane_et_al_1979_Many_hands_make_light_the_work.pdf
+- [L-LWH] Latané, Williams and Harkins, JPSP 37(6), 822-832, June 1979, Experiments 1 and 2; full text read 20 December 2026 in a university course copy; record: //doi.org/10.1037/0022-3514.37.6.822
 - [L-KW] Karau and Williams, JPSP 65(4), 681-706, October 1993, abstract; read 20 December 2026: //api.openalex.org/works/doi:10.1037/0022-3514.65.4.681
 - [L-KM] Kravitz and Martin, JPSP 50(5), 936-941, May 1986, author's abstract; read 20 December 2026: //mason.gmu.edu/~dkravitz/Pubs/JPSPv50p936.htm
 - [L-S] Shepperd, Psychological Bulletin 113(1), 67-81, January 1993; read 20 December 2026: //people.clas.ufl.edu/shepperd/files/Loafing-PsychBull.pdf
