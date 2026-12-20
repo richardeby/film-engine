@@ -193,15 +193,15 @@ Node checks passed; browser pixels, fonts and visual layout remain pending Claud
 ## How does soap work?
 
 `chem2Soap` uses the shared page kit and direct Zoom motion, with a 16-second build clock.
-The solid shallow dish holds a deep water layer and a flat attached grease spot; its amber edge opens into a full-width attached grease layer on the plate.
-Water passes the spot, soap arrives, six molecules settle tails-first among ten already at the boundary; a scrub
-pries out a retained section, leaving a dent, then a second follows; each carries eight molecules. The camera returns to a clean
+A large three-quarter shallow plate has an elliptical rim band, visible thickness, a lighter inner surface and a foot; translucent water runs across a flat brown grease patch and follows the curved rim without a projecting rectangular band. The soap drop waits clear above the water on the left; the amber grease edge opens into the attached layer.
+Water passes the spot, soap arrives, six molecules settle tails-first into individual slots among eight already at the boundary; a scrub
+pries out a retained section, leaving a dent, then a second follows; each retains the same seven separate molecules, with 38 px heads on 56 px centres and parallel tails before lifting. The second section rounds rapidly at release into a radial coating; the first follows a higher, shorter path clear of the remaining grease and the second piece. The camera returns to a clean
 plate and coated droplets staying inside the rinse as it crosses the right rim; the selected edge dims. The finished picture holds from 13.8 to 16 s.
 
 Parts: `plate`, `water-band`, `water-current`, `soap-drop`, `grease-edge`, `rinse-drop-1`
-through `rinse-drop-3`, `water-name`, `soap-name`, `grease-name`; inside: `inner-water`,
-`inner-grease`, `inner-plate`, `waiting-micelle`, `molecule-leaders`, `reference-molecule`, `head-name`, `tail-name`, `scrub`, `scrub-name`,
-`rinse-arrow`, `inner-drop-1`, `inner-drop-2`, `molecule-1` through `molecule-16`;
+through `rinse-drop-2`, `water-name`, `soap-name`, `grease-name`; inside: `inner-water`,
+`inner-grease`, `inner-plate`, `molecule-leaders`, `reference-molecule`, `head-name`, `tail-name`, `scrub`, `scrub-name`,
+`rinse-arrow`, `inner-drop-1`, `inner-drop-2`, `molecule-1` through `molecule-14`;
 shared annotations: `title`, `stage`, `orientation-caption`, `note`.
 
 A film scene can hold or seek the build with `p` or `phase`, select named parts, or hide the
@@ -209,4 +209,4 @@ title, stage and note with `labels:false`. The orientation caption remains depic
 Showcase frames 24, 25 and 26 show the finished, opening and halfway states respectively.
 Molecules are enlarged and few; each droplet stands for grease held by many more soap molecules.
 
-The outside coatings are separately selectable as `outer-coating-1` through `outer-coating-3`.
+The outside coatings are separately selectable as `outer-coating-1` through `outer-coating-2`.
