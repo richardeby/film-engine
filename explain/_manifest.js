@@ -918,6 +918,7 @@
     'explain/pieces/aiwork/job-exposure.js',
     'explain/pieces/aiwork/forward-deployed.js',
     'explain/pieces/aiwork/goodhart.js',
+    'explain/pieces/aiwork/automation-bias.js',
     // [infer pack, 2026-12-16] Running AI models
     'explain/pieces/infer/prompt-cache.js',
     // [signin pack, 2026-12-16] Passwordless sign-in

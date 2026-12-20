@@ -10,5 +10,8 @@
   {"frame": 8, "label": "The connected AI system is being tested before production. (middle picture, p=0.5)"},
   {"frame": 9, "label": "Only the targeted example score separates from its real goal. (finished picture, p=1)"},
   {"frame": 10, "label": "Both example copies start with matching score and goal stubs. (opening picture, p=0)"},
-  {"frame": 11, "label": "Pushing raises the target score while the real goal begins to level off. (middle picture, p=0.5)"}
+  {"frame": 11, "label": "Pushing raises the target score while the real goal begins to level off. (middle picture, p=0.5)"},
+  {"frame": 12, "label": "Two helpful cues, a wrong cue followed, and a silent problem missed; the evidence remains available. (finished picture, p=1)"},
+  {"frame": 13, "label": "The aid, attentive person, visible evidence, empty decisions tray and missed slot are all present. (opening picture, p=0)"},
+  {"frame": 14, "label": "The evidence says stop while a wrong go cue reaches the person without a check. (middle picture, p=0.5)"}
 ]

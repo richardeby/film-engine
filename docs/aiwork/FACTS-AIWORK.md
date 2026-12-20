@@ -153,3 +153,49 @@ Sources below were opened on 18 December 2026 for the research sheet. The origin
 | Amber arrow and changing readouts; coral band and gap name | Amber identifies pressure and evolving example values. Coral marks only B's shortfall; gap sits beside the band's right end, clear of line names. No peak value, gap number or tipping threshold is annotated. |
 | 0.6-13 seconds of growth; 13-16 hold | Teaching time only. The shared comparison controls both copies. B's goal improves before flattening and declining. |
 | Type and annotations | Minimum 36 design pixels, 60-pixel readouts, 44-pixel title, 1280 by 720 frame. Title, current stage and one-line invented-example note with Gao et al., 2022 honor labels:false; the note and copy-setting names shorten for a wider font. |
+
+
+## What is automation bias?
+
+### Bibliography for this page
+
+Sources below were opened on 20 December 2026 for the research sheet. The 1999 journal article was unavailable; no rates from it or from the earlier NASA report are used. The Human Factors source is its abstract only. The two clinical experiments are not measurements of live clinical practice.
+
+- [AB-N96] Mosier, Skitka, Burdick and Heers, NASA NTRS record, 1996; read 20 December 2026: //ntrs.nasa.gov/citations/20020041010
+- [AB-N98] Skitka, NASA-funded final report, 1998; full text read 20 December 2026: //ntrs.nasa.gov/api/citations/19980048379/downloads/19980048379.pdf
+- [AB-P10] Parasuraman and Manzey, Human Factors abstract, June 2010; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/21077562/
+- [AB-D23] Dratsch et al., Radiology abstract, 2 May 2023; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/37129490/
+- [AB-R23] RSNA, 2 May 2023; read 20 December 2026: //www.rsna.org/media/press/i/2432
+- [AB-J23] Jabbour et al., JAMA abstract, 19 December 2023; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/38112814/
+- [AB-JF23] Jabbour et al., JAMA, 19 December 2023; full text read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC10731487/
+- [AB-N24] NIST AI 600-1, Generative AI Profile, July 2024; full text read 20 December 2026: //nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf
+- [AB-N22] NIST SP 1270, March 2022; full text read 20 December 2026: //nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1270.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| A001 | Automation bias: an automated aid's cue replaces checking the evidence. | [AB-N96], [AB-N98], [AB-N24]. Reliance on the cue substitutes for information seeking and processing; the schematic does not assert that people never check. |
+| A002 | Commission: a wrong prompt is followed despite valid contrary information. | [AB-N98]. The other gauges and maps were available and valid. The evidence is drawn visible on purpose, with stop opposing the aid's go cue; it is unconsulted, not hidden or faulty. |
+| A003 | Omission: a problem is missed because the aid never flags it. | [AB-N98]. The aid reads no cue and its channel is empty in this case; no false all-clear or green tick is sent. The token beside problem passes the person's side into a separate missed slot, without a connecting wire. |
+| A004 | Mosier and Skitka named automation bias in NASA-funded cockpit research in the 1990s. | [AB-N96], [AB-N98]. The term already appears in the 1996 record; no exact invention year is asserted. |
+| A005 | Novices and experts, individuals and teams can show the bias. | [AB-P10], 2010 abstract; consistent with [AB-D23] and the crew experiment in [AB-N98]. No population rate is claimed. |
+| A006 | Dratsch et al., Radiology, 2023: 27 radiologists reading mammograms with researcher-set suggestions presented as AI; authors in Germany and the Netherlands. | [AB-D23], [AB-R23]. Prospective experiment, simulated suggestions, not a deployed model or a US participant sample. |
+| A007 | With right versus wrong suggestions, very experienced readers' accuracy fell from 82.3% to 45.5%; inexperienced readers' from 79.7% to 19.8%. | [AB-D23], 2 May 2023; [AB-R23] reports rounded versions. These are correctly rated mammograms by experience group, comparing suggestion conditions, not an unaided baseline or a before-and-after learning effect. |
+| A008 | Jabbour et al., JAMA, 2023: 457 US hospital clinicians on case vignettes. | [AB-J23], [AB-JF23]. Randomized web-based vignette survey, April 2022-January 2023, involving acute respiratory failure cases; not live practice. |
+| A009 | Baseline accuracy 73.0%; standard model +2.9 percentage points; deliberately biased model -11.3 percentage points. | [AB-J23], [AB-JF23], 19 December 2023. The changes are absolute percentage-point differences from the baseline, not relative percentages. |
+| A010 | Image-based explanations did not significantly offset the biased model's harm. | [AB-J23], [AB-JF23]. Improvement over the biased model alone was nonsignificant; no claim that every type of explanation always fails. |
+| A011 | NIST AI 600-1 (2024) lists automation bias as a generative-AI risk. | [AB-N24], July 2024, Human-AI Configuration: excessive deference to automated systems. The term is not attributed to AI RMF 1.0. |
+| A012 | This is not laziness; aids help when right. | [AB-N98]: aided and unaided groups rated effort equally. [AB-J23] reports a gain with the standard model; [AB-D23] shows higher accuracy with right suggestions. An attentive person and two helpful cues precede the wrong cue. No claim that aids are generally harmful. |
+| A013 | Human oversight alone is insufficient without significant procedural and cultural support. | [AB-N22], 2022: assuming an overseer catches faulty decisions simply by virtue of being human is not borne out without that support. A human in the loop does not settle the issue on its own; this is not an action checklist. |
+| A014 | Human reliance is distinct from a model's own bias. | [AB-N24], [AB-N22], [AB-JF23]. The vignette experiment combines a deliberately biased model with people following it; these are different problems. |
+| A015 | One person, four schematic cases: right 2, followed wrong 1, missed 1. AI aid stands for any automated aid. | Invented case counts, teaching timing and layout, not rates from a study. [A001]-[A003] motivate the paths. The first case checks; the second succeeds without checking; the third follows a wrong cue while valid evidence disagrees; the fourth misses a visible problem during silence. No percentage, product, rescuer or advice is depicted. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Aid, attentive seated person and desk, evidence gauge, aid and check tracks, one short desk drop, source tokens, problem label, two zero-count decision compartments and an empty missed slot are present. Decisions descend, slide across the clear lane above the tray and settle in their compartments. No branching wires are drawn. Counts and symbols change in place. |
+| Visible gauge, stop and go | Invented valid evidence, not a clinical measurement. The needle changes only between cases. It contradicts the wrong go cue, then reaches the problem zone while the aid remains silent. |
+| Teal ticks, coral errors, amber check | Two helpful cues make two separated right decisions; the wrong cue ends as a cross. Omission has no aid token and no all-clear. Amber marks the one real check, changing counts and the late trace of the skipped step. |
+| Dim independent check | The check track matches the aid's 7-pixel width: dim and dashed when unused, solid amber while the check token travels in the first case. The final slow amber trace runs the full track at the same width, then returns to dim dashes without sending another check or changing the decisions. |
+| One mover at a time, 13.2-16 second hold | Teaching seconds, not measured decision times. Shared mover controls token travel; shared transformation controls the same retained needle and the final full-width check trace. |
+| Type and annotations | 1280 by 720 frame, minimum 36-pixel text, 44-pixel title, 64-pixel counts and 38-pixel cue tokens. Title, stage and schematic note honor labels:false; depicted labels and counts stay. Longer wording shortens for a wider font without wrapping. |
