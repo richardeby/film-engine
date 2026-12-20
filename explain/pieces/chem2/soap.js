@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
-  const OIL=H.mix(C.amber,C.ink,.58),WATER=H.mix(C.blue,C.ink,.55),FOCUS={x:714,y:430,w:70,h:74};
+  const OIL=H.mix(C.amber,C.ink,.58),WATER=H.mix(C.blue,C.ink,.55),FOCUS={x:724,y:430,w:70,h:54};
   const stages=[[0,'1. Water alone runs past the grease'],[1.6,'2. Soap joins the water'],
     [2.6,'Zoom in: the edge of the grease'],[3.2,'3. Tails push into the grease'],
     [9.2,'4. A scrub lifts a piece loose'],[10.2,'5. Coated, water can carry it off'],
@@ -11,7 +11,7 @@
     [13.8,'Tails in, heads out: grease rinses away']];
   function molecule(c,x,y,angle,length=116,r=20,hot){
     c.save();c.translate(x,y);c.rotate(angle);
-    const wave=Math.min(5,length*.045);
+    const wave=Math.min(3,length*.035);
     K.path(c,{points:[[r-2,0],[length*.29,0],[length*.41,-wave],[length*.53,wave],
       [length*.66,-wave],[length*.78,wave],[length,0]],stroke:hot||C.amber,width:r<10?2.5:6});
     K.marker(c,{x:0,y:0,rx:r,fill:C.tealDk,stroke:hot||C.blueLt,width:r<10?1.5:3});
@@ -19,72 +19,97 @@
     if(r>=18)H.text(c,'−',x,y+12,{align:'center',color:hot||C.text});
     else K.path(c,{points:[[x-r*.4,y],[x+r*.4,y]],stroke:hot||C.text,width:1.5});
   }
+  // Arc length on an offset rounded rectangle, measured from the top midpoint.
+  // A fixed ordered set of slots spreads around the SAME convex grease piece.
+  function rimPoint(a,b,r,s){
+    const sign=s<0?-1:1,A=a-r,B=b-r;let d=Math.abs(s),x,y,nx,ny;
+    if(d<=A){x=d;y=-b;nx=0;ny=-1;}
+    else if((d-=A)<=Math.PI*r/2){const t=-Math.PI/2+d/r;x=A+r*Math.cos(t);y=-B+r*Math.sin(t);nx=Math.cos(t);ny=Math.sin(t);}
+    else if((d-=Math.PI*r/2)<=2*B){x=a;y=-B+d;nx=1;ny=0;}
+    else if((d-=2*B)<=Math.PI*r/2){const t=d/r;x=A+r*Math.cos(t);y=B+r*Math.sin(t);nx=Math.cos(t);ny=Math.sin(t);}
+    else {d-=Math.PI*r/2;x=A-d;y=b;nx=0;ny=1;}
+    return {x:x*sign,y,nx:nx*sign,ny};
+  }
+  function coatingSlots(x,y,p,scale=1,spacing=56){
+    const a=180-82*p,b=50+48*p,r=98*p,offset=24;
+    const step=spacing+(Math.PI*2*122/7-spacing)*p;
+    const slots=Array.from({length:7},(_,j)=>({...rimPoint(a+offset,b+offset,r+offset,(j-3)*step),length:110}));
+    // Stop normal rays before their common interior point. This keeps the
+    // wavy tails distinct while the corners round, as well as at the endpoints.
+    for(let i=0;i<7;i++)for(let j=i+1;j<7;j++){
+      const u=slots[i],v=slots[j],dx=v.x-u.x,dy=v.y-u.y,det=u.nx*v.ny-u.ny*v.nx;
+      if(Math.abs(det)>1e-8){
+        const du=(dx*v.ny-dy*v.nx)/det,dv=(dx*u.ny-dy*u.nx)/det;
+        if(du<0&&dv<0&&-du<u.length+12&&-dv<v.length+12){
+          if(-du>=-dv)u.length=Math.min(u.length,-du-16);
+          else v.length=Math.min(v.length,-dv-16);
+        }
+      }else if(u.nx*v.nx+u.ny*v.ny<-.99&&Math.abs(dx*u.ny-dy*u.nx)<12){
+        const gap=Math.hypot(dx,dy)/2-16;u.length=Math.min(u.length,gap);v.length=Math.min(v.length,gap);
+      }
+    }
+    return slots.map(q=>({x:x+q.x*scale,y:y+q.y*scale,angle:Math.atan2(-q.ny,-q.nx),length:q.length*scale}));
+  }
+  function greasePiece(c,x,y,p,scale,hot){
+    const a=(180-82*p)*scale,b=(50+48*p)*scale,r=98*p*scale;
+    K.box(c,{x:x-a,y:y-b,w:a*2,h:b*2,radius:r,fill:hot||OIL,stroke:p?hot||C.amber:null,width:2});
+    if(!p)K.path(c,{points:[[x-a,y-b],[x-a/2,y-b-3],[x,y-b],[x+a/2,y-b+3],[x+a,y-b]],stroke:hot||C.amber,width:3,smooth:true});
+  }
   function focus(c,o){H.part(c,o,'grease-edge','edge',hot=>
     K.box(c,{...FOCUS,radius:10,fill:null,stroke:hot||(o.clock>=13.8?C.dusk:C.amber),
-      alpha:o.clock>=13.8?.18:1,width:3}));}
+      strokeAlpha:o.clock>=13.8?.18:1,width:3}));}
   function edgeFocus(c,o){H.part(c,o,'grease-edge','edge',hot=>{
     K.box(c,{...FOCUS,radius:8,fill:WATER,stroke:hot||C.amber,width:2});
-    K.path(c,{points:[[714,458],[784,454],[784,504],[714,504]],closed:true,fill:hot||OIL,stroke:null});
-    K.path(c,{points:[[714,458],[784,454]],stroke:hot||C.amber,width:2});
-    [730,750,770].forEach(x=>molecule(c,x,449,Math.PI/2,43,4,hot));
+    K.path(c,{points:[[724,452],[794,448],[794,484],[724,484]],closed:true,fill:hot||OIL,stroke:null});
+    K.path(c,{points:[[724,452],[794,448]],stroke:hot||C.amber,width:2});
+    [738,762,786].forEach(x=>molecule(c,x,443,Math.PI/2,35,5,hot));
   });}
   function outer(c,o){
     const t=o.clock,soap=F.seg(t,1.6,2.6),rinse=F.seg(t,12.8,13.8);
     H.part(c,o,'plate','plate',hot=>{
-      K.path(c,{points:[[80,445],[145,500],[1135,500],[1200,445],[1218,470],
-        [1165,550],[115,550],[62,470]],closed:true,fill:hot||C.dusk,stroke:hot||C.blueLt,width:4});
-      K.path(c,{points:[[80,445],[145,500],[1135,500],[1200,445]],stroke:hot||C.blueLt,width:7});
+      K.marker(c,{x:640,y:579,rx:205,ry:12,fill:hot||C.tealDk});
+      K.marker(c,{x:640,y:434,rx:550,ry:153,fill:hot||C.dusk,stroke:hot||C.blueLt,width:3});
+      K.marker(c,{x:640,y:405,rx:550,ry:165,fill:hot||C.dusk,stroke:hot||C.blueLt,width:5});
+      K.marker(c,{x:640,y:394,rx:492,ry:119,fill:hot||H.mix(C.blueLt,C.ink,.38),stroke:hot||C.blueLt,width:3});
     });
     H.part(c,o,'water-band','water',hot=>{
-      K.path(c,{points:[[70,325],[145,380],[1080,380],[1135,360],[1200,320],[1243,360],
-        [1243,557],[1207,557],[1207,461],[1200,445],[1135,500],[145,500],[80,445]],
-        closed:true,fill:hot||WATER,stroke:null});
-      K.path(c,{points:[[70,325],[145,380],[1080,380],[1135,360],[1200,320],[1243,360]],stroke:hot||C.blue,width:4});
+      K.path(c,{points:[[100,370],[300,340],[960,340],[1080,350],[1140,370],
+        [1170,395],[1180,420],[1185,434],[1180,448],[1165,480],
+        [1140,495],[1110,505],
+        [960,500],[300,495],[100,460]],
+        closed:true,fill:hot||C.blue,alpha:.38,stroke:null});
+      K.path(c,{points:[[100,370],[300,340],[960,340],[1080,350],[1140,370],
+        [1170,395],[1180,420],[1185,434]],stroke:hot||C.blueLt,alpha:.55,width:3,smooth:true});
     });
     H.part(c,o,'water-current','flow',hot=>{
-      const p=F.seg(t,.6,1.6),q=M.moverPoint([[110,421],[390,473],[445,415],
-        [775,415],[840,470],[1125,420]],p,{ease:'linear'});
-      [0,1,2].forEach(j=>K.marker(c,{x:q[0]-j*24,y:q[1],rx:10-j*2,ry:6,fill:hot||C.blueLt}));
+      const p=F.seg(t,.6,1.6),q=M.moverPoint([[210,405],[390,405],[450,388],
+        [795,388],[855,405],[1060,405]],p,{ease:'linear'});
+      [0,1,2].forEach(j=>K.path(c,{points:[[q[0]-j*30-16,q[1]],[q[0]-j*30,q[1]]],stroke:hot||C.blueLt,width:5}));
     });
-    const sq=M.moverPoint([[340,322],[395,405],[470,414]],soap,{ease:'linear'});
+    const sq=M.moverPoint([[260,235],[395,405],[470,414]],soap,{ease:'linear'});
     H.part(c,o,'soap-drop','soap',hot=>K.marker(c,{x:sq[0],y:sq[1],rx:22+soap*30,
       ry:30-soap*20,fill:hot||C.tealLt}));
-    // Three touching tiles form one flat spot. The same tiles leave intact.
-    [0,1,2].forEach(i=>{
-      const home=[450+i*106.6667,440],q=M.moverPoint([[home[0]+53.3333,470],
-        [830+i*105,440],[940+i*120,i===2?404:440]],rinse,{ease:'linear'});
-      const contour=Array.from({length:96},(_,j)=>{
-        const a=j*Math.PI/48,cs=Math.cos(a),sn=Math.sin(a);
-        const rect=Math.min(53.3333/(Math.abs(cs)||1e-9),30/(Math.abs(sn)||1e-9));
-        const oval=1/Math.hypot(cs/49,sn/41);
-        return M.moverPoint([[q[0]+cs*rect,q[1]+sn*rect],
-          [q[0]+cs*oval,q[1]+sn*oval]],rinse,{ease:'linear'});
-      });
+    // Outside is the same event at dish scale: two retained tiles, then rings.
+    [0,1].forEach(i=>{
+      const q=M.moverPoint([[530+i*180,460],[820+i*180,420],[940+i*155,430]],rinse,{ease:'linear'});
+      q[0]+=i*M.moverPoint([[0,0],[70,0],[0,0]],rinse,{ease:'linear'})[0];
       H.part(c,o,'rinse-drop-'+(i+1),'grease',hot=>{
-        K.path(c,{points:contour,closed:true,fill:hot||OIL,stroke:null});
-        if(!rinse)K.path(c,{points:[[home[0],440],[home[0]+35,437],
-          [home[0]+70,443],[home[0]+106.6667,440]],stroke:hot||C.amber,width:3,smooth:true});
+        if(t<12.2){
+          const angles=Array.from({length:49},(_,j)=>(i?-.5:.5)*Math.PI+j*Math.PI/48);
+          const points=angles.map(a=>[620+180*Math.cos(a),460+30*Math.sin(a)]);
+          K.path(c,{points,closed:true,fill:hot||OIL,stroke:null});
+          K.path(c,{points,stroke:hot||C.amber,width:2});
+        }else greasePiece(c,...q,rinse,.5,hot);
       });
-      H.part(c,o,'outer-coating-'+(i+1),'molecules',hot=>{
-        for(let j=0;j<8;j++){
-          const startAngle=Math.atan2(-38,-45+j*90/7),wrap=F.seg(rinse,.3,1);
-          const angle=M.moverPoint([[startAngle,0],[-Math.PI/2+j*Math.PI/4,0]],wrap,{ease:'linear'})[0];
-          const cs=Math.cos(angle),sn=Math.sin(angle);
-          const rect=Math.min(53.3333/(Math.abs(cs)||1e-9),30/(Math.abs(sn)||1e-9));
-          const oval=1/Math.hypot(cs/49,sn/41);
-          const radius=M.moverPoint([[rect+8,0],[oval+8,0]],rinse,{ease:'linear'})[0];
-          const homeHead=[sq[0]+Math.cos(j*Math.PI/4)*19,sq[1]+Math.sin(j*Math.PI/4)*14];
-          const head=M.moverPoint([homeHead,[q[0]+cs*radius,q[1]+sn*radius]],soap,{ease:'linear'});
-          const target=M.moverPoint([[sq[0],sq[1]],q],soap,{ease:'linear'});
-          molecule(c,...head,Math.atan2(target[1]-head[1],target[0]-head[0]),20+rinse*22,5,hot);
-        }
+      if(t>=12.2)H.part(c,o,'outer-coating-'+(i+1),'molecules',hot=>{
+        for(const m of coatingSlots(...q,rinse,.5,50))molecule(c,m.x,m.y,m.angle,m.length,9,hot);
       });
     });
     focus(c,o);
-    H.part(c,o,'water-name','label',hot=>H.text(c,'water',175,414,{color:hot||C.text}));
-    H.part(c,o,'soap-name','label',hot=>H.text(c,'soap',sq[0]+76,sq[1]-20,{color:hot||C.text}));
-    H.part(c,o,'grease-name','label',hot=>H.text(c,rinse>0?'clean plate':'grease',610,rinse>0?548:493,
-      {align:'center',color:hot||C.text}));
+    H.part(c,o,'water-name','label',hot=>H.text(c,'water',210,462,{color:hot||C.text}));
+    H.part(c,o,'soap-name','label',hot=>H.text(c,'soap',sq[0],sq[1]-55,{align:'center',color:hot||C.text}));
+    H.part(c,o,'grease-name','label',hot=>H.text(c,rinse>0?'clean plate':'grease',rinse>0?610:850,rinse>0?555:478,
+      {align:rinse>0?'center':'left',color:hot||C.text}));
   }
   function inside(c,o){
     const t=F.clamp(o.clock,3.2,12.2),lift=F.seg(t,9.2,10.2),firstFlow=F.seg(t,10.2,11.2),second=F.seg(t,11.2,12.2);
@@ -94,57 +119,38 @@
       K.path(c,{points:[[60,552],[1220,552]],stroke:hot||C.blueLt,width:4});
     });
     H.part(c,o,'inner-grease','grease',hot=>{
-      const left=[[60,460],[135,454],[210,461],[285,451],[360,459],[435,452],[510,452]];
-      const right=[[1110,452],[1165,457],[1220,451]];
-      for(const points of [left,right]){
+      const left=[[60,460],[135,454],[210,461],[285,452],[300,452]];
+      const middle=[[660,452],[740,457],[820,452]],right=[[1180,452],[1200,457],[1220,451]];
+      for(const points of [left,middle,right]){
         K.path(c,{points:[...points,[points.at(-1)[0],552],[points[0][0],552]],closed:true,fill:hot||OIL,stroke:null});
         K.path(c,{points,stroke:hot||C.amber,width:3,smooth:true});
       }
     });
-    H.part(c,o,'waiting-micelle','molecules',hot=>{
-      for(let j=0;j<8;j++){const a=j*Math.PI/4;
-        molecule(c,1180+Math.cos(a)*27,240+Math.sin(a)*27,a+Math.PI,25,8,hot);}
-    });
-    H.part(c,o,'reference-molecule','molecule',hot=>molecule(c,680,184,2.2,120,20,hot));
-    H.part(c,o,'head-name','label',hot=>H.text(c,'head: drawn to water',635,196,{align:'right',color:hot||C.text}));
-    H.part(c,o,'tail-name','label',hot=>H.text(c,'tail: drawn to oil',575,260,{align:'right',color:hot||C.text}));
+    H.part(c,o,'reference-molecule','molecule',hot=>molecule(c,740,184,2.7,120,20,hot));
+    H.part(c,o,'head-name','label',hot=>H.text(c,'head: drawn to water',620,196,{align:'right',color:hot||C.text}));
+    H.part(c,o,'tail-name','label',hot=>H.text(c,'tail: drawn to oil',560,255,{align:'right',color:hot||C.text}));
     H.part(c,o,'molecule-leaders','leader',hot=>{
-      K.path(c,{points:[[640,183],[656,183]],stroke:hot||C.textDim,width:2});
-      K.path(c,{points:[[617,264],[583,264]],stroke:hot||C.textDim,width:2});
+      K.path(c,{points:[[625,184],[719,184]],stroke:hot||C.textDim,width:2});
+      K.path(c,{points:[[565,244],[631,235]],stroke:hot||C.textDim,width:2});
     });
-    const scrub=M.moverPoint([[530,548],[790,548],[1070,548]],(lift+second)/2,{ease:'linear'});
+    const scrub=M.moverPoint([[340,548],[660,548],[1100,548]],(lift+second)/2,{ease:'linear'});
     H.part(c,o,'rinse-arrow','flow',hot=>K.path(c,{points:[[925,183],[1185,183],
       [1165,168],[1185,183],[1165,198]],stroke:hot||(t>=10.2?C.amber:C.textDim),width:5}));
     for(let i=0;i<2;i++){
-      const release=i?second:lift,home=[660+i*300,502];
-      const peel=F.seg(release,0,.55),wrap=F.seg(release,.55,1);
-      const q=i?M.moverPoint([home,[1040,395]],peel,{ease:'linear'}):
-        (t<10.2?M.moverPoint([home,[660,395]],peel,{ease:'linear'}):
-          M.moverPoint([[660,395],[770,340]],firstFlow,{ease:'linear'}));
-      // Polar contours keep tails within the same convex piece as it rounds.
-      // Initial tiles meet with no gap or seam: the plate supports a layer.
-      const contour=Array.from({length:96},(_,j)=>{
-        const a=j*Math.PI/48,cs=Math.cos(a),sn=Math.sin(a);
-        const radius=Math.min(150/(Math.abs(cs)||1e-9),50/(Math.abs(sn)||1e-9));
-        return M.moverPoint([[q[0]+cs*radius,q[1]+sn*radius],
-          [q[0]+cs*98,q[1]+sn*98]],release,{ease:'linear'});
-      });
+      const release=i?F.clamp(second*10):lift,home=[480+i*520,502];
+      // Round the second piece at release, then carry its radial coating intact.
+      const q=i?[1000+60*second,502-90*release-17*second]:
+        (t<10.2?M.moverPoint([home,[480,410]],release,{ease:'linear'}):
+          M.moverPoint([[480,410],[540,410]],firstFlow,{ease:'linear'}));
       H.part(c,o,'inner-drop-'+(i+1),'grease',hot=>{
-        K.path(c,{points:contour,closed:true,fill:hot||OIL,stroke:null});
-        if(release>0)K.path(c,{points:contour,closed:true,stroke:hot||C.amber,width:2});
-        else K.path(c,{points:[[home[0]-150,452],[home[0]-75,449],[home[0],452],
-          [home[0]+75,455],[home[0]+150,452]],stroke:hot||C.amber,width:3,smooth:true});
+        greasePiece(c,...q,release,1,hot);
       });
-      for(let j=0;j<8;j++){
-        const topX=-136+j*272/7,startAngle=Math.atan2(-74,topX),endAngle=-Math.PI/2+j*Math.PI/4;
-        const a=M.moverPoint([[startAngle,0],[endAngle,0]],wrap,{ease:'linear'})[0];
-        const cs=Math.cos(a),sn=Math.sin(a),radius=Math.min(150/(Math.abs(cs)||1e-9),50/(Math.abs(sn)||1e-9));
-        const r=M.moverPoint([[radius+24,0],[122,0]],release,{ease:'linear'})[0];
-        const target=[q[0]+cs*r,q[1]+sn*r],traveler=[1,3,5].indexOf(j),n=i*3+traveler;
-        const p=traveler<0?1:F.seg(t,3.2+n,4.2+n),initial=traveler<0?target:[85+n*184,337];
+      const slots=coatingSlots(...q,release);
+      for(let j=0;j<7;j++){
+        const m=slots[j],target=[m.x,m.y],traveler=[1,3,5].indexOf(j),n=i*3+traveler;
+        const p=traveler<0?1:F.seg(t,3.2+n,4.2+n),initial=traveler<0?target:[home[0]+(j-3)*56,302];
         const point=M.moverPoint([initial,target],p,{ease:'linear'});
-        const angle=M.moverPoint([[0,0],[a+Math.PI,0]],p,{ease:'linear'})[0];
-        H.part(c,o,'molecule-'+(i*8+j+1),'molecule',hot=>molecule(c,...point,angle,110,20,hot));
+        H.part(c,o,'molecule-'+(i*7+j+1),'molecule',hot=>molecule(c,...point,m.angle,m.length,19,hot));
       }
     }
     H.part(c,o,'scrub','scrub',hot=>K.path(c,{points:[[scrub[0]-38,scrub[1]],
