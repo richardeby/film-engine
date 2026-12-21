@@ -389,6 +389,7 @@
     'explain/pieces/earth/weather-climate.js',
     'explain/pieces/earth/polar-vortex.js',
     'explain/pieces/earth/snowflake.js',
+    'explain/pieces/earth/sleet-freezing-rain.js',
     'explain/pieces/math/_helpers.js',
     'explain/pieces/math/number-sets.js',
     'explain/pieces/math/number-line.js',

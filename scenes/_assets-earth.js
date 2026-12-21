@@ -26,7 +26,10 @@
     ['earthPolarVortex','',0,null,.5],
     ['earthSnowflake','',0,null,1],
     ['earthSnowflake','',0,null,0],
-    ['earthSnowflake','',0,null,.5]
+    ['earthSnowflake','',0,null,.5],
+    ['earthSleetFreezingRain','',0,null,1], // Attached result tags on pellets and two clear branch coats.
+    ['earthSleetFreezingRain','',0,null,0], // Matching branches, flakes and attached temperature tags.
+    ['earthSleetFreezingRain','',0,null,.5] // Refrozen pellet and liquid with attached full-size tags.
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,
