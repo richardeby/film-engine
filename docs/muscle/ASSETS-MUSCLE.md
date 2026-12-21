@@ -314,3 +314,47 @@ Implemented for every piece in this pack. The ordinary drawing path is unchanged
 Use the existing options argument: `only: ['fibre']`, `except: ['fibre']`, or `parts: {'fibre': {dx: 120, dy: -30, scale: 1.2, alpha: .7, p: 1, highlight: true}}`. Options are resolved by the shared parts service, and parent transforms/fades include descendants. Query the exact view with `EXPLAIN.parts.capture(ctx => EXPLAIN.muscleHierarchy.draw(ctx, ...args))`; IDs and bounds reflect that view's optional objects. See [PARTS.md](../../PARTS.md) for pivots, rotation and independent builds. Explicit data IDs are preferred; repeated identical elements use deterministic suffixes.
 
 Review: [scene](../../scenes/_parts-muscle.js), [nine stills](../../assets/muscle/parts.json), [scoped inventory](../../review/parts-index-a.json), [survey](../../review/parts-survey-a.json). Each of three examples has an outline, explosion and 1.6× pull-out beside a source faded to 35%. Node checks prove command parity, finite geometry, ownership and control behavior; browser pixels, font appearance and artistic review remain pending. Outlines are measured envelopes, not pixel segmentation. Existing anatomical, feather-vane and portal clips can constrain a moved subpart; move the enclosing structure to carry its clip. Continuous illustrated surfaces are retained as one part. No parts-kit clip fallback is used.
+
+
+## 9. Why do we get goosebumps?
+
+`EXPLAIN.muscleGoosebumps.draw(ctx, V, {p:1, labels:true})` supplies a 16-second
+Zoom page through the shared page kit and direct motion zoom. `phase` optionally
+sets the normalized clock; `p` defaults to one. No other muscle piece is called.
+This is smooth muscle in skin, drawn without stripes.
+
+A gently curved forearm spans the drawing, about 260-280 design pixels deep,
+with eight 104-pixel hairs, 5-pixel strokes and 44-by-20-pixel raised mounds.
+The palette-mixed skin is neutral tan. Cold air moves at 0.6-2 seconds; the
+camera enters the first hair at 2-2.6. Its inside fills the drawing without an
+outlined container: air above a horizontal surface, a 40-pixel outer skin layer,
+and deeper skin below. A 50-pixel follicle tube descends down and left; its
+partway-down bulge joins a smooth 40-pixel muscle to an anchor 40 pixels below
+the surface. A nerve enters from the lower edge and ends on that muscle.
+
+A 90-pixel signal follows the nerve at 2.6-4, then three separated messenger
+marks leave the ending at 4-5. Norepinephrine sits immediately above the dots
+with a leader under 60 pixels. At 5-7.6 one coupled pull shortens the band by
+about a quarter and thickens it to 58 pixels, swings the follicle and its
+200-pixel exposed shaft from 28 to 84 degrees, and raises the 104-pixel-wide
+surface mound. The local result holds for 0.6 seconds. The camera returns at
+8.2-8.8 to hair 1, already raised. One travelling wave lifts the other seven
+hairs and their own bumps at 8.8-13, then the finished arm holds to 16.
+
+Parts: `forearm`; `cold-air`; `hair-1` through `hair-8`; `bump-1` through
+`bump-8`; `skin-patch` during the camera trip; `skin-section`;
+`outer-skin-layer`; `skin-surface`; `tiny-muscle`; `follicle`; `inside-hair`;
+`inside-bump`; `sympathetic-nerve`; `messenger-1` through `messenger-3`;
+`hair-name`; `surface-name`; `muscle-name`; `nerve-name`; `messenger-name`;
+the short `hair-link`, `surface-link`, `muscle-link`, `nerve-link` and
+`messenger-link` leaders; and shared `title`, `stage`, `note`. The signal in
+flight is transient and is not an advertised part. Inside parts belong to the
+close-up; the outside forearm and its row belong to the opening and final view.
+
+Showcase frames 16, 17 and 18 are p=1, p=0 and p=0.5. A film can use the complete
+draw call at any mapped view, seek its clock, or select native named parts.
+Dimensions, angles, counts, magnification, thickness and timing are schematic;
+they are not anatomical measurements. Hair length stays fixed, bumps occur only
+at hair bases, and the left-to-right order is teaching sequence rather than
+signals travelling between follicles. Raised fur's insulation applies to furry
+animals. No other muscle piece or private page or motion helper is used.

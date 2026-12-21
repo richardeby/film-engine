@@ -236,3 +236,47 @@ establish biological accuracy of a replacement dataset.
   recruitment ordering and release-to-contraction ordering.
 - No final acceptance is recorded. No narrated film, voice, soundtrack or exported
   clip was created.
+
+
+## Why do we get goosebumps?
+
+### Bibliography for this page
+
+All sources below were opened on 21 December 2026.
+
+- [G-HF] StatPearls, Anatomy, Hair Follicle, updated 22 June 2024; read 21 December 2026: //www.ncbi.nlm.nih.gov/books/NBK470321/
+- [G-SK] StatPearls, Anatomy, Skin (Integument), updated 17 October 2022; read 21 December 2026: //www.ncbi.nlm.nih.gov/books/NBK441980/
+- [G-OS5] OpenStax Anatomy and Physiology 2e, 5.2 Accessory Structures of the Skin, 20 April 2022; read 21 December 2026: //openstax.org/books/anatomy-and-physiology-2e/pages/5-2-accessory-structures-of-the-skin
+- [G-OS15] OpenStax Anatomy and Physiology 2e, 15.1 Divisions of the Autonomic Nervous System, 20 April 2022; read 21 December 2026: //openstax.org/books/anatomy-and-physiology-2e/pages/15-1-divisions-of-the-autonomic-nervous-system
+- [G-CE] Shwartz and colleagues, Cell, July 2020, full author manuscript; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC7540726/
+- [G-NIH] NIH Research Matters, What goosebumps are for, 28 July 2020; read 21 December 2026: //www.nih.gov/news-events/nih-research-matters/what-goosebumps-are
+- [G-HH] Harvard Health Publishing, 2 October 2020; read 21 December 2026: //www.harvardhealth.org/blog/wondering-about-goosebumps-of-course-you-are-2020080320688
+- [G-BK] Benedek and Kaernbach, Biological Psychology, 2011; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC3061318/
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| G001 | Each hair follicle has a tiny smooth muscle, the arrector pili. | G-HF, G-OS5 and G-CE. One smooth, unstriped band per depicted follicle; this is not skeletal muscle. |
+| G002 | The muscle joins the follicle's bulge partway down to an angled upper attachment just below the skin surface. | G-HF, supported by G-CE. The long follicle tube continues below the attachment; no attachment to the exposed hair or bottom bulb. |
+| G003 | Cold, fear or strong emotion can raise activity in sympathetic nerves, the fight-or-flight system. | G-CE, G-SK, G-OS5 and G-HH. The drawing selects cold only; triggers are not a measurement of emotional intensity. |
+| G004 | These nerves release the chemical messenger norepinephrine. | G-OS15's general sympathetic-nerve rule, with skin measurements in G-CE and the messenger description in G-NIH. No receptor-specific claim; no circulating hormone route. |
+| G005 | The muscle contracts, pulling the hair upright and raising the skin around its base into a bump. | G-HF, G-CE, G-OS5 and G-HH. Contraction, follicle rotation and skin lift are one coupled mechanical pull. |
+| G006 | This response is called piloerection. | G-CE and G-HF. The term is in the prose only. |
+| G007 | Raised hair traps an insulating layer of air in animals with thick fur. | G-CE and G-OS5. The bottom note names furry animals; no warmth benefit is assigned to the bare forearm. |
+| G008 | Raised fur can make an animal look bigger. | G-HH, with the frightened-cat example in G-OS5. Text context only; no animal appears in the drawing. |
+| G009 | Goosebumps give people little or no warmth. | G-NIH and G-CE, 2020. Neither supplies a measured human heat-saving number. |
+| G010 | Strong music or film moments can trigger goosebumps in some people; a 2011 study filmed visible goosebumps in 40% of 50 participants hearing music and film audio. | G-BK, 2011, one study in Austria and Germany. Filmed skin response, not self-reported chills; not a population prevalence or a measure of how strongly people feel. |
+| G011 | A 2020 study found that the same nerve and muscle also steer hair-growth stem cells in mice. | G-CE, with G-NIH reporting the same study. The animal qualification is essential; no cold or hair-growth test in people. |
+| G012 | Mice kept at 5 degrees Celsius produced new hair in under two weeks. | G-CE, 2020; nine mice per condition, with thermoneutral controls at 30 degrees Celsius. Study context only, never the short response shown on screen. |
+| G013 | The immediate response changes hair angle, not hair length. | G005 contrasted with the separate longer mouse experiment in G011-G012. The drawing retains each hair's exact length. |
+| G014 | Schematic, not to scale: one hair and muscle stand for many; bumps are only at hair bases. | G-HF and G-SK locate the muscles where hair follicles occur. Counts, distances, dot sizes and left-to-right timing are teaching choices, not measurements. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| A deep, gently curved bare forearm and eight low hairs start calm; cold air waits at the left. | The arm never trembles. Eight is an illustration count; each fixed-length hair has its own flat bump spot. |
+| A single direct camera trip fills the drawing with air above a skin surface, a thin outer layer, deeper skin, one descending follicle, one smooth band and a nerve. | Camera travel is 0.6 seconds each way. The muscle is unstriped and attaches below the surface, partway down the follicle. |
+| One labelled signal follows the nerve, then three spaced messenger dots leave its ending. | Amber marks the active signal and messenger release; no blood vessel or gland is drawn. The nearby name has a short leader; the dots remain separate. Dot count and travel distance are schematic, with no claim about receptors. |
+| The attached muscle shortens and thickens, the follicle and fixed-length hair turn upright, and skin rises at its base in the same beat. | One mechanical assembly explains the pull; a broad coral mound makes the local lift readable. Amber marks contraction; coral marks only raised skin. No hair grows. |
+| The camera returns to the same hair in the row, then one wave lifts the other hairs and their own bumps. | The shown hair is already raised on return. Neighbouring starts are staggered; the travelling wave does not mean follicles transmit signals to one another. |
+| Sixteen seconds with a calm final hold at 13-16 seconds. | Time is compressed for teaching. Shared title, stage and bottom note obey labels:false; depicted names remain visible. The finished picture is the arm with upright hairs and bumps at their bases. |

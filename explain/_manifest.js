@@ -282,6 +282,7 @@
     'explain/pieces/muscle/hypertrophy.js',
     'explain/pieces/muscle/protein-synthesis.js',
     'explain/pieces/muscle/soreness-adaptation.js',
+    'explain/pieces/muscle/goosebumps.js',
     'explain/pieces/vegan/_helpers.js',
     'explain/pieces/vegan/plant-protein.js',
     'explain/pieces/vegan/vitamin-b12.js',
