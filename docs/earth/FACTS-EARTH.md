@@ -270,3 +270,50 @@ specific averaging period. Additional data would be needed for those topics.
 | Cloud temperature and humid air | Approximately −15 °C (5 °F) is a cloud condition suited to a large thin star. The humidity line lights once as shared conditions change; no numerical humidity is claimed. |
 | Similar branches, no connecting signals | Six arms meet shared conditions at the same moments. Small fixed variations avoid exact mirrored copies; irregular forms predominate in nature. |
 | Pale translucent shape and final hold | A flat face-on ideal star explains growth; natural size, shape, water supply and growth time are not represented by drawing dimensions or sixteen-second playback. |
+
+
+## What is the difference between sleet and freezing rain?
+
+### Bibliography for this page
+
+- [I-NSSL] NOAA NSSL, Winter Weather Types, undated; read 20 December 2026: //www.nssl.noaa.gov/education/svrwx101/winter/types/
+- [I-LOUISVILLE] NWS Louisville, Determining Winter Precipitation Type, undated; read 20 December 2026: //www.weather.gov/lmk/winter-precip
+- [I-AMARILLO] NWS Amarillo, Winter Precipitation Types, undated; read 20 December 2026: //www.weather.gov/ama/WinterPrecipTypes
+- [I-LWX] NWS Baltimore/Washington, Advanced Winter Weather Course, winter 2026-27; read 20 December 2026: //www.weather.gov/media/lwx/skywarn/Winter%20Weather%202026.pdf
+- [I-NWSI] NWS Instruction 10-513, 6 November 2024, Appendix B; read 20 December 2026: //www.weather.gov/media/directives/010_pdfs/pd01005013curr.pdf
+- [I-PELLETS] AMS Glossary, Ice pellets, 11 July 2016; read 20 December 2026: //glossary.ametsoc.org/wiki/Ice_pellets/
+- [I-FWD] NWS Fort Worth, event 23-26 January 2026, sounding 24 January 2026; page undated; read 20 December 2026: //www.weather.gov/fwd/january2026
+- [I-JETSTREAM] NOAA JetStream, Skew-T samples, updated 24 May 2023; read 20 December 2026: //www.noaa.gov/jetstream/upperair/skewt_samples
+- [I-RADIAL] NWS Service Change Notice 26-73, 13 August 2026; implementation on or about 1 October 2026; read 20 December 2026: //www.weather.gov/media/notification/pdf_2026/scn26-73_standardize_to_radial_ice_measurements.pdf
+- [I-SLEET] AMS Glossary, Sleet, undated; read 20 December 2026: //glossary.ametsoc.org/wiki/Sleet/
+- [I-UK] UK Met Office, Sleet, undated, non-US source; read 20 December 2026: //weather.metoffice.gov.uk/learn-about/weather/types-of-weather/snow/sleet
+- [I-RAIN] AMS Glossary, Freezing rain, 28 April 2025; read 20 December 2026: //glossary.ametsoc.org/wiki/Freezing_rain/
+- [I-GLAZE] AMS Glossary, Glaze, undated; read 20 December 2026: //glossary.ametsoc.org/wiki/Glaze/
+- [I-ILX] NWS Lincoln, Winter Precipitation Types, undated; read 20 December 2026: //www.weather.gov/ilx/swop-wintertopics
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| I001 | Both usually start as snow that melts partly or fully in above-freezing air aloft. | [I-NSSL], [I-LOUISVILLE], [I-AMARILLO]. The two copies use identical snowflakes, melting onset and warm peak. The warm layer never reaches the ground. |
+| I002 | Deep below-freezing air near the ground can refreeze melted drops into sleet before landing. | [I-NSSL], [I-LOUISVILLE], [I-FWD]. Fully melted drops can also refreeze; the Fort Worth example supports this controlled picture. Real outcomes also depend on warmth, depth and particle size. |
+| I003 | A shallow cold layer leaves drops liquid but below freezing: supercooled. They freeze on contact with cold surfaces as freezing rain. | [I-NSSL], [I-LOUISVILLE], [I-RAIN]. The right drop remains liquid until it reaches the cold branch. Below 0 degrees Celsius means below freezing, not necessarily already solid. |
+| I004 | Glaze is generally clear and smooth; it can thicken more underneath a branch. | [I-GLAZE], [I-ILX]. Water spreads into a continuous coat before setting; no separate beads are attached. |
+| I005 | NWS rules of thumb: partial melting when a warm-layer peak is typically about 1-3 degrees Celsius (34-38 degrees Fahrenheit) and the layer is under about 2,000 feet thick; above about 3 degrees Celsius flakes typically melt completely. | [I-AMARILLO], undated; [I-LWX], winter 2026-27. These are forecasting guides, not universal cutoffs. Other warm-layer depths and particle sizes can change melting. |
+| I006 | Sleet pellets are transparent or translucent and usually bounce on hard ground. NWS gives 0.25 inch or less; AMS gives under 5 millimetres. | [I-NWSI], 6 November 2024; [I-PELLETS], 11 July 2016. About 5 mm is an approximate description, not an exact conversion of 0.25 inch. Pale glassy pellets are enlarged independently of the layers. |
+| I007 | Example sleet soundings have cold layers about 2,000-3,000 feet deep. | [I-FWD], 24 January 2026: about 2,000-3,000 feet; [I-JETSTREAM], updated 24 May 2023: about 3,000 feet. These are single soundings, never a minimum depth or general rule. No physical depth ruler is drawn. |
+| I008 | Since about October 2026, NWS forecasts, measures and reports radial ice thickness around a branch or wire. | [I-RADIAL], 13 August 2026: implementation on or about 1 October 2026; [I-LWX], winter 2026-27. Radial thickness is around an exposed cylindrical object. No ice threshold or conversion to a flat surface is given. |
+| I009 | US sleet means ice pellets; British and some colloquial US usage means mixed rain and snow. | [I-SLEET]; [I-UK], explicitly non-US. The Met Office notes no internationally agreed definition. This page uses the US meaning. |
+| I010 | Freezing rain is unfrozen while falling. Warm-layer depth and warmth also matter. | [I-RAIN], [I-LOUISVILLE], [I-AMARILLO]. The cold layer is the controlled setting here; that is not the complete forecast decision. The melting region and its peak stay aligned while its lower boundary changes with the cold layer. |
+| I011 | Storms can change precipitation type as the layers shift; these are two moments, not two kinds of storm. | [I-FWD], [I-LOUISVILLE]. A comparison shows possible profiles without claiming two permanently distinct storm categories. |
+| I012 | A sounding traces temperature with height; each example crosses freezing twice. | [I-LOUISVILLE], [I-JETSTREAM], [I-ILX]. Both traces are cold aloft, warm in the middle and cold at ground level; only the lower crossing differs. A dashed 0 degrees Celsius reference has no temperature spacing or height units. |
+| I013 | Elevated cold objects can glaze while warmer ground stays wet. | [I-LOUISVILLE], [I-JETSTREAM]. The branch receives glaze, with no ground icing or road-temperature rule shown. |
+| I014 | Schematic: layer heights, particles and sixteen-second timing are not to scale; identical starting flakes and melting conditions isolate the surface cold layer. | [I001-I004], [I010-I012]. A second particle repeats deposition; particle counts, colors and drawing dimensions encode no snowfall amount, ice amount, speed or measured temperature. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Matched columns on one ground and height scale | One changed setting is cold-layer depth near the ground. The top freezing crossing, warm peak and initial melting match; moving the lower crossing necessarily changes the base of the above-freezing region. Heights have no numerical scale. |
+| Blue cold regions and muted warm region aloft | The two traces cross a dashed 0 degrees Celsius reference twice. The warm region is always elevated. Colors express categories rather than measured temperatures. |
+| Water shapes and one-line temperature tags | The first flake melts into a drop; the left drop refreezes while falling, the right remains liquid below freezing until contact. Single-line 36-pixel tags use full-width type on dark backings, joined by short touching links to the actual water contours. They follow rebound and coat spreading, becoming ice pellet and glaze at contact. B uses liquid <0°C when it fits, otherwise below 0 °C; stage 3 states that B stays liquid. Dim unbacked cold and warm band captions stay at least 20 design pixels from tag backings. Temperature tags remain entirely in the matching air band. Amber marks temperature changes. All parts are present from the opening in their initial states. |
+| Pale round pellets and continuous branch coats | Matching elevated branches are present in both columns. The first solid pellet rebounds from the left branch and the next from the ground, collecting separately like grit. Liquid spreads around the right branch as a translucent cyan sleeve with an underside bulge; the next drop adds a visible outer layer. The branch remains visible through the ice and the ground has no puddle. Coral outlines only the first coat during contact and spreading. Particle diameters, bounce heights and coat thicknesses are schematic. |
+| Calm opening, causal movement, final hold | Shared comparison timing begins at 0.6 seconds. Bounce and spreading take 1.2 seconds per arrival. The completed pellets and branch coats remain from 13.6 to 16 seconds. Sixteen seconds is teaching time, not a physical fall speed. |

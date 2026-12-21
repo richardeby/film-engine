@@ -20,5 +20,8 @@
   {"frame":18,"label":"Polar vortex: upper ring slowing and moving off the pole"},
   {"frame": 19, "label": "Snowflake: one branched six-armed ice crystal grown from vapor"},
   {"frame": 20, "label": "Snowflake: supercooled cloud droplet on a dust speck"},
-  {"frame": 21, "label": "Snowflake: corners reach moist air and grow into six arms"}
+  {"frame": 21, "label": "Snowflake: corners reach moist air and grow into six arms"},
+  {"frame":22,"label":"Sleet and freezing rain: attached ice pellet and glaze tags beside ground pellets and two branch coats"},
+  {"frame":23,"label":"Sleet and freezing rain: identical branches and snowflakes with attached temperatures above deep and shallow cold layers"},
+  {"frame":24,"label":"Sleet and freezing rain: a solid pellet versus a liquid drop with attached full-size single-line tags"}
 ]
