@@ -95,3 +95,16 @@ One invented applicant under one state's law simplifies the flow. The GDPR tiles
 The fixed fact ledger supplies every claim and invented example. Its bibliography and general conventions occupy lines 5-33. Each piece header cites its own row range and bibliographic abbreviations. Geometry and command checks do not establish browser appearance or artistic acceptance.
 
 Regenerate the index with `node --expose-internals tools/check_camera_node.mjs --build-library`. These pieces power the AI in hiring pages of the explain encyclopedia, which fits one view across each drawing and checks labelled frames at phone width.
+
+
+## Cover letters and AI: aihCoverLetters
+
+Flow, 16 seconds, using the shared page kit and mechanism mover. A film scene can seek the full before, middle or finished state with p, or animate the shared phase clock. It needs only the existing pack and shared components. Title, stage and note honor labels:false.
+
+Persistent parts: title, stage, note; applicant and applicant-name; desk; letter; clock and time-name; ai-button and button-name; profile and profile-name; employer and employer-name; callback and callback-name; tailoring-channel and tailoring-name; history-channel and history-name. The three letter copies and callback glow are transient shared motion ink and have no advertised part IDs. The year is inside the tool label.
+
+At zero the entire system is calm and present. The two tool sheets are thin, dim, closed strips in the output tray touching the button, without visible finished-letter lines. The larger applicant, original letter, profile, employer and callback use more of the frame height. The clock sweeps, then tailoring strokes light; a letter copy travels to the employer and the callback glows. The button lights, then the clock shortens to a click. From 7.4 to 8.5 seconds, the first sheet slides out and opens into a tailored letter beside the original. From 8.5 to 9.6 seconds, the second does the same, with different line lengths. The two settled letters remain separate and varied. The tailoring band narrows in coral, then work history broadens in amber.
+
+Before 11.6 seconds the bottom note names the platform, short online jobs and 2023. During the final beat that same note becomes One freelancing platform, 2023. Hiring held level. A wider font uses One platform, 2023. Hiring held level. No result is stated before its beat and no separate floating result label remains. The final hold runs from 13.4 to 16 seconds. The signal widths and clock are schematic, not measurements or reading time. Only some letters came from the tool.
+
+The scene concerns one large international freelancing platform, short online coding and marketing jobs, 2023. Findings only. Hiring held level means no measurable change over about six months, not proof of an exactly constant count. Source keys and claims are in this page's own bibliography and C001-C012 ledger rows. Showcase frames 6, 7 and 8 are p=1, p=0 and p=0.5; earlier frames delegate unchanged.

@@ -223,3 +223,45 @@ Each URL below was opened on 2026-12-11. These lines are for checking the source
 - AIVIA: https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=4015&ChapterID=68
 - PA804: https://www.ilga.gov/legislation/publicacts/fulltext.asp?Name=103-0804
 - UG: https://www.law.cornell.edu/cfr/text/29/1607.4
+
+
+## Do cover letters still matter now that AI writes them?
+
+### Bibliography for this page
+
+Sources below were opened on 21 December 2026 for the research sheet. The two field analyses concern the same platform; their periods and measures differ. Both remain working papers. The journal experiment is an artificial screening exercise.
+
+- [CL-S73] Michael Spence, Job Market Signaling, Quarterly Journal of Economics 87(3), 355-374, 1 August 1973; read 21 December 2026: //academic.oup.com/qje/article/87/3/355/1909092
+- [CL-F73] Spence, full 1973 paper, course-hosted JSTOR copy; read 21 December 2026: //www.sfu.ca/~allen/Spence.pdf
+- [CL-C26] Jingyi Cui, Gabriel Dias and Justin Ye, Signaling in the Age of AI: Evidence from Cover Letters, working paper version 3, 10 November 2026; read 21 December 2026: //arxiv.org/html/2509.25054v3
+- [CL-G25] Anais Galdin and Jesse Silbert, Making Talk Cheap: Generative AI and Labor Market Signaling, working paper version 1, 11 November 2025; read 21 December 2026: //arxiv.org/html/2511.08785v1
+- [CL-T26] Tuck School of Business, study account, 5 January 2026; read 21 December 2026: //tuck.dartmouth.edu/news/articles/what-happens-to-hiring-when-ai-writes-job-applications
+- [CL-J26] Bo Cowgill, Pablo Hernandez-Lagos and Catherine Langburd Wright, Management Science 72(12), 10710-10730, December 2026, published abstract via Crossref; read 21 December 2026: //api.crossref.org/works/10.1287/mnsc.2024.07027
+- [CL-I26] Cowgill, Hernandez-Lagos and Langburd Wright, IZA discussion paper 18442, March 2026, full text; read 21 December 2026: //docs.iza.org/dp18442.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| C001 | Spence (1973): a signal separates applicants only if it costs the less able more. | [CL-S73], [CL-F73]. The original condition is a cost negatively correlated with productive capability. This is the theory, not a claim that letter quality equals ability. |
+| C002 | On one large international freelancing platform, tailoring a letter to a job took effort and tailored letters predicted callbacks before AI writing tools. | [CL-C26], [CL-G25]. Separate field analyses, same platform, different periods and measures. The callback is a private employer message, not a hire. |
+| C003 | In April 2023 the platform added a one-click AI letter writer for paid members. | [CL-C26], [CL-G25]. The papers differ by one day, so only month and year are used. Applicants could edit before sending; people made the hiring choices. |
+| C004 | Tailoring counted far less with employers afterward, in two separate studies of that platform. | [CL-C26], [CL-G25]. Direction supported by both; exact effect sizes deliberately omitted. The studies use different time windows, with broader chatbot access preceding the platform tool. The channel narrows schematically and never vanishes. |
+| C005 | One study found employers leaned more on ratings from past clients and work history. | [CL-C26]. Reputation's link with callbacks grew. No numerical rise or universal rule is claimed. |
+| C006 | Overall interviews, hiring and wages showed no measurable change over about six months. | [CL-C26], preliminary aggregate findings. Lack of a measurable change does not prove an exactly constant count or no effect beyond that window. |
+| C007 | Galdin and Silbert's November 2025 working-paper model simulates a world where letters carry no signal at all: the most able fifth is hired 19% less often, the least able fifth 14% more. | [CL-G25], [CL-T26]. Simulation from pre-chatbot estimates, not an observed redistribution. These two numbers occur in text only. |
+| C008 | Cowgill and others, Management Science, December 2026: an online experiment found chatbot-written pitches harder to screen overall, but screening improved for writers from non-English-speaking countries. | [CL-J26], [CL-I26]. Published in a journal. Evaluators were told which pitches had chatbot help; an artificial exercise, not measured hiring on the freelancing platform. No numerical error rate is used. |
+| C009 | Letters remain varied, and only some came from the one-click tool. | [CL-C26], [CL-G25]. The spread of customization grew after chatbots. Three illustrated letters are schematic examples, not a tool-use share or measured distribution. Different line patterns stand for different wording. |
+| C010 | One large international freelancing platform, short online coding and marketing jobs, 2023; findings, not advice. | [CL-C26], [CL-G25]. The depicted tool event is in 2023. One sample spans 2021-2024 and coding; the other covers programming and marketing in 2023. The page does not generalize to all hiring. |
+| C011 | The channels show how strongly each signal went with callbacks; they do not show reading time. | C002-C005. Schematic widths, not effect sizes. Reading was not measured. No letter is discarded or treated as unread. |
+| C012 | The clock and neutral figures are schematic; more time becomes a click. | C001-C003, C009-C011. No minute value, real person, company, chatbot or model is depicted. Most applications were quick even before chatbots; the clock explains lower effort, not a duration estimate. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Applicant, desk, original letter, clock, dim dated AI letter writer, two thin dim sheets in its closed output tray, profile, employer, callback and both nonzero channels are present. The platform, short online jobs and 2023 are named in the note. Transient copies have no advertised part. |
+| 0.6-3.2 seconds | A 1.3-second clock sweep precedes 1.3 seconds of successive tailoring strokes. Effort precedes the signal; they do not move together. |
+| 3.2-5.4 seconds | One 100-pixel letter copy travels for 1.2 seconds; the callback then glows for 1 second. A copy arrives, not a new person or a hire. |
+| 5.4-7.4 seconds | The dim button lights for 1 second, then the clock hand shortens its sweep for 1 second. This is the falling cost of tailoring, not measured time or an instruction to use the tool. |
+| 7.4-9.6 seconds | Two sheets slide out of the button tray separately, 1.1 seconds each, opening from thin closed strips into 110-by-140-pixel letters beside the original. Each lights while tailored and has a different line pattern. Both sheets exist in their closed state from zero and settle separately. Their count is not a tool-use rate. |
+| 9.6-13.4 seconds | Tailoring narrows in coral, then work history widens in amber. Each continuous change spans its whole beat; the band widths are schematic. The first result stays visible while attention moves to the second. At 11.6 seconds the existing bottom note changes to One freelancing platform, 2023. Hiring held level. A wider font shortens the platform wording. This is C006, with no count or claim of exact constancy; it is absent before this beat. |
+| Final hold and type | The final drawing holds from 13.4 to 16 seconds. Design frame 1280 by 720; text at least 36 pixels, title 44. Title, current one-line stage and note honor labels:false; depicted words stay. The page paints no background. |
