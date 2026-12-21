@@ -225,3 +225,45 @@ A film scene can seek the allocation or either season half while retaining
 the study date, group-average measure and later convergence. The ten visible
 stubs denote the same ten plays ahead, not the package's literal ticket stock.
 Figures, cover opening, stub travel and playback timing are schematic.
+
+
+## Fundamental attribution error
+
+`modelsAttributionError` is a sixteen-second Comparison using the shared page
+kit and shared comparison clock directly. Both neutral readers know the exam
+question assigned the side; only FOR versus AGAINST changes. Each half-frame
+holds a 180 px reader and a 180 by 170 px essay, with 44 px essay headings.
+The 36 px side assigned stamps begin dim on the shared exam card and travel
+onto the essays. Reading signals then travel from the sheets toward heads.
+
+The two 100 by 90 px estimate cards travel onto one full-width 10-70 scale.
+They carry question marks throughout travel, then change in place to amber
+44.1 and 22.9 only on landing at 8 seconds. No interpolated means are shown.
+The endpoint descriptions sit beneath 10 and 70. A zero-length coral bracket
+grows between the assigned means in beat four, with about 21 points beside it
+and if fully discounted, both would meet on the line just below, both at 36 px.
+Those captions start in that beat without placeholder words.
+
+Dim chosen-side reference marks travel outward in beat five; their 59.6 and
+17.4 labels appear at the marks only after landing. Their dim about 42 bracket
+sits above the scale. These separate condition averages make partial adjustment
+visible; the original scale has no true neutral point and no midpoint is drawn.
+The essay subject is not shown.
+
+Parts: `title`, `stage`, `note`, `exam-card`, `exam-instruction`,
+`discount-note`, `estimate-question`, `shared-scale`, `scale-low`,
+`scale-high`, `against-end`, `for-end`, `assigned-gap`, `assigned-gap-name`,
+`chosen-gap`, `chosen-gap-name`; each copy `a` and `b` owns `setting`,
+`reader`, `essay`, `assignment`, `estimate`, `chosen` and `chosen-value`.
+Reading signals are transient and have no selectable part. Timed captions
+retain minute attachment-point geometry before their associated beats.
+
+A film scene can seek the assignment, reading, estimate or gap beat, or use
+the final comparison with annotations hidden. Retain the study scope and
+average-estimate qualifier in accompanying text. Figures and travel are
+schematic; these are group averages, never a person's changing measured view.
+Showcase frames 29, 30 and 31 show the finish, opening and halfway state.
+Stamps travel for 1.3 seconds and reading signals for 1.4; estimate legs take
+1.2, 1.2 and 1.0 seconds. Reference marks travel for 1.2 seconds, then their
+bracket grows for 1.2, leaving a 3.4-second final hold. Stage boundaries,
+shared instruction and study note retain their original wording and timing.

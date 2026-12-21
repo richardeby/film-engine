@@ -22,7 +22,10 @@
     ['modelsDunningKruger',{p:.5}],
     ['modelsSunkCost',{p:1,labels:true}],
     ['modelsSunkCost',{p:0,labels:true}],
-    ['modelsSunkCost',{p:.5,labels:true}]
+    ['modelsSunkCost',{p:.5,labels:true}],
+    ['modelsAttributionError',{p:1,labels:true}], // Landed means and upper references.
+    ['modelsAttributionError',{p:0,labels:true}], // Large readers; dim exam-card stamps.
+    ['modelsAttributionError',{p:.5,labels:true}] // Landing reveals fixed means; bracket starts.
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

@@ -27,5 +27,8 @@
   {"frame":25,"label":"Dunning-Kruger - the authors' explanation"},
   {"frame":26,"label":"Sunk cost - aligned season halves and fading gap"},
   {"frame":27,"label":"Sunk cost - two lanes before random allocation"},
-  {"frame":28,"label":"Sunk cost - first-half bracket grows"}
+  {"frame":28,"label":"Sunk cost - first-half bracket grows"},
+  {"frame":29,"label":"Attribution error - landed means; wider reference above"},
+  {"frame":30,"label":"Attribution error - two lanes; stamps on the exam card"},
+  {"frame":31,"label":"Attribution error - fixed means land; coral bracket starts"}
 ]
