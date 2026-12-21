@@ -160,3 +160,46 @@ All rows below are actual catalog labels. Basis is the matching **ODS** fact she
 ## Verification limits
 
 The local checker confirms default arithmetic and calls, not source authority or educational quality. Frame-command hashes establish repeatable instructions and input identity, not rendered pixels. Every displayed time course, unmeasured shape, energy example, font fit and pedagogical implication still requires the stated render/fact review. All symbols and kinetics are marked as simplified here and, where needed to interpret a still, in the visible captions. No personal diagnoses, nutrition targets or supplement/treatment recommendations are made.
+
+
+## How does caffeine work?
+
+### Bibliography for this page
+
+- [K-JAC] Jacobson et al., British Journal of Pharmacology, July 2022; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC9251831/
+- [K-REI] Reichert, Deboer and Landolt, Journal of Sleep Research, 16 May 2022; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC9541543/
+- [K-TEM] Temple et al., Frontiers in Psychiatry, 26 May 2017; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC5445139/
+- [K-HAR] Harvard T.H. Chan School of Public Health, The Nutrition Source, July 2020; read 20 December 2026: //nutritionsource.hsph.harvard.edu/caffeine/
+- [K-OCA] O'Callaghan et al., Risk Management and Healthcare Policy, 7 December 2018; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC6292246/
+- [K-FDA] FDA Consumer Update, 28 August 2024; read 20 December 2026: //www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much
+- [K-POR] Porkka-Heiskanen et al., Science, 23 May 1997, abstract; read 20 December 2026: //pubmed.ncbi.nlm.nih.gov/9157887/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| K001 | Adenosine contributes to sleep pressure, especially after long waking. | [K-REI], [K-POR]. The 1997 experiment was in cats; rodent data do not support a universal smooth all-day adenosine climb. The dial measures sleep pressure, not adenosine concentration. |
+| K002 | Adenosine docking applies a brake on wake-promoting brain cells. | [K-JAC], [K-REI], [K-TEM]. One generic receptor type and the net wake-promoting circuit effect are drawn; A1 and A2A differ in individual cells. |
+| K003 | Caffeine shares the ring core but lacks adenosine's sugar part, so it binds without switching the receptor on. | [K-JAC]. Ribose contacts enable activation. Ring-and-sugar and ring-with-three-stubs silhouettes are distinct schematic shapes, not chemical structure diagrams. |
+| K004 | Caffeine occupies empty receptors; it never destroys, consumes or pushes out adenosine. | [K-JAC], [K-REI]. Adenosine leaves normally before caffeine enters; binding is reversible. Retained adenosine molecules are still visible at the end. |
+| K005 | Blocking the brake makes the person feel more alert, without lowering sleep pressure or adding energy. | [K-JAC], [K-REI]. The signal returns to its opening level and never exceeds it. The person straightens; the sleep-pressure dial stays high. This does not replace sleep. |
+| K006 | Caffeine binds A1 and A2A with roughly equally high affinity. | [K-REI], 2022. The row represents these adenosine receptor families without claiming that every neuron responds alike. |
+| K007 | Everyday blood levels, about 20 micromolar from a 160 mg coffee, are far below those required for its other actions. | [K-JAC], 2022 supplies the approximate peak plasma example; [K-TEM], 2017 supports receptor blockade as the everyday mechanism. This is a concentration example, not a dose recommendation; no amount appears in the drawing. |
+| K008 | Blood levels peak within roughly 15 minutes to 2 hours. | [K-HAR], July 2020 gives the range; [K-TEM], 2017 gives a serum peak about 2 hours. Sources differ; the range is approximate. A later caption separates drinking from the molecular view; the film clock is not absorption time. |
+| K009 | Half-life is typically about 4 to 5 hours in a healthy adult, or 3 to 7 hours in adults. | [K-JAC], 2022 gives 4-5; [K-TEM], 2017 gives 3-7. Half-life means half is gone, not all gone or a fixed duration of perceived effect. The liver breaks caffeine down. |
+| K010 | Half-life varies widely: roughly 2 to 10 hours across people. | [K-OCA], 2018 gives 2-10; [K-HAR], July 2020 gives a blood duration of 1.5-9.5 hours. The prose uses the approximate half-life range from O'Callaghan. |
+| K011 | Smoking roughly doubles clearance; oral contraceptives and pregnancy slow breakdown. | [K-TEM], 2017 gives the approximate doubling and slower clearance; [K-HAR], July 2020 agrees on the directions. Descriptive pharmacokinetics, without advice or numerical pregnancy extensions. |
+| K012 | Caffeine hides a tiredness signal; adenosine is still there when it wears off. | [K-JAC], [K-REI]. This follows receptor antagonism, with animal adaptation evidence; it is not a human measurement of brain adenosine after drinking. |
+| K013 | Decaffeinated does not mean caffeine-free. | [K-FDA], 28 August 2024, the agency's own wording. No drink-by-drink amounts or daily intake limits are included. |
+| K014 | Adenosine is one part of sleep pressure; much of the evidence is from animal studies, including cats. | [K-POR], 1997, cat basal forebrain during waking and recovery sleep; [K-REI], 2022, discusses rodent and other evidence and its limits. |
+| K015 | Schematic: molecules and receptors are drawn huge and few; one receptor type on one cell. | [K-JAC], [K-REI], [K-TEM]. Four pockets and six molecules do not state real counts, sizes, binding fractions or rates. The dock row stands for adenosine A1/A2A receptors on wake-promoting brain cells. |
+| K016 | One arriving adenosine cannot bind an occupied dock and floats away. | [K-JAC], [K-REI]. A reversible competitive block, shown as approach and retreat without overlap or physical eviction. Four caffeine arrivals leave no free dock in the schematic row. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Neutral person, unbranded mug and high sleep-pressure dial | The long-day dial climbs at 0.6-1.6 s; the hand carries the mug to the mouth, tips it and lowers it at 1.6-2.6 s. The dial is a qualitative schematic without measured pressure values and never falls. |
+| Marked head and a retained receptor inset | Shared direct Zoom enters at 2.6-3.2 s and returns at 12.2-12.8 s. The marked spot contains the same cell throughout the zoom. The inset exists from the opening, with four 80 px docks, retains all molecules and shows signal: normal in the final frame; the same episode is shown at two scales. |
+| Blue double ring plus a sugar pentagon on a stalk; teal double ring with three short stubs | Adenosine's sugar part reaches the activation pocket; caffeine lacks it. The same fused hexagon and pentagon sit in the ring pocket; caffeine leaves its lower sugar slot visibly empty. Shapes differ as well as colors. These are schematic silhouettes, not atom-by-atom structures. |
+| Two docks activate, then empty normally | Adenosine arrives 3.2-4.2 and 4.2-5.2 s, then departs 5.2-6.2 and 6.2-7.2 s. Adenosine contact in the pocket drives dock activation and the broad inner-edge glow together: docking dims two steps, release restores each step during 5.2-6.6 s, never above normal. A 60 px signal readout changes in place, amber during contact changes and briefly on restoration to normal. It stays normal throughout caffeine filling and the blocked approach, visible over 5 s before zoom-out. Stage 4 names both leaving and filling. The contact band and response amplitude are schematic. |
+| Four separate caffeine arrivals and a coral blocked label | Each empty dock receives one retained caffeine molecule at 7.2-11.2 s. Its sugar pocket stays off and the signal remains normal. The side approach runs below released sugar tails. Adenosine approaches beside a filled pocket and retreats at 11.2-12.2 s without overlapping caffeine; all six molecules remain separate. Only one ligand travels at once; only adenosine contact applies the brake. |
+| Person straightens while the dial remains high | The final stage label starts with the 12.2 s zoom-out. Head rises 90 px and shoulders 76 px at 12.8-13.8 s, then a 2.2 s final hold. The drawing does not depict extra energy, caffeine clearance, medical uses, brands or recommendations. Title, stage and both note lines honor labels:false. |

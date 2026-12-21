@@ -343,6 +343,7 @@
     'explain/pieces/nutrition/fibre.js',
     'explain/pieces/nutrition/hydration.js',
     'explain/pieces/nutrition/nutrition-label.js',
+    'explain/pieces/nutrition/caffeine.js',
     'explain/pieces/robot/_helpers.js',
     'explain/pieces/robot/loop.js',
     'explain/pieces/robot/sensors.js',

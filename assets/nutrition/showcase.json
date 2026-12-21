@@ -13,5 +13,8 @@
   {"frame":11,"label":"Water supports transport, temperature control and chemical reactions"},
   {"frame":12,"label":"Sodium outside and potassium inside cells: main positive ions, symbolic counts"},
   {"frame":13,"label":"Fictional US label excerpt: serving size, calories and two servings eaten"},
-  {"frame":14,"label":"US label % Daily Value guide and added sugars within total sugars"}
+  {"frame":14,"label":"US label % Daily Value guide and added sugars within total sugars"},
+  {"frame":15,"label":"Caffeine: signal normal; upright with sleep pressure HIGH and four caffeine-held docks"},
+  {"frame":16,"label":"Caffeine: slumped after a long day; double-ring molecules with and without sugar tails"},
+  {"frame":17,"label":"Caffeine: signal normal after adenosine releases; caffeine fills an empty dock without activation"}
 ]
