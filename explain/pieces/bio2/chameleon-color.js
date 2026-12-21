@@ -14,7 +14,7 @@
     const t=o.clock;
     H.title(ctx,o,'How a chameleon changes color');
     H.stage(ctx,o,t<2.6?'1. Calm: tight grid reflects blue':t<4.8?'2. Blue plus yellow looks green':
-      t<6?'3. A rival male appears':t<10.2?'4. The crystals spread apart':
+      t<6?'3. A rival male approaches':t<10.2?'4. The crystals spread apart':
       t<12.2?'5. The skin turns orange':'6. Deep layer: heat, unchanged');
     M.transformation(ctx,beatTime(t),{duration:16,hold:2,ease:'linear',stages,draw(c,s){
       const progress=i=>s.from>i?1:s.from===i&&s.to>i?s.p:0;
@@ -73,8 +73,8 @@
       H.part(c,o,'reflection-name','label',hot=>H.text(c,
         spread<1/6?'blue':spread<.5?'green':spread<5/6?'yellow':'orange',
         520,434,{color:hot||(spread>0&&spread<1?C.amber:spread===0?C.blueLt:reflection)}));
-      // The entire neutral animal and its label enter together from beyond the right edge.
-      const rival=M.moverPoint([[1535,205],[1144,205]],F.seg(excite,0,1.2),{ease:'inOut'});
+      // The neutral animal and its label wait in the lower right corner, inside the frame, and climb to the grid together.
+      const rival=M.moverPoint([[1180,480],[1144,205]],F.seg(excite,0,1.2),{ease:'inOut'});
       H.part(c,o,'rival','figure',hot=>{
         const x=0,y=0;
         c.save();c.translate(...rival);c.scale(1.65,1.65);
@@ -87,7 +87,7 @@
           return [x-46-q*Math.cos(a),y+17+q*Math.sin(a)];});
         K.path(c,{points:curl,stroke:hot||C.textDim,width:6});c.restore();
       });
-      H.part(c,o,'rival-name','label',hot=>H.text(c,'rival male',rival[0]-112,151,{align:'left',color:hot||C.text}));
+      H.part(c,o,'rival-name','label',hot=>H.text(c,'rival male',rival[0]-112,rival[1]-54,{align:'left',color:hot||C.text}));
       H.part(c,o,'deep-layer','layer',hot=>{
         K.box(c,{x:726,y:590,w:384,h:64,radius:14,fill:C.navy,stroke:hot||C.blue,width:2});
         for(let row=0;row<2;row++)for(let i=0;i<5;i++){
@@ -109,8 +109,8 @@
   });}
   function cNote(ctx,o){
     ctx.save();ctx.font=F.font(36,500);
-    const text='Schematic, not to scale. In life it takes a couple of minutes.';
-    const wide=ctx.measureText(text).width>1300;ctx.restore();
+    const text='Schematic, not to scale. In life: a couple of minutes.';
+    const wide=ctx.measureText(text).width>1150;ctx.restore();
     H.note(ctx,o,wide?'Schematic; minutes compressed.':text);
   }
   K.register('bio2ChameleonColor',{draw},{prefix:'bio2'});
