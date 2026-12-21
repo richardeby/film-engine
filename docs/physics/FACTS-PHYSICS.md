@@ -195,3 +195,48 @@ All sources below were opened on 20 December 2026. Archive dates identify the ac
 | The parcel's tag has a dark backing centred over or under its position, clamped inside the frame; a short stem touches the backing and parcel rim. | Component names stay beside their objects with short local attachments. The tag names relative temperature only and flips at the compressor and valve exit vertices, including on the second lap. The parcel fill switches from cool blue to amber on those same hot/cold changes, independently of the enclosed phase marks. Stage wording states a hot or cold result only after that exit. Its enclosed marks represent liquid-to-gas and gas-to-liquid changes, not molecules counted to scale. |
 | Amber identifies the current mechanism; coral identifies only the outside heat share in the final example. | Tally numbers change in place when heat arrows arrive; work input changes at the work-arrow arrival. All three numbers share one baseline and size, reading 2 from outside + 1 electricity = 3 into the room, with example beside the sum. Each room arrow lights on its own journey and remains amber after arrival. Outside arrows plus work equal the three room arrows, preserving the first-law bookkeeping. |
 | The final state holds from 13.4 to 16 seconds. | Parts, parcel outdoors, completed arrows and 2 + 1 = 3 example retain the explanation. The bottom note identifies the schematic and typical range; the reader note expands the limits. No claim about costs, emissions or universal low-temperature operation is made. |
+
+
+## Why is the sky blue?
+
+### Bibliography for this page
+
+The sources listed here were opened on 21 December 2026. Undated items are identified as such. The wavelength factor is a computed comparison, and the horizon air mass is a model value, not a measurement of every sky.
+
+- [B-NASA] NASA Space Place, Why Is the Sky Blue?, updated 3 December 2026; read 21 December 2026: //spaceplace.nasa.gov/blue-sky/en/
+- [B-NWS] National Weather Service Flagstaff, Why is the sky blue?, undated; read 21 December 2026: //www.weather.gov/fgz/SkyBlue
+- [B-BAIRD] Christopher S. Baird, West Texas A&M University, Why is the sky blue?, 28 March 2013; read 21 December 2026: //wtamu.edu/~cbaird/sq/2013/03/28/why-is-the-sky-blue/
+- [B-GIBBS] Philip Gibbs, Physics FAQ, Why is the sky blue?, 1997, hosted on the UC Riverside mathematics server (math.ucr.edu); read 21 December 2026
+- [B-EBSCO] EBSCO Research Starters, R. Sheposh, Rayleigh Scattering, 2020; read 21 December 2026: //ebsco.com/research-starters/chemistry/rayleigh-scattering
+- [B-YOUNG] Andrew T. Young, Airmass, copyright 2007-2020; read 21 December 2026: //aty.sdsu.edu/explain/extinction/airmass/intro.html
+- [B-HYPER] HyperPhysics, R. Nave, Georgia State University, Blue Sky and Rayleigh Scattering, undated; read 21 December 2026: //hyperphysics.gsu.edu/hbase/atmos/blusky.html
+- [B-UCAR] UCAR Center for Science Education, The Colors of the Sky, copyright 2026; read 21 December 2026: //scied.ucar.edu/kids/sky-wonders/colors-sky
+- [B-SEA] NOAA National Ocean Service, Why is the ocean blue?, updated 23 September 2026; read 21 December 2026: //oceanservice.noaa.gov/facts/oceanblue.html
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| B001 | Sunlight looks white and contains every visible color. | B-NASA, B-UCAR. Sunlight crosses the air as parallel red, yellow, green and blue stripes; it is not a prism or a creation of new colors. Violet is omitted from the picture. |
+| B002 | Air is mostly nitrogen and oxygen molecules, far smaller than a light wave. | B-BAIRD, B-NWS, B-EBSCO. Small neutral dots represent gas molecules; they never turn blue or glow. Molecule sizes and spacing are not to scale. |
+| B003 | Tiny scatterers redirect shorter wavelengths much more strongly: Rayleigh scattering. | B-GIBBS, B-EBSCO, B-HYPER. The rays carry the motion; molecular dots are deliberately small. |
+| B004 | Scattered blue reaches the eye from all over the sky. | B-NASA, B-UCAR. Six blue arrows at each of four molecular locations point up, down and along four diagonals, including backward directions, with none along a stripe. Four large sky arrows begin at widely separated points on sunlight rays and reach the eye from upper left, above, upper right and right. The blue sky deepens in place on each arrival. |
+| B005 | Scattering redirects light without changing its color. | B-HYPER describes elastic scattering. Blue remains blue and red remains red; there is no absorbing surface or mirror. |
+| B006 | Red scatters too, just much less; most longer-wavelength light carries on. | B-NWS, B-NASA. One short red side-arrow grows at the third molecule. Red, yellow and green stripes continue straight to the far edge throughout the close-up. Arrow counts are schematic, not photon statistics. |
+| B007 | The scattered amount varies with the inverse fourth power of wavelength. | B-GIBBS (1997), B-EBSCO (2020). Applies to scatterers much smaller than the wavelength; no fixed wavelength defines the whole color blue or red. |
+| B008 | About 9 to 10 times more scattering at 400 nm than at 700 nm. | B-EBSCO gives 9.4; B-GIBBS gives approximately 10 from the fourth-power ratio. 400 nm is the blue-violet edge, 700 nm deep red. The factor always carries both wavelengths. The readout always says 9-10x with both wavelengths directly underneath: dim before scattering, amber during its beat, white afterward. No intermediate ratios are displayed. |
+| B009 | A low sun's light crosses about 38 times more air than an overhead sun's; most blue scatters away, leaving red and orange sunsets. | B-YOUNG, copyright 2007-2020, gives about 38 at the horizon at sea level for a molecular atmosphere. This is a model value for clean air; aerosols and water vapor can make effective air mass larger. B-NASA supplies the longer-path sunset mechanism. No sunset is drawn. |
+| B010 | Violet scatters even more than blue, but sunlight contains less violet and our eyes are less sensitive to it. | B-NWS, B-GIBBS, B-UCAR. The picture omits violet rather than showing it passing straight. Upper-atmosphere violet absorption is not used as an explanation. |
+| B011 | The sky does not reflect the ocean; the sea's color has its own cause. | B-NASA explains atmospheric scattering; B-SEA explains water absorbing red light. No ocean is depicted. |
+| B012 | Clouds are white because large droplets scatter visible colors about equally. | B-HYPER, B-GIBBS. Molecules rather than dust or droplets produce the blue-sky mechanism here; no cloud or dust is drawn. |
+| B013 | Space looks black because it has almost no air to scatter sunlight toward the eye. | B-NWS. This does not claim the sun is absent or that the atmosphere looks black from every viewpoint in space. |
+| B014 | The drawing shows a few rays where real sunlight is continuous. | B-HYPER and B001-B006. Schematic arrows indicate direction and relative scattering, not individual countable photons, true speeds or measured intensities. |
+| B015 | The sun remains whitish, and the final sky is blue with rays directed toward the viewer. | B-NASA, B004. The diagram holds its completed outside view; the on-screen factor retains its wavelength comparison. The viewer is a neutral schematic person. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Complete calm outside view at the opening: three pale warm white sunlight rays cross above the viewer to the right edge, and four scattering points sit on those rays. | Shared Night lab palette, 44-pixel title, 36-pixel labels, 64-pixel readout, 10-pixel outside sunlight rays, 16-pixel colour stripes, 14-pixel blue spray strokes and 36-40-pixel blue arrowheads. Close-up gas dots are 20 pixels across with light outlines and sit at the beam center, with arrows hidden beneath them at rest. The three 10-pixel patch dots share their fill and outline. Sunlight remains lighter than every sky tint; the viewer near x=820 faces up and right. The sky region is depicted air, not a painted page background. |
+| Shared direct Zoom into a 240 by 220 air patch, then back out. | Camera trips take 0.6 seconds. The close-up fills the drawing area. Shared path sampling carries a white light front across parallel colour stripes from 3.0 to 4.8 seconds. Four six-direction blue sprays grow left to right, each over 0.85 seconds from 4.8 to 8.2 seconds; one shorter red side-arrow accompanies the third spray. Camera and close-up mechanism do not move together. |
+| The readout is fixed at 9-10x; only its emphasis changes when the first blue spray starts. | Amber identifies that mechanism. Red is a semantic light color, not an extra warning. The 9-10x result is about scattering at 400 nm versus 700 nm, not a universal blue/red factor. |
+| Four blue sky arrows travel one at a time from 8.8 to 13.2 seconds, starting beneath four dim dots spread from near the sun through the patch and high center-right to beyond the viewer on sunlight rays. | Each journey takes 1.1 seconds. The sky tint deepens only when a journey finishes. Each growing arrow reaches the eye from a different part of the sky before the next starts; sunlight passes above the head. Light in reality is continuous. |
+| Labels stay beside the object they name, with short attachments where needed. | Red and blue labels sit at the left ends of their own stripes. The molecular group name sits below the row with a short leader touching the nearest dot. The air label sits outside the patch at its upper-left corner. The bottom schematic note uses two lines so its type stays at least 36 pixels. The completed outside state holds from 13.2 to 16 seconds. |
