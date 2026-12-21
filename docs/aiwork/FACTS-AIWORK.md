@@ -199,3 +199,49 @@ Sources below were opened on 20 December 2026 for the research sheet. The 1999 j
 | Dim independent check | The check track matches the aid's 7-pixel width: dim and dashed when unused, solid amber while the check token travels in the first case. The final slow amber trace runs the full track at the same width, then returns to dim dashes without sending another check or changing the decisions. |
 | One mover at a time, 13.2-16 second hold | Teaching seconds, not measured decision times. Shared mover controls token travel; shared transformation controls the same retained needle and the final full-width check trace. |
 | Type and annotations | 1280 by 720 frame, minimum 36-pixel text, 44-pixel title, 64-pixel counts and 38-pixel cue tokens. Title, stage and schematic note honor labels:false; depicted labels and counts stay. Longer wording shortens for a wider font without wrapping. |
+
+
+## Does AI make workers more productive?
+
+### Bibliography for this page
+
+Sources below were opened on 20 December 2026 for the research sheet. Support-desk numbers use the published 2025 article; the explanation for who gains is suggestive. Other occupations are bounded experiments, not a universal estimate.
+
+- [QP-Q25] Brynjolfsson, Li and Raymond, Quarterly Journal of Economics 140(2), May 2025, online 4 February 2025; read 20 December 2026: //academic.oup.com/qje/article/140/2/889/7990658
+- [QP-M25] Authors' copy of the published Quarterly Journal of Economics article, May 2025; read 20 December 2026: //economics.mit.edu/sites/default/files/2026-11/GenerativeAIatWork_qjae044.pdf
+- [QP-A24] Authors' arXiv version 2, 6 November 2024; read 20 December 2026: //arxiv.org/abs/2304.11771
+- [QP-D25] METR developer trial, arXiv version 2, 25 July 2025; read 20 December 2026: //arxiv.org/abs/2507.09089
+- [QP-T25] METR study account, 10 July 2025; read 20 December 2026: //metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/
+- [QP-U26] METR update, 24 February 2026; read 20 December 2026: //metr.org/blog/2026-02-24-uplift-update/
+- [QP-C23] Dell'Acqua et al., Harvard Business School Working Paper 24-013, 22 September 2023; read 20 December 2026: //mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf
+- [QP-H26] Harvard Business School AI Institute, 9 April 2026; read 20 December 2026: //aiinstitute.hbs.edu/?p=29980
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| Q001 | Brynjolfsson, Li and Raymond, Quarterly Journal of Economics, 2025: one firm's chat support agents received an assistant that suggested replies. | [QP-Q25], [QP-M25]. Published article, not the superseded working-paper numbers. The tool watched each conversation and also linked to internal technical documents; those links are omitted from the drawing. |
+| Q002 | Reply suggestions learned from past chats with extra weight on top agents' chats. | [QP-Q25], [QP-M25]. Four example source cards stand for a large training collection. Two bolder cards mean extra training weight, not that half the data came from top agents or that a specific stored answer was retrieved. |
+| Q003 | Human agents could use, edit or ignore suggestions and remained responsible for their replies. | [QP-Q25], [QP-M25]. Agents followed about 38% of suggestions on average. The drawing follows one edited example; the assistant never sends to the customer. |
+| Q004 | The authors' suggestive explanation is that suggestions carry top agents' habits to newer agents. | [QP-Q25], [QP-M25]. Evidence is suggestive, not proof that every gain came from this mechanism. The animated trail stands for learned patterns, not a live connection to other workers. |
+| Q005 | 5,172 agents, 3 million chats, mainly a fall 2020 to winter 2021 staggered rollout. | [QP-Q25], [QP-M25], [QP-A24]. Estimates use the staggered rollout and difference-in-differences. It was not a randomized trial of all these agents. |
+| Q006 | Issues resolved per hour rose 15% on average with access to the assistant. | [QP-Q25], [QP-M25], [QP-A24]. This is successful resolutions per hour, not output for all occupations, a time-saving percentage or a headcount estimate. The large count finishes at +15%; intermediate count values are animation, not estimates. |
+| Q007 | Less skilled and less experienced agents gained about 30%; the most skilled showed no significant change in resolutions per hour and small quality drops. | [QP-Q25], [QP-M25]. The approximately 30% summary is used, not a skill-quintile-specific figure. Quality drops refer to resolution rate and customer satisfaction for the most skilled. Gain is uneven. |
+| Q008 | Two months with the tool matched more than six months without; agents with over a year's tenure showed no effect. | [QP-Q25], [QP-M25]. The 2-to-6+ dashed level is schematic. The two lines meet at 12+ to represent little or no gain with experience. Tenure and skill are related but separate analyses; the chart does not measure a quality curve. |
+| Q009 | Customer requests for a manager fell almost 25%; new-agent attrition fell about 40%. | [QP-Q25], [QP-M25]. Attrition refers to agents with under six months' experience, about 10 percentage points below a 25% baseline. These are separate outcomes, not the output-per-hour metric. |
+| Q010 | METR's early-2025 randomized trial of 16 experienced open-source developers found tasks took 19% longer with AI allowed. | [QP-D25], [QP-T25]. Randomized per task across 246 real tasks, using February-June 2025 tools on familiar mature code. A small bounded sample, not all developers or current tools. |
+| Q011 | Developers forecast 24% faster and believed afterwards they were 20% faster; METR said in February 2026 this likely no longer holds with newer tools. | [QP-D25], [QP-T25], [QP-U26]. Beliefs differ from measured time. The update says newer data cannot reliably size the change; no newer numeric estimate is used. |
+| Q012 | A 2023 experiment with 758 consultants found AI helped inside its strengths and lowered correct answers on a task outside them. | [QP-C23], [QP-H26]. Randomized conditions at one consulting firm. No disputed quality figure, performance-group split, product name or company name is used. |
+| Q013 | One firm, one job and a 2020-21 tool do not settle productivity for all work. | [QP-Q25], [QP-M25], [QP-D25], [QP-C23]. Different tasks and tool eras yield different results. No forecast or claim about job losses is made. |
+| Q014 | Schematic lines, not measured curves; example chat; human agents choose each suggestion. | Q002-Q008. The report-export message, suggested words, edit, source-card count, timer arcs and teaching seconds are invented to explain the sequence. The shorter arc means sooner, without claiming a measured duration or reduction. The study measured issues resolved per hour at one firm's chat support desk. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole chart at zero | Both thick lines, a 400-pixel plot, a labelled zero baseline, four tenure ticks, the new-agent chat point, a small bracket, the full dim dashed comparison and the experience marker exist. Only a dim average label and baseline are shown before its count; no numeric result is displayed early. The inside is a separate depth of the same point. |
+| 0.6-3.3 seconds: two tracers | Each line is traced once, sequentially. Constructed heights above zero at the newest end have a 1.0-to-1.3 ratio, with a 60-pixel gap; at two months the ratio is also 1.3. Both rise and meet at a height of 2.0 constructed units. Units are not printed or claimed as measured output. Nine- and ten-pixel lines summarize uneven gains rather than measured individual trajectories. |
+| 3.4-4 and 8.4-9 seconds: camera | Shared direct page zoom expands the new-agent point into most of the frame, then returns to the full result. Camera and inner mechanism operate in separate slots. |
+| Past chats, edit and send | Four 220 by 56 pixel source cards, the first two with brighter fills and thicker outlines for extra training weight, feed one 40-pixel moving bundle. A persistent one-line suggestion moves down into the human reply box; Try changes to Use in place. The approximately 194-pixel person sends that edited card upward. The person stays in charge; the source trail stands for learned patterns, not live retrieval. |
+| Resolved mark and shorter timer | The check lights when the edited reply arrives at 8.0 seconds. A 120-pixel ring has a dashed longer reference and a fixed earlier-end tick. The solid arc stops visibly short of that mark. Both arcs and the tick exist before the result. Neither arc denotes minutes, an average duration or a measured percentage. |
+| Gap, catch-up and experienced end | The coral bracket grows to a 60-pixel gap at the newest end, beside its about +30% label. The dashed level joins the with-tool line at two months to the without-tool line at six-plus at exactly equal height. A marker travels to the meeting point beside no clear gain. Short leaders attach the line labels clear of tracers. Coral dims while the level trace, experience marker and average move in amber. |
+| Average and hold | Only dim average and its baseline are shown before 12.4 seconds. The 64-pixel number then counts to +15% in place during 12.4-13.4, lit amber, with a retained underline growing along with it. The completed chart holds from 13.4 through 16 seconds. Intermediate count values are animation, not separate claims. |
+| Type and annotations | 1280 by 720 design, at least 36-pixel depicted text and 44-pixel title. Labels stay on one line beside their objects. Title, stage and schematic note honor labels:false. Wider fonts use shorter stage and note wording. Persistent paint has named parts; temporary bundles and tracers are unowned shared motion ink. |
