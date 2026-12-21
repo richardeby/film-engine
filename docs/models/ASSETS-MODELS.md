@@ -188,3 +188,40 @@ A film scene can hold the measured chart, seek the same self-checking example,
 or isolate the bracket while retaining the study and statistical qualifiers.
 The gauge has no measured values. Neither this example nor the chart is a
 confidence curve against experience; nothing establishes universal blindness.
+
+
+## What is the sunk cost fallacy?
+
+`EXPLAIN.modelsSunkCost.draw(ctx,V,options)` uses `EXPLAIN.pageKit` directly
+and `EXPLAIN.motion.comparison` for two randomized prices on one 16-second
+clock. Showcase frames 26, 27 and 28 are p=1, p=0 and p=0.5.
+The die and window sit above the lane contents. Tags travel to the two booklets;
+their covers open through 112 px to reveal identical two-by-five spreads of
+24 by 40 px schematic stubs. Three successive flights carry the first row to
+first-five bars, then the second row to last-five bars, on one comparison clock.
+
+A divider separates two equal lanes. Both 76 px bars in each lane use the same
+574 px baseline and 270 px 0-5 range. A shared axis and duplicate tick marks
+keep the result aligned; 60 px readouts begin at 0. Bar interiors have no dark
+insert. Full setting and bar labels stay on one line at 36 px height; measured
+horizontal fitting keeps the words separate with wide fallback metrics.
+The first-half gap is a 12 px vertical bracket beside the discounted first-five
+bar, from 3.29 to a dashed 4.11 reference carried across from the full-price bar.
+Its whole caption sits to its left on dark backing, starting only in beat 4.
+The later dim bracket follows the two last-five heights beside the rightmost
+bar. Its whole caption sits above it, below the readout, on dark backing;
+both annotations start with retained anchors and grow during their own beats.
+
+Parts: `title`, `stage`, `note`, `early-name`, `late-name`, `season`,
+`play-1` through `play-10`, `season-marker`, `window`, `die`,
+`lane-divider`, `shared-axis`, `scale-name`, `scale-high`, `scale-low`,
+`early-gap`, `early-gap-name`, `late-gap`, `late-gap-name`; each copy
+`a` and `b` owns `setting`, `buyer`, `scale`, `book`, `cover`,
+`stub-0` through `stub-9`, `price`, `0-bar`, `0-value`, `0-name`,
+`1-bar`, `1-value`, `1-name`, with that copy's prefix.
+All parts have retained opening geometry, including minute caption anchors.
+Moving ticket leaves are internal geometry, absent from reader selections.
+A film scene can seek the allocation or either season half while retaining
+the study date, group-average measure and later convergence. The ten visible
+stubs denote the same ten plays ahead, not the package's literal ticket stock.
+Figures, cover opening, stub travel and playback timing are schematic.

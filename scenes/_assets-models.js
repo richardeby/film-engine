@@ -19,7 +19,10 @@
     ['modelsPeterPrinciple',{p:.5}],
     ['modelsDunningKruger',{p:1}],
     ['modelsDunningKruger',{p:0}],
-    ['modelsDunningKruger',{p:.5}]
+    ['modelsDunningKruger',{p:.5}],
+    ['modelsSunkCost',{p:1,labels:true}],
+    ['modelsSunkCost',{p:0,labels:true}],
+    ['modelsSunkCost',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

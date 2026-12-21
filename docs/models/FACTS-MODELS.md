@@ -262,3 +262,45 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | Shared direct zoom into an amber box beside the lowest-scorer gap and back out | A text-free student-and-four-cards miniature marks one explanatory depth, with camera travel separated from the inside mechanism. The chart's final gap remains: training does not erase the original measured result. |
 | One coral bracket and a retained statistical-critique caption in the lower-right chart space | Coral emphasizes the measured gap only. Three short lines are present from the beginning in dim text and become clearer at the end, without an underline. |
 | Sixteen seconds with a final hold | Authored explanation timing, not a longitudinal learning curve or measured speed of thought. Title, stage and note can be hidden together; depicted words remain. |
+
+
+## What is the sunk cost fallacy?
+
+### Bibliography for this page
+
+- [S-OS] OpenStax, Principles of Economics 3e, section 2.1, 14 December 2022; read 20 December 2026: //openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint
+- [S-FED] Federal Reserve Bank of St. Louis, Open Vault, 18 March 2020; read 20 December 2026: //www.stlouisfed.org/open-vault/2020/march/three-ways-think-like-an-economist
+- [S-AB] Arkes and Blumer, Organizational Behavior and Human Decision Processes 35, 124-140, 1985; full paper, archive capture 27 September 2026, read 20 December 2026: //web.archive.org/web/20260927030553/https%3A%2F%2Fcognition.aau.at/bg/BA/Arkes%20%26%20Blumer%201985.pdf
+- [S-TY] Tan and Yates, Organizational Behavior and Human Decision Processes 63(3), 311-319, September 1995; read 20 December 2026: //gwern.net/doc/psychology/cognitive-bias/sunk-cost/1995-tan.pdf
+- [S-SLE] Sleesman and colleagues, Academy of Management Journal 55(3), 541-562, June 2012; read 20 December 2026: //gwern.net/doc/psychology/cognitive-bias/sunk-cost/2012-sleesman.pdf
+- [S-MMM] McAfee, Mialon and Mialon, Economic Inquiry 48(2), 323-336, April 2010, RePEc abstract only; read 20 December 2026: //ideas.repec.org/a/bla/ecinqu/v48y2010i2p323-336.html
+- [S-ROTH] Roth, Robbert and Straus, Business Research 8, 99-138, online 19 September 2014; read 20 December 2026: //link.springer.com/article/10.1007/s40685-014-0014-8
+- [S-KLEIN] Klein and colleagues, Social Psychology 45(3), 142-152, 2014; read 20 December 2026: //research.unipd.it/bitstream/11577/2688304/1/ManyLabs.2014.SP.fulltext.pdf
+- [S-BWM] Bialek, Wegrzyn and Meyers, Economics and Business, 30 June 2021, journal abstract; read 20 December 2026: //journals.ue.poznan.pl/ebr/article/view/428
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| S001 | A sunk cost is money, effort or time already spent that cannot be recovered. The economic rule considers future costs and benefits. | [S-OS], section 2.1; [S-FED]. The closing stage states this economic rule, without a personal checklist. |
+| S002 | The sunk cost effect is a greater tendency to continue after investing money, effort or time. Its workplace form is escalation of commitment, continuing a losing course of action. | [S-AB], definition; [S-SLE], definition of escalation. Prior payment being the reason is distinct from every decision to continue. |
+| S003 | Ohio University Theater, 1982-83: prices of $15, $13 and $8 assigned at random after buyers had chosen to buy; 54 buyers analysed. | [S-AB], Experiment 2: first 60 buyers, six couple-buyers excluded; group sizes 18, 19 and 17. Ten plays, identical season tickets; the buyer never selects a price. |
+| S004 | First five plays: average tickets used per buyer were 4.11, 3.32 and 3.29 for $15, $13 and $8. | [S-AB], Experiment 2. Original paper's averages, not independently duplicated means. Full price exceeded each discounted group in a priori one-tailed tests, p below .05; only season half was significant in the overall analysis. The two drawn groups differ by 0.82, labelled about 0.8 tickets. |
+| S005 | Last five plays: 2.28, 1.84 and 2.18, not significantly different; the price gap faded 6 to 9 months after purchase. | [S-AB], Experiment 2. Original paper's averages. Middle value is 1.84: the text layer has 1.S4, and this reading reproduces the stated overall mean 2.09. The dim caption no real difference means no statistically significant group difference, not identical averages. |
+| S006 | The measure is tickets used per buyer, counted from stubs, not plays seen. The $13 group (3.32, then 1.84) is left off the bars. | [S-AB], Experiment 2. Guest tickets were included; package quantity is ambiguous. Figures and booklet leaves are schematic; only two of the three price groups are drawn. The 0-5 range is an axis, not a stock of tickets per person. |
+| S007 | In a hypothetical radar-blank-plane question, 41 of 48 students funded it with $10 million already spent versus 10 of 60 with nothing spent. | [S-AB], Experiment 3; [S-TY], 1995, restates the result. Student questionnaire, not an observed business investment. |
+| S008 | Continuing can be rational because of information, reputation and financial or time constraints. | [S-MMM], 2010 abstract only. No specific mathematical models or full-text findings are asserted. |
+| S009 | The effect weakens with time since payment in decisions about using what was paid for. | [S-ROTH], one meta-analysis, online 2014, volume dated 2015. This qualifier is about utilization decisions, not a universal clock for all commitment. |
+| S010 | Many Labs, 2014: a paid-versus-free ticket version replicated with 6,330 participants, significant in only half the samples. | [S-KLEIN]. This item had 6,330 participants; the whole project had 6,344 across 36 samples. None of those samples reversed the direction. It did not replicate the theater field experiment itself. |
+| S011 | A 2021 direct replication of Staw's classic escalation study, N = 365, found no evidence of escalation. | [S-BWM], abstract. Participants invested more in more promising projects. The page does not imply that every escalation result failed. |
+| S012 | The drawing shows two randomized-price groups, two season halves and schematic neutral buyers. | [S003-S006]. The same two copies run on one shared comparison clock and aligned 0-5 scale. No individual trajectory or season-long effect is inferred. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two identical people holding identical booklets | Neutral schematic buyers, representing group averages. Ten schematic stubs in two rows represent the same ten plays ahead, not literal ticket stock or single people. Covers open 112 px; stubs travel in successive one-second flights. |
+| A die and a ticket window deal retained price tags to booklets | Prices were randomized after the decision to buy; there is no choice between prices. The window and die sit above both lanes, clear of buyers and bars. Tags start at the window, and the die turns first. |
+| Ten numbered play markers, split into first five and last five | One theater season. The sweep advances the two copies together; playback speed is authored, not measured time between plays. |
+| Four bars, shared baseline and 0-5 range, large changing numbers | Average tickets used per buyer in each half, as printed in the original paper. Both lanes share a 574 px baseline and 54 px per ticket: a 270 px 0-5 range. Bars are 76 px wide; 60 px readouts begin at 0, with no dark inset band. No percentages are derived. |
+| Coral first-half bracket; small dim second-half bracket | About 0.8 tickets in the first half; no significant difference in the last half. A 12 px coral bracket beside the discounted first-five bar spans 3.29 to a dashed 4.11 reference from the full-price bar in beat 4. Its whole caption has dark backing to the left. Late in beat 5, a dim bracket follows the two last-five heights beside the rightmost bar, with its whole caption above it and below the readout. The later gap is 5.4 px on the same scale, not zero. |
+| Tags dim together, followed by a final hold | Prior payments are unrecoverable. The finished picture retains both halves and prices; it does not establish that keeping going is always irrational. |
+| Shared page kit and comparison; sixteen seconds | Retained marks and minute caption anchors, no global entrance fade. Gap captions show whole at the start of their bracket beats, with no letter clipping. Full labels use measured horizontal fitting at 36 px height. Labels can hide together; depicted words stay. The drawing is not advice, a diagnosis or a universal effect. |
