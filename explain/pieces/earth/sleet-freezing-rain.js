@@ -24,8 +24,8 @@
       drawCopy(c,s){
         const shallow=s.settingValue==='shallow',id=shallow?'b':'a',x=shallow?666:64;
         const clock=t<.6?0:.6+13*s.year/1000,coldTop=610-s.value;
-        H.part(c,o,id+'-setting','label',hot=>H.text(c,fit(shallow?'Shallow cold layer near the ground':'Deep cold layer near the ground',
-          shallow?'B: shallow cold':'A: deep cold layer',550),x,180,{color:hot||C.text}));
+        H.part(c,o,id+'-setting','label',hot=>H.text(c,fit(shallow?'B: shallow cold layer':'A: deep cold layer',
+          shallow?'B: shallow cold':'A: deep cold',550),x,180,{color:hot||C.text}));
         H.part(c,o,id+'-air','air',hot=>{
           K.box(c,{x,y:224,w:550,h:141,radius:0,fill:H.mix(C.navy,C.blue,.18)});
           K.box(c,{x,y:365,w:550,h:coldTop-365,radius:0,fill:H.mix(C.navy,C.amber,.13)});
