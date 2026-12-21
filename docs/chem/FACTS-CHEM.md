@@ -416,3 +416,49 @@ All sources below were opened on 19 December 2026.
 | One acid approaches its soda at a time per copy; spent grains remain as separate hollow grey shapes. | A approaches run 0.6-1.8 and 1.8-2.8 seconds; adjacent bubbles swell at 1.8-2.8 and 2.8-3.6. B fast acid approaches at 0.6-1.8 and its bubble swells at 1.8-2.8; slow acid stays untouched until its 7.4-8.6 oven approach and 8.6-9.6 swelling. Products remain separately beside their partners. |
 | Empty release slots and unlit heat bars exist at the opening. | Bowl marks fill amber; only B's oven mark and its count of two use coral. Both strips share the same bowl and oven positions; large counts count release times only. |
 | Warm amber batter starts at y 368 inside outlined pans spanning y 190-530; brighter 40-pixel dashed starting-level ticks stay at y 372. Both finish above their ticks with equal darker domed crusts and hold at 13-16 seconds. | A rises 100 pixels in the bowl, settles 15, then expands 14 with oven heat; B rises 50 in the bowl, holds, then rises another 49 in the oven. Both finish 99 pixels above their starting level, with the same dome height. Two release times do not imply more gas or a taller result; all distances are schematic. The shared bottom note is authored at y 694. |
+
+
+## What is the Maillard reaction?
+
+### Bibliography for this page
+
+All sources below were opened on 20 December 2026.
+
+- [M-FR] USDA Agricultural Research Service, Mendel Friedman, March 1996; read 20 December 2026: //talcottlab.tamu.edu/wp-content/uploads/sites/108/2019/01/Food-Browning.pdf
+- [M-HO] USDA Peoria, John E. Hodge, commentary dated 26 July 1978, published 1979; read 20 December 2026: //garfield.library.upenn.edu/classics1979/A1979HZ28200001.pdf
+- [M-NC] NC State CALS, D'Lyn Ford, 1 July 2024; read 20 December 2026: //cals.ncsu.edu/news/the-science-of-steak-on-the-grill/
+- [M-KS] Kansas State University Extension, 15 August 2022; read 20 December 2026: //www.k-state.edu/news/wild-west-district/articles/2022/08/the-maillard-reaction.html
+- [M-EX] Exploratorium, Searing Steak, undated; read 20 December 2026: //www.exploratorium.edu/food/searing-steak
+- [M-CA] Exploratorium, Science of Candy, undated; read 20 December 2026: //annex.exploratorium.edu/cooking/candy/caramels-story.html
+- [M-ACT] Exploratorium, Smell the Maillard Reaction, undated; read 20 December 2026: //annex.exploratorium.edu/cooking/meat/activity-maillard.html
+- [M-OS] OpenStax Chemistry 2e, 10.3 Phase Transitions, 14 February 2019; read 20 December 2026: //openstax.org/books/chemistry-2e/pages/10-3-phase-transitions
+- [M-EH] El Hosry and colleagues, Foods, 26 May 2025; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC12154226/
+- [M-HE] Hemmler and colleagues, Scientific Reports, 12 June 2017; read 20 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC5468300/
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| M001 | Maillard browning begins with a reducing sugar's reactive carbonyl end joining an amino group of an amino acid or protein. | M-FR, M-HO and M-EH. The two large pieces stand for different reactants; sugar alone never makes the depicted brown products. |
+| M002 | The joined product rearranges: the Amadori rearrangement. | M-FR and M-HO, supported by M-EH. One marked join shifts down without separating; the shapes are not real structures. |
+| M003 | Products break apart and recombine in many branches into hundreds of aroma and flavor compounds and brown pigments called melanoidins. | M-FR, M-HO, M-EH and M-ACT. Three different aroma silhouettes and three linked brown products stand for many kinds; their counts are schematic. |
+| M004 | A wet surface stays near about 100 °C (212 °F) at normal pressure while its water boils away; it stays pale in this cooking example. | M-EX, M-NC and M-OS. The temperature first rises, then holds while three water curls leave. This explains suppression of fast cooking-style browning, not absence of all lower-temperature reaction. |
+| M005 | After surface drying, temperature rises and browning becomes fast around 140 °C (280-285 °F). | M-EX and M-KS, 2022. The drawing uses about 140 °C (285 °F), then reads above 140 degrees Celsius while its bar keeps climbing and the crust deepens through four visible color stages. No hard temperature switch or universal cooking time is asserted. |
+| M006 | The schematic inside remains wet and pale, below 100 °C. | Reasoning from the water constraint in M004 and M-NC's distinction between outside and inside; no measured interior temperature is supplied by these sources. This is the example's condition, not a claim about every food interior. |
+| M007 | The glucose-and-glycine lab model produced over 300 intermediates after ten hours. | M-HE, 2017; the original experiment used just these two reactants. This is a lab observation, not a count, duration or speed prediction for the food drawing. |
+| M008 | French chemist Louis-Camille Maillard described the reaction in 1912. | M-FR, 1996, with M-NC and M-EH. |
+| M009 | Hodge's 1953 scheme at the USDA laboratory in Peoria mapped the branching chemistry. | M-HO, his own commentary dated 1978 and published 1979. The 1953 paper itself was not opened; attribution is through the later account. |
+| M010 | Maillard chemistry also runs slowly at lower temperatures; 140 °C is a speed-up, not an on-switch. | M-EH, 2025; M-FR; M-CA. The faint first brown precedes the faster color changes. Neither drawing time nor color intensity is measured. |
+| M011 | Caramels brown by sugar reacting with milk protein at 245 °F (118 °C). | M-CA, undated, paired with M-EH's lower-temperature statement. Text context, not a recipe or a temperature target. |
+| M012 | Caramelization is sugar heated alone, a different reaction; table sugar caramelizes around 160-170 °C. | M-KS, 2022, gives around 160 °C for sucrose; M-CA gives 170 °C for pure sugar. The range preserves the difference between sources and applies to table sugar. |
+| M013 | Searing does not seal in juices or create a barrier to water. | M-EX: water is lost during searing. The open cut edge stays pale; the thickening top crust does not wrap the open cut face as a sealed shell. |
+| M014 | Hotter conditions and a drying surface accelerate the depicted cooking-style browning. | M-EH, M-NC, M-EX and M-KS. The picture simplifies a branching reaction network to one sugar and one amino-acid example; dryness is not a claim that an absolutely dry material always reacts fastest. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| All parts are present in the calm opening; a wide cut-away food sits on a pan, with a permanently visible surface window. | Food is labelled example. The inside remains pale and wet. A short leader connects the close-up to the surface; there is no camera trip, flame, char or sealing barrier. |
+| Temperature is a 60-pixel changing readout with a matching gauge. | The opening 21 °C is an illustrative starting value, not a sourced food measurement. About 100 °C (212 °F) and about 140 °C (285 °F) are approximate surface temperatures at normal pressure. After about 140 degrees the readout says above 140 degrees Celsius and the bar keeps creeping upward through the join and product changes. The gauge has no time, numerical upper endpoint or heating-rate scale. |
+| One retained water curl leaves at a time while the film thins; the readout holds near 100 °C. | Heating and evaporation are consecutive teaching steps. Each curl rises from the 14-pixel film to about 60 pixels tall; all uncoil into still two-pixel vapor traces as the last water leaves. No further steam is emitted. A one-pixel dry surface trace remains. |
+| Sugar and amino-acid bodies have distinct large silhouettes and marked reactive ends. | Schematic pieces, not real structures, molecular sizes or atom counts. Six visible 36-pixel product sub-pieces begin inside 110-116-pixel reactant bodies. Three detach upward as aroma molecules; three detach downward and link as brown melanoidins on the surface. The connected body outlines retain the label sugar + amino acid, joined. Opening bonds stay within their respective reactants. |
+| Amber marks each active mechanism; coral marks only the final crust. | A faint tan begins during the approach to about 140 degrees at 6.2 seconds, then deepens with aroma and pigment separation and two faster steps. The front crust grows from 8 to 32 pixels; the broad top plane changes with it. The pink-beige wet inside stays unchanged. Colors and thickness are schematic palette mixtures, not measured shades or distances. |
+| Sixteen seconds with a final hold from about 13.4 seconds. | Teaching time is compressed and does not predict reaction time. Labels name the current stage. Shared annotations alone respond to labels:false; ordinary words and readouts remain. |

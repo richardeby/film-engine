@@ -61,6 +61,7 @@
     'explain/pieces/chem/road-salt.js',
     'explain/pieces/chem/firework-colors.js',
     'explain/pieces/chem/baking-soda.js',
+    'explain/pieces/chem/maillard.js',
     'explain/pieces/astro/_helpers.js',
     'explain/pieces/astro/solar-system.js',
     'explain/pieces/astro/moon-phases.js',
