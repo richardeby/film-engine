@@ -364,6 +364,7 @@
     'explain/pieces/lingo/input-practice.js',
     'explain/pieces/lingo/cognates.js',
     'explain/pieces/lingo/vowel-shift.js',
+    'explain/pieces/lingo/alphabet-origin.js',
     'explain/pieces/ocean/_helpers.js',
     'explain/pieces/ocean/molecule.js',
     'explain/pieces/ocean/chart.js',
