@@ -206,7 +206,7 @@ The sources listed here were opened on 21 December 2026. Undated items are ident
 - [B-NASA] NASA Space Place, Why Is the Sky Blue?, updated 3 December 2026; read 21 December 2026: //spaceplace.nasa.gov/blue-sky/en/
 - [B-NWS] National Weather Service Flagstaff, Why is the sky blue?, undated; read 21 December 2026: //www.weather.gov/fgz/SkyBlue
 - [B-BAIRD] Christopher S. Baird, West Texas A&M University, Why is the sky blue?, 28 March 2013; read 21 December 2026: //wtamu.edu/~cbaird/sq/2013/03/28/why-is-the-sky-blue/
-- [B-GIBBS] Philip Gibbs, Physics FAQ, 1997, hosted by UC Riverside; read 21 December 2026: //math.ucr.edu/home/baez/physics/General/BlueSky/blue_sky.html
+- [B-GIBBS] Philip Gibbs, Physics FAQ, Why is the sky blue?, 1997, hosted on the UC Riverside mathematics server (math.ucr.edu); read 21 December 2026
 - [B-EBSCO] EBSCO Research Starters, R. Sheposh, Rayleigh Scattering, 2020; read 21 December 2026: //ebsco.com/research-starters/chemistry/rayleigh-scattering
 - [B-YOUNG] Andrew T. Young, Airmass, copyright 2007-2020; read 21 December 2026: //aty.sdsu.edu/explain/extinction/airmass/intro.html
 - [B-HYPER] HyperPhysics, R. Nave, Georgia State University, Blue Sky and Rayleigh Scattering, undated; read 21 December 2026: //hyperphysics.gsu.edu/hbase/atmos/blusky.html
