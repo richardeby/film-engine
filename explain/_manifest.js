@@ -614,6 +614,7 @@
     'explain/pieces/workpsych/impostor-cycle.js',
     'explain/pieces/workpsych/social-loafing.js',
     'explain/pieces/workpsych/pygmalion.js',
+    'explain/pieces/workpsych/maslow.js',
     'explain/pieces/survival/_helpers.js',
     'explain/pieces/survival/overview.js',
     'explain/pieces/survival/shelter-desert.js',

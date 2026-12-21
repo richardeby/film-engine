@@ -31,7 +31,11 @@
     ['workpsychSocialLoafing',{p:.5}],
     ['workpsychPygmalion',{p:1,labels:true}],
     ['workpsychPygmalion',{p:0,labels:true}],
-    ['workpsychPygmalion',{p:.5,labels:true}]
+    ['workpsychPygmalion',{p:.5,labels:true}],
+    // Five large partial rows and the solid raised meter.
+    ['workpsychMaslow',{p:1,labels:true}],
+    ['workpsychMaslow',{p:0,labels:true}],
+    ['workpsychMaslow',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
