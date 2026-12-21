@@ -13,5 +13,8 @@
   {"frame": 11, "label": "Pushing raises the target score while the real goal begins to level off. (middle picture, p=0.5)"},
   {"frame": 12, "label": "Two helpful cues, a wrong cue followed, and a silent problem missed; the evidence remains available. (finished picture, p=1)"},
   {"frame": 13, "label": "The aid, attentive person, visible evidence, empty decisions tray and missed slot are all present. (opening picture, p=0)"},
-  {"frame": 14, "label": "The evidence says stop while a wrong go cue reaches the person without a check. (middle picture, p=0.5)"}
+  {"frame": 14, "label": "The evidence says stop while a wrong go cue reaches the person without a check. (middle picture, p=0.5)"},
+  {"frame": 15, "label": "Zero-based schematic chart: about 30% higher for newer agents, two months matching six-plus, no clear gain at the meeting point, and +15% average. (finished picture, p=1)"},
+  {"frame": 16, "label": "Both proportional schematic lines and the new-agent chat point are present; the average has no early number. (opening picture, p=0)"},
+  {"frame": 17, "label": "A larger human agent sends the single-line edited reply; a large timer stops short of its marked reference as the example issue resolves. (middle picture, p=0.5)"}
 ]

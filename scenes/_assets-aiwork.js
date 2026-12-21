@@ -1,10 +1,10 @@
 /* AI and work contact sheet: finished, opening, then middle pictures. */
 (function(){'use strict';
   const names=['aiwInterview','aiwJobExposure'],ps=[1,0,.5],n=names.length;
-  const extra='aiwForwardDeployed',total=3*n+9;
+  const extra='aiwForwardDeployed',total=3*n+12;
   window.SCENE={explain:true,fps:24,duration:total/24,
     draw(ctx,t,frame){const f=Math.max(0,Math.min(total-1,Math.floor(Number.isFinite(frame)?frame:0)));
       window.FLAT.ground(ctx,1280,720,0);
-      window.EXPLAIN[f<3*n?names[f%n]:f<3*n+3?extra:f<3*n+6?'aiwGoodhart':'aiwAutomationBias'].draw(ctx,{ox:0,oy:0,s:1},{p:ps[f<3*n?Math.floor(f/n):(f-3*n)%3],t:0,labels:true});},
-    info(){return {kind:'asset stills',pieces:[...names,extra,'aiwGoodhart','aiwAutomationBias']};}};
+      window.EXPLAIN[f<3*n?names[f%n]:f<3*n+3?extra:f<3*n+6?'aiwGoodhart':f<3*n+9?'aiwAutomationBias':'aiwProductivity'].draw(ctx,{ox:0,oy:0,s:1},{p:ps[f<3*n?Math.floor(f/n):(f-3*n)%3],t:0,labels:true});},
+    info(){return {kind:'asset stills',pieces:[...names,extra,'aiwGoodhart','aiwAutomationBias','aiwProductivity']};}};
 })();
