@@ -31,5 +31,8 @@
   {"frame":29,"label":"Diverging thin lens: virtual upright reduced image with f=−3 and object distance 8"},
   {"frame": 30, "label": "Heat pump: divided house and example 2 from outside + 1 electricity = 3 into the room"},
   {"frame": 31, "label": "Heat pump: cold outdoors, house wall and warm room before heat transfer"},
-  {"frame": 32, "label": "Heat pump: travelling room heat arrow and arrival-driven sum in progress"}
+  {"frame": 32, "label": "Heat pump: travelling room heat arrow and arrival-driven sum in progress"},
+  {"frame":33,"label":"Sky blue: blue arrives from upper left, above, upper right and right; warm sunlight above the viewer; 9-10x with both wavelengths"},
+  {"frame":34,"label":"Sky blue: three warm white sunlight rays above the viewer, four sky source dots, outlined patch molecules and fixed 9-10x"},
+  {"frame":35,"label":"Sky blue: straight colour stripes, four outlined molecules, six angled blue arrows each and one red side-arrow; fixed 9-10x"}
 ]

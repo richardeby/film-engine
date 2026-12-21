@@ -37,7 +37,10 @@
     ['lenses',{focal:-3,distance:8,height:1.5}],
     ['physicsHeatPump',{p:1}],
     ['physicsHeatPump',{p:0}],
-    ['physicsHeatPump',{p:0.5}]
+    ['physicsHeatPump',{p:0.5}],
+    ['physicsSkyBlue',{p:1}], // Four sky directions; sunlight above the viewer; fixed factor.
+    ['physicsSkyBlue',{p:0}], // Warm white sunlight; four sky sources; outlined air dots.
+    ['physicsSkyBlue',{p:0.5}] // Straight stripes; outlined molecules; six angled blue arrows each.
   ];
   window.SCENE={
     explain:true,fps:24,duration:cards.length/24,
