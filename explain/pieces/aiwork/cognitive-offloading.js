@@ -72,15 +72,17 @@
     H.part(c,o,'chat-test-gap','gap',hot=>{
       const tone=hot||C.coral,top=BASE-UNIT*100,bottom=BASE-UNIT*83;
       c.save();c.globalAlpha*=t>=12?1:.28;
-      K.path(c,{points:[[778,top],[796,top]],stroke:tone,width:3,dash:[6,6]});
-      K.path(c,{points:[[786,top],[796,top],[796,bottom],[786,bottom]],stroke:tone,width:4});
-      K.path(c,{points:[[796,403],[796,top-5]],stroke:tone,width:2});
+      K.path(c,{points:[[778,top],[796,top]],stroke:tone,width:hot?6:3,dash:[6,6]});
+      K.path(c,{points:[[786,top],[796,top],[796,bottom],[786,bottom]],stroke:tone,width:hot?8:4});
+      K.path(c,{points:[[796,403],[796,top-5]],stroke:tone,width:hot?5:2});
       c.restore();
     });
     H.part(c,o,'chat-gap-value','number',hot=>{
       c.save();c.font=F.font(56,600);c.translate(620,397);c.scale(Math.min(1,236/c.measureText('17% lower').width),1);
       c.globalAlpha*=t>=12?1:.28;
-      H.text(c,'17% lower',0,0,{size:56,weight:600,color:hot||C.coral});c.restore();
+      H.text(c,'17% lower',0,0,{size:56,weight:600,color:hot||C.coral});
+      if(hot)K.path(c,{points:[[0,12],[c.measureText('17% lower').width,12]],stroke:hot,width:5});
+      c.restore();
     });
     H.part(c,o,'practice-key','key',hot=>K.box(c,{x:92,y:632,w:28,h:28,radius:0,fill:hot||C.blueLt}));
     H.part(c,o,'practice-name','label',hot=>{
