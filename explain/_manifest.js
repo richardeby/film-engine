@@ -452,6 +452,7 @@
     'explain/pieces/bio2/fungus.js',
     'explain/pieces/bio2/adaptive-immune.js',
     'explain/pieces/bio2/antibiotic-resistance.js',
+    'explain/pieces/bio2/chameleon-color.js',
     'explain/pieces/chem2/_helpers.js',
     'explain/pieces/chem2/molecule.js',
     'explain/pieces/chem2/functionalGroups.js',
