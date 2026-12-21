@@ -155,3 +155,37 @@ Implemented for every piece in this pack. The ordinary drawing path is unchanged
 Use the existing options argument: `only: ['nutrition-label']`, `except: ['nutrition-label']`, or `parts: {'nutrition-label': {dx: 120, dy: -30, scale: 1.2, alpha: .7, p: 1, highlight: true}}`. Options are resolved by the shared parts service, and parent transforms/fades include descendants. Query the exact view with `EXPLAIN.parts.capture(ctx => EXPLAIN.nutritionLabel.draw(ctx, ...args))`; IDs and bounds reflect that view's optional objects. See [PARTS.md](../../PARTS.md) for pivots, rotation and independent builds. Explicit data IDs are preferred; repeated identical elements use deterministic suffixes.
 
 Review: [scene](../../scenes/_parts-nutrition.js), [nine stills](../../assets/nutrition/parts.json), [scoped inventory](../../review/parts-index-a.json), [survey](../../review/parts-survey-a.json). Each of three examples has an outline, explosion and 1.6× pull-out beside a source faded to 35%. Node checks prove command parity, finite geometry, ownership and control behavior; browser pixels, font appearance and artistic review remain pending. Outlines are measured envelopes, not pixel segmentation. Existing anatomical, feather-vane and portal clips can constrain a moved subpart; move the enclosing structure to carry its clip. Continuous illustrated surfaces are retained as one part. No parts-kit clip fallback is used.
+
+
+## How does caffeine work?
+
+`nutritionCaffeine` uses the shared page kit and direct Zoom, with a 16-second build clock.
+A slumped neutral person raises a hand and unbranded mug to the mouth, then lowers both.
+The marked head surface already contains the cell; that same cell grows with the shared camera.
+Four large receptors have double-ring pockets and separate lower sugar slots. Blue adenosine
+has a fused hexagon and pentagon plus a lighter sugar pentagon on a stalk. Teal caffeine has
+the same fused core, three short stubs and no sugar; its occupied dock leaves the sugar slot empty.
+Two adenosine arrivals activate docks and dim the cell's broad inner-edge glow in two steps.
+The 60 px readout changes in place between `signal: normal` and `signal: dimmed`, amber while changing.
+Stage 4 includes normal unbinding and all four caffeine arrivals; caffeine never displaces adenosine.
+Each adenosine release restores one glow step immediately as its sugar leaves the pocket;
+normal is restored during stage 4 and remains through caffeine filling and the coral `blocked` approach.
+The camera returns to a person who lifts the head and shoulders into an upright posture;
+sleep pressure stays HIGH, beside an inset with four 80 px docks, all retained molecules and `signal: normal`.
+
+Parts: `desk`, `person`, `brain-focus`, `mug`, `sleep-pressure`, `pressure-name`,
+`pressure-level`, `inset-name`, `receptor-inset`, `cell-surface`, `receptor-1` through
+`receptor-4`, `adenosine-1` through `adenosine-2`, `caffeine-1` through `caffeine-4`,
+`adenosine-name`, `caffeine-name`, `cell-name`, `signal-name`, `signal`, `title`, `stage`,
+`note`, `half-life-note`. Molecules remain semantic objects at both endpoints of their paths.
+
+A film scene can seek `p` or `phase`, select parts or set `labels:false` to hide the shared
+annotations. Depicted molecule, cell and gauge names remain. Showcase frames 15, 16 and 17
+are p=1 (upright, signal normal), p=0 (slumped) and p=0.5 (signal normal, caffeine filling).
+Camera moves last 0.6 s; molecule moves last 1 s; the finished picture holds from 13.8 to 16 s.
+Molecules, receptor counts, signal amplitude, pocket contact band and paths are schematic.
+The same adenosine contact state drives dock activation and the glow at both scales.
+Caffeine approaches from the side below the released sugar; blocked adenosine uses the gap beside the dock.
+All six molecules remain separate throughout, including the blocked approach.
+The final stage label continues through the 12.2-12.8 s zoom-out.
+The inset retains the mechanism outside; it is not a second episode of binding.

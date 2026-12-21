@@ -22,6 +22,9 @@
     ['hydration',{mode:'electrolytes',highlight:'potassium'}],
     ['nutritionLabel',{mode:'serving',servings:2,highlight:'servings'}],
     ['nutritionLabel',{mode:'dailyValue',highlight:'added'}],
+    ['nutritionCaffeine',{p:1}],
+    ['nutritionCaffeine',{p:0}],
+    ['nutritionCaffeine',{p:0.5}],
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,
     draw(ctx,t,frame){
