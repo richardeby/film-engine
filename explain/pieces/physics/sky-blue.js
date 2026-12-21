@@ -59,7 +59,7 @@
       {align:'right',color:hot||(t<4.8?C.textDim:C.text)}));
     // All four color stripes remain parallel and cross the complete air view.
     RAYS.forEach(([id,ink,y])=>H.part(c,o,'colour-'+id,'ray',hot=>{
-      K.path(c,{points:[[230,y],[1208,y]],stroke:hot||ink,width:16,cap:'butt'});
+      K.path(c,{points:[[230,y],[1208,y]],stroke:hot||ink,width:hot?22:16,cap:'butt'});
     }));
     // One white light front traverses the whole bundle without focusing it.
     if(t<4.8)E.parts.unowned(c,()=>{
@@ -78,7 +78,7 @@
       });
       if(i===2)H.part(c,o,'red-scatter','ray',hot=>{
         const q=M.moverPoint([[x,412],[x-48,364]],p,{ease:'linear'});
-        K.path(c,{points:[[x,412],q],arrow:true,head:28*p,width:10,cap:'round',stroke:hot||C.coral});
+        K.path(c,{points:[[x,412],q],arrow:true,head:28*p,width:hot?14:10,cap:'round',stroke:hot||C.coral});
       });
       H.part(c,o,'molecule-'+(i+1),'mark',hot=>
         K.marker(c,{x,y:412,rx:10,fill:hot||C.textDim,stroke:C.text,width:2}));
