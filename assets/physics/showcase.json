@@ -28,5 +28,8 @@
   {"frame":26,"label":"Total internal reflection: n1=1.5 to n2=1, incidence above critical angle"},
   {"frame":27,"label":"Prism: three sample wavelengths refracted at both faces of a 40-degree prism"},
   {"frame":28,"label":"Converging thin lens: real inverted image with f=3 and object distance 8"},
-  {"frame":29,"label":"Diverging thin lens: virtual upright reduced image with f=−3 and object distance 8"}
+  {"frame":29,"label":"Diverging thin lens: virtual upright reduced image with f=−3 and object distance 8"},
+  {"frame": 30, "label": "Heat pump: divided house and example 2 from outside + 1 electricity = 3 into the room"},
+  {"frame": 31, "label": "Heat pump: cold outdoors, house wall and warm room before heat transfer"},
+  {"frame": 32, "label": "Heat pump: travelling room heat arrow and arrival-driven sum in progress"}
 ]

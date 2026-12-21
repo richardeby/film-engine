@@ -149,3 +149,49 @@ intersections, manifest loading and finite drawing arguments. Receipts separatel
 Node command checking does **not** establish watched animation, real browser execution, pixel identity,
 glyph support or artistic acceptance. Typography and geometry still need the specified rendered review.
 No scientific-source download or external citation verification was performed during this offline task.
+
+
+## How does a heat pump work?
+
+### Bibliography for this page
+
+All sources below were opened on 20 December 2026. Archive dates identify the accessible copies of undated consumer pages; the live DOE consumer addresses were unavailable that day. The PNNL item supplies its abstract only. Drawing values are a labelled example, not a measurement of a particular unit.
+
+- [H-OS22] OpenStax, College Physics 2e, section 15.5, 13 July 2022; read 20 December 2026: //openstax.org/books/college-physics-2e/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators
+- [H-OS16] OpenStax, University Physics Volume 2, section 4.3, 6 October 2016; read 20 December 2026: //openstax.org/books/university-physics-volume-2/pages/4-3-refrigerators-and-heat-pumps
+- [H-DOE-AIR] DOE Energy Saver, Air-Source Heat Pumps, undated, archived 20 June 2026; read 20 December 2026: //web.archive.org/web/20260620214127/www.energy.gov/energysaver/air-source-heat-pumps
+- [H-DOE-SYSTEM] DOE Energy Saver, Heat Pump Systems, undated, archived 30 June 2026; read 20 December 2026: //web.archive.org/web/20260630092046/www.energy.gov/energysaver/heat-pump-systems
+- [H-NREL] NREL, Winkler and Ramaraj, NREL/TP-5500-84745, May 2023, full report via OSTI; read 20 December 2026: //www.osti.gov/servlets/purl/1973090
+- [H-TARGET] DOE, Cold Climate Heat Pump Technology Challenge Specifications, version 1.2, 24 September 2021; read 20 December 2026: //www.energy.gov/sites/default/files/2021-10/bto-cchp-tech-challenge-spec-102521.pdf
+- [H-COLD] DOE, Residential Cold Climate Heat Pump Challenge, updated 28 October 2024; read 20 December 2026: //www.energy.gov/cmei/buildings/residential-cold-climate-heat-pump-challenge
+- [H-PNNL] PNNL, PNNL-37127, 21 January 2025, abstract; read 20 December 2026: //www.pnnl.gov/publications/performance-results-doe-cold-climate-heat-pump-challenge-field-validation
+- [H-PS] Penn State EGEE 102, Air-Source Heat Pump or Air-to-Air Heat Pump, undated, archived 22 January 2026; read 20 December 2026: //web.archive.org/web/20260122162506/courses.ems.psu.edu/egee102/node/2090
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| H001 | A heat pump moves heat from cooler outdoors into a warmer room using electricity, rather than generating all the delivered heat. | H-DOE-SYSTEM, H-OS22, H-OS16. No flame or resistance element is depicted in the refrigerant loop. Compressor work is part of the delivered energy. |
+| H002 | Outdoor refrigerant colder than outdoor air absorbs heat and evaporates, even below freezing; this coil is the evaporator in heating mode. | H-PS, H-OS22. Heat arrows point from air into the coil, never a flow of cold. Liquid becomes gas here. |
+| H003 | The electrically driven compressor squeezes the gas, raising its pressure and temperature until it is hotter than the room. | H-OS22, H-PS. The work arrow arrives before the hot tag; the tag flips at the compressor exit on both laps. The entering work arrow represents compression schematically, without assigning a temperature or pressure. |
+| H004 | The indoor coil transfers heat to room air; the gas condenses to liquid, so this coil is the condenser in heating mode. | H-OS22, H-PS. The room heat arrows follow the parcel's arrival; the enclosed marks gather during condensation. |
+| H005 | The expansion valve reduces pressure and temperature, readying the refrigerant to absorb outdoor heat again. | H-OS22, H-PS. The valve adds no heat and has no work input. The cold tag returns exactly at the expansion-valve exit on both laps. |
+| H006 | Room heat equals outdoor heat plus electricity input. | H-OS22 gives Qh = Qc + W; H-OS16 gives the equivalent first-law relation. No energy is created. |
+| H007 | Typical delivered heat is about 2 to 4 units per unit of electricity. | H-DOE-AIR, archived June 2026, and H-OS22, 2022. A typical range, not a fixed rating or a promise for every outdoor condition. |
+| H008 | Electric resistance heat supplies 1 unit of heat per unit of electricity. | H-NREL, May 2023, explicitly gives resistance COP 1; H-DOE-AIR gives the equivalent heat-per-electricity example. |
+| H009 | The ideal heat-per-electricity limit falls as the outdoor-to-indoor temperature gap grows. | H-OS22, H-OS16: reversed Carnot limit Th/(Th-Tc), absolute temperatures, with the indoor temperature held fixed. The ideal ceiling is not a real unit's output. No ideal example above the typical range is drawn. |
+| H010 | DOE's 2021 cold-climate challenge targeted a COP of at least 2.4 at 5 °F, with a lower target for the largest units. | H-TARGET, September 2021: 2.4, or 2.1 above 48,000 Btu/h. This is a challenge target, not typical performance; COP means delivered heat per electricity input. The temperature is outdoor test air, never refrigerant. |
+| H011 | It works below freezing, with less heating output and a lower heat-per-electricity ratio as it gets colder. | H-OS22, H-COLD, H-PS and H-PNNL abstract. This is a general performance trend, not an assertion of operation at every temperature. The loop continues in the depicted below-freezing air. |
+| H012 | Many homes use backup heat for the coldest hours when the unit's output does not cover the building's heat need. | H-DOE-AIR, H-PS, H-NREL. No single balance-point temperature applies to every home or unit. Backup equipment is outside this picture. |
+| H013 | A reversing valve lets the same loop cool in summer, extracting heat indoors and rejecting it outdoors. | H-DOE-AIR, H-PS. Only heating mode is animated; coil roles exchange in cooling mode. |
+| H014 | One parcel represents continuous refrigerant flow; fans, defrost and controls are omitted. This is an air-source schematic, not a ground loop. | H-DOE-AIR, H-PS and H001-H005. Diagram scale, parcel size and travel time are drawing conventions, not measurements. |
+| H015 | Example tally: 2 heat from outside plus 1 electricity equals 3 heat into the room, within the typical about-2-to-4 range. | H006-H007. Two incoming outdoor arrows, one work arrow and three outgoing heat arrows encode equal energy units. The repeated lap does not add another cycle's energy to this per-unit example. Zero readouts are the opening tally, not a unit's operating ratio. |
+| H016 | Relative parcel tags read colder than outside air and hotter than the room; heating-mode components remain named. | H002-H005. No refrigerant degrees, pressures, product rating or actual unit specifications are implied. The completed tally and arrows preserve the energy explanation. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Complete wall, pipe loop, coils, compressor, valve, arrows, tag and tally exist at the opening. | Flat Night lab palette; 36-pixel labels, 44-pixel title, 64-pixel tally and a 56-pixel parcel. No background is painted by the piece. Start-state arrows are retained 88-pixel marks with 10-pixel strokes, not new arrivals from nothing. Cold and warm air zones fill y=160–600; the labelled wall divides them and the loop crosses it twice. Compressor placement beside the wall is schematic. |
+| Shared Flow movers, path sampling and arrivals supply the mechanism. | Heat arrows move one at a time, then the parcel travels, then work squeezes it, then indoor heat arrows leave. Heat-arrow travel takes 1.0–1.2 seconds; parcel journeys take 1.0–1.4 seconds. The final faster lap is two connected 1.4-second journeys. All times are reading conventions. |
+| The parcel's tag has a dark backing centred over or under its position, clamped inside the frame; a short stem touches the backing and parcel rim. | Component names stay beside their objects with short local attachments. The tag names relative temperature only and flips at the compressor and valve exit vertices, including on the second lap. The parcel fill switches from cool blue to amber on those same hot/cold changes, independently of the enclosed phase marks. Stage wording states a hot or cold result only after that exit. Its enclosed marks represent liquid-to-gas and gas-to-liquid changes, not molecules counted to scale. |
+| Amber identifies the current mechanism; coral identifies only the outside heat share in the final example. | Tally numbers change in place when heat arrows arrive; work input changes at the work-arrow arrival. All three numbers share one baseline and size, reading 2 from outside + 1 electricity = 3 into the room, with example beside the sum. Each room arrow lights on its own journey and remains amber after arrival. Outside arrows plus work equal the three room arrows, preserving the first-law bookkeeping. |
+| The final state holds from 13.4 to 16 seconds. | Parts, parcel outdoors, completed arrows and 2 + 1 = 3 example retain the explanation. The bottom note identifies the schematic and typical range; the reader note expands the limits. No claim about costs, emissions or universal low-temperature operation is made. |

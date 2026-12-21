@@ -34,7 +34,10 @@
     ['refraction',{n1:1.5,n2:1,angle:50}],
     ['prism',{}],
     ['lenses',{focal:3,distance:8,height:1.5}],
-    ['lenses',{focal:-3,distance:8,height:1.5}]
+    ['lenses',{focal:-3,distance:8,height:1.5}],
+    ['physicsHeatPump',{p:1}],
+    ['physicsHeatPump',{p:0}],
+    ['physicsHeatPump',{p:0.5}]
   ];
   window.SCENE={
     explain:true,fps:24,duration:cards.length/24,
