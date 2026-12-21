@@ -286,3 +286,28 @@ For example: `EXPLAIN.histIcons.draw(ctx, V, {p:1, parts:{'face':{dx:90, dy:-25,
 Review: [parts frame list](../../assets/histkit/parts.json) and [review scene](../../scenes/_parts-histkit.js), three pieces × outlined/exploded/pulled-out = nine stills. Selections: `histIcons:face`, `histRiseFall:extent`, `histRegions:a`.
 
 Offline receipts: [command parity](../../review/parts-trace-d-verified.json), [part/control checks](../../review/parts-check-d-final.json), [focused semantics](../../review/parts-semantics-d-final.json), [review-scene execution](../../review/parts-review-d-final.json), and [group survey](../../review/parts-survey-d.json). All default showcase commands remain unchanged. The original-lab comparison uses a retained local receipt because the supplied legacy script requires sibling folders. Browser rendering, pixel comparison, font/label readability, and artistic acceptance remain pending with Claude.
+
+
+## How did the Black Death spread?
+
+`histkitBlackDeath` is a 16-second Flow using the shared page kit, mover,
+path sampling and arrival. Showcase frames 22, 23 and 24 show p=1, p=0 and p=0.5.
+The four enlarged stations run east to west, from right to left without borders.
+One token travels from a wild rodent through a flea and a person, via dotted
+possible trade routes to a harbor, onto a ship in a fleet, then into towns.
+The town panel gives three possible carriers equal drawing space and equal
+travel time. Each chain has large distinct icons and a 42 px mover; its caption sits
+beside it. The trade label is one two-line part above the dotted paths. Ships
+start at least 35 px left of the harbor. The last beat emphasizes the estimated 30-60% band in coral.
+
+Parts: title, stage, note, year; europe-name, sea-name, ports-name, asia-name;
+trade-routes, trade-name, origin, harbor, fleet, carrier-ship; asia-date,
+asia-place, ports-date, ports-place, constantinople-date, messina-date,
+europe-date; italy-town, france-town, england-town, norway-town;
+town-heading, debate; rat-route, human-route, cough-route; rat-label,
+human-label, cough-label; toll-range, toll-name, toll-scale, toll-band,
+scale-zero, scale-hundred, toll-qualifier. Tokens and arrival glows are transient.
+
+A film can use the entire journey, isolate a station by part ID, or hold the
+finished picture while explaining the uncertainties. Distances, clock speed,
+icons and town sizes are schematic, and the toll is a range of estimates.
