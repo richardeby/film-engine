@@ -27,5 +27,8 @@
   {"frame": 25, "label": "Oven heat reaches the slow acid in the powder copy. (middle picture, p=0.5)"},
   {"frame": 26, "label": "Deep brown top and thicker crust, pale wet cut face, upward aromas and a linked brown chain. (finished picture, p=1)"},
   {"frame": 27, "label": "Thick example slice with a blue water film, cold readout, large separate reactants and six visible product parts. (opening picture, p=0)"},
-  {"frame": 28, "label": "The two marked ends touch and their joined piece shifts; the top has its first faint tan. (middle picture, p=0.5)"}
+  {"frame": 28, "label": "The two marked ends touch and their joined piece shifts; the top has its first faint tan. (middle picture, p=0.5)"},
+  {"frame": 29, "label": "A bare middle pit and one 280-by-125-pixel porous rust patch inside a clear outer rim; both ions have been absorbed. (finished picture, p=1)"},
+  {"frame": 30, "label": "A large salt-water dome on a thick iron plate, oxygen in air and iron concealing its electrons. (opening picture, p=0)"},
+  {"frame": 31, "label": "The full-size electrons have just been consumed at the metal interface and oxygen becomes hydroxide. (middle picture, p=0.5)"}
 ]
