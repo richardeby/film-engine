@@ -172,3 +172,21 @@ Offline receipts: [command parity](../../review/parts-trace-d-verified.json), [p
 | bite, meet, meat, name, boat, boot, house with -sound, -ipa, -word, -attachment, -ghost suffixes | Retained vowel shapes, IPA, unchanged spellings, short attachments and dashed 1400 rings |
 
 A film scene can seek p or phase from 0 to 1, highlight a named word or sound, or isolate the chart. It must supply the ground and, with labels:false, its own schematic and chronology caveats. Two-part sounds use thin arrows from separate start circles to clear arrowheads at their end qualities, stopping at the rim when another token occupies the end. IPA and unchanged words stay beside each start; the first two starts straddle mid-central, and the modern starts separate open-front bite from open-central house. The same close-front spot holds meet and meat after their late merger. Seven dim dashed rings mark the 1400 positions from the opening, underneath the sound tokens; a later token covers an occupied ring. No pronunciation audio is generated. Endpoints are General American; the order is a teaching sequence and the dates are approximate, not a settled causal account.
+
+
+## Where did the alphabet come from?
+
+`EXPLAIN.lingoAlphabetOrigin.draw(ctx, V, options)` adds one 16-second Transformation through the shared page kit, shared transformation clock and contour morphs. Frames 19, 20 and 21 are the finished, opening and halfway states; frames 0-18 keep their order and commands.
+
+| Parts | Meaning |
+|---|---|
+| title, stage, note | Standard annotations, hidden with labels:false |
+| glyph | Three retained thick strokes with eyes and nostrils that merge into the strokes, from schematic ox head to Latin A |
+| sign-name | 44 px whole name; full-size initial sound selected with a box and 8 px underline |
+| sound, sound-kind, sound-explanation | Picture meaning, then consonant ʔ, then vowel a; explicit Etruscan passage |
+| stage-line | Common baseline for the five historical slots |
+| shape-egypt, shape-early, shape-phoenician, shape-greek, shape-latin | Persistent small schematic reference forms |
+| name-egypt, name-early, name-phoenician, name-greek, name-latin | Aligned stage names |
+| date-early, late-date, date-phoenician, date-greek | Qualified dates and the disputed late alternative |
+
+A film scene may seek p or phase, highlight a named shape or sound, or isolate the glyph. Supply the ground and retain the schematic-shape and debated-date caveats when labels are hidden. Greek reuse is the single coral emphasis; the early and Phoenician sound is always the consonant ʔ. The component's last envelope change contains the Greek, Etruscan and Latin poses; the public stage strip retains five historical slots. Forms and turns are schematic, not facsimiles or exact rotations. No pronunciation audio is generated.
