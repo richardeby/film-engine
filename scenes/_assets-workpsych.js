@@ -28,7 +28,10 @@
     ['workpsychImpostor',{p:.5}],
     ['workpsychSocialLoafing',{p:1}],
     ['workpsychSocialLoafing',{p:0}],
-    ['workpsychSocialLoafing',{p:.5}]
+    ['workpsychSocialLoafing',{p:.5}],
+    ['workpsychPygmalion',{p:1,labels:true}],
+    ['workpsychPygmalion',{p:0,labels:true}],
+    ['workpsychPygmalion',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

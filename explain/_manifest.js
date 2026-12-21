@@ -608,6 +608,7 @@
     'explain/pieces/workpsych/recency-bias.js',
     'explain/pieces/workpsych/impostor-cycle.js',
     'explain/pieces/workpsych/social-loafing.js',
+    'explain/pieces/workpsych/pygmalion.js',
     'explain/pieces/survival/_helpers.js',
     'explain/pieces/survival/overview.js',
     'explain/pieces/survival/shelter-desert.js',
