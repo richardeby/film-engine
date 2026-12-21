@@ -881,6 +881,7 @@
     'explain/pieces/hiring/candidate-fraud.js',
     'explain/pieces/hiring/confirmation-bias.js',
     'explain/pieces/hiring/anchoring.js',
+    'explain/pieces/hiring/cost-per-hire.js',
     // [aihiring pack] AI in hiring
     'explain/pieces/aihiring/_helpers.js',
     'explain/pieces/aihiring/resume-screening.js',
