@@ -8,3 +8,15 @@
       window.EXPLAIN[f<3*n?names[f%n]:f<3*n+3?extra:f<3*n+6?'aiwGoodhart':f<3*n+9?'aiwAutomationBias':'aiwProductivity'].draw(ctx,{ox:0,oy:0,s:1},{p:ps[f<3*n?Math.floor(f/n):(f-3*n)%3],t:0,labels:true});},
     info(){return {kind:'asset stills',pieces:[...names,extra,'aiwGoodhart','aiwAutomationBias','aiwProductivity']};}};
 })();
+
+
+/* Append three cognitive-offloading pictures: large shared-baseline bars and sheet tokens; retain frames 0-17. */
+(function(){'use strict';
+  const previous=window.SCENE,ps=[1,0,.5];
+  window.SCENE={...previous,duration:21/24,
+    draw(ctx,t,frame){const f=Math.max(0,Math.min(20,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(f<18)return previous.draw(ctx,t,f);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.aiwCognitiveOffloading.draw(ctx,{ox:0,oy:0,s:1},{p:ps[f-18],t:0,labels:true});},
+    info(){return {...previous.info(),pieces:[...previous.info().pieces,'aiwCognitiveOffloading']};}};
+})();

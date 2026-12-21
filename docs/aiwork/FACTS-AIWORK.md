@@ -245,3 +245,47 @@ Sources below were opened on 20 December 2026 for the research sheet. Support-de
 | Gap, catch-up and experienced end | The coral bracket grows to a 60-pixel gap at the newest end, beside its about +30% label. The dashed level joins the with-tool line at two months to the without-tool line at six-plus at exactly equal height. A marker travels to the meeting point beside no clear gain. Short leaders attach the line labels clear of tracers. Coral dims while the level trace, experience marker and average move in amber. |
 | Average and hold | Only dim average and its baseline are shown before 12.4 seconds. The 64-pixel number then counts to +15% in place during 12.4-13.4, lit amber, with a retained underline growing along with it. The completed chart holds from 13.4 through 16 seconds. Intermediate count values are animation, not separate claims. |
 | Type and annotations | 1280 by 720 design, at least 36-pixel depicted text and 44-pixel title. Labels stay on one line beside their objects. Title, stage and schematic note honor labels:false. Wider fonts use shorter stage and note wording. Persistent paint has named parts; temporary bundles and tracers are unowned shared motion ink. |
+
+
+## Does relying on AI weaken your skills?
+
+### Bibliography for this page
+
+Sources below were opened on 21 December 2026 for the research sheet. The school experiment concerns one subject at one school in fall 2023. Work findings have different designs and do not settle long-term effects.
+
+- [OF-R16] Risko and Gilbert, Trends in Cognitive Sciences 20(9), September 2016, online 16 August 2016; read 21 December 2026: //pubmed.ncbi.nlm.nih.gov/27542527/
+- [OF-B25] Bastani and others, PNAS 122(26), 25 June 2025, full text; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC12232635/
+- [OF-W24] Knowledge at Wharton, 27 August 2024, account of the school experiment; read 21 December 2026: //knowledge.wharton.upenn.edu/article/without-guardrails-generative-ai-can-harm-education/
+- [OF-L25] Lee and others, CHI 2025, April 2025, authors' copy; read 21 December 2026: //advait.org/files/lee_2025_ai_critical_thinking_survey.pdf
+- [OF-P25] Budzyn and others, Lancet Gastroenterology and Hepatology 10(10), October 2025, online 12 August 2025, published abstract; read 21 December 2026: //pubmed.ncbi.nlm.nih.gov/40816301/
+- [OF-N26] Pedersen and others, Endoscopy 58(9), September 2026, online 3 June 2026, full text; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC13552228/
+- [OF-C26] Cash, Kelly, Macnamara and Risko, Trends in Cognitive Sciences 30(8), August 2026, online 9 July 2026; read 21 December 2026: //pubmed.ncbi.nlm.nih.gov/42425850/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| O001 | Cognitive offloading uses an action or tool to lower the mind's own work, such as a phone reminder; it is ordinary and often welcome. | [OF-R16], [OF-C26]. Plain-language paraphrase of reducing a task's cognitive demand. |
+| O002 | Nearly 1,000 students at one high school in Turkey, fall 2023; four 90-minute math sessions. Bastani and others, PNAS, 2025. | [OF-B25], [OF-W24]. Randomized by classroom, one subject, grades 9-11. The sample is printed on screen. |
+| O003 | Three groups: no AI, a standard chatbot and a hint-giving tutor. | [OF-B25], [OF-W24]. The researchers built both AI interfaces. The tutor discouraged direct answers and also could check attempted answers. No product names are used. |
+| O004 | Practice scores were 48% higher with the chatbot and 127% higher with the tutor than without AI. | [OF-B25], [OF-W24]. Relative to the no-AI group's mean normalized practice grade. Drawing indices: 100, 148, 227; these are not points or grades. |
+| O005 | On the later test without AI, the chatbot group scored 17% lower; the tutor group about the same as no AI. | [OF-B25], [OF-W24]. Relative to the no-AI group's mean normalized test grade. Indices 100 and 83; tutor results were statistically indistinguishable, so no exact tutor index is printed. |
+| O006 | The test was on paper, without devices, in the same session. | [OF-B25]. No longitudinal trajectory is depicted. Each condition's no-AI mean is indexed to 100 separately for practice and test. |
+| O007 | The authors' explanation: students asked for answers and copied them; the tutor kept them attempting the steps. | [OF-B25], [OF-W24]. Their interpretation of the chat logs, labelled as theirs inside the drawing. An answer bypasses the working lines; a hint precedes writing. This is a schematic, not a recorded conversation. |
+| O008 | Chatbot students did not notice that they had learned less. | [OF-B25], [OF-W24]. They did not perceive worse performance or less learning. This perception result is separate from the scored test. |
+| O009 | Lee and others' 2025 survey of 319 knowledge workers linked more confidence in AI to less reported critical thinking. Self-reported, not causal. | [OF-L25]. International online survey; no before-and-after skill measure. It does not establish causation. |
+| O010 | A work measure, a detection rate in colonoscopies without AI, fell from 28.4% to 22.4% at four Polish centres in a 2025 observational study. | [OF-P25]. Retrospective comparison of non-AI procedures before and during use of AI on other procedures, with confounding possible. Text only; it is not a health claim or advice. An erratum's content was unavailable; the published abstract retains these values. |
+| O011 | A 2026 Norwegian trial found no change after AI was removed. | [OF-N26]. Prospective study; no significant change from the starting detection rate after removal. Different design and measure from the Polish study. The pair shows contested work evidence. Text only. |
+| O012 | Long-term effects are unknown. | [OF-C26], [OF-B25], [OF-N26]. A same-session school test cannot establish a lasting effect. No later decline is inferred. |
+| O013 | Schematic figures and working lines; bars indexed to no AI = 100 from normalized grades. | O002-O007. Invented desks, answer letter A, hint symbol, pencil, three working lines, sizes and teaching seconds illustrate a skipped practice step. Bar heights share a zero baseline and scale. The tutor test bar is a qualitative equal-height stand-in labelled about the same. Intermediate numbers during growth are animation, not extra findings. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Three neutral students at desks, two AI speech bubbles, three practice slots, three test slots, their readouts, a shared index scale and keys exist from the start. Slots start at zero height with small dim values on top; the fixed coral 17% lower label is dim. The inside is a second depth of the two AI practice sheets. |
+| 0.6-4 seconds: practice | Three filled bars grow sequentially to 100, 148 and 227. Each value stays directly above its own growing bar, counts in amber at 58 pixels, and settles in neutral. All six bars share 300/227 design pixels per index unit; 227 reaches 300 pixels. |
+| 4-4.6 and 9-9.6 seconds: camera | Shared direct page zoom opens the two AI desks into two large sheets, then returns to the full classroom result. Camera and practice mechanism run in separate time slots. |
+| 4.6-6.8 seconds: copied answer | One persistent 110-by-94-pixel answer card leaves the standard chatbot speech bubble beside its sheet, travels down, then across into its answer slot in two 1.1-second legs. Its three working lines remain empty. The label attributes this explanation to the authors. |
+| 6.8-9 seconds: hint and working | A 104-pixel hint leaves the hint tutor speech bubble beside its sheet and travels to the second student's hand in one second. A pencil then writes three schematic lines sequentially and the answer in a single 1.2-second writing action. These are not specific math problems or a measured learning process. |
+| 9.6-13.2 seconds: test | Three outlined bars grow sequentially, each over 1.2 seconds, to 100, 83 and a qualitative equal height labelled about the same. The 56-pixel coral label always says 17% lower; it never counts. The label and adjacent fixed 17-index bracket brighten only when the chatbot test bar lands at 83 at 12 seconds. The tutor test result uses about the same instead of a precise number. |
+| Final result and hold | The completed six-bar picture holds at 13.2-16 seconds. Every result sits directly above its own bar, with filled practice and outlined test keys. The axis caption runs below the common baseline; the test legend says test: no AI, paper, same session on one line. The two sets are indexed to their own no-AI averages, not raw scores. |
+| Type, ownership and limits | 1280 by 720 design, at least 36-pixel type, 44-pixel title, 58-pixel numeric bar readouts, 36-pixel dim start values and qualitative tutor result, and a fixed 56-pixel gap label. Long labels fit horizontally without wrapping. Persistent paint has named owners. Title, stage and sample note honor labels:false. Figures, line count, timing and dimensions are schematic. No product, clinical scene or long-term change is depicted. |

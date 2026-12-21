@@ -16,5 +16,8 @@
   {"frame": 14, "label": "The evidence says stop while a wrong go cue reaches the person without a check. (middle picture, p=0.5)"},
   {"frame": 15, "label": "Zero-based schematic chart: about 30% higher for newer agents, two months matching six-plus, no clear gain at the meeting point, and +15% average. (finished picture, p=1)"},
   {"frame": 16, "label": "Both proportional schematic lines and the new-agent chat point are present; the average has no early number. (opening picture, p=0)"},
-  {"frame": 17, "label": "A larger human agent sends the single-line edited reply; a large timer stops short of its marked reference as the example issue resolves. (middle picture, p=0.5)"}
+  {"frame": 17, "label": "A larger human agent sends the single-line edited reply; a large timer stops short of its marked reference as the example issue resolves. (middle picture, p=0.5)"},
+  {"frame": 18, "label": "Three full-height bar pairs: practice indices 100, 148 and 227; test 100, 83 and about the same, with a fixed 17% lower label. (finished picture, p=1)"},
+  {"frame": 19, "label": "Three large students and six zero-height slots share one baseline; small dim values sit on their own slots. (opening picture, p=0)"},
+  {"frame": 20, "label": "Large answer and hint tokens leave their labelled speech bubbles beside two practice sheets; copying bypasses the working lines, while the tutor student writes them. (middle picture, p=0.5)"}
 ]
