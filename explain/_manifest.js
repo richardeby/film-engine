@@ -897,6 +897,7 @@
     'explain/pieces/aihiring/eu-high-risk.js',
     'explain/pieces/aihiring/human-loop.js',
     'explain/pieces/aihiring/candidate-data.js',
+    'explain/pieces/aihiring/cover-letters.js',
     // [decipher pack] How we crack lost writing
     'explain/pieces/decipher/_helpers.js',
     'explain/pieces/decipher/linear-a.js',
