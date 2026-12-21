@@ -34,3 +34,19 @@ window.SCENE={explain:true,fps:24,duration:14/24,draw(ctx,t,frame){const i=Math.
     info(){return {...previous.info(),pieces:[...previous.info().pieces,'hiringAnchoring']};}
   };
 })();
+
+/* Three cost-per-hire states: equal blocks, empty piles and a full-width named total stack. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:23/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(22,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<20)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.hiringCostPerHire.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-20],t:0,labels:true});
+    },
+    info(){return {...previous.info(),pieces:[...previous.info().pieces,'hiringCostPerHire']};}
+  };
+})();
