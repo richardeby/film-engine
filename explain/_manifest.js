@@ -585,6 +585,7 @@
     'explain/pieces/models/razors.js',
     'explain/pieces/models/peter-principle.js',
     'explain/pieces/models/dunning-kruger.js',
+    'explain/pieces/models/sunk-cost.js',
     'explain/pieces/algo/_helpers.js',
     'explain/pieces/algo/graph-search.js',
     'explain/pieces/algo/dijkstra.js',
