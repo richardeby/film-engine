@@ -27,6 +27,9 @@
     { label: 'Inventions: telephone, flight, computers, ARPANET and Web', piece: 'histInventions', options: { page: 1, highlight: 'web' } },
     { label: 'Schematic regions: two-way trade and migration', piece: 'histRegions', options: { kinds: ['trade', 'migration'] } },
     { label: 'Schematic regions: campaign direction, not geography', piece: 'histRegions', options: { kinds: ['campaign'], highlight: 'campaign' } },
+    { label: 'Black Death: enlarged stations, equal town chains and estimated toll', piece: 'histkitBlackDeath', options: { p: 1 } },
+    { label: 'Black Death: wild rodent, flea and person at the calm opening', piece: 'histkitBlackDeath', options: { p: 0 } },
+    { label: 'Black Death: ships bring plague to European towns', piece: 'histkitBlackDeath', options: { p: 0.5 } },
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: frames.length / 24,

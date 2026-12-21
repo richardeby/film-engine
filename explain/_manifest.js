@@ -417,6 +417,7 @@
     'explain/pieces/histkit/population.js',
     'explain/pieces/histkit/inventions.js',
     'explain/pieces/histkit/regions.js',
+    'explain/pieces/histkit/black-death.js',
     'explain/pieces/intel2/_helpers.js',
     'explain/pieces/intel2/timeline.js',
     'explain/pieces/intel2/cambridge-five.js',

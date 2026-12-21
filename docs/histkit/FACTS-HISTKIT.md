@@ -189,3 +189,50 @@ not a claim that the earlier invention directly caused the next one.
   scopes), source-specific ancient population totals, and invention priority
   wording. The defaults already label approximation/selection rather than
   pretending those questions have exact universal answers.
+
+
+## How did the Black Death spread?
+
+### Bibliography for this page
+
+- [P-HAENSCH] Haensch et al., PLoS Pathogens, 7 October 2010; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC2951374/
+- [P-BOS] Bos et al., Nature, 12 October 2011; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC3690193/
+- [P-SPYROU] Spyrou et al., Nature, 15 June 2022; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC9217749/
+- [P-WHEELIS] Wheelis, Emerging Infectious Diseases, September 2002; read 21 December 2026: //wwwnc.cdc.gov/eid/article/8/9/01-0536_article
+- [P-PBS] PBS Secrets of the Dead, 29 October 2025; read 21 December 2026: //www.pbs.org/wnet/secrets/how-the-black-death-set-sail-for-europe-j5rwon/8677/
+- [P-SNL] Store norske leksikon, 5 November 2026; read 21 December 2026: //snl.no/svartedauden
+- [P-SCIAM] Scientific American, 15 June 2022; read 21 December 2026: //www.scientificamerican.com/article/ancient-women-rsquo-s-teeth-reveal-origins-of-14-century-black-death/
+- [P-DEAN] Dean et al., PNAS, 16 January 2018; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC5819418/
+- [P-PARK] Park et al., PNAS, 21 August 2018; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC6112721/
+- [P-REPLY] Dean et al., PNAS, 21 August 2018; read 21 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC6112737/
+- [P-CDC] CDC, How Plague Spreads, 10 December 2026; read 21 December 2026: //www.cdc.gov/plague/causes/index.html
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| P001 | The Black Death was caused by the bacterium Yersinia pestis, identified by ancient DNA. | [P-HAENSCH], 2010; [P-BOS], 2011. The token names plague, not a virus or a cloud. |
+| P002 | The germ cycles naturally in wild rodents and their fleas. | [P-CDC]. A wild rodent, not a rat, is drawn at the origin; its short tail and rounded body are schematic. |
+| P003 | Graves in today's Kyrgyzstan dated 1338-1339 held the germ, possibly near its source. | [P-SPYROU], 2022; [P-SCIAM], 2022. Evidence points to central Eurasia, possibly the extended Tian Shan region; this is not a proven point of origin. |
+| P004 | By 1346 it was around the Black Sea; likely trade routes brought it west, but the exact path is unknown. | [P-SPYROU], 2022. Several thin dotted paths show possibilities; the token follows one schematic path without asserting that it is known. |
+| P005 | Caffa was a Black Sea port in Crimea, affected in 1346. | [P-WHEELIS], 2002, tentative chronology. The harbor stands for several ports; no modern country or border is shown. |
+| P006 | Many ships carried plague stepwise across the Black Sea and Mediterranean; reaching Europe from Crimea took over a year. | [P-WHEELIS], 2002; [P-PBS], 2025; [P-SNL], 2026. Rats, fleas and infected people could travel on ships. The same wave reached the Middle East and North Africa. The fleet has three vessels, with one selected to carry the token. |
+| P007 | Constantinople 1347; Messina, Sicily, autumn 1347. | [P-WHEELIS], 2002, tentative chronology; [P-PBS], 2025. Messina is September in PBS and October in Wheelis, so no month is specified. |
+| P008 | Italy, France and England were reached in 1348. | [P-WHEELIS], 2002; [P-HAENSCH], 2010; [P-BOS], 2011. Town icons stand for regional spread, not exact coordinates or a single chain of infection. |
+| P009 | Norway was reached in 1349. | [P-SNL], 2026. The northern town is schematic; an earlier eastern Norway arrival is not asserted. |
+| P010 | The first wave spread across Europe until about 1351-1353. | [P-BOS], 2011, uses 1347-1351; [P-SPYROU], 2022, uses 1346-1353; [P-HAENSCH], 2010, uses 1347-1353. The counter retains the end range. |
+| P011 | About 30-60% of Europe's people died; estimates vary, including lower estimates of a quarter to a third. | [P-SCIAM], 2022, gives 30-60%; [P-BOS], 2011, gives 30-50%; [P-SPYROU], 2022, gives up to 60% in western Eurasia. [P-WHEELIS], 2002, gives a quarter to a third. The bar shows the recommended band, not all published bounds. |
+| P012 | Inside towns the dominant carrier remains debated; the classic account is rat to rat flea to person. | [P-WHEELIS]; [P-DEAN]; [P-PARK]; [P-REPLY]. Rats are neither established as the only answer nor ruled out. |
+| P013 | A 2018 model favored human fleas and body lice in seven of nine outbreaks spanning 1348-1813. | [P-DEAN], 2018. These are Second Pandemic outbreaks, not nine Black Death outbreaks; the only Black Death outbreak, Givry in 1348, tied human-parasite and rat-flea models. The result does not establish spread between towns. |
+| P014 | Critics found the human-parasite conclusion inadequately supported; the authors did not rule out rats. | [P-PARK], 2018; [P-REPLY], 2018. The three rows have equal size, ink and travel duration; equality of presentation is not a claim of equal probability. |
+| P015 | Coughing can spread pneumonic plague at close range. | [P-CDC], 2026. The third row is one possible route, not a claim that coughing was the principal medieval driver. No distant airborne cloud is drawn. |
+| P016 | Schematic: east is right, west is left; no borders. Dates and tolls are estimates. One token represents many outbreaks. | [P-SPYROU], [P-WHEELIS], [P-BOS], [P-DEAN], [P-PARK], [P-REPLY]. The geography is directional, without coastlines, measured distances or a universal carrier answer. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Four stations, right to left | Central Asia, Black Sea ports, the Mediterranean and Europe, with a 120 px mountain reservoir, 110 px walled harbor, roughly 90 px ships and roughly 80 px towns. The origin has a roughly 70 px wild rodent, 40 px flea and 80 px person. One stacked trade-route label sits above the dotted paths, away from the place caption. This is a schematic journey, not a scaled map. Country names and arrival details in the prose supply context for the compact station dates. |
+| One large plague pill and year counter | The shared Flow mover follows rodent, flea, person, dotted trade path, harbor, ship and towns. Year changes are milestones, not interpolated observations. The counter's end state is 1351-1353. The main pill finishes at the town cluster before the small town-route tokens run. |
+| A fleet, one moving ship | Several ships remain visible. Ships begin on the water left of the harbor, with at least 35 px between their captured outlines and its quay. The pill travels from the town to one vessel, then sails with it to the two Mediterranean milestones. One moving vessel does not represent a sole introduction. |
+| Three equal town chains | Rat, rat flea, person; person, human flea or body louse, person; person, close cough, person. Each gets one second and a 42 px mover, without a winner. Icons are at least about 50 px; the parasite row shows both a flea and a body louse. Row captions sit beside the chains. The middle caption may shorten to flea / louse with an unusually wide fallback font; its human hosts remain beside it. |
+| Shaded 30-60 band on a 0-100% scale | The 266 px scale is narrower to leave room for the town chains; its 36 px labels keep their size. The estimate is visible in blue at the opening and gains coral emphasis only in the last causal beat. Lower published estimates remain in the prose. Bar length is a percentage scale, not a population count. |
+| Complete calm opening and final hold | All retained stations, ships, paths, people, labels, rows, scale and band exist at zero. Travel starts at 0.6 seconds. The three town routes run at 9.9-12.9 seconds, the band at 12.9-13.9, then the finished picture holds to 16. |

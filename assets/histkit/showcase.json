@@ -20,5 +20,8 @@
   {"frame":18,"label":"Inventions: wheel, writing, press, Newcomen and Watt"},
   {"frame":19,"label":"Inventions: telephone, flight, computers, ARPANET and Web"},
   {"frame":20,"label":"Schematic regions: two-way trade and migration"},
-  {"frame":21,"label":"Schematic regions: campaign direction, not geography"}
+  {"frame":21,"label":"Schematic regions: campaign direction, not geography"},
+  {"frame": 22, "label": "Black Death: enlarged stations, equal town chains and estimated toll"},
+  {"frame": 23, "label": "Black Death: wild rodent, flea and person at the calm opening"},
+  {"frame": 24, "label": "Black Death: ships bring plague to European towns"}
 ]
