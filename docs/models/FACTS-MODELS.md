@@ -304,3 +304,47 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | Coral first-half bracket; small dim second-half bracket | About 0.8 tickets in the first half; no significant difference in the last half. A 12 px coral bracket beside the discounted first-five bar spans 3.29 to a dashed 4.11 reference from the full-price bar in beat 4. Its whole caption has dark backing to the left. Late in beat 5, a dim bracket follows the two last-five heights beside the rightmost bar, with its whole caption above it and below the readout. The later gap is 5.4 px on the same scale, not zero. |
 | Tags dim together, followed by a final hold | Prior payments are unrecoverable. The finished picture retains both halves and prices; it does not establish that keeping going is always irrational. |
 | Shared page kit and comparison; sixteen seconds | Retained marks and minute caption anchors, no global entrance fade. Gap captions show whole at the start of their bracket beats, with no letter clipping. Full labels use measured horizontal fitting at 36 px height. Labels can hide together; depicted words stay. The drawing is not advice, a diagnosis or a universal effect. |
+
+
+## What is the fundamental attribution error?
+
+### Bibliography for this page
+
+- [F-APA] APA Dictionary of Psychology, fundamental attribution error, updated 15 November 2023; read 21 December 2026: //dictionary.apa.org/fundamental-attribution-error
+- [F-GM] Gilbert and Malone, Psychological Bulletin 117(1), 21-38, 1995; read 21 December 2026: //dtg.sites.fas.harvard.edu/Gilbert%20%26%20Malone%20%28CORRESPONDENCE%20BIAS%29.pdf
+- [F-JH] Jones and Harris, Journal of Experimental Social Psychology 3(1), 1-24, 1967; scanned paper, read 21 December 2026: //is.muni.cz/el/phil/jaro2018/PSX_512/um/Jones_Harris_Attribution_error.pdf
+- [F-CAR] Carleton College Department of Psychology, CB Research Module, Part C, undated; read 21 December 2026: //ci.psyc.sites.carleton.edu/jones-harris-1967-inferring-personal-qualities-when-observed-behavior-is-situationally-constrained/
+- [F-OS] OpenStax, Psychology 2e, section 12.1, 22 April 2020; read 21 December 2026: //openstax.org/books/psychology-2e/pages/12-1-what-is-social-psychology
+- [F-ML] Klein and colleagues, Many Labs 2, Advances in Methods and Practices in Psychological Science 1(4), 443-490, 24 December 2018; read 21 December 2026: //scholarlypublications.universiteitleiden.nl/handle/1887/74652
+- [F-FORRT] FORRT Replication Atlas, Miyamoto and Kitayama 2002 entry, undated; read 21 December 2026: //forrt.org/flora-replication-atlas/doi/10.1037/0022-3514.83.5.1239/
+- [F-MILLER] Miller, Journal of Personality and Social Psychology 46(5), 961-978, May 1984; PubMed abstract, read 21 December 2026: //pubmed.ncbi.nlm.nih.gov/6737211/
+- [F-NN] Norenzayan and Nisbett, Current Directions in Psychological Science 9(4), 132-135, August 2000; read 21 December 2026: //www2.psych.ubc.ca/~ara/Manu%73cripts/Norenzayan&Nisbett%20current%20dir.pdf
+- [F-NPCN] Nisbett, Peng, Choi and Norenzayan, 2001, author manuscript; read 21 December 2026: //public.websites.umich.edu/~nisbett/images/cultureThought.pdf
+- [F-MALLE] Malle, 2006, PubMed abstract; read 21 December 2026: //pubmed.ncbi.nlm.nih.gov/17073526/
+- [F-WSV] Walker, Smith and Vul, Decision, online 4 April 2022; read 21 December 2026: //www.mit.edu/~k2smith/pdf/Walker_Smith_Vul_CorrBias_2022.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| F001 | The fundamental attribution error explains someone's behavior by who they are while giving too little weight to their situation. It is also called the correspondence bias. | [F-APA], updated 15 November 2023; [F-GM], 1995. The names are often used interchangeably; some researchers distinguish the observed pattern from its proposed explanation. |
+| F002 | Lee Ross named it in 1977. | [F-GM]; [F-OS]; [F-WSV]. These opened sources establish the naming; the original chapter is not used directly. |
+| F003 | Jones and Harris, 1967: 51 Duke University students read a short essay arguing one side of an issue, presented as another student's exam answer. | [F-JH], Experiment I, pages 4-6; [F-CAR]. The exam question assigned the writer's side in the assigned conditions. Both depicted readers know this; only the essay direction changes. |
+| F004 | Average estimates were 44.1 for the assigned for-essay and 22.9 for the assigned against-essay on a 10-70 scale. | [F-JH], Table 1; [F-CAR], matching rounded means. About 21 points apart is arithmetic on these means. Ten to fifteen readers per group; estimates of the writer's real view, not measured real views. |
+| F005 | When writers chose their side, average estimates were 59.6 for and 17.4 against, about 42 points apart. Readers adjusted for assignment, but only about half way. | [F-JH], Table 1; [F-CAR]; interpretation also in [F-GM]. The gap is about twice the assigned gap. These are different condition averages, not a change measured within individual readers. |
+| F006 | The 10-70 scale has no true neutral point. If readers fully discounted assignment, the two assigned estimates would meet. | [F-JH], pages 5-6; [F-CAR]; [F-WSV]. Only the endpoints are labelled: writer strongly against at 10 and writer strongly for at 70. There is no measured correct level for a single essay. |
+| F007 | The correspondence-bias pattern held up in a large 2018 replication across many countries; FORRT records it as successful. | [F-ML]; [F-FORRT]. Many Labs 2 repeated a 2002 correspondence-bias task, rather than the original 1967 procedure. No sample total or effect size is asserted. |
+| F008 | Its size varies with culture and with how visible the situation is. | [F-MILLER], 1984 abstract; Choi and Nisbett 1998 as reported in [F-NN], 2000, and [F-NPCN], 2001. The two later summaries share a research group; the 1998 paper was not opened and no numbers from it are used. This does not imply opposite behaviors in two cultures. |
+| F009 | It is not the actor-observer effect, which a 173-study meta-analysis found near zero overall. | [F-MALLE], 2006 abstract; [F-OS] also gives the study count. The actor-observer comparison concerns explaining oneself versus others, rather than how an observer weighs a known situation. |
+| F010 | Whether this pattern is an error at all is debated. | [F-GM], 1995, discusses appropriate inferences and limits of laboratory evidence; [F-WSV], 2022, argues that probabilistic reasoning can also produce an inference from an assigned essay. The drawing states the classic full-discount comparison, not a universal judgment of irrationality. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two identical neutral readers with FOR and AGAINST essays | Schematic figures stand for condition averages. The essay is a short essay arguing one side of an issue, presented as another student's exam answer; its subject is not shown. |
+| One shared exam instruction and two traveling stamps | The exam question set the side in both copies; there is no chance device or difference in knowledge of assignment. The 36 px side assigned stamps start dim on the exam card, travel together, and remain on the sheets. |
+| Reading signals travel from sheets toward heads | Schematic reading, on one shared comparison clock. Signals are transient and absent from reader part selections. |
+| Two large readouts reach one shared scale | Average estimates 44.1 and 22.9, to one decimal. The 100 by 90 px markers carry question marks throughout authored travel and show their fixed means in amber only on landing at 8 seconds. No intermediate numerical estimates are shown. |
+| One coral bracket grows between assigned estimates | About 21 points, derived from the condition means. The zero-length bracket grows in beat four. Its 36 px captions, about 21 points and if fully discounted, both would meet, light together beside it. Full discounting would eliminate the gap without identifying a correct value for either writer. |
+| Dim references and a wider dim bracket | Chosen-side average estimates 59.6 and 17.4, about 42 apart. These separate conditions provide context for partial adjustment; dim marks do not represent additional assigned readers. Reference values are shown only after the marks land. Their dim about 42 bracket and all reference values sit above the scale, clear of the coral comparison and the study note. |
+| Ends only, no middle reference | The original scale has no true neutral point. The drawing shows neither a midpoint nor a known real attitude. |
+| Shared page kit and comparison, sixteen seconds | Calm opening with retained geometry and authored motion, followed by a final hold from 12.6 seconds. Captions retain minute attachment points before their comparison beats, with no placeholder words or reference question marks. Only traveling assigned markers show question marks; fixed means replace them at landing. Title, stage and study note can hide together; depicted words stay. Figures, paths and timing are schematic. |
