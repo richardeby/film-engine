@@ -462,3 +462,48 @@ All sources below were opened on 20 December 2026.
 | Sugar and amino-acid bodies have distinct large silhouettes and marked reactive ends. | Schematic pieces, not real structures, molecular sizes or atom counts. Six visible 36-pixel product sub-pieces begin inside 110-116-pixel reactant bodies. Three detach upward as aroma molecules; three detach downward and link as brown melanoidins on the surface. The connected body outlines retain the label sugar + amino acid, joined. Opening bonds stay within their respective reactants. |
 | Amber marks each active mechanism; coral marks only the final crust. | A faint tan begins during the approach to about 140 degrees at 6.2 seconds, then deepens with aroma and pigment separation and two faster steps. The front crust grows from 8 to 32 pixels; the broad top plane changes with it. The pink-beige wet inside stays unchanged. Colors and thickness are schematic palette mixtures, not measured shades or distances. |
 | Sixteen seconds with a final hold from about 13.4 seconds. | Teaching time is compressed and does not predict reaction time. Labels name the current stage. Shared annotations alone respond to labels:false; ordinary words and readouts remain. |
+
+
+## How does rust form?
+
+### Bibliography for this page
+
+All sources below were opened on 21 December 2026.
+
+- [R-OS] OpenStax Chemistry 2e, 17.6 Corrosion, 14 February 2019; read 21 December 2026: //openstax.org/books/chemistry-2e/pages/17-6-corrosion
+- [R-EV] U. R. Evans, Cambridge Philosophical Society 22(1), pages 54-55, 1924, publisher extract only; read 21 December 2026: //www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/mechanism-of-the-rusting-of-iron/05E428ACD21A5A09A5F8DD2E240D990C
+- [R-BR] Chemistry LibreTexts, Brown and colleagues, The Central Science, 20.8 Corrosion, undated; read 21 December 2026: //chem.libretexts.org/Bookshelves/General_Chemistry/Map%3A_Chemistry_-_The_Central_Science_(Brown_et_al.)/20%3A_Electrochemistry/20.08%3A_Corrosion
+- [R-HP] HyperPhysics, R. Nave, Georgia State University, Corrosion as an Electrochemical Process, undated; read 21 December 2026: //hyperphysics.gsu.edu/hbase/Chemical/corrosion.html
+- [R-CP] Chemistry LibreTexts, ChemPRIME, Moore and colleagues, 22.7 Corrosion, undated; read 21 December 2026: //chem.libretexts.org/Bookshelves/General_Chemistry/ChemPRIME_(Moore_et_al.)/22:_Metals/22.07:_Corrosion
+- [R-IC] Chemistry LibreTexts, Introductory Chemistry, 16.8 Corrosion, 19 July 2022; read 21 December 2026: //chem.libretexts.org/Bookshelves/Introductory_Chemistry/Introductory_Chemistry_(LibreTexts)/16%3A_Oxidation_and_Reduction/16.08%3A_Corrosion-_Undesirable_Redox_Reactions
+- [R-RSC] Royal Society of Chemistry and Nuffield Foundation, What causes iron to rust?, undated; read 21 December 2026: //edu.rsc.org/experiments/what-causes-iron-to-rust/434.article
+- [R-CG] Chemguide, Jim Clark, The rusting of iron, 2020; read 21 December 2026: //www.chemguide.co.uk/14to16/metals/rusting.html
+- [R-EI] Euro Inox, What is stainless steel?, undated, citing EN 10088-2 of 2005; read 21 December 2026: //www.edelstahl-rostfrei.de/downloads/iser/What_is_Stainless_Steel_EN.pdf
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| R001 | Rusting iron needs both water and oxygen. | R-OS, R-BR and R-RSC. The classroom comparison excludes water or excludes oxygen and finds no rust; the drawing shows both together. |
+| R002 | A water drop on iron becomes a small electrical cell. | R-HP. The cut-away connects two separated reaction sites through one iron plate and one water drop. |
+| R003 | Iron is lost in the oxygen-poor middle and leaves as Fe2+, giving up two electrons: Fe(s) → Fe2+(aq) + 2e−. | R-OS, R-EV, R-CP and R-HP. One large iron carrier rises from the surface and a shallow pit opens at its old position. Iron does not leave as Fe3+ or as rust. |
+| R004 | Electrons travel through the metal; in the water, ions carry charge. | R-BR and R-HP. The complete 104 by 90 pixel electron carrier fits inside the 130-pixel plate, below the pit, without clipping. It crosses the metal at full size and docks below oxygen; only the final 0.3 seconds consume it at the interface. No electron travels through water. |
+| R005 | Oxygen reaches the thin edge and takes electrons there, making hydroxide with water: ½O2 + H2O + 2e− → 2OH−. | R-EV and R-IC, with the equivalent doubled form in R-HP. This halved neutral-water cathode reaction matches the two electrons from one Fe. The O2 and OH− labels are species tokens representing many particles, not a balanced molecular count. |
+| R006 | Fe2+ and OH− move in the water and meet to form iron(II) hydroxide: Fe2+(aq) + 2OH−(aq) → Fe(OH)2(s). | R-HP and R-EV. The two ion carriers move in sequence to one meeting region; one of each kind represents many, not a one-to-one reacting ratio. |
+| R007 | More oxygen turns the iron(II) product into rust, hydrated iron(III) oxide, Fe2O3·xH2O, with variable water content. | R-OS, R-BR, R-HP and R-CG. R-OS gives 4Fe2+(aq) + O2(g) + (4+2x)H2O(l) → 2Fe2O3·xH2O(s) + 8H+(aq). The drawing combines precipitation and subsequent oxidation into one brown product; it does not animate the extra oxygen separately. Real rust is a mixture of iron oxides and oxyhydroxides, simplified to one hydrated product with no mineral names. |
+| R008 | Rust forms away from the iron loss, where the two ion streams meet between the middle and the edge; the outermost ring stays clear. | R-EV, R-CP, R-BR and R-HP. Sources describe a membrane inside a clear ring or a deposit near the edge; no exact band radius is claimed. The rust patch never covers the bare middle pit or reaches the very rim. |
+| R009 | Salt water speeds rusting because dissolved ions make the water conduct; salt is not an ingredient of rust. | R-CP, R-IC, R-HP and R-CG. The water is labelled salt water. No salt carrier joins the brown product and no salt appears in its formula. |
+| R010 | Rust is porous and flaky and does not form a protective layer. | R-OS, R-BR and R-CG. Separate irregular flakes and broad gaps keep the brown patch visibly open rather than a sealed skin. |
+| R011 | Aluminium and stainless steel instead have thin protective oxide films. | R-BR, R-CG, R-OS and R-EI. Text context only; neither metal is depicted. This describes corrosion resistance, not immunity to corrosion. |
+| R012 | Stainless steel contains at least about 10.5% chromium by the European definition. | R-EI, undated, citing EN 10088-2 of 2005. This is the quoted compositional definition, not a universal threshold for immunity or a direct reading of the standard. No film thickness is claimed. |
+| R013 | U. R. Evans described the drop cell in the 1920s. | R-EV, publisher extract dated 1924. The decade avoids a discrepancy with a later account giving 1925; the full original paper was not accessible. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Calm opening: a large drop, iron plate, oxygen in air and iron on the surface; electrons initially lie behind the iron carrier. | All story objects exist in their start states. The pit starts at zero depth; the rust starts at zero width, without an outline. No sealed layer or decorative particles are added. |
+| Large species carriers with 36-pixel labels Fe, Fe2+, 2e−, O2 and OH−. | A carrier stands for many particles. The two electrons match the written half-reactions, while one hydroxide carrier stands for many hydroxide ions. Carriers are unowned shared Flow ink, never advertised as selectable parts. |
+| Middle pit, meeting patch and clear right rim occupy visibly separate regions. | The side cut-away stands for the radial drop geometry; the drawing shows one side of the outward ion meeting process. Positions, depths, distances and particle sizes are not measurements. |
+| One carrier moves at a time until the two ions merge; the pit opens as the iron leaves, and the brown product grows out of the meeting region. | The departure and pit are one loss event. The full electron carrier docks below oxygen; only the last 0.3 seconds consume it below the interface, in the same beat oxygen becomes hydroxide. The hydroxide then rises. The two ion carriers converge and are absorbed with their labels as the porous patch grows to 280 by 125 pixels. |
+| Amber marks the current mechanism; coral marks only the rust patch and its name. | Brown is a palette mixture, not a measured shade. Water and air differ in fill and a clear boundary; the electron journey stays below that boundary inside metal. |
+| Not to scale; salt makes water conduct and speeds rusting. | The one-line bottom note is centred at y 694, below the 130-pixel plate spanning y 530-660. It says Not to scale. Salt helps the water carry charge, so iron rusts faster. Its shorter equivalent says Not to scale. Salt water carries charge, so iron rusts faster. Exceptionally wide fonts use Not to scale. Salt water speeds rusting. All use 36 pixels. No physical rusting time, humidity, voltage, volume factor or rate is shown. |
+| Sixteen seconds, followed by a still final result from 13.4 seconds. | Playback is teaching order, not physical time. The final frame retains the drop, bare pit, a single large porous patch and clear outer rim. Ion carriers and their labels are absorbed; rust alone names the product at 40 pixels on a short leader ending inside the upper flake. labels:false hides only title, stage and note. |
