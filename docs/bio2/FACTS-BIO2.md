@@ -161,3 +161,40 @@ remain pending. No claim of an exhaustive literature review is made.
 | **3 Descendants**, **12 resistant / 12** | Resistant survivors reproduce and descendants can inherit resistance. **Simplified:** fixed sample of twelve with no genotype, growth-rate model, fitness cost, susceptible survivors or further mutation. It does not imply the antibiotic directly turns ten cells into resistant cells. |
 | **Coral rings = existing resistance. Exposure selects; cells reproduce.** | Existing marks persist; separate panels distinguish survivors from subsequent descendants. Arrows mean progression of the example, not literal cells moving through a treatment conveyor. |
 | **Illustrative counts; mutation and gene transfer can supply variation.** | B/O/E/M, resistance can arise via mutation and spread via horizontal gene transfer as well as vertical inheritance. **Simplified:** only selection and vertical transmission are pictured; conjugation, transduction, transformation and the mutation mechanism are not animated. Mutations are not directed toward what the organism needs. |
+
+
+## How do chameleons change color?
+
+### Bibliography for this page
+
+All sources below were opened on 21 December 2026.
+
+- [C-T] Teyssier, Saenko, van der Marel and Milinkovitch, Nature Communications 6:6368, 10 March 2015; read 21 December 2026: //www.nature.com/articles/ncomms7368
+- [C-SI] Teyssier and colleagues, Supplementary Information, 2015, Figure 1a and Table 1; read 21 December 2026: //static-content.springer.com/esm/art%3A10.1038%2Fncomms7368/MediaObjects/41467_2015_BFncomms7368_MOESM1492_ESM.pdf
+- [C-SF] Stuart-Fox and Moussalli, PLoS Biology 6(1):e25, 29 January 2008; read 21 December 2026: //journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0060025
+- [C-Z] Smithsonian National Zoo, Meller's chameleon, undated; read 21 December 2026: //nationalzoo.si.edu/animals/mellers-chameleon
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| C001 | The depicted animal is an adult male panther chameleon. | C-T and C-SI. The full superficial color-shifting iridophore layer is developed in adult males; it is reduced in females and juveniles. This is not a universal chameleon response. |
+| C002 | Skin cells hold guanine crystals about 127 nanometers across in a regular triangular grid. | C-T and C-SI: measured diameter 127.4 plus or minus 17.8 nanometers. Alternating rows of five and four circles schematize the triangular lattice; a few crystals stand for many. |
+| C003 | Tight crystal spacing reflects blue; blue plus yellow pigment makes the calm skin look green. | C-T and C-SI Figure 1a. Yellow pigment cells are mixed among the superficial crystal cells, not a separate yellow sheet above them. The schematic light arrow stands for the reflected waveband. |
+| C004 | Meeting a rival male or a female can trigger an adult male's hue shift. | C-T. The neutral rival enters from the right before the gaps widen. No background is matched and no control mechanism inside the animal is asserted. |
+| C005 | Wider gaps shift reflection toward longer wavelengths; green skin becomes yellow or orange and blue stripes become whitish. | C-T. Arrow color follows spacing, then the skin follows the altered reflection. The pigment cells stay in place; pigment motion is not the cause of this hue change. Palette mixtures approximate the sourced colors. |
+| C006 | At rest the spacing was on average 30% smaller than when excited; crystal size did not change. | C-T, with C-SI. The large on-screen about 30% wider is the supplied schematic shorthand for the approximate contrast, not a conversion between percentage denominators or a measurement of an empty gap. Drawing centre-to-centre spacing grows from 64 to 84 design pixels, about 31%; all circular crystal diameters remain fixed. The text retains the paper's resting-versus-excited wording. |
+| C007 | The hue change takes a couple of minutes and is fully reversible. | C-T. Sixteen seconds compress the biological time; the drawing shows the forward change only. |
+| C008 | In skin samples a saltier solution shrank the crystal grid and shifted reflection back toward blue. | C-T. This experiment supports spacing as the cause; no laboratory procedure or advice is given. |
+| C009 | A deeper layer of larger, jumbled brick-shaped crystals reflects near-infrared and did not change visible color. | C-T. The band and its bricks stay identical throughout. Dashed pale ink labelled infrared (heat) denotes invisible radiation, not visible red light. |
+| C010 | About 45% of near-infrared energy was screened by reflection; the authors suggest a possible heat shield. | C-T, for the measured 700-1,400 nanometer band in panther chameleon skin. The thermal-protection role is potential, not established across all chameleons. No percentage of all sunlight is claimed. |
+| C011 | Chameleons mostly do not change color to blend in; in 21 dwarf chameleon lineages, color-change capacity tracked social signals, not background variety. | C-SF, 2008. The lineages are southern African Bradypodion; the result concerns the evolution of color-change capacity. The statement is mostly, never an absolute denial of camouflage. |
+| C012 | Resting colors already camouflage chameleons; some species mainly change brightness. | C-Z for resting camouflage; C-SF for variation among dwarf chameleons and strong brightness changes. The depicted panther male is a specific hue-changing example. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| One large skin patch and a permanently visible cut-away grid. | Not to scale; a few fixed-size crystals represent many. No camera trip, leaf, branch, colored backdrop, female or juvenile is shown. The rival is a simple neutral animal. |
+| Three shared Transformation changes contain the teaching beats. | Light travels at 0.6-1.6 and 1.6-2.6 seconds, then reaches the patch at 2.6-3.6. A stationary pigment-and-skin brightness pulse runs at 3.6-4.8. The rival enters at 4.8-6.0, and gaps widen continuously at 6.0-10.2 in three 1.4-second color intervals. Skin and stripe change at 10.2-12.2, then dashed infrared travels down and back at 12.2-13.4. Final hold: 13.4-16.0. |
+| Palette colors encode physical colors rather than extra selection accents. | Blue reflection, green skin, yellow pigment, yellow-to-orange skin and whitish stripe are schematic FLAT palette mixtures. Amber marks the active mechanism; coral marks only the final gap readout. |
+| Every part is retained from the opening. | The 184-pixel neutral rival and its label begin fully beyond the right edge, fully opaque, and enter together over 1.2 seconds. Light arrows extend as retained strokes and stay docked at their final positions. The dashed infrared path is always visible; one transient shared motion marker retraces its downward and reflected legs. This marker is not an advertised part. The 64-pixel-tall deep band spans the final grid width and does not change. |
+| Species, reflected color, gap and infrared labels sit beside their subjects. | Text is at least 36 design pixels; the approximate 30% readout is 56 pixels. Shared annotations hide with labels:false; depicted labels remain. The retained 36-pixel color tag names blue, green, yellow and orange at the nearest color in the continuous beam transition, amber while changing. The reflected beam is 18 pixels thick; the dashed infrared arrow is 9 pixels thick, with its label directly beside the downward leg. The note may shorten at wider fallback fonts while the reader note retains the complete limits. |
