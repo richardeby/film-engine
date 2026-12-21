@@ -19,5 +19,8 @@
   {"frame":17,"label":"El Niño: reduced cold-water upwelling"},
   {"frame":18,"label":"Tsunami: a coastal surge and the following crest"},
   {"frame":19,"label":"Tsunami: calm sea above the full water column"},
-  {"frame":20,"label":"Tsunami: fast, long and low over deep water"}
+  {"frame":20,"label":"Tsunami: fast, long and low over deep water"},
+  {"frame":21,"label":"Ocean salt: downhill river, open sea and one salinity panel"},
+  {"frame":22,"label":"Ocean salt: river mouth level with the sea and water drops touching its surface"},
+  {"frame":23,"label":"Ocean salt: water rises vertically before returning to the cloud; sodium stays below"}
 ]
