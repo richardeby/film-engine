@@ -378,6 +378,7 @@
     'explain/pieces/ocean/food-web.js',
     'explain/pieces/ocean/el-nino.js',
     'explain/pieces/ocean/tsunami.js',
+    'explain/pieces/ocean/ocean-salt.js',
     'explain/pieces/earth/_helpers.js',
     'explain/pieces/earth/layers.js',
     'explain/pieces/earth/tectonics.js',

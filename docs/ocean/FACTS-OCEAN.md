@@ -237,3 +237,49 @@ These checks **do not verify textbook provenance, actual browser rendering, watc
 | One speed readout, mph above km/h | A dash before travel, then a qualified deep-water capability and a typical shallow-water range; neither reading specifies every ocean depth. No interpolated speed numbers are observations. All three lines share a fixed left edge in the clear sky beside the taller coastal profiles. |
 | Second crest and beach sheet | A smaller rounded second crest remains behind the leading surge. At 11.4-13 seconds the leading hump spreads as a blue sheet with an amber surface and rounded wetting front, reaching 220 design pixels inland and remaining through the final hold. This is a flood of rising water without a curling breaker. Heights, widths, shelf slope, inland distance and the time clock are schematic. |
 | Complete calm opening and 13-16 second hold | Flat crests, column, terrain, labels, readout and shore sheet exist at the start. One causal event occupies each slot. The split and following profiles are one evolving wave disturbance. |
+
+
+## Why is the ocean salty?
+
+### Bibliography for this page
+
+- [S-NOAA] NOAA Ocean Service, updated 23 September 2026; read 21 December 2026: //oceanservice.noaa.gov/facts/whysalty.html
+- [S-RIVER] NOAA Ocean Service, updated 23 September 2026; read 21 December 2026: //oceanservice.noaa.gov/facts/riversnotsalty.html
+- [S-USGS] USGS, updated 8 December 2026; read 21 December 2026: //www.usgs.gov/faqs/why-ocean-salty
+- [S-WATER] USGS Water Science School, 23 May 2019; read 21 December 2026: //www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty
+- [S-EPA] EPA, updated 13 February 2026; read 21 December 2026: //www.epa.gov/acidrain/what-acid-rain
+- [S-PH] USGS Water Science School, 24 August 2026; read 21 December 2026: //www.usgs.gov/special-topics/water-science-school/science/ph-and-water
+- [S-WHOI] Woods Hole Oceanographic Institution, 23 December 2020; read 21 December 2026: //www2.whoi.edu/site/nhcsb/is-all-the-water-in-the-ocean-the-same-saltiness/
+- [S-NASA] NASA Earth Observatory, 12 June 2012; read 21 December 2026: //science.nasa.gov/earth/earth-observatory/a-measure-of-salt-78250/
+- [S-UW] University of Washington, Oceanography 101, Lecture 22, 2006; read 21 December 2026: //courses.washington.edu/ocean101/Lex/Lecture22.pdf
+- [S-RES] Chamberlin, Shaw and Rich, Our World Ocean, section 8.9, updated 16 August 2024; read 21 December 2026: //geo.libretexts.org/Bookshelves/Oceanography/Our_World_Ocean%3A_Understanding_the_Most_Important_Ecosystem_on_Earth_Essentials_Edition_(Chamberlin_Shaw_and_Rich)/03%3A_New_Page/08%3A_The_Water_Cycle_and_Ocean_Salinity/8.09%3A_Residence_Time
+- [S-RUBEY] W. W. Rubey, Geological Society of America Bulletin, September 1951; read 21 December 2026: //courses.seas.harvard.edu/climate/eli/Courses/EPS281r/Sources/Origin-of-oceans/2-Robey-1951.pdf
+- [S-SEGAR] Douglas Segar, Introduction to Ocean Sciences, section 5.6, updated 28 August 2026; read 21 December 2026: //geo.libretexts.org/Courses/American_Meteorological_Society/Introduction_to_Ocean_Sciences_6e_(Segar)/05%3A_Water_and_Seawater/5.06%3A_Dissolved_Chemicals_in_Seawater
+- [S-LAKE] USGS Utah Water Science Center, 16 January 2018; read 21 December 2026: //www.usgs.gov/centers/utah-water-science-center/science/great-salt-lake-fifty-years-change-through-satellite
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| S001 | Rain picks up carbon dioxide and is slightly acidic; normal rain has pH about 5.6. | [S-EPA], February 2026; [S-PH], August 2026; [S-USGS], December 2026. A typical value for normal rain, not every raindrop. The CO2 tag joins a rounded teardrop, rides inside it and shrinks into rock with the rain. |
+| S002 | Over very long times rain breaks down rock and frees dissolved ions such as sodium, carried by rivers to the sea. | [S-NOAA], [S-USGS], [S-WATER]. The long-time clock accompanies seepage before the lighter grain cracks into rubble and sodium comes free; one drop does not dissolve a hillside. Na+ denotes sodium, never chloride from rock. |
+| S003 | Rivers carry a little dissolved salt; their water keeps flowing through and rain refills them, so they stay fresh rather than pure. | [S-RIVER], [S-WATER]. Fresh is not a claim of zero dissolved ions. The water arrow continues after the sodium reaches the sea. |
+| S004 | Evaporation removes water and leaves dissolved salts behind. | [S-WHOI], [S-NASA]. Only water-labelled teardrops rise about 195-204 schematic pixels straight up from the sea surface before drifting left into the cloud; sodium remains in the sea. New rain then refills the river. |
+| S005 | Average ocean salinity is about 35 parts per thousand, or 3.5%: about 35 g of salt per kg of seawater. | [S-NOAA], September 2026; [S-USGS], December 2026; [S-NASA], June 2012. The 35 is fixed, qualified by about, and changes emphasis in one fixed three-line panel without counting upward. |
+| S006 | Sodium and chloride make up about 85% of the dissolved salt by weight. | [S-NOAA], September 2026; [S-SEGAR], August 2026; [S-UW], 2006. A mass share; the different over-90% ion-count measure is not used. |
+| S007 | Estimates put sodium and chloride residence times at tens of millions of years or more; water at thousands of years. | [S-RES], August 2024; [S-UW], 2006. Estimates differ by method. No exact residence times, observed journey duration or residence-time counter is shown. |
+| S008 | Seafloor vents and undersea volcanoes add salts; most chloride first came from volcanic gases over Earth's history. | [S-NOAA], [S-WATER], [S-UW], [S-RUBEY]. Vents also remove some ions, so they are not pure salt pumps. These additional processes remain in the text. |
+| S009 | Salt also leaves into sediments and salt deposits, keeping ocean salinity roughly steady over geological time. | [S-UW], [S-SEGAR], [S-RUBEY]. A separate already-dissolved salt pill enters sediment; it is not the sodium just delivered by the river. Generic removal, not a claim that every dissolved sodium ion directly sinks. Inputs and exits balance approximately, not constant salinity forever. |
+| S010 | About 35 is an average; water is fresher near river mouths. | [S-WHOI], [S-NASA]. No single local salinity is assigned to the schematic river mouth. |
+| S011 | Lakes with no outlet, such as Great Salt Lake, turn salty as evaporation leaves dissolved minerals behind. Whales and fish do not make the sea salty. | [S-LAKE]; [S-NOAA], [S-WATER] identify the geological sources and removal processes. No lake salinity number or marine-life source is asserted. |
+| S012 | One sodium ion represents many dissolved ions. Schematic; sizes and times not to scale; 35 is an average. | Teaching convention for [S001]-[S010]. All carriers exist from the calm opening. No salt cubes, salt in vapor, chloride from rock, vents, volcanoes or animals are drawn. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Full hillside, wide river, sea and sediment layer | One schematic landscape, with the river surface descending from y=380 to a mouth at y=420. The wavy sea begins level with that mouth, fills the right side to the frame edge, and has about 195 pixels of water above sediment. No wall rises above the mouth. No geographic or time scale. |
+| Large Na+ pill and a lighter rock grain | Dissolved sodium starts dim inside a roughly 110-pixel grain. After the long-time clock the grain cracks into three small uneven rock-colored fragments with lighter edges in a shallow notch, and sodium follows the original river path. There is no dark backing or empty dashed outline. The pill is symbolic, not a solid cube or measured ion size. |
+| CO2, teardrop rain and three water drops | Carbon dioxide joins the drop, rides inside it and seeps into rock with it by 3.8 seconds. Three 40-pixel teardrops start dim with their bottoms touching the sea surface. They rise together about 195-204 schematic pixels vertically before turning left into the cloud; one water label travels beside the first. Another teardrop refills the river afterward. The sun has no arrow to the gauge. |
+| Fresh readout and continued river water arrow | Fresh water carries some dissolved ions. Flow continues after sodium arrives in the sea. Fresh and its water keeps flowing through each occupy one line immediately above the river middle, away from the clock; wide fonts use the shorter water flows on qualifier. The time caption sits below the clock. |
+| Separate dissolved salt pill and seafloor layer | A dim salt pill starts in the water near the river mouth, then sinks into the labelled sediment and stays there. It represents a general salt exit, separate from the tracked sodium, without claiming that every sodium ion settles immediately. |
+| One panel: about, 35, g of salt per kg | Three centered lines at 36, 64 and 36 pixels form one fixed approximate average above the sea under the sun, clear of sodium and the rising drops. The panel is dim initially, lights amber in place at 12.2-13.4 seconds, then coral remains only on 35. No hooked arrow, accumulating counter or line to the number. |
+| Calm opening, sequential Flow movements, final hold | CO2 joins rain at 0.6-1.6 seconds; the combined drop falls at 1.6-2.6; seepage and the long-time clock run at 2.6-3.8; the grain cracks and sodium releases at 3.8-5, then reaches the sea at 5-6.3; river water flows at 6.3-7.6; water drops rise vertically at 7.6-8.25, then drift left to the cloud at 8.25-8.9; new rain falls at 8.9-10.2; salt enters sediment at 10.2-11.5; arrival emphasis runs to 12.2; the fixed panel changes emphasis at 12.2-13.4; the finished picture holds to 16. Movers, traveling drops and arrival emphasis remain unowned; retained parts use named scopes. |

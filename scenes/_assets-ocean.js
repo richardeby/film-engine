@@ -27,6 +27,9 @@
     ['oceanTsunami',{p:1}],
     ['oceanTsunami',{p:0}],
     ['oceanTsunami',{p:0.5}],
+    ['oceanSalt',{p:1}],
+    ['oceanSalt',{p:0}],
+    ['oceanSalt',{p:0.5}],
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,
