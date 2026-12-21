@@ -301,3 +301,42 @@ not a measured local corpus. The signature result is explicitly a diagrammatic
 assumption. Paint and animation timing are analogies/conventions. No rendered
 frame, actual font metrics or watched playback has been inspected here. These
 limits remain distinct from the successful code/math checks.
+
+
+## What is a salt in password hashing?
+
+### Bibliography for this page
+
+All sources below were opened on 21 December 2026.
+
+- [P-NI] NIST SP 800-63B-4, Digital Identity Guidelines: Authentication and Authenticator Management, July 2025; read 21 December 2026: //pages.nist.gov/800-63-4/sp800-63b.html
+- [P-DT] NIST publication record for SP 800-63B-4, July 2025; read 21 December 2026: //csrc.nist.gov/pubs/sp/800/63/b/4/final
+- [P-MT] Morris and Thompson, Communications of the ACM 22(11), November 1979, pages 594-597; read 21 December 2026: //rist.tech.cornell.edu/6431papers/MorrisThompson1979.pdf
+- [P-R8] RFC 8018, January 2017, section 4.1; read 21 December 2026: //www.rfc-editor.org/rfc/rfc8018.txt
+- [P-R9] RFC 9106, September 2021, section 3.1; read 21 December 2026: //www.rfc-editor.org/rfc/rfc9106.txt
+- [P-RN] NIST SP 800-132, December 2010, section 5.1 and appendix A.2.1; read 21 December 2026: //nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-132.pdf
+- [P-SH] NIST FIPS 180-4, Secure Hash Standard, August 2015; read 21 December 2026: //nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| P001 | Systems store a one-way password hash and check login by hashing the typed password and comparing. | P-NI and P-MT, pages 595 and 597; one-way definition in P-NI and P-SH. This describes password hashing, not reversible encryption. |
+| P002 | Without salt, equal passwords produce equal stored hashes; a precomputed list can match several accounts in one lookup. | P-MT, pages 595 and 597, and P-NI's rule against equal stored hashes across accounts. Same input and function give the same output; login comparison depends on that property. |
+| P003 | A salt is random, different for each password, mixed in before hashing, and stored openly beside the hash. | P-RN section 5.1 and P-R8 section 4.1 support random generation; P-R9 section 3.1 calls for per-password uniqueness. P-NI says non-secret, stored with the hash, and chosen to minimize collisions. Random generation does not mathematically guarantee uniqueness. |
+| P004 | NIST SP 800-63B-4, final July 2025, requires salted password hashing and salts of at least 32 bits. | P-NI section 3.1.1.2 and P-DT for the publication month. This minimum is specific to that standard and context; it is not the minimum in every standard. |
+| P005 | The original 1979 salt had 12 bits, allowing 4,096 stored versions of a password. | P-MT page 597. Historic password storage, not the SHA-256 function used for the drawing's example. |
+| P006 | Salt does not make one weak password harder to guess from scratch. | P-MT page 597. The drawing's failed list lookup does not mean that individual guessing is impossible. |
+| P007 | Salt prevents reusable precomputation and requires guessing separately for each account; slow password-hashing schemes add cost per guess. | P-MT page 597, P-R8 section 4.1, P-RN appendix A.2.1 and P-NI section 3.1.1.2. No algorithm settings or timing claims are given. |
+| P008 | Both example users choose sunshine. Unsalted values start a941a4c4...; salted A uses 68f79736... and yields 19daefec...; salted B uses 8a1e278e... and yields b06b3460.... | Example values computed and cross-checked on 21 December 2026. Salted input is the fixed 16 salt bytes followed by the UTF-8 password; P-SH defines SHA-256. Eight hex digits and an ellipsis abbreviate the 64-digit outputs. These are illustrative data, not actual accounts. |
+| P009 | One lookup of the example list matches two accounts without salt and zero with salt; the gap is two. | P008's example values and P002-P003's mechanism. The list has the unsalted sunshine hash. Counts refer only to these two example accounts; this is not a measured success rate or a test of per-account guessing. |
+| P010 | The drawing uses plain SHA-256 example values; real systems use a slow, salted password-hashing scheme. | P008 specifies the example computation. P-NI describes a suitable scheme with a salt and cost factor, to make every guess more expensive. Plain SHA-256 here is an explanatory simplification. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Two stacked bands share two users, the password, hash function, stored column and clock. | Salt off versus on is the only setting. The bottom note labels the values as examples. Values use 36-pixel monospace type; eight hex digits and ... indicate abbreviation. |
+| Original password chips stay in place; a copied input travels along a thick hash arrow. | In the salted band the copy includes the user's own salt before hashing. At the arrow end the packet becomes its amber stored value. No stored hash is shown before its trip; no function reversal is implied. |
+| Open salt chips sit below their corresponding passwords, before the arrows. | The salts remain distinct and visible. There are no hash rectangles, legends, status labels or boxed zero markers. Hash internals and login checks are omitted. |
+| One list made in advance sends its example hash line down a free lane beside the stored column. | The equal unsalted values light coral; the salted values find no match. A traveling underline belongs to the lookup line. Individual guessing remains possible. |
+| Horizontal bars use one shared vertical zero baseline and common 0-2 ticks. | The no-salt result ends at a large coral 2; the with-salt result stays at a large 0. Zero has no outlined box or bar. These are example account counts, not timing or success-rate measurements. |
+| Sixteen seconds with a final hold from 13.4 seconds. | Each input trip and stored arrival lasts 1.2 seconds. Equal-value linking, list travel, lookup and two 1.4-second scale advances with a 0.7-second pause occur in separate beats. Only the comparison inputs run together. Shared annotations alone respond to labels:false. |

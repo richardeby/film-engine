@@ -36,3 +36,24 @@
     }
   };
 })();
+
+
+/* Three additional states of the password salt comparison. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:23/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(22,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<20)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.cipherPasswordSalt.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-20],t:0,labels:true});
+    },
+    info(){const info=previous.info();return {...info,pieces:[...(info.pieces||[]),'cipherPasswordSalt'],
+      frames:[...info.frames,
+        {frame:20,label:'Password salt: two matches versus zero'},
+        {frame:21,label:'Password salt: two bands before hashing'},
+        {frame:22,label:'Password salt: one advance list travels'}]};}
+  };
+})();

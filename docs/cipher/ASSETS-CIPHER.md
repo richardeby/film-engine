@@ -299,3 +299,32 @@ EXPLAIN.aesRound.draw(ctx, V, {
 Parents carry their children. Use a captured child ID to isolate a row, label or component; `except` on a parent also excludes its children. Source-specific highlight values still work. No `parts.clip` fallback is used.
 
 [Review scene](../../scenes/_parts-cipher.js) and [nine-frame list](../../assets/cipher/parts.json) show three pieces outlined, exploded and pulled out. [Group C survey](../../review/parts-survey-c.json) and [runtime index](../../review/library-index-c.md) cover every piece. Commands and actual paint positions were checked offline; browser pixels, fonts, clip appearance and moving visual review remain pending.
+
+
+## Password hashing and salting
+
+`cipherPasswordSalt` uses the shared page kit and Comparison motion over 16
+seconds. Full-width no-salt and with-salt bands use the same two users, password,
+hash function and clock. Each original password stays in place. A copied input
+travels along its thick hash arrow, becomes an amber stored hash at the arrow's
+end, and settles in the shared stored-value column. The salted packet includes
+that user's distinct, openly visible salt before hashing. Source salts sit below
+their passwords to keep the value text large and every packet separate.
+
+One list made in advance sends its example line down the open lane beside the
+stored values. Equal unsalted values link and light coral; the salted pair finds
+no match. Two horizontal results share one vertical zero baseline and 0-2 units.
+The upper bar ends in a large coral 2; the lower result stays at 0. No hash boxes,
+legend, status words, boxed markers or separate gap caption are drawn.
+
+Parts: title, stage, example note, advance list, shared scale and scale caption;
+the two band headings; four retained password chips; two open salts; four hashing
+and stored-output assemblies with hash labels; equal-value link; and two account
+results. Each assembly begins as its arrow, gaining its output through the trip.
+Transient input copies and the traveling list line have no selectable IDs.
+
+A film can call `cipherPasswordSalt.draw` with a view and normalized `p`, or use
+`phase` to set the comparison clock independently. `labels:false` hides title,
+stage and note. Showcase frames 20, 21 and 22 give the finished, opening and
+midpoint band layouts. Existing frames stay delegated. The final hold starts at
+13.4 seconds, after two 1.4-second account-scale advances and a 0.7-second pause.

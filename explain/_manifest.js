@@ -235,6 +235,7 @@
     'explain/pieces/cipher/rsa.js',
     'explain/pieces/cipher/signature.js',
     'explain/pieces/cipher/steganography.js',
+    'explain/pieces/cipher/password-salt.js',
     'explain/pieces/coin/_helpers.js',
     'explain/pieces/coin/blockchain.js',
     'explain/pieces/coin/proof-work.js',

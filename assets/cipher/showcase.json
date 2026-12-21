@@ -18,5 +18,8 @@
   {"frame":16,"label":"RSA decryption: 2790^2753 mod 3233 = 65"},
   {"frame":17,"label":"Digital signature: unchanged message passes verification (schematic)"},
   {"frame":18,"label":"Digital signature: altered PAY 90 message fails verification (schematic)"},
-  {"frame":19,"label":"ASCII A hidden in eight pixel red-channel least significant bits"}
+  {"frame":19,"label":"ASCII A hidden in eight pixel red-channel least significant bits"},
+  {"frame": 20, "label": "Password salt: two matches versus zero"},
+  {"frame": 21, "label": "Password salt: two bands before hashing"},
+  {"frame": 22, "label": "Password salt: one advance list travels"}
 ]
