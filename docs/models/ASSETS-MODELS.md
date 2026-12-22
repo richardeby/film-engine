@@ -212,7 +212,7 @@ The later dim bracket follows the two last-five heights beside the rightmost
 bar. Its whole caption sits above it, below the readout, on dark backing;
 both annotations start with retained anchors and grow during their own beats.
 
-Parts: `title`, `stage`, `note`, `early-name`, `late-name`, `season`,
+Parts: `title`, `stage`, `note`, `season`,
 `play-1` through `play-10`, `season-marker`, `window`, `die`,
 `lane-divider`, `shared-axis`, `scale-name`, `scale-high`, `scale-low`,
 `early-gap`, `early-gap-name`, `late-gap`, `late-gap-name`; each copy
