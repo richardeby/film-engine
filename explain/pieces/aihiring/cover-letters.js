@@ -29,7 +29,7 @@
     part('tailoring-channel','signal',hot=>K.path(ctx,{points:TOP,stroke:hot||tailoringColor,width:44-23*thin,cap:'butt'}));
     part('history-channel','signal',hot=>K.path(ctx,{points:BOTTOM,
       stroke:hot||(t>=11.6?C.amber:C.blue),width:12+33*history,cap:'butt'}));
-    label('tailoring-name','tailoring',790,540,{align:'center',color:t>=9.6&&t<11.6?C.coral:C.text});
+    label('tailoring-name','tailoring',790,485,{align:'center',color:t>=9.6&&t<11.6?C.coral:C.text});
     label('history-name','work history',790,650,{align:'center'});
 
     part('applicant','person',hot=>{

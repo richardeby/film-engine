@@ -254,7 +254,7 @@ Parts: `title`, `stage`, `note`, `exam-card`, `exam-instruction`,
 `discount-note`, `estimate-question`, `shared-scale`, `scale-low`,
 `scale-high`, `against-end`, `for-end`, `assigned-gap`, `assigned-gap-name`,
 `chosen-gap`, `chosen-gap-name`; each copy `a` and `b` owns `setting`,
-`reader`, `essay`, `assignment`, `estimate`, `chosen` and `chosen-value`.
+`reader`, `essay`, `assignment`, `estimate`, `tag`, `chosen` and `chosen-value`.
 Reading signals are transient and have no selectable part. Timed captions
 retain minute attachment-point geometry before their associated beats.
 

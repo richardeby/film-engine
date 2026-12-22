@@ -72,6 +72,8 @@
         H.part(c,o,'value-'+i,'number',hot=>H.text(c,Math.floor(value+1e-8)+'%',1118,baseY+58,
           {size:56,weight:650,align:'right',color:hot||(active||t>=6.2&&t<9.2?C.amber:C.text)}));
       }
+      // The percentages belong to the needs; the study belongs to the meter.
+      H.part(c,o,'need-met-name','label',hot=>H.text(c,'need met',1118,wide?172:128,{align:'right',color:hot||C.text}));
       const rise1=F.smooth(F.seg(last,4/7.2,5/7.2)),rise2=F.smooth(F.seg(last,6.1/7.2,1));
       H.part(c,o,'wellbeing-meter','gauge',hot=>{
         const h=32+112*rise1+112*rise2;
@@ -79,10 +81,10 @@
         K.box(c,{x:1146,y:526-h,w:98,h,radius:3,fill:hot||(t>=10.2&&t<11.2||t>=12.3&&t<13.4?C.amber:C.tealDk)});
       });
       H.part(c,o,'wellbeing-name','label',hot=>{
-        H.text(c,'Well-being (schematic)',1250,wide?164:72,{align:'right',color:hot||C.text});
+        H.text(c,'well-being',1250,572,{align:'right',color:hot||C.text});
       });
       H.part(c,o,'wellbeing-study','label',hot=>{
-        H.text(c,'2011: 123 countries',1250,wide?654:124,{align:'right',color:hot||C.textDim});
+        H.text(c,'(2011 study)',1250,610,{align:'right',color:hot||C.textDim});
       });
       // Tokens depart from the actual fill endpoints and merge under the
       // meter's existing surface. No source or arrival outline is retained.

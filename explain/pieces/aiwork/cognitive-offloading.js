@@ -61,6 +61,8 @@
             stroke:hot||(active?C.amber:C.blueLt),width:4});
         });
         H.part(c,o,id+'-'+kind+'-value','number',hot=>{
+          // No readout until its bar starts to grow; only a minute anchor is kept.
+          if(progress===0){K.path(c,{points:[[x+dx,BASE-14],[x+dx+.01,BASE-14]],stroke:hot||C.dusk,width:.01});return;}
           const word=id==='tutor'&&kind==='test'&&progress>0?'about the same':String(Math.round(value*progress));
           const size=word==='about the same'||progress===0?36:58;
           c.save();c.font=F.font(size,600);c.translate(x+dx,BASE-UNIT*value*progress-14);
@@ -71,15 +73,16 @@
     });
     H.part(c,o,'chat-test-gap','gap',hot=>{
       const tone=hot||C.coral,top=BASE-UNIT*100,bottom=BASE-UNIT*83;
-      c.save();c.globalAlpha*=t>=12?1:.28;
+      if(t<12){K.path(c,{points:[[796,top],[796.01,top]],stroke:tone,width:.01});return;}
+      c.save();
       K.path(c,{points:[[778,top],[796,top]],stroke:tone,width:hot?6:3,dash:[6,6]});
       K.path(c,{points:[[786,top],[796,top],[796,bottom],[786,bottom]],stroke:tone,width:hot?8:4});
       K.path(c,{points:[[796,403],[796,top-5]],stroke:tone,width:hot?5:2});
       c.restore();
     });
     H.part(c,o,'chat-gap-value','number',hot=>{
+      if(t<12){K.path(c,{points:[[620,397],[620.01,397]],stroke:hot||C.coral,width:.01});return;}
       c.save();c.font=F.font(56,600);c.translate(620,397);c.scale(Math.min(1,236/c.measureText('17% lower').width),1);
-      c.globalAlpha*=t>=12?1:.28;
       H.text(c,'17% lower',0,0,{size:56,weight:600,color:hot||C.coral});
       if(hot)K.path(c,{points:[[0,12],[c.measureText('17% lower').width,12]],stroke:hot,width:5});
       c.restore();
