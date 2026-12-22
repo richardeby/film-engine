@@ -49,7 +49,7 @@
     const refill=travel([[refillX,265],[refillX,414]],8.9,10.2);
     const waterWidth=ctx.measureText('water').width;
     const co2Width=ctx.measureText('CO2').width;
-    const rockNote=fit('over very long times','very long times',360);
+    const rockNote=fit('over very long times','very long times',550);
     const note=fit('Schematic. Sizes and times not to scale. 35 is an average.',
       'Schematic; not to scale. 35: average.',1152);
     const stage=fit(stages.filter(([at])=>t>=at).at(-1)[1],
@@ -94,9 +94,9 @@
       K.path(ctx,{points:[[145,512],clock],stroke:hot||(active(2.6,3.8)?C.amber:C.textDim),width:6,cap:'round'});
     });
     H.part(ctx,o,'weathering-time','label',hot=>H.text(ctx,rockNote,64,607,{color:hot||C.textDim}));
-    H.part(ctx,o,'river-fresh','readout',hot=>H.text(ctx,'fresh',515,460,
+    H.part(ctx,o,'river-fresh','readout',hot=>H.text(ctx,'fresh',440,460,
       {size:56,weight:600,color:hot||(active(6.3,7.6)?C.amber:C.text)}));
-    H.part(ctx,o,'river-through','label',hot=>H.text(ctx,'water flows on',430,628,{color:hot||C.textDim}));
+    H.part(ctx,o,'river-through','label',hot=>H.text(ctx,'water flows on',440,508,{color:hot||C.text}));
     H.part(ctx,o,'salinity-plate','gauge',hot=>K.box(ctx,{
       x:920-panelW/2,y:230,w:panelW,h:147,radius:16,fill:C.navy,
       stroke:hot||(active(12.2,13.4)?H.mix(C.tealDk,C.amber,gauge):C.tealDk),width:3}));
