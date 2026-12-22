@@ -5,6 +5,8 @@
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
   const WATER=H.mix(C.navy,C.blue,.55);
+  // Fresh river water is clearly lighter than the salt sea it runs into.
+  const FRESH=H.mix(C.blue,C.blueLt,.3);
   const RIVER=[[390,462],[520,512],[720,532],[880,532],[935,550]];
   const CLOCK=Array.from({length:65},(_,i)=>[145+34*Math.sin(i*F.TAU/64),512-34*Math.cos(i*F.TAU/64)]);
   const SURFACE=Array.from({length:65},(_,i)=>[730+i*550/64,420+5*Math.sin(i*Math.PI/8)]);
@@ -42,7 +44,6 @@
     const gauge=F.seg(t,12.2,13.4);
     ctx.save();ctx.font=F.font(36,500);
     const fit=(full,short,w)=>ctx.measureText(full).width<=w?full:short;
-    const riverNote=fit('its water keeps flowing through','water flows on',650);
     const panelW=Math.max(380,ctx.measureText('g of salt per kg').width+28);
     const refillX=panelW>400?570:700;
     const refill=travel([[refillX,265],[refillX,414]],8.9,10.2);
@@ -64,7 +65,7 @@
     });
     H.part(ctx,o,'river','water',hot=>K.path(ctx,{
       points:[[375,380],[520,402],[730,420],[730,585],[520,565],[375,515]],
-      closed:true,fill:hot||WATER,stroke:null}));
+      closed:true,fill:hot||FRESH,stroke:null}));
     H.part(ctx,o,'sediment','sediment',hot=>{
       K.path(ctx,{points:[[730,615],[900,622],[1080,615],[1280,622],[1280,658],[730,658]],
         closed:true,fill:hot||C.tealDk,stroke:null});
@@ -93,9 +94,9 @@
       K.path(ctx,{points:[[145,512],clock],stroke:hot||(active(2.6,3.8)?C.amber:C.textDim),width:6,cap:'round'});
     });
     H.part(ctx,o,'weathering-time','label',hot=>H.text(ctx,rockNote,64,607,{color:hot||C.textDim}));
-    H.part(ctx,o,'river-fresh','readout',hot=>H.text(ctx,'fresh',300,350,
+    H.part(ctx,o,'river-fresh','readout',hot=>H.text(ctx,'fresh',440,460,
       {size:56,weight:600,color:hot||(active(6.3,7.6)?C.amber:C.text)}));
-    H.part(ctx,o,'river-through','label',hot=>H.text(ctx,riverNote,52,400,{color:hot||C.textDim}));
+    H.part(ctx,o,'river-through','label',hot=>H.text(ctx,'water flows on',440,508,{color:hot||C.text}));
     H.part(ctx,o,'salinity-plate','gauge',hot=>K.box(ctx,{
       x:920-panelW/2,y:230,w:panelW,h:147,radius:16,fill:C.navy,
       stroke:hot||(active(12.2,13.4)?H.mix(C.tealDk,C.amber,gauge):C.tealDk),width:3}));

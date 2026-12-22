@@ -17,8 +17,6 @@
     H.stage(ctx,o,t<2.8?'1. Prices set at random at the window':t<4?'2. Same plays ahead, same tickets':
       t<7.6?'3. First five plays':t<9?'4. Paid more, used more':t<12.6?'5. Last five plays: the gap faded':
       fit("What was paid is gone: only what's ahead counts",'Past payment is gone; only ahead counts',1152));
-    text('early-name','first five',310,190,{align:'center',color:C.textDim});
-    text('late-name','last five',970,190,{align:'center',color:C.textDim});
     part('season','season',hot=>{
       K.path(ctx,{points:[[80,227],[1200,227]],stroke:hot||C.blue,width:4});
       K.path(ctx,{points:[[640,207],[640,252]],stroke:hot||C.textDim,width:3});

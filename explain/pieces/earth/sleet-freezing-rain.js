@@ -16,7 +16,7 @@
       ctx.save();ctx.font=F.font(size,500);const name=ctx.measureText(full).width<=width?full:short;ctx.restore();return name;
     };
     H.title(ctx,o,'Sleet vs freezing rain');
-    H.stage(ctx,o,t<3?'1. Same snowflake, same warm layer':t<5.4?'2. It melts in the warm air':
+    H.stage(ctx,o,t<3?'1. Same snowflake, warm air below':t<5.4?'2. It melts in the warm air':
       t<8.6?'3. A freezes; B stays liquid':t<11.2?'4. Pellet bounces; drop glazes':'Sleet vs freezing rain');
     M.comparison(ctx,t,{start:.6,end:13.6,steps:1000,ease:'linear',
       setting:{label:'depth of below-freezing air near the ground',values:['deep','shallow']},

@@ -212,7 +212,7 @@ The later dim bracket follows the two last-five heights beside the rightmost
 bar. Its whole caption sits above it, below the readout, on dark backing;
 both annotations start with retained anchors and grow during their own beats.
 
-Parts: `title`, `stage`, `note`, `early-name`, `late-name`, `season`,
+Parts: `title`, `stage`, `note`, `season`,
 `play-1` through `play-10`, `season-marker`, `window`, `die`,
 `lane-divider`, `shared-axis`, `scale-name`, `scale-high`, `scale-low`,
 `early-gap`, `early-gap-name`, `late-gap`, `late-gap-name`; each copy
@@ -254,7 +254,7 @@ Parts: `title`, `stage`, `note`, `exam-card`, `exam-instruction`,
 `discount-note`, `estimate-question`, `shared-scale`, `scale-low`,
 `scale-high`, `against-end`, `for-end`, `assigned-gap`, `assigned-gap-name`,
 `chosen-gap`, `chosen-gap-name`; each copy `a` and `b` owns `setting`,
-`reader`, `essay`, `assignment`, `estimate`, `chosen` and `chosen-value`.
+`reader`, `essay`, `assignment`, `estimate`, `tag`, `chosen` and `chosen-value`.
 Reading signals are transient and have no selectable part. Timed captions
 retain minute attachment-point geometry before their associated beats.
 

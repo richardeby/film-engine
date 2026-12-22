@@ -95,7 +95,7 @@
       overlay:c=>{
         H.title(c,o,'Why the sky is blue');
         H.stage(c,o,o.clock<2.4?'1. Sunlight looks white':o.clock<3?'2. Inside: tiny air molecules':
-          o.clock<4.8?'3. White holds every color':o.clock<8.2?'4. Blue scatters most':
+          o.clock<4.8?'3. White holds every color':o.clock<8.2?'4. Blue scatters more than red':
           o.clock<8.8?'Back out':'5. Blue arrives from all over the sky');
         if(o.labels)H.part(c,o,'note','label',hot=>{
           H.text(c,'Schematic, not to scale.',64,654,{color:hot||C.textDim});

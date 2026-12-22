@@ -35,8 +35,9 @@
       sample:(step,side)=>side==='for'?44.1:22.9,
       drawCopy(c,s){
         const a=s.index===0,id=a?'a':'b',clock=s.t;
-        const reader=a?170:840,essay=a?420:1080;
-        text(id+'-setting',a?'Essay argues for':'Essay argues against',a?470:800,260,{align:'center',width:300});
+        // AGAINST stands on the left, like its end of the scale.
+        const reader=a?840:170,essay=a?1080:420;
+        text(id+'-setting',a?'Essay argues for':'Essay argues against',a?800:470,260,{align:'center',width:350});
         part(id+'-reader','reader',hot=>{
           const x=reader;
           K.marker(c,{x,y:295,rx:31,fill:hot||C.textDim});
@@ -53,7 +54,7 @@
           [344,359].forEach(y=>K.path(c,{points:[[essay-68,y],[essay+68,y]],stroke:hot||C.blue,width:3}));
         });
         part(id+'-assignment','assignment-stamp',hot=>{
-          const q=F.seg(clock,.6,1.9),[x,y]=M.moverPoint(a?[[180,207],[180,411],[420,411]]:[[1100,207],[1100,411],[1080,411]],q,{ease:F.smooth});
+          const q=F.seg(clock,.6,1.9),[x,y]=M.moverPoint(a?[[1100,207],[1100,411],[1080,411]]:[[180,207],[180,411],[420,411]],q,{ease:F.smooth});
           const color=hot||(t>=.6&&t<1.9?C.amber:C.textDim);
           K.box(c,{x:x-128,y:y-22,w:256,h:44,radius:5,fill:C.navy,stroke:color,width:2});
           c.save();c.font=F.font(36,500);c.translate(x,y+12);c.scale(Math.min(1,240/c.measureText('side assigned').width),1);
@@ -64,7 +65,7 @@
         E.parts.unowned(c,()=>K.path(c,{points:[[rx-45,ry],[rx+45,ry]],width:8,
           stroke:t>=2.6&&t<4?C.amber:C.blueLt}));
         const first=F.smooth(F.seg(clock,4.6,5.8)),second=F.smooth(F.seg(clock,5.8,7)),settle=F.smooth(F.seg(clock,7,8));
-        const x=a?F.lerp(562,axis(44.1),first):F.lerp(744,axis(22.9),second);
+        const x=a?F.lerp(744,axis(44.1),first):F.lerp(562,axis(22.9),second);
         const y=F.lerp(a?F.lerp(330,490,second):F.lerp(330,490,first),506,settle);
         part(id+'-estimate','average-estimate',hot=>{
           const active=t>=4.6&&t<8,color=hot||(active?C.amber:C.blueLt);
@@ -75,6 +76,7 @@
           c.scale(Math.min(1,92/c.measureText(name).width),1);
           H.text(c,name,0,0,{align:'center',size,weight:600,color:hot||(t>=4.6?C.amber:C.text)});c.restore();
         });
+        text(id+'-tag',a?'for':'against',axis(a?44.1:22.9)+60,544,{color:C.textDim,width:190,wait:t<8});
         const g=F.seg(clock,10.2,11.4),from=axis(a?44.1:22.9),to=axis(a?59.6:17.4);
         const gx=F.lerp(from,to,F.smooth(g));
         part(id+'-chosen','chosen-reference',hot=>{

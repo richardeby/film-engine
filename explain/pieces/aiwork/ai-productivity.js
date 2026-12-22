@@ -3,14 +3,15 @@
 (function(){
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
-  // A zero baseline and 200 pixels per schematic unit preserve the early ratio.
-  const WITHOUT=[[400,390],[580,380],[870,317],[1190,190]];
-  const WITH=[[400,330],[580,317],[870,240],[1190,190]];
+  // A zero baseline and 200 pixels per schematic unit preserve the early ratio;
+  // the gap is widest for the newest and closes by 12+ months.
+  const WITHOUT=[[400,390],[580,374],[870,317],[1190,190]];
+  const WITH=[[400,330],[580,317],[870,284],[1190,190]];
   const FOCUS={x:544,y:293,w:72,h:48};
   const stages=[[0,"1. One firm's support agents, 2020-21"],[3.4,"2. Inside a new agent's chat"],
     [4,'3. A reply drawn from past chats'],[5.4,'4. The agent edits it'],
     [6.8,'5. Sent: issue resolved sooner'],[9,'6. Biggest gain for the newest'],
-    [11.4,'7. Little change for the most skilled']];
+    [11.4,'7. Little change for the most experienced']];
   function thumbnail(c,o){H.part(c,o,'new-agent-point','chat',hot=>{
     K.box(c,{...FOCUS,radius:9,fill:C.navy,stroke:hot||C.blueLt,width:3});
     K.box(c,{x:554,y:302,w:50,h:12,radius:4,fill:hot||C.blueLt});
@@ -38,7 +39,7 @@
       H.text(c,'without the tool',720,440,{color:hot||C.textDim});
     });
     H.part(c,o,'line-name-links','leader',hot=>{
-      K.path(c,{points:[[800,212],[800,258]],stroke:hot||C.blueLt,width:2});
+      K.path(c,{points:[[800,212],[800,286]],stroke:hot||C.blueLt,width:2});
       K.path(c,{points:[[800,405],[800,332]],stroke:hot||C.textDim,width:2});
     });
     H.part(c,o,'new-agent-name','label',hot=>{
@@ -150,7 +151,7 @@
         H.title(c,o,'AI at work: who gets faster?');
         let stage=stages.filter(([at])=>o.clock>=at).at(-1)[1];
         c.save();c.font=F.font(36,500);
-        if(c.measureText(stage).width>1152)stage=o.clock<3.4?'1. Support agents, 2020-21':o.clock>=11.4?'7. Most skilled: little change':stage;
+        if(c.measureText(stage).width>1152)stage=o.clock<3.4?'1. Support agents, 2020-21':o.clock>=11.4?'7. Most experienced: little change':stage;
         const full='Schematic lines. 5,172 agents at one firm, published 2025.';
         const note=c.measureText(full).width<=1152?full:'Schematic. 5,172 agents; one firm; 2025.';
         c.restore();H.stage(c,o,stage);H.note(c,o,note);
