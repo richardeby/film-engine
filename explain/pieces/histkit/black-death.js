@@ -107,8 +107,8 @@
     part('carrier-ship','ship',hot=>ship(ctx,...shipPoint,hot||C.blueLt,.95));
     // Arrival times follow the vertices of the town route.
     for(const [id,x,y,at] of [['italy-town',275,270,7.995],['france-town',195,270,8.323],['england-town',115,270,8.65]])
-      part(id,'town',hot=>town(ctx,x,y,hot||(t>=at?C.tealLt:C.blueLt),1.1));
-    part('norway-town','town',hot=>town(ctx,185,190,hot||(t>=9.9?C.tealLt:C.blueLt),1.1));
+      part(id,'town',hot=>town(ctx,x,y,hot||(t>=at?C.coral:C.blueLt),1.1));
+    part('norway-town','town',hot=>town(ctx,185,190,hot||(t>=9.9?C.coral:C.blueLt),1.1));
     label('europe-date','1348; 1349',180,414,{align:'center'});
     label('town-heading','Inside towns:',64,490);
     label('debate','still debated',debateX,490,{color:t>=9.9&&t<12.9?C.amber:C.text});
@@ -133,20 +133,20 @@
       });
     });
     const band=F.seg(t,12.9,13.9),bandTone=t>=12.9?C.coral:C.blueLt;
-    label('toll-range','about 30-60%',1244,490,{align:'right',color:bandTone});
-    label('toll-name','of Europe died',1244,530,{align:'right'});
+    label('toll-range','about 30-60%',1244,518,{align:'right',color:bandTone});
+    label('toll-name','of Europe died',1244,554,{align:'right'});
     part('toll-scale','scale',hot=>{
-      K.box(ctx,{x:950,y:592,w:266,h:20,radius:4,fill:C.indigo,stroke:hot||C.blueLt,width:2});
-      K.box(ctx,{x:1029.8,y:592,w:79.8,h:20,radius:1,fill:C.blue,stroke:hot||C.blueLt,width:2});
+      K.box(ctx,{x:950,y:605,w:266,h:20,radius:4,fill:C.indigo,stroke:hot||C.blueLt,width:2});
+      K.box(ctx,{x:1029.8,y:605,w:79.8,h:20,radius:1,fill:C.blue,stroke:hot||C.blueLt,width:2});
     });
     part('toll-band','estimate',hot=>{
-      const q=M.moverPoint([[1029.8,592],[1109.6,592]],band);
+      const q=M.moverPoint([[1029.8,605],[1109.6,605]],band);
       // Retained shaded range; only its coral emphasis grows, never from zero.
-      K.box(ctx,{x:1029.8,y:592,w:Math.max(3,q[0]-1029.8),h:20,radius:1,fill:hot||H.mix(C.blue,C.coral,band)});
+      K.box(ctx,{x:1029.8,y:605,w:Math.max(3,q[0]-1029.8),h:20,radius:1,fill:hot||H.mix(C.blue,C.coral,band)});
     });
-    label('scale-zero','0%',950,650,{color:C.textDim});
-    label('scale-hundred','100%',1216,650,{align:'right',color:C.textDim});
-    label('toll-qualifier','estimates vary',1244,574,{align:'right',color:bandTone});
+    label('scale-zero','0%',950,656,{color:C.textDim});
+    label('scale-hundred','100%',1216,656,{align:'right',color:C.textDim});
+    label('toll-qualifier','estimates vary',1244,590,{align:'right',color:bandTone});
     let point=[1180,317];
     for(const [a,b,path] of legs)if(t>=a)point=M.moverPoint(path,F.seg(t,a,b));
     // Shared unowned mover: no transient token is offered as an interactive part.
