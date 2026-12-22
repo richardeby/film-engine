@@ -38,6 +38,8 @@
       H.part(c,o,'stripe','band',hot=>K.path(c,{points:[[90,420],[160,405],[235,420],[310,405],[385,420],[466,405]],
         stroke:hot||H.mix(C.blue,C.text,skin),width:24}));
       H.part(c,o,'species','label',hot=>H.text(c,'adult male panther chameleon',64,178,{color:hot||C.text}));
+      // The grid is a close-up of the patch's own upper skin layer, not something beside the animal.
+      H.part(c,o,'inside-name','label',hot=>H.text(c,'inside the skin',732,190,{color:hot||C.text}));
       // Alternating five and four circles retain a triangular grid as spacing grows.
       for(let row=0;row<4;row++)for(let col=0;col<(row%2?4:5);col++){
         const x=750+(col+(row%2)*.5)*d,y=292+row*d*Math.sqrt(3)/2;
@@ -54,13 +56,7 @@
       });
       H.part(c,o,'gap-name','label',hot=>{
         if(spread<1)H.text(c,'gap',770,240,{color:hot||C.text});
-        else{
-          c.save();c.font=F.font(36,500);const a=c.measureText('about ').width,b=c.measureText(' wider').width;
-          c.font=F.font(56,650);const n=c.measureText('30%').width;c.restore();
-          const x=770-(a+n+b+16)/2,color=hot||C.coral;
-          H.text(c,'about ',x,240,{color});H.text(c,'30%',x+a,240,{size:56,weight:650,color});
-          H.text(c,' wider',x+a+n+16,240,{color});
-        }
+        else H.text(c,'farther apart',782,240,{align:'center',color:hot||C.coral});
       });
       // Both light arrows are retained strokes, traveling rather than appearing.
       const white=M.moverPoint([[590,265],[728,292]],F.seg(light,0,1),{ease:'inOut'});

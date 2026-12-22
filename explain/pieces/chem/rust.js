@@ -7,7 +7,7 @@
   const WATER=H.mix(C.blueLt,C.navy,.66),IRON=H.mix(C.textDim,C.navy,.57);
   const BROWN=H.mix(H.mix(C.amber,C.coral,.48),C.ink,.23);
   const stages=[[0,'Salt water on iron'],[.6,'1. Oxygen gets in at the edge'],[2.4,'2. Iron gives up 2 electrons'],
-    [4.6,'3. Electrons run through the iron'],[7,'4. Oxygen takes them at the edge'],
+    [4.6,'3. Electrons run through the iron'],[7,'4. Oxygen and water take them'],
     [9,'5. The two ions meet'],[11.6,'6. Rust forms there']];
   // Separate flakes leave water-filled gaps; this is never a sealing skin.
   const flakes=[[[700,457],[722,416],[753,425],[786,400],[819,417],[852,403],[884,421],

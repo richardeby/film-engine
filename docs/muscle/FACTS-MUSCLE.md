@@ -255,7 +255,7 @@ All sources below were opened on 21 December 2026.
 
 | No. | On screen / claim | Basis / simplification |
 | --- | --- | --- |
-| G001 | Each hair follicle has a tiny smooth muscle, the arrector pili. | G-HF, G-OS5 and G-CE. One smooth, unstriped band per depicted follicle; this is not skeletal muscle. |
+| G001 | Most hair follicles have a tiny smooth muscle, the arrector pili; those of eyelashes, eyebrows and some other hairs do not. | G-HF, G-OS5 and G-CE. One smooth, unstriped band per depicted follicle; this is not skeletal muscle. |
 | G002 | The muscle joins the follicle's bulge partway down to an angled upper attachment just below the skin surface. | G-HF, supported by G-CE. The long follicle tube continues below the attachment; no attachment to the exposed hair or bottom bulb. |
 | G003 | Cold, fear or strong emotion can raise activity in sympathetic nerves, the fight-or-flight system. | G-CE, G-SK, G-OS5 and G-HH. The drawing selects cold only; triggers are not a measurement of emotional intensity. |
 | G004 | These nerves release the chemical messenger norepinephrine. | G-OS15's general sympathetic-nerve rule, with skin measurements in G-CE and the messenger description in G-NIH. No receptor-specific claim; no circulating hormone route. |
