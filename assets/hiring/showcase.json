@@ -54,5 +54,8 @@
   {"frame": 19, "label": "The reasonable band has shifted; the counter is moving away from the fixed first number."},
   {"frame": 20, "label": "Example quarter: $30,000 external plus $18,000 internal becomes eight equal blocks, giving $6,000 average cost per hire; post-hire pay and training stay outside."},
   {"frame": 21, "label": "Five separate named example chips at the left, two empty middle piles and the result panel at the right, before sorting."},
-  {"frame": 22, "label": "The full-width named chips form one tall $48,000 stack; the same quarter's eight hires light one row at a time."}
+  {"frame": 22, "label": "The full-width named chips form one tall $48,000 stack; the same quarter's eight hires light one row at a time."},
+  {"frame": 23, "label": "Six example scores known, the bar at eight and candidate six hired; four scores stay hidden. The odds are about four in ten against one in ten."},
+  {"frame": 24, "label": "Ten neutral candidates, ten hidden scores, a bar at zero and two empty odds rows before the first interview."},
+  {"frame": 25, "label": "The sixth interview reveals ten above the bar of eight; the last four scores remain hidden."}
 ]

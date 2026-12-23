@@ -427,3 +427,41 @@ The supplied research record opened these sources on 20 December 2026. The stand
 | The large value transforms in place from $48,000 to $6,000 at 10.2-11.6, beside average cost per hire (example). The tray's two strikes extend at 11.6-13.2. | The large opening number is dim until the pooling beat, leaving one prominent zero alongside the small Total costs value. The retained underline contracts with the quotient; the excluded chips never enter a pile. A plain not counted header and two full-size grey chip names have no bullet dots. |
 | External and Internal retain $30,000 and $18,000; the result retains Total costs $48,000, Total hires 8, the $6,000 average and eight separate blocks under the hires. | The finished picture holds from 13.2 to 16 seconds. Equal slices explain an average, not what each hire cost. No benchmark, direction-of-improvement arrow, vendor or advice is depicted. |
 | Night lab palette; uncompressed one-line labels at 36 design pixels, pile sums 48, total costs 48, hires 56, main value 64, title 44. | Every lasting painted command belongs to a named part. Share IDs are children of their original chip groups and persist as those groups transform. Title, stage and bottom note obey labels:false. No background is painted by the piece. |
+
+
+## What is the secretary problem?
+
+### Bibliography for this page
+
+These sources were opened on 23 December 2026. The probabilities were calculated exactly from the published formula; no observed hiring rates are claimed.
+
+- [S-F89] Ferguson, Statistical Science 4(3), 282-289, 1989; read 23 December 2026: //www.or.mist.i.u-tokyo.ac.jp/takeda/FreshmanCourse/Ferguson.pdf
+- [S-MW] MathWorld, Secretary Problem, undated; read 23 December 2026: //mathworld.wolfram.com/SecretaryProblem.html
+- [S-B06] Bearden, Journal of Mathematical Psychology 50, 58-59, 2006; read 23 December 2026: //gwern.net/doc/statistics/probability/2006-bearden.pdf
+- [S-O09] van Ommeren and Russo, IZA paper 4008, abstract, 2009; read 23 December 2026: //ideas.repec.org/p/iza/izadps/dp4008.html
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| S001 | The secretary problem is a puzzle: a known number of candidates arrives one at a time in random order; hire or pass immediately, no return, no ties, and only the single best counts. | [S-F89], six defining features. The drawing uses ten candidates and example ranks, not measured people or hiring advice. |
+| S002 | Pass on a first group, remember their best, then hire the next candidate who beats that bar. | [S-F89], stopping rule; [S-MW], formula. Too short a look gives a low bar; too long and the best is probably already gone. Success requires the best after the first group and no earlier candidate beating the bar. |
+| S003 | With ten candidates, the best first group is three; chance of the very best is about 40%, versus 10% at random. | [S-F89], [S-MW], published formula, calculated exactly: 0.3987 for passing three; random 1/10. Three of ten is 30%, never 37%. |
+| S004 | With a hundred candidates, pass on 37; chance of the best is about 37%. | [S-F89], [S-MW], same formula, calculated exactly: 0.3710. The first-group count and success probability are different quantities. |
+| S005 | For a long line, both the optimal first-group share and success probability approach 1/e, about 37% (Ferguson, 1989). | [S-F89], section 2; [S-MW]. Limiting result, not an exact figure for ten or a guarantee. |
+| S006 | First known print appearance: February 1960. First journal solution: 1961. | [S-F89], historical account. The journal priority is Ferguson's qualified account; no claim about who originally invented the puzzle. |
+| S007 | It still misses about six times in ten. | Complement of the rounded ten-candidate chance in S003. A successful example does not demonstrate a certain outcome. |
+| S008 | If someone very good is good enough, the best first group is smaller. | [S-B06], a changed objective that values any good hire. No numerical alternate rule or universal hiring recommendation. |
+| S009 | Real employers can often compare several people or go back to one. | [S-F89], the puzzle's restrictive no-return assumptions; [S-O09], abstract's distinction between simultaneous and sequential employer search. No population share or general empirical hiring rate. |
+| S010 | In earlier lab versions, people tended to stop too early (reported by Bearden, 2006). | [S-B06], one-sentence account of earlier experiments; the 1997 paper was not opened directly. Bounded historical statement, not an assertion about all people or practice effects. |
+| S011 | Example ranks: 6, 3, 8, 5, 7, 10 revealed in order; the sixth candidate is hired above eight. The final four remain question marks. | Authored example applying S001-S003, checked by calculation. Scores are disclosed only when the interview reaches a candidate; nobody passed over returns. |
+| S012 | Four of ten squares for this rule and one of ten for a random pick show rounded odds, about 40% and 10%, not ten real trials. | S003 and S007. The first group contains three only for the ten-candidate case; the note's about 37% applies to a long line. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Ten identical neutral figures under empty score columns and question marks; a dashed line after the third; two empty square rows. | Complete calm opening. No status, clothing or emotional differences. Example ranks are not candidate measurements. The dashed line marks the first group, who are never hired. |
+| One open frame travels along the figures; a column grows only after arrival. | Shared Flow mover, with a custom open outline so the candidate remains visible. Each trip takes 0.5-0.6 seconds and each score 0.7-1.4; the first interview starts in place at 0.6 seconds. Frame ink is transient and unowned. |
+| First three only set the bar; five and seven stay below it; ten crosses it. | Bar rises to six, stays, then rises to eight. The sixth column grows through it and turns teal with the word hired. Candidates already seen turn a deeper blue. No returning candidate and no disclosed unseen rank. |
+| Four rule squares fill at 8.6-11.4 seconds; one random square at 11.4-13.2. | Rounded probability illustration, not a sample of ten trials. Only the currently changing mechanism is amber; no coral emphasis is needed. |
+| Final picture holds 13.2-16 seconds, with 4 in 10 versus 1 in 10, both named finds the very best. | One lucky run sits beside its substantial miss rate. The note labels example scores and limits 37% to a long line. |
+| Title 44 pixels; labels at least 36; results 56 pixels. | FLAT Night lab palette. Title, stage and bottom note obey labels:false; depicted scores, bar name, result tag and odds remain. All lasting paint belongs to named parts. |

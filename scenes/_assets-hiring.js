@@ -50,3 +50,20 @@ window.SCENE={explain:true,fps:24,duration:14/24,draw(ctx,t,frame){const i=Math.
     info(){return {...previous.info(),pieces:[...previous.info().pieces,'hiringCostPerHire']};}
   };
 })();
+
+
+/* Three hidden-score puzzle states: finished, opening and sixth interview. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:26/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(25,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<23)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.hiringSecretaryProblem.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-23],t:0,labels:true});
+    },
+    info(){return {...previous.info(),pieces:[...previous.info().pieces,'hiringSecretaryProblem']};}
+  };
+})();
