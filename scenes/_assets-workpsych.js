@@ -38,7 +38,10 @@
     ['workpsychMaslow',{p:.5,labels:true}],
     ['workpsychTeamStages',{p:1,labels:true}],
     ['workpsychTeamStages',{p:0,labels:true}],
-    ['workpsychTeamStages',{p:.5,labels:true}]
+    ['workpsychTeamStages',{p:.5,labels:true}],
+    ['workpsychBadNews',{p:1,labels:true}],
+    ['workpsychBadNews',{p:0,labels:true}],
+    ['workpsychBadNews',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
