@@ -102,7 +102,7 @@ A film may seek the outside reach, either result panel, the full case, the marke
 
 ## Does AI make people less creative? aiwIdeaSpread
 
-Shared EXPLAIN.pageKit and EXPLAIN.motion.transformation retain ten 150-by-86 story cards. Each keeps its original palette color and two writing lines. The lines extend in a staggered collective writing action at 0.6-3 seconds. A plain central AI ideas card turns amber at 3 seconds. Two five-strip waves travel with shared unowned movers at 3.2-4.7 and 4.7-6.2 seconds; each lands in its story's existing bottom groove. People write the stories; AI offers ideas only.
+Shared EXPLAIN.pageKit and EXPLAIN.motion.transformation retain ten 150-by-86 story cards. Each keeps its original palette color and two writing lines. A plain central AI ideas card turns amber at 0.6 seconds. Two five-strip waves travel with shared unowned movers at 0.6-1.9 and 1.9-3.2 seconds; each lands in its story's existing bottom groove. The lines then extend in a staggered collective writing action at 3.2-6.2 seconds. People write the stories; AI offers ideas only.
 
 At 6.2-9.4 seconds all ten centres move to 0.84 of their starting distance from the middle, without scaling the cards. The original outline stays; a second retained outline contracts around them and turns amber. At 9.4-11.1 seconds the first zero-based novelty bar fills to 600 design pixels, then the second fills to 648 at 11.1-12.8. Both start at x=420, at six pixels per normalized rating unit. The last 48 pixels are amber. The sole result changes from a question mark to +8% only on landing, in 56-pixel type. The final picture holds at 12.8-16 seconds.
 
