@@ -328,3 +328,34 @@ Sources below were opened on 23 December 2026. The experiment took place in spri
 | 7.2-9.4 seconds | A single transient bundle labelled both files carries the notes and the data into the plain AI panel. Its answer, Brand A, comes down to the second person and is named wrong. These are two schematic paths, not population counts. |
 | 10.6-13.6 seconds | Three bars grow sequentially for one second each on a common zero-to-100% track. Fixed 56-pixel values land at 84.5%, 70.6% and 60%. Every bar ends at its own value. A dashed line carries the no-AI level down, and a coral bracket spans the gap to it; the bracket is not part of a bar and does not count every wrong answer. No gap is described as a percent change. |
 | Hold and ownership | The result holds from 13.6 to 16 seconds. All persistent paint belongs to named parts; the input bundle is unowned transient ink. Title, current single-line stage and dated selection note honor labels:false. Text is at least 36 design pixels, title 44, result figures 56-60. Wider annotation metrics may compress horizontally to retain a single line. |
+
+
+## Does AI make people less creative?
+
+Bibliography for this page. Source dates and scope follow the supplied research record; read 23 December 2026.
+
+- [D-DH24] Doshi and Hauser, Science Advances 10(28), 2024, full text; read 23 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC11244532/
+- [D-A25] Ashkinaze and others, ACM Collective Intelligence, 2025, abstract; read 23 December 2026: //arxiv.org/abs/2401.13481
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| D001 | In a 2024 experiment, 293 people each wrote an eight-sentence story; some could first ask AI for up to five story ideas. | [D-DH24]. Different people wrote in the conditions. People wrote every story and could not paste the offered idea. Ten cards illustrate stories, not ten measured writers. |
+| D002 | Readers rated that group's stories about 8% higher for novelty on average than stories without AI. | [D-DH24]. Up-to-five-ideas condition throughout. About 8% is rounded; the drawing normalizes the no-AI mean to 100 and the AI-ideas mean to 108. Bars start at zero at six pixels per unit: 600 and 648 pixels, ratio 1.08. Only +8% is printed. |
+| D003 | That group's stories were also a little more like each other and leaned toward the ideas AI gave. | [D-DH24]. The shift was modest. The same illustrative cards move only part of the way toward the middle, retaining their own marks. Centres finish at 0.84 of their starting distances; this ratio is a visual choice, not a measured likeness result. Cards remain separate. |
+| D004 | Another experiment, with more than 800 people, found the opposite for groups: many AI ideas made the set more varied, while each person's idea was no more creative. | [D-A25], 2025 abstract. High exposure result; low exposure had no such effect. The bottom note explicitly states the opposing group finding. No universal direction is inferred. |
+| D005 | The question is not settled; the 2024 stories were very short, written online by people in the UK with one AI system and one fixed request. | [D-DH24], [D-A25]. These bounded experiments do not settle creativity in general. No prediction about art, culture or jobs is made. |
+| D006 | Writers already scoring high on a creativity test gained little. | [D-DH24]. Gains were concentrated among lower initial scorers; no general ability change or lasting loss is claimed. |
+| D007 | Different people wrote with and without AI; moving one set makes the average difference easy to see. Card positions are illustrative, not data. | D001-D003. A retained set is an explanatory transformation, not a repeated-measures experiment or a map of measured stories. |
+| D008 | The two bars show average novelty ratings on the same normalized zero-based scale, 100 without AI and 108 with up to five ideas. | D002. These are rounded indices, not raw ratings, individual ratings or a diversity scale. The printed result remains a question mark until the second bar lands. |
+| D009 | One 2024 study; another found groups' ideas more varied. Closer cards mean more alike stories. | D003-D004. The ten separated cards, two short original writing lines, one added idea strip per story and outlines are schematic. No card is created by AI and no numeric likeness change is printed. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Ten large separate story cards surround a dim plain AI ideas card. Original colored writing stubs, bottom idea grooves, both spread outlines, empty rating tracks, names, question mark and opposing-study note already exist. No background is painted by the piece. |
+| 0.6-3 seconds | The two stubs on each card extend, with staggered one-second writing intervals across one collective action. Original colors persist, identifying human-written stories. |
+| 3-6.2 seconds | The idea source turns amber. Two collective waves of five amber strips travel for 1.5 seconds each, beginning at 3.2 seconds. Each lands in a story's existing groove. Flying strips are transient shared motion ink, never advertised as lasting parts. |
+| 6.2-9.4 seconds | All centres slide together to 0.84 of their initial radial distance. Cards keep their size and remain at least 24 pixels apart including their strokes. The old outline stays fixed; the second contracts with the centres, preserving padding for the fixed-size cards. |
+| 9.4-12.8 seconds | Both empty tracks are 648 pixels long, so neither hints at the result. The 600-pixel bar fills first over 1.7 seconds; then the 648-pixel bar fills over 1.7 seconds. The extra 48 pixels and the landed 56-pixel +8% are amber. No invented intermediate number is shown. |
+| 12.8-16 seconds | The finished picture holds for 3.2 seconds. The bottom note states the opposing finding. All persistent paint is owned by named parts; annotations honor labels:false. Text uses shared 36-pixel type, title 44 and result 56; long single-line labels can compress horizontally at wider font metrics. |

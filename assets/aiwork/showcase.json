@@ -22,5 +22,8 @@
   {"frame": 20, "label": "Large answer and hint tokens leave their labelled speech bubbles beside two practice sheets; copying bypasses the working lines, while the tutor student writes them. (middle picture, p=0.5)"},
   {"frame": 21, "label": "Equal task cards meet an uneven reach; separate panels show more tasks and faster work, then 84.5%, 70.6% and 60% right on one selected case. (finished picture, p=1)"},
   {"frame": 22, "label": "Five equal cards, a flat starting reach and two separate result panels wait in calm starting states. (opening picture, p=0)"},
-  {"frame": 23, "label": "The note has changed the no-AI choice to Brand B; both the spreadsheet and notes now feed the AI. (middle picture, p=0.5)"}
+  {"frame": 23, "label": "The note has changed the no-AI choice to Brand B; both the spreadsheet and notes now feed the AI. (middle picture, p=0.5)"},
+  {"frame": 24, "label": "Ten separate human-written stories keep their own marks and an AI idea strip; a modest inward shift and zero-based novelty bars show the result. (finished picture, p=1)"},
+  {"frame": 25, "label": "Ten story cards, a dim AI idea source, the original spread and empty rating tracks are all present. (opening picture, p=0)"},
+  {"frame": 26, "label": "After two waves of offered ideas land, the same separate story cards lean part of the way toward the source. (middle picture, p=0.5)"}
 ]
