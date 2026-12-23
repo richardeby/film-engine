@@ -22,7 +22,8 @@
   function bracket(c,o,id,x,y,w,ready){
     H.part(c,o,id,'bracket',hot=>K.path(c,{points:ready?
       [[x,y],[x,y+14],[x+w,y+14],[x+w,y]]:[[x,y+14],[x+w,y+14]],
-      stroke:hot||(ready?C.coral:C.blue),width:4,cap:'butt'}));
+      // The highlight color is coral too, so a picked bracket also gets thicker.
+      stroke:hot||(ready?C.coral:C.blue),width:hot?9:4,cap:'butt'}));
   }
   function row(c,o,index,focusOnly=false){
     const t=o.clock,y=index?440:205,g=index?3:1,n=g+4,start=index?11:.6;
