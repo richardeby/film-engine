@@ -25,7 +25,7 @@
       drawCopy(c,s){
         const linked=s.settingValue,id=linked?'b':'a',base=linked?585:330,clock=s.t;
         const finish=linked?7:6.8,link=linked?F.smooth(F.seg(clock,2,3.8)):0;
-        text(id+'-setting',linked?'first linked past tasks':'just asked for a date',64,base-156,{width:520});
+        text(id+'-setting',linked?'linked past tasks first':'just asked for a date',64,base-156,{width:520});
         part(id+'-student','student',hot=>{
           const x=150;
           K.marker(c,{x,y:base-88,rx:27,fill:hot||C.textDim});
