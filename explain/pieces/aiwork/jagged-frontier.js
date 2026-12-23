@@ -112,7 +112,11 @@
       K.box(c,{x:answer[0]-98,y:answer[1]-30,w:196,h:60,radius:9,fill:C.navy,stroke:hot||(t<9.4?C.amber:C.blueLt),width:3});
       fit(c,'Brand A',answer[0],answer[1]+13,176,{align:'center',color:hot||C.text});
     });
-    if(t>=9.4)H.part(c,o,'ai-verdict','label',hot=>H.text(c,'wrong',978,621,{color:hot||C.coral}));
+    if(t>=9.4)H.part(c,o,'ai-verdict','label',hot=>{
+      H.text(c,'wrong',978,621,{color:hot||C.coral});
+      // Coral is also the highlight color, so a selected label gains an underline.
+      if(hot)K.path(c,{points:[[978,632],[1080,632]],stroke:hot,width:5});
+    });
   }
   function draw(ctx,V,input={}){H.draw(ctx,V,input,o=>{
     M.zoom(ctx,o.clock,{direct:true,stops:[4.6,5.2,5.2001,9.9998,10,10.6],
