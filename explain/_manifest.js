@@ -947,6 +947,7 @@
     'explain/pieces/aiwork/ai-productivity.js',
     'explain/pieces/aiwork/cognitive-offloading.js',
     'explain/pieces/aiwork/jagged-frontier.js',
+    'explain/pieces/aiwork/idea-spread.js',
     // [infer pack, 2026-12-16] Running AI models
     'explain/pieces/infer/prompt-cache.js',
     // [signin pack, 2026-12-16] Passwordless sign-in
