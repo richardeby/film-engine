@@ -257,6 +257,7 @@
     'explain/pieces/econ/comparative-advantage.js',
     'explain/pieces/econ/market-structures.js',
     'explain/pieces/econ/business-cycle.js',
+    'explain/pieces/econ/scale-pipes.js',
     'explain/pieces/strength/_helpers.js',
     'explain/pieces/strength/muscleMap.js',
     'explain/pieces/strength/compoundLift.js',

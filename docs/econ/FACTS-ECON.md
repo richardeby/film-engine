@@ -193,3 +193,41 @@ showcase. It produces no image and cannot establish visible shape, line-routing,
 real font fit, perceived motion or artistic acceptance. Those remain pending
 Claude's render review. No empirical/source lookup or current-data verification
 was attempted under the no-network rule.
+
+
+## What are economies of scale?
+
+### Bibliography for this page
+
+The source notes record these four sources as opened on 23 December 2026. Textbook examples and calculated geometry are distinguished from measurements.
+
+- [E-ECON] OpenStax, Principles of Economics 3e, section 7.5, Costs in the Long Run, Table 7.15, undated; read 23 December 2026: //openstax.org/books/principles-economics-3e/pages/7-5-costs-in-the-long-run
+- [E-MCAFEE] R. Preston McAfee, Introduction to Economic Analysis, section 10.2, Economies of Scale and Scope, Saylor open edition, undated; read 23 December 2026: //saylordotorg.github.io/text_introduction-to-economic-analysis/s11-02-economies-of-scale-and-scope.html
+- [E-FLOW] OpenStax, College Physics 2e, section 12.1, Flow Rate and Its Relation to Velocity, undated; read 23 December 2026: //openstax.org/books/college-physics-2e/pages/12-1-flow-rate-and-its-relation-to-velocity
+- [E-PIPE] Cornell LII, 49 CFR 192.105, Design formula for steel pipe, current text recorded 23 December 2026; read 23 December 2026: //www.law.cornell.edu/cfr/text/49/192.105
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| E001 | Economies of scale means the cost of each unit falls as the total amount goes up. Pipes show one reason. | [E-ECON], [E-MCAFEE]. Per-unit cost, not lower total cost. Sharing a one-time cost is another cause, not the definition. |
+| E002 | Two round pipes have equal length and wall thickness; one is twice as wide. Twice the distance around takes twice the material. | [E-ECON], Table 7.15. Calculated circumference scales with diameter; equal length and thickness isolate the geometry. The drawing is schematic. |
+| E003 | Its opening is four times as big, so at the same flow speed the wide pipe carries four times as much. | [E-ECON], Table 7.15; [E-FLOW], flow equals cross-sectional area times speed. Calculated area ratio is the square of the diameter ratio. Equal speed is an explicit comparison condition. |
+| E004 | Twice the material for four times the flow is half the material for each tank filled. The wide pipe still takes more material in total. | Calculated 2/4=1/2 from E002-E003. One and four equal tanks represent equal-time throughput, not measured flow. |
+| E005 | A one-time cost can be shared by more units. A textbook $50,000 machine adds $1 per part for 50,000 parts, but 5 cents for a million. | [E-MCAFEE], invented stamping-machine example. Calculated 50,000/50,000=1 and 50,000/1,000,000=0.05. No observed price or typical machine cost is asserted. |
+| E006 | At high pressure a wider steel pipe also needs a thicker wall, which eats into the material saving. | [E-PIPE], pressure formula contains wall thickness divided by outside diameter. The increased thickness at equal pressure and steel follows from the rule's formula. The drawing holds thickness fixed and is not a pipe design calculation. |
+| E007 | Very large operations can get harder to run, so cost per unit can rise again: diseconomies of scale. | [E-ECON], [E-MCAFEE], coordination and management limits. No universal size threshold or prediction. |
+| E008 | The drawing counts only pipe material, not digging, pumping or labor. | Scope of the schematic in E002-E004. Other costs are not estimated or claimed to scale in the same way. |
+| E009 | Ring widths 80 and 160 pixels, equal 10 pixel wall strokes; walls laid flat 251.3 and 502.7 pixels, named material 1 and 2. | Calculated schematic geometry: pi times the width, measured at the middle of the wall. The drawn wall thickness and the pipe length are schematic and equal. |
+| E010 | One and four equal 112 by 116 pixel tanks fill to the same level in the same time; the wide wall divides into four shares of 125.7 pixels, one under each tank. | Calculated from E003 and E009: 502.7/4=125.7. Five streams have one width and one pace. Tank size and stream shape are schematic. The four shares still add up to twice the narrow wall. |
+| E011 | One share of the wide wall lies under the narrow wall on the same left edge: 125.7 against 251.3 pixels, labelled 1/2, material for one tank, wide pipe. | Calculated from E004. The coral outline is the 125.7 pixels one tank no longer needs. A question mark stays until the share has landed and the gap is drawn; no in-between number is shown. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Both pipes, all five tanks, dashed guides for the walls and question marks exist in the calm opening. | One setting changes between the copies: pipe width, with values 1 and 2. Equal length, wall thickness and flow speed are stated. No third pipe, price or company. |
+| Amber runs once around each ring as its wall is laid flat at 0.6-3 seconds. | Both sweeps finish together, so the wide wall grows twice as fast and ends twice as long. The flat wall becomes the floor its tanks stand on. |
+| Water falls in equal streams at 3.2-6.6 seconds; one tank fills beside four. | One stream against four stands for four times the opening area. Every stream moves at the same pace and every tank rises at the same rate. |
+| The wide wall separates into four shares at 6.8-8.6 seconds, each keeping its tank. | Small spaces open between the shares; no material is added or lost. |
+| One share travels to the narrow side at 8.8-11 seconds and lands under the narrow wall. | A copy for measuring: the four shares stay under their tanks. The two strips share one left edge and one pixel scale. |
+| The coral outline opens at 11-12.6 seconds; the result holds at 12.6-16 seconds. | Coral names only the half that one tank no longer needs. Final numbers are material 1, material 2 and 1/2. |
+| FLAT Night lab palette, title 44 pixels, words at least 36, numbers 64; lasting paint has named parts, falling water is transient. | Title, stage and note obey labels:false; depicted names and numbers remain. The piece paints no background. Rings, tanks and streams are a schematic, not a simulation. |
