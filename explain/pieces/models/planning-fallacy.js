@@ -81,7 +81,12 @@
             K.path(c,{points:[[axis(5.5),base],[Math.max(axis(5.5)+.1,end),base]],
               stroke:hot||(day>5.5?C.coral:C.blueLt),width:day>5.5?16:4});
           });
-          if(clock>=10.6)text('late-gap-name','1.3 days late',edge-122,base+54,{align:'right',color:C.coral});
+          if(clock>=10.6)part('late-gap-name','label',hot=>{
+            const right=edge-122;H.text(c,'1.3 days late',right,base+54,{align:'right',color:hot||C.coral});
+            // Coral is also the highlight color, so a selected label gains an underline.
+            if(hot){c.save();c.font=F.font(36,500);const w=c.measureText('1.3 days late').width;c.restore();
+              K.path(c,{points:[[right-w,base+64],[right,base+64]],stroke:hot,width:5});}
+          });
         }else if(clock>=10.6)text('on-time-name','about on time',edge-122,base+54,{align:'right',color:C.textDim});
       },
       drawGap(c,s){
