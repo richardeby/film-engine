@@ -35,7 +35,10 @@
     // Five large partial rows and the solid raised meter.
     ['workpsychMaslow',{p:1,labels:true}],
     ['workpsychMaslow',{p:0,labels:true}],
-    ['workpsychMaslow',{p:.5,labels:true}]
+    ['workpsychMaslow',{p:.5,labels:true}],
+    ['workpsychTeamStages',{p:1,labels:true}],
+    ['workpsychTeamStages',{p:0,labels:true}],
+    ['workpsychTeamStages',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
