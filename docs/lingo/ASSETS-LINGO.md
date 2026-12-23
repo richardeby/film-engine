@@ -190,3 +190,23 @@ A film scene can seek p or phase from 0 to 1, highlight a named word or sound, o
 | date-early, late-date, date-phoenician, date-greek | Qualified dates and the disputed late alternative |
 
 A film scene may seek p or phase, highlight a named shape or sound, or isolate the glyph. Supply the ground and retain the schematic-shape and debated-date caveats when labels are hidden. Greek reuse is the single coral emphasis; the early and Phoenician sound is always the consonant ʔ. The component's last envelope change contains the Greek, Etruscan and Latin poses; the public stage strip retains five historical slots. Forms and turns are schematic, not facsimiles or exact rotations. No pronunciation audio is generated.
+
+
+## How does Morse code work?
+
+`EXPLAIN.lingoMorseCode.draw(ctx, V, options)` adds one 16-second Zoom using the shared page kit and direct motion component. Frames 22, 23 and 24 are its finished, opening and halfway states; frames 0-21 retain their order and commands.
+
+| Parts | Meaning |
+|---|---|
+| title, stage, note | Standard annotations, hidden with labels:false |
+| lamp, lamp-stand | Signal light and simple support |
+| row-1-cell-1 through row-1-cell-7; row-2-cell-1 through row-2-cell-7 | Two strips of equal time cells |
+| row-1-dot, row-1-dash, row-2-dot, row-2-dash | One-unit dot and three-unit dash, identical in both rows |
+| row-1-gap, row-2-gap; row-1-gap-name, row-2-gap-name | Exact dark-interval brackets and gap labels |
+| row-1-answer, row-2-answer | Question mark, then A or E then T |
+| inside-cell-1 through inside-cell-7 | Large equal-time strip |
+| inside-dot, inside-dash, inside-lamp | Retained dot, sliding three-cell dash and traveling lamp |
+| inside-gap, inside-gap-count, inside-dot-count, inside-dash-count | Edge-to-edge bracket and large unit counts |
+| inside-answer | Question mark, then decoded letters under their marks |
+
+A film scene can seek p or phase, highlight the lamp, marks, gaps or answers, and supply its own ground. Preserve the schematic caveat and 0.4-second teaching-unit explanation when hiding annotations. The seven-unit word gap is named only. No audio is generated. The temporary clock edge and cell light are not advertised parts.

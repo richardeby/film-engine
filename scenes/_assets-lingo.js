@@ -40,3 +40,20 @@
     info() { return { kind: 'asset-review', frames: shots.length }; },
   };
 })();
+
+
+/* Three Morse timing states: finished, opening and longer silence. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:25/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(24,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<22)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.lingoMorseCode.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-22],t:0,labels:true});
+    },
+    info(){return {...previous.info(),frames:25};}
+  };
+})();

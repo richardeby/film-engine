@@ -369,6 +369,7 @@
     'explain/pieces/lingo/cognates.js',
     'explain/pieces/lingo/vowel-shift.js',
     'explain/pieces/lingo/alphabet-origin.js',
+    'explain/pieces/lingo/morse-code.js',
     'explain/pieces/ocean/_helpers.js',
     'explain/pieces/ocean/molecule.js',
     'explain/pieces/ocean/chart.js',

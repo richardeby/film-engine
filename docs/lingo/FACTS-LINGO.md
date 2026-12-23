@@ -271,3 +271,39 @@ All content above has an explicit basis and simplification record, but the exter
 | Shared four-state Transformation envelope, five historical slots | The final envelope change contains Greek reuse and the Etruscan-to-Latin passage as serial authored substeps. Reading beats are 0.6-2.6 seconds retracing, 2.6-3.9 simplification, 3.9-5.2 contraction of the dim remainder underline after the initial sound is selected at 2.6, 5.6-6.9 turn, 6.9-8.2 Phoenician simplification, 8.2-9.5 Greek turn, 9.5-10.8 contraction of the dim remainder underline after a is selected at 8.2, 10.8-12 Etruscan pose, 12-13.2 Latin settlement, then a hold to 16 seconds. Playback durations do not encode historical durations. |
 | Amber mechanism, coral Greek job change | One transforming subject or its name selection moves at a time. Coral marks the reuse of a consonant letter for a vowel. Slot emphasis follows the same semantic state; no separate travelling token is introduced. |
 | Persistent named parts and shared annotations | Title, current stage and note obey labels:false; depicted names, sounds and stage strip remain. The short on-screen caveat is expanded by the reader note. No background is painted by the piece. |
+
+
+## How does Morse code work?
+
+### Bibliography for this page
+
+- [M-ITU] ITU-R M.1677-1, International Morse code, October 2009; read 23 December 2026: //www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.1677-1-200910-I!!PDF-E.pdf
+- [M-ARRL] ARRL, Jon Bloom, QEX, April 1990; read 23 December 2026: //www.arrl.org/files/file/Technology/x9004008.pdf
+- [M-VAIL] Alfred Vail, The American Electro Magnetic Telegraph, 1845, Project Gutenberg 61533; read 23 December 2026: //www.gutenberg.org/ebooks/61533
+- [M-CORNELL] Cornell University, English letter frequency table, undated, 40,000-word sample; read 23 December 2026: //pi.math.cornell.edu/~mec/2003-2004/cryptography/subs/frequencies.html
+- [M-SOS] 47 CFR 80.314 as of 1997, Hallikainen archive; read 23 December 2026: //hallikainen.org/org/FCC/FccRules/1997/80/314/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| M001 | Morse sends written characters through one signal that is on or off, represented here by a lamp. | [M-ITU], Annex 1, Part I, section 1. The lamp is a schematic representation of the signal, not a historical apparatus. |
+| M002 | A dot lasts one equal time unit; a dash lasts three. | [M-ITU], section 2.1; [M-ARRL], section 2.1. All strips use one shared pitch per view, and the dash is a single three-cell block. |
+| M003 | Silence lasts one unit inside a letter, three units between letters and seven between words. | [M-ITU], sections 2.2-2.4; [M-ARRL], section 2.1. The seven-unit word gap is named but not drawn. |
+| M004 | Dot, one silent unit, dash reads A; dot, three silent units, dash reads E then T. | [M-ITU], letter table and spacing rules. The marks stay identical; only the dark gap increases. The first span is five units and the second seven, by addition. |
+| M005 | Speed changes the duration of the unit; at 20 words a minute, a dot lasts 0.06 seconds. | [M-ARRL], April 1990: the standard word has 50 units including its following word space; 1.2 divided by 20 equals 0.06 seconds. This describes standard timing, not extended Farnsworth spacing. |
+| M006 | E and T are the two most common letters in one 40,000-word English sample and have the shortest codes. | [M-CORNELL], undated sample; [M-ITU], E is one dot and T one dash. This is one sample, not a universal ranking for all text. |
+| M007 | Morse is a way to send the letters of a language, rather than a language itself. | Reasoning from [M-ITU], which maps written characters to signal patterns. |
+| M008 | The first American version, in the 1840s, used different lengths and gaps from today's international standard. | [M-VAIL], 1845, compared with [M-ITU], 2009. No inventor attribution or later transition dates are asserted. |
+| M009 | SOS is a special case: US radio rules described it as one signal, with no letter gaps. | [M-SOS], historical 1997 rule. No present rule or further SOS timing is asserted, and SOS is not depicted. |
+| M010 | Schematic playback uses 0.4 seconds per time unit. | Teaching speed selected for this drawing, not a measured communication speed. The lamp is lit exactly during lit cells; only the lamp and its current cell use flashing amber. |
+| M011 | Equal dot and dash blocks slide apart while the bracket follows the actual dark interval. | Schematic operation illustrating M002-M004. Numerical gap labels show a question mark during the change, never a false intermediate value. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two seven-cell strips and a signal lamp from the first frame | Every cell is an equal time unit. Unplayed cells have outlines, answer boxes have question marks, and gap brackets start as flat dim lines. The shorter A reading uses the first five cells; its last two cells are unused time capacity, not an additional coded gap. |
+| One dot block and one three-cell dash block inside | The dash slides two cells right, preserving both marks. The bracket measures edge to edge, from the dot's end to the dash's start. Coral belongs only to the gap brackets. |
+| One linear lamp token above the inside strip | The lamp and the cell below it share one on/off condition. The token crosses all silent cells too, and returns to the start dark while the dash slides. Dot and dash counts stay 1 and 3; the gap count becomes 3 only when the slide lands. |
+| Letters follow their signals | A replaces its question mark after the first run and dims while the gap grows. During the longer-gap run, E replaces its question mark after three dark cells and T after the dash ends. The outside rows finish A and E then T. |
+| Shared direct Zoom and serial teaching clock | First signal 0.6-2.6 seconds; entry 2.7-3.3; five-cell run 3.4-5.4; A holds to 6; gap slide 6-7.3; seven-cell run 7.4-10.2; return 10.4-11; second signal 11-13.8; final hold 13.8-16. These are playback times. |
+| Named persistent parts and shared annotations | No entrance fades. Title, current stage and bottom note honor labels:false; depicted counts and letters remain. The piece paints no background. The moving clock edge and temporary cell illumination are unowned transient ink. |
