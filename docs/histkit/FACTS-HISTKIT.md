@@ -248,7 +248,7 @@ not a claim that the earlier invention directly caused the next one.
 - [R-PRINCETON] Princeton University Library, Gutenberg & After, Bible entry, 2019; read 23 December 2026: //dpul.princeton.edu/gutenberg/catalog/7d278t10z
 - [R-HARVARD] Harvard Library, Gutenberg Bible, undated; read 23 December 2026: //library.harvard.edu/collections/gutenberg-bible
 - [R-ASME] ASME, Gutenberg and Mass Production, landmark booklet, 2019; read 23 December 2026: //www.asme.org/getmedia/4e9d6576-020f-4e74-a00c-27e11a250f09/gutenberg-and-mass-production.pdf
-- [R-ARCAS] Microsoft Research, Agüera y Arcas, talk abstract on the first printing type, undated; read 23 December 2026: //www.microsoft.com/en-us/research/?p=184367
+- [R-DP] The Daily Princetonian, report on work by Paul Needham and Blaise Agüera y Arcas, February 2001; read 23 December 2026: //www.dailyprincetonian.com/article/2001/02/researchers-question-gutenbergs-role-in-developing-printing-press
 
 | No. | On screen / claim | Basis / simplification |
 |---|---|---|
@@ -260,11 +260,11 @@ not a claim that the earlier invention directly caused the next one.
 | R006 | The Gutenberg Bible was finished in Germany about 1455, the first major book printed in Europe with movable metal type. | [R-LOC], [R-PRINCETON] for the date; [R-HARVARD] for first major work printed in Europe with movable metal type. About 1455, not an exact completion date; the European scope does not claim the invention of printing. |
 | R007 | Libraries estimate about 160 to 180 copies were made. | [R-PRINCETON] gives at least 120 paper and perhaps 40 vellum; [R-LOC] gives approximately 180. [R-HARVARD] notes wider estimates. A qualified summary range, not a known edition count. |
 | R008 | Gutenberg did not invent printing: woodblock printing was used in China in the 7th century, and Korea had movable metal type before him. | [R-NDL] for the Chinese woodblock chronology; [R-ASME] and [R-LOC] for earlier Korean metal type. |
-| R009 | How his first letters were made remains debated. | [R-ARCAS], talk abstract, undated. The early casting method is not shown or settled by this drawing. |
+| R009 | In 2001, two Princeton researchers reported that his printed letters vary too much to come from one mold each. | [R-DP], February 2001: digital images of the Bible and other early printing; the researchers' own account in a newspaper report. How his first letters were made is not shown, and this drawing does not settle it. |
 | R010 | These steps come from a printer's handbook of 1683, so Gutenberg's own shop may have differed. | [R-MOXON], 1683, in De Vinne's 1896 edition. The mechanism depicts a typical early wooden hand press, not Gutenberg's own. |
-| R011 | Each side of a sheet took two pulls in Moxon's account; the drawing shows one. | [R-MOXON]. One visible cycle represents the simplified transfer, not a whole-sheet historical production measurement. |
+| R011 | The 1683 handbook describes two presses per side of a sheet; the drawing shows one. | [R-MOXON], first and second pull. One visible cycle represents the simplified transfer, not a whole-sheet historical production measurement. |
 | R012 | READ uses mirrored D A E R left to right; DEAR uses mirrored R A E D. The same D and R exchange positions; A and E stay. | Authored example applying R001-R005. Exactly four persistent blocks, no replacement or fifth letter. Only paper reads normally. |
-| R013 | Two READ sheets and one DEAR sheet; the counter shows ?, then 1 and 2 as READ sheets land. | Authored copy counts illustrating R005, not a historical output. All three sheets hang blank under the plate at the start; dim places for the finished sheets exist from zero. |
+| R013 | Two READ sheets and one DEAR sheet; the counter, labeled copies of READ, shows ?, then 1 and 2 as READ sheets land. | Authored copy counts illustrating R005, not a historical output. All three sheets hang blank under the plate at the start; dim places for the finished sheets exist from zero. |
 | R014 | Schematic of a typical early wooden hand press; the words are examples. On metal each letter is mirrored and the row runs right to left. | R001-R005 and R010-R013. No people or real printed page; type is shown face-on to make the reversal legible. |
 
 ### General visual conventions for this page
