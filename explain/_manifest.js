@@ -788,6 +788,7 @@
     'explain/pieces/music/cadences.js',
     'explain/pieces/music/equal-temperament.js',
     'explain/pieces/music/harmonic-series.js',
+    'explain/pieces/music/fifths-window.js',
     'explain/pieces/audio/_helpers.js',
     'explain/pieces/audio/sound-waves.js',
     'explain/pieces/audio/waveforms.js',

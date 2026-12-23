@@ -157,3 +157,41 @@ Basis: conventional Western tonal-harmony terminology and C-major diatonic triad
 Showcase JSON labels restate the facts above. Parts JSON labels name inspection operations, not additional music claims. “Outlined”, “exploded”, and “pulled-out” are diagnostic views. The rhythm fixture shows 6/8, while simple meters are available through the same asset and checked offline. The two interval fixtures show a major third and diminished fifth; every documented code is checked.
 
 The fact scope is deliberately bounded: no narrated films, hearing experiments, full notation engine, instrument acoustics model or claims of universal musical aesthetics. Offline tests establish the mathematical and drawing contracts under estimated text metrics. Actual glyph shapes, optical spacing, visual interpretation and final teaching clarity still require Claude's browser render review.
+
+## How does the circle of fifths work?
+
+### Bibliography for this page
+
+Source read dates follow the supplied research record of 23 December 2026. Scale membership and tuning differences are calculated from its definitions.
+
+- [C-HC] College of the Holy Cross, Math and Music, section 2.4 handout, undated; read 23 December 2026: //mathcs.holycross.edu/~groberts/Courses/MA110/Handouts/CircleofFifths.pdf
+- [C-PS] University of Puget Sound, Music Theory for the 21st-Century Classroom, Major Key Signatures, undated; read 23 December 2026: //musictheory.pugetsound.edu/mt21c/MajorKeySignatures.html
+- [C-LT] LibreTexts, Understanding Basic Music Theory, section 6.7, undated; read 23 December 2026: //human.libretexts.org/Bookshelves/Music/Music_Theory/Understanding_Basic_Music_Theory_(Schmidt-Jones)/06%3A_Notes_and_Scales/6.07%3A_The_Circle_of_Fifths
+- [C-ET] HyperPhysics, Equal Temperament, undated; read 23 December 2026: //hyperphysics.phy-astr.gsu.edu/hbase/Music/et.html
+- [C-CT] HyperPhysics, Cents, undated; read 23 December 2026: //hyperphysics.phy-astr.gsu.edu/hbase/Music/cents.html
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| C001 | A clockwise fifth is seven piano keys up, counting the black ones. | [C-HC], [C-PS]. Seven half-step moves from a starting note; the starting key is not counted as a move. The name fifth counts letter names inclusively. |
+| C002 | Twelve notes run clockwise C G D A E B F♯ C♯ G♯ D♯ A♯ F. | [C-HC]. Calculated by repeated addition of seven half steps modulo twelve, in equal temperament. Sharp spellings only in the drawing. |
+| C003 | Seven neighboring notes in this order form a major scale; C major is F C G D A E B. | [C-HC], C-to-G comparison, extended by calculated comparison with the whole, whole, half, whole, whole, whole, half pattern. These are the same pitches in ring order rather than ascending scale order. |
+| C004 | The home note is the second neighbor counting clockwise from the band's trailing end. | Calculated from C003 for C, G, D and A. One outline travels with the band; the home letter changes only on landing. |
+| C005 | F leaves and F♯ joins for G major; C leaves and C♯ joins for D major; G leaves and G♯ joins for A major. The other six stay. | [C-HC], [C-PS], calculated with C003. Notes occupy fixed positions: F does not become F♯ in place. Neighboring major scales share six of seven pitch classes. |
+| C006 | C, G, D and A major have 0, 1, 2 and 3 sharps; none, F♯, F♯ C♯, and F♯ C♯ G♯. | [C-HC], [C-PS]. Names and counts use the existing shared music model, checked against the calculated scale sets. |
+| C007 | Each clockwise step adds one sharp along the shown sequence. Going the other way adds flats. | [C-HC], [C-PS], [C-LT]. The drawing stops at A major, with no flat or minor spellings. This is a note-window diagram, not a claim of unlimited distinct sharp pitch classes. |
+| C008 | Twelve piano fifths make exactly seven octaves and return to the starting note class. | [C-HC], [C-ET]. Equal-tempered arithmetic: twelve times seven equals eighty-four half steps, the same as seven times twelve. Octave equivalence closes the ring. |
+| C009 | A pure fifth has a frequency ratio of 3 to 2; a piano fifth is tempered. | [C-ET], [C-CT]. Calculated: the pure fifth is about 701.955 cents and the equal-tempered fifth is 700 cents. Piano wording refers to equal-tempered note relationships, not a measurement of every instrument. |
+| C010 | Twelve pure fifths overshoot seven octaves by about a quarter of a half step, so pianos are tuned to make the ring close. | [C-ET], [C-CT]. Calculated: twelve times 1200 log2(3/2), minus 8400, is about 23.46 cents; one half step is 100 cents. About 1.955 cents narrower per fifth closes the equal-tempered ring. |
+| C011 | Each circle is a note, not a key signature; the band is one major scale and the outline marks home. | C002-C006. The ring diagrams note order, not where piano keys sit. Geometry and playback speed are schematic and make no measured distance or tempo claim. |
+| C012 | The circle shows which scales are close, not which chords sound good. | [C-LT], shared-note interpretation with C005. No chord recommendations, musical taste measurement, minor scales or composition rules are depicted. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Twelve fixed note circles and names; one thick band; one traveling home outline; a two-line scale name; four existing rows. | Complete calm opening. C major covers F C G D A E B, with C outlined. Every row and its unresolved state already exists. Each row is one scale, every ring circle is one note. |
+| Amber reading cursor traces the seven neighbors at 0.6-2.6 seconds, with a small local swell. | One sequential reading gesture, not a played tune or measured rhythm. Its path stays outside the note names. The transient cursor is unowned and not offered as a lasting part. |
+| The band and its home outline rotate thirty degrees clockwise at 2.8-4.8, 6-8 and 9.2-11.2 seconds. | One retained object moves at a time. Only the two end-note states exchange, both outlined in amber while they do; the six shared notes never dim. The band has exactly seven note centers inside at every rest pose. |
+| The center name changes on landing; the next row's existing bar grows at 4.8-5.8, 8-9 and 11.2-12.4 seconds. | The row records the landed scale. A question mark remains until completion, then the true count and names replace the unresolved state. A bar measures completion only, not a count, probability or pitch. |
+| Counts are 0, 1, 2, 3; the latest sharp within each row is amber. | Model-backed note names and exact integers. No number counts through false intermediate values. The final A-major window is D A E B F♯ C♯ G♯, with A outlined, held from 12.4 to 16 seconds. |
+| Night lab palette; title 44, stage and note 36, note names 40, row names 44, counts 64 and home letter 84 design pixels. | Title, stage and note obey labels:false; depicted note and scale names stay. All lasting paint belongs to named parts. The drawing has no keyboard, staff, chords, second ring or audio. |
