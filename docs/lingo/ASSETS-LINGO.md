@@ -205,7 +205,7 @@ A film scene may seek p or phase, highlight a named shape or sound, or isolate t
 | row-1-gap, row-2-gap; row-1-gap-name, row-2-gap-name | Exact dark-interval brackets and gap labels |
 | row-1-answer, row-2-answer | Question mark, then A or E then T |
 | inside-cell-1 through inside-cell-7 | Large equal-time strip |
-| inside-dot, inside-dash, inside-lamp | Retained dot, sliding three-cell dash and travelling lamp |
+| inside-dot, inside-dash, inside-lamp | Retained dot, sliding three-cell dash and traveling lamp |
 | inside-gap, inside-gap-count, inside-dot-count, inside-dash-count | Edge-to-edge bracket and large unit counts |
 | inside-answer | Question mark, then decoded letters under their marks |
 
