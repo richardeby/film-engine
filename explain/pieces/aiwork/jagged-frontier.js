@@ -53,12 +53,18 @@
       H.part(c,o,id+'-bar','bar',hot=>{
         K.box(c,{x:x0,y,w:full,h:40,radius:0,fill:C.ink,stroke:hot||C.blue,width:2});
         if(p>0)K.box(c,{x:x0,y,w:full*value/100*p,h:40,radius:0,fill:hot||(active?C.amber:C.blueLt)});
-        // Coral is only the drop below the group without AI, never every wrong answer.
-        if(i>0&&p===1)K.box(c,{x:x0+full*value/100,y,w:full*(84.5-value)/100,h:40,radius:0,fill:hot||C.coral});
+        // Every bar ends at its own number. The gap to the no-AI level is a bracket, never fill.
+        if(i>0&&p===1){
+          const a=x0+full*value/100+5,b=x0+full*.845-5;
+          K.path(c,{points:[[a,y+20],[b,y+20]],stroke:hot||C.coral,width:hot?8:5});
+          for(const x of [a,b])K.path(c,{points:[[x,y+9],[x,y+31]],stroke:hot||C.coral,width:hot?8:5});
+        }
       });
       H.part(c,o,id+'-value','number',hot=>{if(p===1)fit(c,value+'%',1202,y+40,136,{align:'right',size:56,weight:600,color:hot||C.text});
         else K.path(c,{points:[[1150,y+22],[1190,y+22]],stroke:hot||C.blue,width:3});});
     });
+    if(t>=11.6)H.part(c,o,'no-ai-level','reference',hot=>
+      K.path(c,{points:[[1016,526],[1016,642]],stroke:hot||C.textDim,width:hot?6:3,dash:[8,7]}));
   }
   function person(c,o,id,x,name){
     H.part(c,o,id+'-person','person',hot=>{
