@@ -20,5 +20,8 @@
   {"frame":18,"label":"Great Vowel Shift: lower vowels rising"},
   {"frame":19,"label":"Alphabet origin: Latin A, adjacent vowel tag and five schematic stages"},
   {"frame":20,"label":"Alphabet origin: Egyptian-style ox head with eyes and nostrils"},
-  {"frame":21,"label":"Alphabet origin: selected initial in aleph beside the consonant sound"}
+  {"frame":21,"label":"Alphabet origin: selected initial in aleph beside the consonant sound"},
+  {"frame":22,"label":"Morse code: same dot and dash, gap 1 reads A, gap 3 reads E then T"},
+  {"frame":23,"label":"Morse code: two equal-cell strips and an unlit lamp"},
+  {"frame":24,"label":"Morse code: the lamp crosses three units of silence"}
 ]
