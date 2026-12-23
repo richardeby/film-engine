@@ -478,12 +478,12 @@ The supplied research record records these two sources opened on 23 December 202
 
 | No. | On screen / claim | Basis / simplification |
 |---|---|---|
-| H001 | One US investment bank, 2003-2009: people promoted from inside and hired from outside entered similar jobs. | [H-B11], final sample and methods. Similar rank, function and division are compared statistically; the bank is unnamed. Not every workplace. |
+| H001 | One US investment bank, 2003-2009: people promoted within their own unit and people hired from outside entered similar jobs. | [H-B11], final sample and methods. Similar rank, function and division are compared statistically; the bank is unnamed. Not every workplace. |
 | H002 | Outside hires started on about 18% more total pay than workers promoted without changing unit. | [H-B11], abstract and Table 4 model 6: exp(0.167), approximately 1.18. Total pay includes salary and bonus. The drawing uses an exact illustrative 1.18 ratio, with both bars starting at zero. |
 | H003 | Outside hires had more experience and education on paper. | [H-B11], sample comparisons. These attributes do not establish higher performance in the new role. |
 | H004 | Outside hires got lower performance ratings for about the first two years; after that the two groups were rated about the same. | [H-B11], performance results. The discussion also refers to convergence over three years, hence about two years. No clearly better outside ratings are claimed. |
 | H005 | The author's explanation: newcomers had to learn how the firm worked, which promoted workers already knew. | [H-B11], interpretation of firm-specific knowledge. An explanation, not a randomized causal finding; the two doors encode entry route, not an ability difference. |
-| H006 | Outside hires were also promoted again faster. | [H-B11], subsequent mobility results. This is included in the prose so the account does not imply uniformly worse outcomes. |
+| H006 | Outside hires also reached their next promotion sooner. | [H-B11], subsequent mobility results. This is included in the prose so the account does not imply uniformly worse outcomes. |
 | H007 | The bank chose whom to promote and whom to hire; the study cannot prove that entry route caused the difference. | [H-B11], observational design and selection limits. No universal hiring advice follows. |
 | H008 | The 18% estimate allows for rank, type of work, experience and education. | [H-B11], pay models additionally allow for division and rating. Adjusted association, not an unadjusted average or an experimental treatment. |
 | H009 | Pay bars are to scale: promoted 100, outside 118. Rating lines show only the pattern, not measured scores. | H002 and H004. The starting-pay bars remain fixed while ratings converge; the drawing never claims that pay converges. No numbered rating axis or numerical average rating gap is supplied by this picture. |

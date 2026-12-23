@@ -46,7 +46,7 @@
           K.path(c,{points:[[388,y+29],[432,y+29]],stroke:hot||C.blueLt,width:8});
           for(const dx of [392,428])K.path(c,{points:[[dx,y+29],[dx,y+59]],stroke:hot||C.blueLt,width:5});
         });
-        words(id+'-pay-name',outside?'starting pay, hired from outside':'starting pay, promoted from inside',PAY_X,y-16,{},736);
+        words(id+'-pay-name',outside?'starting pay plus bonus, hired from outside':'starting pay plus bonus, promoted in own unit',PAY_X,y-16,{},736);
         const base=F.seg(s.t,3,4.8),extra=PAY*(s.value-1)*F.seg(s.t,4.8,6);
         H.part(c,o,id+'-pay','pay-bar',hot=>{
           K.box(c,{x:PAY_X,y,w:PAY,h:56,radius:0,fill:null,stroke:hot||C.blueLt,width:2});
