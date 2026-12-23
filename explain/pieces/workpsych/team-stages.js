@@ -28,7 +28,7 @@
     const wide=ctx.measureText('Forming, storming, norming, performing').width>1152;ctx.restore();
     H.title(ctx,o,wide?"Tuckman's four stages":'Forming, storming, norming, performing');
     H.stage(ctx,o,t<2.8?'1. They look to the leader':t<5.6?'2. They pull different ways':
-      t<8?'3. They settle how to work':t<11.2?'4. The work gets done':'5. Not every team storms');
+      t<8?'3. They settle how to work':t<11.2?'4. The work gets done':"5. Storming isn't always its own stage");
     M.transformation(ctx,beatTime(t),{duration:16,hold:2,ease:'linear',stages,draw(c,s){
       const progress=i=>s.from>i?1:s.from===i&&s.to>i?s.p:0;
       const first=progress(0),second=progress(1),last=progress(2);
