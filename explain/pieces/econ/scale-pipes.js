@@ -63,7 +63,8 @@
       },
       // The half that one tank no longer needs.
       drawGap(c){if(gap>0)part('saved-half','gap',hot=>K.box(c,{x:LEFT+share,y:ALIGN+2,w:Math.max(3,share*gap),h:THICK-4,
-        radius:0,fill:null,stroke:hot||C.coral,width:4}));}});
+        // The highlight color is coral too, so a picked outline also gets thicker.
+        radius:0,fill:null,stroke:hot||C.coral,width:hot?9:4}));}});
     // One tank's share of the wide wall goes under the narrow pipe's strip.
     const go=ease(8.8,11),landed=t>=11;
     part('one-tank-guide','guide',hot=>K.path(ctx,{points:[[LEFT,ALIGN+THICK/2],[LEFT+rim(1),ALIGN+THICK/2]],
