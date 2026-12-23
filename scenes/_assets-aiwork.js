@@ -20,3 +20,15 @@
       window.EXPLAIN.aiwCognitiveOffloading.draw(ctx,{ox:0,oy:0,s:1},{p:ps[f-18],t:0,labels:true});},
     info(){return {...previous.info(),pieces:[...previous.info().pieces,'aiwCognitiveOffloading']};}};
 })();
+
+
+/* Append three jagged-frontier pictures; retain frames 0-20. */
+(function(){'use strict';
+  const previous=window.SCENE,ps=[1,0,.5];
+  window.SCENE={...previous,duration:24/24,
+    draw(ctx,t,frame){const f=Math.max(0,Math.min(23,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(f<21)return previous.draw(ctx,t,f);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.aiwJaggedFrontier.draw(ctx,{ox:0,oy:0,s:1},{p:ps[f-21],t:0,labels:true});},
+    info(){return {...previous.info(),pieces:[...previous.info().pieces,'aiwJaggedFrontier']};}};
+})();

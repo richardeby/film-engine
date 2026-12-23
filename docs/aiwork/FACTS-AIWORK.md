@@ -289,3 +289,42 @@ Sources below were opened on 21 December 2026 for the research sheet. The school
 | 9.6-13.2 seconds: test | Three outlined bars grow sequentially, each over 1.2 seconds, to 100, 83 and a qualitative equal height labelled about the same. The 56-pixel coral label always says 17% lower; it never counts. The label and adjacent fixed 17-index bracket appear only when the chatbot test bar lands at 83 at 12 seconds. The tutor test result uses about the same instead of a precise number. |
 | Final result and hold | The completed six-bar picture holds at 13.2-16 seconds. Every result sits directly above its own bar, with filled practice and outlined test keys. The axis caption runs below the common baseline; the test legend says test: no AI, paper, same session on one line. The two sets are indexed to their own no-AI averages, not raw scores. |
 | Type, ownership and limits | 1280 by 720 design, at least 36-pixel type, 44-pixel title, 58-pixel numeric bar readouts, 36-pixel qualitative tutor result, and a fixed 56-pixel gap label. Long labels fit horizontally without wrapping. Persistent paint has named owners. Title, stage and sample note honor labels:false. Figures, line count, timing and dimensions are schematic. No product, clinical scene or long-term change is depicted. |
+
+
+## What is the jagged frontier of AI?
+
+### Bibliography for this page
+
+Sources below were opened on 23 December 2026. The experiment took place in spring 2023; the journal abstract and the authors' 2023 working paper have different publication dates. The journal's full text was unavailable.
+
+- [J-D26] Dell'Acqua and others, Organization Science 37(2), March 2026, journal abstract deposited with Crossref; read 23 December 2026: //doi.org/10.1287/orsc.2025.21838
+- [J-D23] Dell'Acqua and others, September 2023 working paper, full text; read 23 December 2026: //mitsloan.mit.edu/sites/default/files/2023-10/SSRN-id4573321.pdf
+- [J-H26] Harvard Business School AI Institute, 9 April 2026, account of the published experiment; read 23 December 2026: //aiinstitute.hbs.edu/back-to-the-beginnings-of-ai-at-work/
+- [J-V24] Vaccaro, Almaatouq and Malone, Nature Human Behaviour 8, 2024, abstract; read 23 December 2026: //pubmed.ncbi.nlm.nih.gov/39468277/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| J001 | AI's abilities stop at an uneven edge: two tasks can look equally hard to a person, yet AI helps with one and leads people wrong on another. | [J-D26], [J-D23]. The jagged frontier describes uneven abilities even within one workflow. The illustrated shape is schematic, not a measured boundary or an ordering from easy to hard. |
+| J002 | Dell'Acqua and others, Organization Science, 2026; experiment at one global consulting firm in spring 2023, with 758 consultants randomly assigned to no AI, AI, or AI plus a short lesson in prompting. | [J-D26], [J-D23], [J-H26]. Two separate experiments with different people: 385 on the inside tasks and 373 on the outside case, as specified in the 2023 working paper. Group labels shorten those conditions. |
+| J003 | On 18 tasks around inventing and launching a product, those with AI finished 12.2% more tasks and worked 25.1% faster. | [J-D26], [J-D23], [J-H26]. Averages compared with no AI, inside the frontier. Four equal cards group schematic kinds of work, not four measured tasks; the panel names four kinds of task. No quality figure is used. |
+| J004 | On one business case, the shares giving the right answer were 84.5% without AI, 70.6% with AI, and 60% with AI plus the prompting lesson. | [J-D23], [J-H26]. The 2026 account prints 70.6%; the working paper rounds that group to 70%. Three bars share a 0-100% scale. Their unused lengths are not extra results. Most people in both AI groups answered correctly. No statistical claim about the difference between AI groups is made. |
+| J005 | The case was chosen because AI gets it wrong, so it shows that the edge exists, not how often people cross it. | [J-D23], [J-H26]. Deliberately selected outside case. It does not estimate a general error rate on business work or equally difficult tasks. The on-screen note states this selection. |
+| J006 | A spreadsheet points toward one brand, but a detail in the interview notes changes the right answer. AI had the instructions, data and interviews and still concluded wrongly. | [J-D23]. The case actually asks about three brands. Only Brand A and Brand B are drawn to isolate the conflict; these are invented names. The bar lengths, the marked note, paths and two individual answers are schematic, not the actual documents or recorded behavior. |
+| J007 | Following the note turns one schematic no-AI answer from Brand A to Brand B; following the AI leaves one schematic answer on A. | [J-D23]. The authors' explanation is that people relied too much on AI. These two illustrative paths show a possible mechanism, not every participant, a measured sequence, or all AI users failing. |
+| J008 | One firm and one early-2023 AI model do not establish a fixed task boundary; the edge moves as models change. | [J-D23], [J-H26]. The screen dates the case to spring 2023. No result for a newer model or advice about allocating tasks is inferred. |
+| J009 | A 2024 summary of 106 experiments found losses on average in decision tasks and greater gains in creating content. | [J-V24]. The benchmark was the better of the human alone and AI alone, not always a human alone. The abstract covers experiments published January 2020 through June 2023. This broader evidence is text only. |
+| J010 | Schematic; illustrative frontier shape; two panels measure different things with different people; bars are shares giving the right answer on one selected case. | J001-J007. The left panel shows task completion and speed, not accuracy. Separate groups and separate measures must not share one axis. No intermediate number is printed while a result grows. |
+| J011 | The large task cards look equally hard; the AI is a plain panel; figures are neutral and the brands are invented. | J001, J006-J007. Five equal cards, drawing sizes, shades, source bundle, choices and teaching seconds are visual conventions. They assert no task ranking, measured boundary, logos, actual interview wording or universal behavior. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Five equal 210-by-100 cards share one baseline. A flat starting reach lies below them. Two separate panels, the result underlines, three complete 0-100% bar tracks and their names exist; measured values remain empty until their respective motions land. The close-up is another depth of the brand card. |
+| 0.6-2.6 seconds | Two sequential one-second shared morphs raise the shaded reach unevenly, past four task cards and below the middle brand case. The peaks are illustrative and there is no easy-to-hard axis. |
+| 2.6-4.6 seconds | Two sequential one-second underlines fill the result slots; 60-pixel values land at 12.2% and 25.1%. Numbers never count through invented findings. The left panel names four kinds of task, while the study used 18 product-launch tasks. |
+| 4.6-5.2 and 10-10.6 seconds | Shared direct page zoom fills most of the frame with the case and returns to the outside result. Camera and inner mechanism have separate time slots. |
+| 5.2-7.2 seconds | A copy of the marked interview line travels to the person without AI in one second. That answer then turns over from Brand A, which the spreadsheet favors, to Brand B, named right. |
+| 7.2-9.4 seconds | A single transient bundle labelled both files carries the notes and the data into the plain AI panel. Its answer, Brand A, comes down to the second person and is named wrong. These are two schematic paths, not population counts. |
+| 10.6-13.6 seconds | Three bars grow sequentially for one second each on a common zero-to-100% track. Fixed 56-pixel values land at 84.5%, 70.6% and 60%. Coral marks only the drop from the no-AI level to each AI bar, not every wrong answer. No gap is described as a percent change. |
+| Hold and ownership | The result holds from 13.6 to 16 seconds. All persistent paint belongs to named parts; the input bundle is unowned transient ink. Title, current single-line stage and dated selection note honor labels:false. Text is at least 36 design pixels, title 44, result figures 56-60. Wider annotation metrics may compress horizontally to retain a single line. |
