@@ -304,3 +304,33 @@ qualifier in accompanying text. The linked row, figures and speed are schematic;
 about on time means right on average, not exact individual forecasts. Three
 groups took part and two are shown. Showcase frames 32, 33 and 34 contain the
 finish, opening and halfway state.
+
+
+## Curse of knowledge
+
+`modelsCurseKnowledge` is a sixteen-second Zoom using `EXPLAIN.pageKit` and
+`EXPLAIN.motion.zoom` with `direct:true`. Two neutral figures sit back to back.
+Each outer thought panel contains the same taps; only the tapper also has notes.
+The tapping finger and a short pulse train demonstrate transmission from 0.6 to
+3 seconds. The 0.6-second camera trip then opens into two large rhythm rows.
+One retained playhead crosses the tapper's tune and taps from 3.6 to 6.4 seconds;
+the next crosses the partner's identical knocks from 6.4 to 9.2. Nothing occupies
+the partner's melody space. The camera returns from 9.2 to 9.8 seconds.
+
+On one aligned 800-pixel percentage scale, the upper bar grows to 400 pixels
+from 9.8 to 11.4 seconds, then the lower bar grows to 20 pixels while the coral
+gap opens from 11.4 to 13.2. Question marks become fixed 56-pixel percentages
+only on landing. The finished picture holds for 2.8 seconds.
+
+Parts: `title`, `stage`, `note`, `tapper`, `partner`, `tapper-name`,
+`partner-name`, `table`, `finger`, `tapper-thought`, `partner-thought`,
+`scale-zero`, `scale-full`, `result-gap`; each result `guess` and `named` has
+`name`, `track`, `bar`, `value`; each inner row `heard-tune` and `heard-taps`
+has its rhythm, `name` and `playhead`. Traveling table pulses are transient and
+have no advertised part. Every lasting part retains real starting geometry.
+
+A film scene can seek the tapping, tune, knocks or percentage beat, or use the
+finished picture with annotations hidden. Keep the unpublished student-study
+scope and the distinction between guessed chance and songs named in accompanying
+text. Tune, figures and timing are schematic. Showcase frames 35, 36 and 37
+contain the finish, opening and halfway state.

@@ -382,3 +382,39 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | A dashed line drops from the upper 5.5 into the lower band; an amber arrow then runs from it to the flag at 7.0 | The forecast shifted later. The arrow stops at 13.2 seconds, leaving a 2.8-second final hold. It does not depict faster work or smaller individual errors. |
 | Calm opening; results appear only when reached | Both students, heaps, scales, flags and tasks exist from the first frame. Finish values and gap words are absent until reached, so nothing hints at the ending. No global fade, percent scale, personal advice or third band. Title, stage and scope note hide together; depicted words remain. |
 | One 1994 student experiment. Averages; 3 groups, 2 shown. | Study scope stays on screen. Timing, figures and the linked row are schematic. The picture neither depicts the thesis study nor generalizes one student experiment to every workplace. |
+
+
+## What is the curse of knowledge?
+
+### Bibliography for this page
+
+- [C-NEWTON] Newton, Stanford dissertation, 1990; unpublished student study, method, results, Table 1 and song list; read 23 December 2026: //gwern.net/doc/psychology/cognitive-bias/illusion-of-depth/1990-newton.pdf
+- [C-KEYSAR] Keysar and Henly, 2002; PubMed abstract, read 23 December 2026: //pubmed.ncbi.nlm.nih.gov/12009039/
+- [C-KRUGER] Kruger and others, 2005; PubMed abstract, read 23 December 2026: //pubmed.ncbi.nlm.nih.gov/16393025/
+- [C-RYSKIN] Ryskin and Brown-Schmidt, 2014; PubMed abstract, read 23 December 2026: //pubmed.ncbi.nlm.nih.gov/24667826/
+- [C-CAMERER] Camerer, Loewenstein and Weber, 1989; title and date only, confirmed 23 December 2026: //doi.org/10.1086/261651
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| C001 | Knowing something makes it hard to imagine not knowing it. The phrase curse of knowledge was in use by 1989. | [C-CAMERER], title and date only; this does not establish who coined the phrase. [C-NEWTON] supplies the tapping example often used to illustrate it. |
+| C002 | In 1990, 40 Stanford students each tapped three well-known songs with a finger while a partner tried to name them. They sat back to back. | [C-NEWTON], Study One method. Forty pairs and three songs each yield 120 songs. Neutral figures stand for the two roles, not one pair performing all 120 songs. |
+| C003 | On average tappers estimated a 50% chance that their partner had named the song. | [C-NEWTON], Study One results and Table 1. This is the average of percentage guesses about the partner's answer, not a count of expected songs. |
+| C004 | Partners named 3 of 120 songs, or 2.5%. | [C-NEWTON], Study One results and Table 1; the method independently yields 120. The rate is 3 divided by 120. |
+| C005 | Newton explains the gap by tappers hearing the melody in their heads along with the taps and finding it hard to set that melody aside. Partners hear only knocks. | [C-NEWTON], proposed explanation. The numerical guesses and correct answers were measured; the two thought panels are a schematic explanation, not measured brain activity. |
+| C006 | The picture uses an example tune from the study's song list, with identical tap marks and gaps for both people. | [C-NEWTON], song list includes Twinkle, Twinkle, Little Star. Fourteen notes use pitches C C G G A A G, F F E E D D C. Notes seven and fourteen last twice as long. The melody is absent only from the partner's row. No lyrics or tune title are printed. |
+| C007 | This is one unpublished student study from 1990, a dissertation, and we found no published repeat of it. | [C-NEWTON] is the dissertation. No published repeat was found in the source search of 23 December 2026; this is a search limit, not proof that none exists. |
+| C008 | Later experiments found similar overconfidence in speech in 2002 and email in 2005. | [C-KEYSAR] and [C-KRUGER], abstracts only. These are related communication experiments, not repeats of the tapping study. |
+| C009 | A related effect in judging other people's beliefs was less than half as large as first reported; the size of the effect is not settled. | [C-RYSKIN], 2014 abstract, seven larger experiments on a related false-belief effect. This does not directly revise the tapping study's 50% or 2.5%. |
+| C010 | Both result bars use one 0 to 100% scale: the average guessed chance and the proportion of songs named. | [C-NEWTON], distinct quantities placed on one percentage scale. The track is 800 design pixels: 50% is 400 pixels and 2.5% is 20 pixels. No intermediate numerical claims appear while bars grow. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two large neutral people sit back to back at a table | Schematic roles from the method. A tapping finger and three evenly spaced traveling pulses demonstrate how only knocks reach the partner. Figures, routes, timing and pulse speed are illustrative. |
+| Each person's outer thought panel contains a small dim rhythm | The tapper's panel contains notes above taps; the partner's has identical taps with an empty melody space. The complete outside picture is present from the first frame. |
+| One camera trip opens into two large rows | Shared direct page zoom enters at 3.0-3.6 seconds and returns at 9.2-9.8. Notes are 32 pixels across; the inside fills most of the frame. Both rows use the same fourteen x positions and duration. |
+| One playhead crosses the tune row, then one crosses the knocks row | From 3.6-6.4 the notes and taps light in order. From 6.4-9.2 the identical taps light at the same speed, with nothing in the melody space. The playheads are retained diagram marks, not selectable traveling pulses. |
+| The upper bar grows from 9.8-11.4; the lower bar and gap grow together from 11.4-13.2 | The bars use one aligned zero and one full-scale endpoint. Values stay as question marks until landing, then show 50% and 2.5% at 56 pixels. No counting through invented estimates. |
+| A coral bracket joins the two bar endpoints | The discrepancy between guessed chance and songs named, not a count of expected songs. The bracket is present as a small neutral mark at the start; its extent and coral emphasis grow with the lower result. A selected bracket gains thickness. |
+| One unpublished student study, 1990. Example tune. | This scope note stays with the picture. The final outside picture holds from 13.2 to 16.0 seconds. Title, current stage and scope note hide together; the depicted words and numbers stay. |

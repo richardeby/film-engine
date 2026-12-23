@@ -33,5 +33,8 @@
   {"frame":31,"label":"Attribution error - fixed means land; coral bracket starts"},
   {"frame":32,"label":"Planning fallacy - later forecast; nearly aligned finishes"},
   {"frame":33,"label":"Planning fallacy - same task and two past-task piles"},
-  {"frame":34,"label":"Planning fallacy - the days go by in both bands"}
+  {"frame":34,"label":"Planning fallacy - the days go by in both bands"},
+  {"frame":35,"label":"Curse of knowledge - same taps; guessed chance and songs named"},
+  {"frame":36,"label":"Curse of knowledge - back to back before tapping"},
+  {"frame":37,"label":"Curse of knowledge - partner hears identical knocks alone"}
 ]
