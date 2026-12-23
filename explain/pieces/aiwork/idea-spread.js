@@ -1,4 +1,4 @@
-/* Ten human-written stories retain their own marks while AI offers ideas.
+/* AI offers ideas first; then people write ten stories in their own marks.
    Shared Transformation; positions are illustrative. D001-D009. */
 (function(){
   'use strict';
@@ -18,8 +18,8 @@
   function draw(ctx,V,input={}){H.draw(ctx,V,input,o=>{
     const t=o.clock;
     H.title(ctx,o,'AI ideas and creativity');
-    H.stage(ctx,o,t<3?'1. Each story starts on its own':t<6.2?'2. An AI offers each one an idea':
-      t<9.4?'3. The stories lean toward it':'4. Rated more novel, but more alike');
+    H.stage(ctx,o,t<3.2?'1. AI offers story ideas first':t<6.2?'2. People write their own stories':
+      t<9.4?'3. More alike than without AI':'4. Rated more novel, but more alike');
     M.transformation(ctx,beatTime(t),{duration:16,hold:2,ease:'linear',stages,draw(c,s){
       const progress=i=>s.from>i?1:s.from===i&&s.to>i?s.p:0;
       const first=progress(0)*5.6,closer=F.smooth(progress(1)),rating=progress(2);
@@ -29,8 +29,8 @@
         H.part(c,o,id,'outline',hot=>K.box(c,{x:640-495*q-87,y:340-141*q-51,
           w:990*q+174,h:282*q+102,radius:36,fill:null,stroke:hot||color,width:hot?5:2}));
       H.part(c,o,'ai-source','card',hot=>K.box(c,{x:516,y:294,w:248,h:92,radius:14,fill:C.navy,
-        stroke:hot||(t>=3?C.amber:C.blue),width:hot?5:3}));
-      H.part(c,o,'ai-name','label',hot=>fit(c,'AI ideas',640,353,224,{align:'center',color:hot||(t>=3?C.amber:C.textDim)}));
+        stroke:hot||(t>=.6?C.amber:C.blue),width:hot?5:3}));
+      H.part(c,o,'ai-name','label',hot=>fit(c,'AI ideas',640,353,224,{align:'center',color:hot||(t>=.6?C.amber:C.textDim)}));
       // Between the source and the right-hand card, above the route its idea takes.
       H.part(c,o,'distance-key','label',hot=>{
         fit(c,'closer =',872,312,205,{align:'center',color:hot||C.textDim});
@@ -38,8 +38,8 @@
       });
       cards.forEach(([sx,sy],i)=>{
         const x=640+(sx-640)*scale,y=340+(sy-340)*scale;
-        const written=F.seg(first,i*1.4/9,i*1.4/9+1);
-        const wave=i<5?0:1,start=3.2+wave*1.5,end=start+1.5;
+        const written=F.seg(first,2.6+i*2/9,3.6+i*2/9);
+        const wave=i<5?0:1,start=.6+wave*1.3,end=start+1.3;
         H.part(c,o,'story-'+i,'card',hot=>{
           K.box(c,{x:x-75,y:y-43,w:150,h:86,radius:12,fill:C.navy,stroke:hot||colors[i],width:3});
           // The original two short stubs extend; their own color never changes.
@@ -59,7 +59,7 @@
           if(q>0)K.box(c,{x:420,y,w:length*q,h:44,radius:0,fill:hot||(q<1?C.amber:C.blueLt)});
           if(id==='with'&&length*q>600)K.box(c,{x:1020,y,w:length*q-600,h:44,radius:0,fill:hot||C.amber});
         });
-        H.part(c,o,id+'-name','label',hot=>fit(c,id==='without'?'novelty without AI':'novelty with AI',400,y+34,336,
+        H.part(c,o,id+'-name','label',hot=>fit(c,id==='without'?'novelty without AI':'with up to 5 AI ideas',400,y+34,336,
           {align:'right',color:hot||C.text}));
       }
       H.part(c,o,'rating-gain','number',hot=>H.text(c,rating===1?'+8%':'?',1090,650,{size:56,weight:600,color:hot||(rating===1?C.amber:C.textDim)}));
