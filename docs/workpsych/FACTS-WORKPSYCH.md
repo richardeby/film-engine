@@ -391,3 +391,37 @@ Source contents were opened on 23 December 2026. The 1965, 1988 and 2007 papers 
 | At 8.0-11.2 three existing blocks travel to the open slots, one at a time, each for about 1.07 seconds. | Flexible cooperation serves the shared work in the model. Each block leaves the hands of the person holding it and fills the top row, left to right. No score or measured productivity change. |
 | Four 36-pixel chip words share a baseline at y 635. At 11.2-12.6 an existing blue stub grows into one coral path above storming, ending at norming; at 12.6-13.2 the storming outline separates into dashes. | This is the one coral emphasis: a separate storming stage is not universal. It is not a fifth stage, a numerical result, a staircase or a compulsory sequence. Current chips are amber through the mechanism; the final emphasis yields to coral. The complete picture holds at 13.2-16.0. |
 | Shared page kit and Transformation clock, named lasting parts, no background painted by the piece. | FLAT Night lab palette, 44-pixel title and 36-pixel words. Wider text metrics expand chip widths and use the compact title Tuckman's four stages and the compact therapy-group note. Title, stage and note hide with labels:false; leader and chip words remain. No lines cross any words. |
+
+
+## Why do people stay quiet about bad news at work?
+
+### Bibliography for this page
+
+The supplied research record reports these source contents read on 23 December 2026; no additional source was opened for this page. The 1970 name is reported through Dibble 2008.
+
+- [S-M03] Milliken, Morrison and Hewlin, Journal of Management Studies 40(6), 1453-1476, 2003; read as the authors' manuscript, results and tables, 23 December 2026; published version not opened: //doi.org/10.1111/1467-6486.00387
+- [S-D08] Dibble, Michigan State University dissertation, 2008; methods and results of both experiments read 23 December 2026: //d.lib.msu.edu/etd/39199/OBJ/download
+- [S-DL10] Dibble and Levine, Communication Research 37, 703-722, 2010; abstract only, read 23 December 2026: //doi.org/10.1177/0093650209356440
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| S001 | People are slower to share bad news than good news. Rosen and Tesser named the MUM effect in 1970, for keeping mum or silent about undesirable messages. | Named in 1970, as reported by Dibble [S-D08]. The 1970 paper was not opened and is not an independent source here. [S-DL10], abstract, supports the delay finding. |
+| S002 | In a 2008 experiment, students told a partner a test score; average waits before speaking were about 2 seconds for high scores and about 4 for low scores. | [S-D08], second experiment: good 2.15 seconds, bad 3.85 seconds, 114 pairs of students. The timer ends at the first words, not necessarily the score itself. These seconds occur in text only and never on the workplace picture. |
+| S003 | Those students had been asked to report the score; at work nobody may be asking, so bad news can stop completely. | [S-D08], reporting task; [S-M03], recalled withheld concerns. The contrast explains a possible mechanism; it is not a measured rate of loss or a comparison on one scale. |
+| S004 | In a 2003 study, 34 of 40 employees interviewed said that at least once they had felt unable to raise an important concern with a boss. | [S-M03], Results and Table 1. Exactly 34 amber people among 40; at least once remains beside the count throughout. This is not a claim that they always stay quiet or that the other six never do. |
+| S005 | Common reasons included fear of being seen as a complainer, damaging a relationship, and believing that speaking up would not help. | [S-M03], Results and Table 3. Several reasons could be given. No percentages, measured causal weights or claim that every employee had the same reason. |
+| S006 | The 40 were part-time business students with full-time jobs, fairly young, recalling the past; the study cannot establish how common silence is everywhere. | [S-M03], sample and limitations: part-time MBA students, relatively young and inexperienced. No representative population estimate. |
+| S007 | About half said they generally felt comfortable speaking up. | [S-M03], 51% in the supplied research record, rounded to about half; compatible with a recalled occasion of silence. No additional percentage is drawn. |
+| S008 | The test scores were made up, so the news was mild. | [S-D08], randomly assigned scores on an invented test; a limitation on generalization to consequential news. |
+| S009 | One example employee sends good news; bad news starts out, a thought asks How will I look?, and the bad note returns. | Invented schematic notes, thought, desk, tray and travel. [S-M03] supports fears about how one is seen; [S-D08] describes possible self-protection. The animation is an illustration, not an observed sequence or proof of a sole cause. The boss is neutral and identical in size and shape to the employee. |
+| S010 | Top: an example. Below: 40 employees interviewed, 2003. The count means at least one occasion, not permanent silence. | [S-M03], kept separate from the student experiment and from the invented top scene by a line and its own question. No ladder of organizational levels, observed supervisor response, measured workplace delay or topic-specific concern is depicted. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Two identical neutral figures, one desk, one open receiving tray and two large notes exist in the calm opening picture. | One employee and one boss are examples. Neither figure has a facial expression, a power-coded size or a hostile pose. Good news is teal; bad news is dark with a light blue edge. The notes contain only good news and bad news. |
+| Good news crosses at 0.6-3.0 seconds. Bad news departs at 3.0-4.8, the empty thought outline grows and acquires its question at 4.8-6.4, and bad news returns at 6.4-8.4. | Shared Flow movers and positions. One mechanism changes at a time; the worry precedes the return. Playback durations and distances are illustrative and encode no student or workplace measurements. The return gives the bad note its coral edge. |
+| A divider separates the workplace example from 40 small people in two rows of 20. Thirty-four brighten sequentially at 8.6-13.2 seconds. | Exactly 40 distinct people; six remain dim. This separate strip represents the 2003 interview sample. Gradual coloring is a counting aid, not an order of observations or a model of social spread. |
+| The large count stays ? until 13.2 seconds, then becomes 34 of 40 with at least once always beside it. | No intermediate false counts. All 34 highlighted people remain visible; the last 2.8 seconds hold the finished answer. No laboratory seconds, percent bar or duplicated result is drawn. |
+| Shared page glue, shared Flow components, named lasting figures and furniture; the two travelling notes are unowned. | FLAT Night lab colors, 44-pixel title, 36-pixel words and a 64-pixel count. Title, current stage and bottom annotation hide with labels:false. Wider font metrics expand notes and the thought; long annotations shorten while preserving the example and separate study. |

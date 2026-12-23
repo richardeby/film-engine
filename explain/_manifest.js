@@ -625,6 +625,7 @@
     'explain/pieces/workpsych/pygmalion.js',
     'explain/pieces/workpsych/maslow.js',
     'explain/pieces/workpsych/team-stages.js',
+  'explain/pieces/workpsych/bad-news.js',
     'explain/pieces/survival/_helpers.js',
     'explain/pieces/survival/overview.js',
     'explain/pieces/survival/shelter-desert.js',
