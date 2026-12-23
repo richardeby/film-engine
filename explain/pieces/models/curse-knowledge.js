@@ -72,8 +72,8 @@
     label(c,o,'scale-zero','0',TRACK.x,455,{color:C.textDim});
     label(c,o,'scale-full','100%',TRACK.x+TRACK.w,455,{align:'right',color:C.textDim});
     for(const [id,name,y,start,end,value] of [
-      ['guess','tappers guessed',507,9.8,11.4,.5],
-      ['named','partners named',613,11.4,13.2,.025]
+      ['guess','tappers guessed: chance of naming it',507,9.8,11.4,.5],
+      ['named','songs partners really named',613,11.4,13.2,.025]
     ]){
       const p=F.seg(t,start,end),active=t>=start&&t<end;
       label(c,o,id+'-name',name,64,y-14,{color:C.textDim});
