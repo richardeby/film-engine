@@ -43,3 +43,21 @@
     },
   };
 })();
+
+
+/* Three states of the same four reusable metal blocks. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  const added=[{"frame": 25, "label": "Printing press: the same type makes READ and DEAR"}, {"frame": 26, "label": "Printing press: four mirrored blocks and blank paper"}, {"frame": 27, "label": "Printing press: another copy from the same type"}];
+  window.SCENE={...previous,duration:28/24,
+    reviewFrames:[...previous.reviewFrames,...added],
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(27,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<25)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.histkitPrintingPress.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-25],t:0,labels:true});
+    }
+  };
+})();

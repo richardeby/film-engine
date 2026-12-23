@@ -311,3 +311,27 @@ scale-zero, scale-hundred, toll-qualifier. Tokens and arrival glows are transien
 A film can use the entire journey, isolate a station by part ID, or hold the
 finished picture while explaining the uncertainties. Distances, clock speed,
 icons and town sizes are schematic, and the toll is a range of estimates.
+
+
+## How did the printing press work?
+
+`histkitPrintingPress` is a 16-second Flow using `EXPLAIN.pageKit` directly
+and the shared motion path sampler. Showcase frames 25, 26 and 27 hold p=1,
+p=0 and p=0.5. Four 96-pixel metal blocks start in a divided case. Each
+76-pixel glyph is mirrored. R, E, A and D travel into the bed from right to
+left, leaving mirrored D A E R. A leather ink ball crosses the faces before
+every press. The connected screw, bar, plate and paper come down and lift, and
+the sheet turns over to show READ. A second copy uses the same standing type.
+Then R steps back to the case, D crosses above the row and R returns to the
+other end, leaving mirrored R A E D, and the same four blocks print DEAR.
+
+Parts: title, stage, note; frame, type-case, type-name, bed; block-R,
+block-E, block-A, block-D; ink-ball, screw, platen; pile-read, pile-dear;
+sheet-1, sheet-2, sheet-3; copies-name, copies. The sheets and type persist from
+the opening, so they stay selectable at rest and in transit.
+
+A film can place the entire press, isolate a block, hide the annotations,
+or hold the finished picture to explain reuse. The four-letter examples,
+three sheets, front-facing type, visible transfer and single pull are
+schematic, with no measured speed or output implied. The bottom note
+shortens to "Schematic hand press. Example words." only with a wide fallback font.

@@ -236,3 +236,46 @@ not a claim that the earlier invention directly caused the next one.
 | Three equal town chains | Rat, rat flea, person; person, human flea or body louse, person; person, close cough, person. Each gets one second and a 42 px mover, without a winner. Icons are at least about 50 px; the parasite row shows both a flea and a body louse. Row captions sit beside the chains. The middle caption may shorten to flea / louse with an unusually wide fallback font; its human hosts remain beside it. |
 | Shaded 30-60 band on a 0-100% scale | The 266 px scale is narrower to leave room for the town chains; its 36 px labels keep their size. The estimate is visible in blue at the opening and gains coral emphasis only in the last causal beat. Lower published estimates remain in the prose. Bar length is a percentage scale, not a population count. |
 | Complete calm opening and final hold | All retained stations, ships, paths, people, labels, rows, scale and band exist at zero. Travel starts at 0.6 seconds. The three town routes run at 9.9-12.9 seconds, the band at 12.9-13.9, then the finished picture holds to 16. |
+
+
+## How did the printing press work?
+
+### Bibliography for this page
+
+- [R-MOXON] Moxon, Mechanick Exercises, 1683; De Vinne edition, 1896; read 23 December 2026: //www.gutenberg.org/ebooks/78991
+- [R-NDL] National Diet Library, Art of printing, undated; read 23 December 2026: //ndl.go.jp/incunabula/e/chapter1/chapter1_01.html
+- [R-LOC] Library of Congress, Gutenberg interactive, undated; read 23 December 2026: //www.loc.gov/exhibits/bibles/interactives/gutenberg/index.html
+- [R-PRINCETON] Princeton University Library, Gutenberg & After, Bible entry, 2019; read 23 December 2026: //dpul.princeton.edu/gutenberg/catalog/7d278t10z
+- [R-HARVARD] Harvard Library, Gutenberg Bible, undated; read 23 December 2026: //library.harvard.edu/collections/gutenberg-bible
+- [R-ASME] ASME, Gutenberg and Mass Production, landmark booklet, 2019; read 23 December 2026: //www.asme.org/getmedia/4e9d6576-020f-4e74-a00c-27e11a250f09/gutenberg-and-mass-production.pdf
+- [R-ARCAS] Microsoft Research, Agüera y Arcas, talk abstract on the first printing type, undated; read 23 December 2026: //www.microsoft.com/en-us/research/?p=184367
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| R001 | An early hand press worked by reuse: individual metal blocks had raised, backwards letters. | [R-NDL], [R-MOXON]. Finished blocks only; no casting method is depicted. |
+| R002 | Letters were set into rows and locked together as a page. | [R-MOXON], composing and locking. Four large example letters stand for a full page. |
+| R003 | The type was dabbed with oily ink using a leather ink ball. | [R-NDL], [R-MOXON]; [R-ASME] also supports oil-based ink. No roller or cylinder mechanism. |
+| R004 | Paper was placed over the inked type; a screw drove a flat plate down, and backwards type printed normally. | [R-NDL], [R-MOXON], [R-ASME]. Paper remains blank before the press and lift; the inked face becomes visible on turning. |
+| R005 | The same set type could be inked and pressed repeatedly; later it was washed, taken apart and sorted for reuse. | [R-MOXON], pressing and distributing. Washing and sorting are in the prose; only the exchange of two blocks is animated. |
+| R006 | The Gutenberg Bible was finished in Germany about 1455, the first major book printed in Europe with movable metal type. | [R-LOC], [R-PRINCETON] for the date; [R-HARVARD] for first major work printed in Europe with movable metal type. About 1455, not an exact completion date; the European scope does not claim the invention of printing. |
+| R007 | Libraries estimate about 160 to 180 copies were made. | [R-PRINCETON] gives at least 120 paper and perhaps 40 vellum; [R-LOC] gives approximately 180. [R-HARVARD] notes wider estimates. A qualified summary range, not a known edition count. |
+| R008 | Gutenberg did not invent printing: woodblock printing was used in China in the 7th century, and Korea had movable metal type before him. | [R-NDL] for the Chinese woodblock chronology; [R-ASME] and [R-LOC] for earlier Korean metal type. |
+| R009 | How his first letters were made remains debated. | [R-ARCAS], talk abstract, undated. The early casting method is not shown or settled by this drawing. |
+| R010 | These steps come from a printer's handbook of 1683, so Gutenberg's own shop may have differed. | [R-MOXON], 1683, in De Vinne's 1896 edition. The mechanism depicts a typical early wooden hand press, not Gutenberg's own. |
+| R011 | Each side of a sheet took two pulls in Moxon's account; the drawing shows one. | [R-MOXON]. One visible cycle represents the simplified transfer, not a whole-sheet historical production measurement. |
+| R012 | READ uses mirrored D A E R left to right; DEAR uses mirrored R A E D. The same D and R exchange positions; A and E stay. | Authored example applying R001-R005. Exactly four persistent blocks, no replacement or fifth letter. Only paper reads normally. |
+| R013 | Two READ sheets and one DEAR sheet; the counter shows ?, then 1 and 2 as READ sheets land. | Authored copy counts illustrating R005, not a historical output. All three sheets hang blank under the plate at the start; dim places for the finished sheets exist from zero. |
+| R014 | Schematic of a typical early wooden hand press; the words are examples. On metal each letter is mirrored and the row runs right to left. | R001-R005 and R010-R013. No people or real printed page; type is shown face-on to make the reversal legible. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| A four-place case, a large wooden press, an ink ball, three blank sheets and two empty places for finished sheets exist at zero. | Whole calm opening. No paper, letter or tool is created during playback. Metal letters are 76 pixels; paper words are 72; the counter is 56. |
+| R, E, A and D move one by one at 0.6-4 seconds. | Shared Flow path sampling. The row fills from the right, so it reads backwards. |
+| Ink at 4-5 seconds; press and lift at 5-6.2; the sheet turns and lands at 6.2-7.2 while the ball crosses the letters again. | Every copy gets fresh ink before the press. Paper is blank until the plate has lifted. Screw, bar, plate and the hanging paper move as one. |
+| A second copy at 7.2-9.1 seconds leaves the four blocks where they are. | Repetition is shown once more and counted. Two copies stand for many. |
+| R steps back to the case at 9.1-9.95, D crosses at 9.85-10.65, R returns at 10.6-11.3. | One lane above the row, so no block passes through another. A and E do not move. |
+| Ink at 11.3-12 seconds; press at 12-13; the sheet turns and lands at 13-13.8. | The same four blocks cause a new word that reads normally on paper. |
+| The final picture holds from 13.8 to 16 seconds. | Empty case, mirrored R A E D, two READ sheets, one DEAR sheet. No measurement or historical speed is implied. |
+| Title, current stage and bottom note obey labels:false. | Depicted letters, sheet words, the ink label and the count remain. All lasting paint belongs to persistent named parts. Night lab palette with amber for the current mechanism. |
