@@ -91,8 +91,8 @@
       });
     }
     const copies=cycles.slice(0,2).filter(([, ,land])=>t>=land).length;
-    part('copies-name','label',hot=>H.text(ctx,'copies',944,384,{color:hot||C.textDim}));
-    part('copies','number',hot=>H.text(ctx,copies?String(copies):'?',1112,391,
+    part('copies-name','label',hot=>H.text(ctx,'copies of READ',1052,366,{align:'center',color:hot||C.textDim}));
+    part('copies','number',hot=>H.text(ctx,copies?String(copies):'?',1052,430,
       {align:'center',size:56,weight:650,color:hot||(copies&&t<9.1?C.amber:C.text)}));
     ctx.save();ctx.font=F.font(36,500);
     const note=ctx.measureText('Schematic of an early wooden hand press. Example words.').width<=1152?
