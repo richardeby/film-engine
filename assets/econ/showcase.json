@@ -16,5 +16,8 @@
   {"frame":14,"label":"Trade 12 wheat for 12 cloth: both countries consume more of both goods than before"},
   {"frame":15,"label":"Market structures: perfect and monopolistic competition, oligopoly and monopoly"},
   {"frame":16,"label":"Business cycle: expansion, peak, recession and trough; marker in contraction"},
-  {"frame":17,"label":"Business cycle: activity rises after the trough; timing and amplitudes are schematic"}
+  {"frame":17,"label":"Business cycle: activity rises after the trough; timing and amplitudes are schematic"},
+  {"frame":18,"label":"Economies of scale: twice the material, four full tanks, half the material per tank"},
+  {"frame":19,"label":"Economies of scale: two equal-condition pipes and empty tanks"},
+  {"frame":20,"label":"Economies of scale: the two walls divide among one and four identical tanks"}
 ]
