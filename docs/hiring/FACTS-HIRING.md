@@ -465,3 +465,37 @@ These sources were opened on 23 December 2026. The probabilities were calculated
 | Four rule squares fill at 8.6-11.4 seconds; one random square at 11.4-13.2. | Rounded probability illustration, not a sample of ten trials. Only the currently changing mechanism is amber; no coral emphasis is needed. |
 | Final picture holds 13.2-16 seconds, with 4 in 10 versus 1 in 10, both named finds the very best. | One lucky run sits beside its substantial miss rate. The note labels example scores and limits 37% to a long line. |
 | Title 44 pixels; labels at least 36; results 56 pixels. | FLAT Night lab palette. Title, stage and bottom note obey labels:false; depicted scores, bar name, result tag and odds remain. All lasting paint belongs to named parts. |
+
+
+## Do outside hires get paid more than people promoted from within?
+
+### Bibliography for this page
+
+The supplied research record records these two sources opened on 23 December 2026; the full text supplied the methods, results, tables and discussion.
+
+- [H-B11] Bidwell, Administrative Science Quarterly 56(3), 369-407, 2011, full text; read 23 December 2026: //wpa.wharton.upenn.edu/wp-content/uploads/2016/02/Administrative_Science_Quarterly-2011-00018392114335621.pdf
+- [H-J11] Bidwell, Administrative Science Quarterly, journal record, 2011; read 23 December 2026: //doi.org/10.1177/0001839211433562
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| H001 | One US investment bank, 2003-2009: people promoted from inside and hired from outside entered similar jobs. | [H-B11], final sample and methods. Similar rank, function and division are compared statistically; the bank is unnamed. Not every workplace. |
+| H002 | Outside hires started on about 18% more total pay than workers promoted without changing unit. | [H-B11], abstract and Table 4 model 6: exp(0.167), approximately 1.18. Total pay includes salary and bonus. The drawing uses an exact illustrative 1.18 ratio, with both bars starting at zero. |
+| H003 | Outside hires had more experience and education on paper. | [H-B11], sample comparisons. These attributes do not establish higher performance in the new role. |
+| H004 | Outside hires got lower performance ratings for about the first two years; after that the two groups were rated about the same. | [H-B11], performance results. The discussion also refers to convergence over three years, hence about two years. No clearly better outside ratings are claimed. |
+| H005 | The author's explanation: newcomers had to learn how the firm worked, which promoted workers already knew. | [H-B11], interpretation of firm-specific knowledge. An explanation, not a randomized causal finding; the two doors encode entry route, not an ability difference. |
+| H006 | Outside hires were also promoted again faster. | [H-B11], subsequent mobility results. This is included in the prose so the account does not imply uniformly worse outcomes. |
+| H007 | The bank chose whom to promote and whom to hire; the study cannot prove that entry route caused the difference. | [H-B11], observational design and selection limits. No universal hiring advice follows. |
+| H008 | The 18% estimate allows for rank, type of work, experience and education. | [H-B11], pay models additionally allow for division and rating. Adjusted association, not an unadjusted average or an experimental treatment. |
+| H009 | Pay bars are to scale: promoted 100, outside 118. Rating lines show only the pattern, not measured scores. | H002 and H004. The starting-pay bars remain fixed while ratings converge; the drawing never claims that pay converges. No numbered rating axis or numerical average rating gap is supplied by this picture. |
+| H010 | Identical neutral figures and desks; only the entry door differs. | H001, H004 and H005. Schematic group comparison, not two observed individuals. Separate unnumbered rating lanes touch from year 2 to year 3 without the outside lane passing above the promoted lane. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two equal figures, two equal desks, one shared building outline, different doors, empty pay outlines and two starting rating dots at the opening. | All lasting parts exist calmly at zero. Entry route is the single comparison setting. Figures convey neither credentials nor personal traits. |
+| Both figures walk together at 0.6-3.0 seconds. Both pay bars fill together at 3.0-4.8; only the outside extension grows at 4.8-6.0. | Shared Comparison clock and shared moverPoint for retained figure positions. Both bars start at x=480 and fill to 480 pixels; outside adds 86.4 pixels in coral, ending at 566.4 pixels, exactly 1.18 times the promoted length. Desks remain subordinate to the bars. |
+| Starting pay above, rating at work below, with clear space between; each is named in words. | Distinct measures never share an axis. The 56-pixel pay result stays a question mark until the extension lands, then reads +18%. No money symbol. |
+| Solid blue promoted ratings and dashed teal outside ratings draw from year 0 to year 2 at 6.0-9.6 seconds, then advance together to year 3 at 9.6-12.8. | Schematic line heights only. The 11-pixel strokes occupy touching adjacent lanes at year 2 and thereafter, preserving both color and dash; the outside lane never goes above the promoted lane. The heading says that higher is better. |
+| Years 0, 1, 2, 3 share one baseline. Line names sit beside their starts. The bank and years remain in the bottom note. | No numerical rating scale, no measured slope, and no implication that every outside hire performs worse. The final picture holds from 12.8 to 16 seconds. |
+| Shared page kit and motion Comparison; Night lab palette, 44-pixel title, labels at least 36 design pixels, result 56. | Title, stage and note obey labels:false. Long single-line wording fits horizontally at its original text height. Every painted command belongs to a named part. Selecting coral adds thickness or an underline. |
