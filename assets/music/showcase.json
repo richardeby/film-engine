@@ -16,4 +16,7 @@
   {"frame":14,"label":"Equal temperament — twelve ratios reach A5, 880 Hz"},
   {"frame":15,"label":"Harmonics — first eight integer multiples of 110 Hz"},
   {"frame":16,"label":"Harmonics — first four fixed-string modes"}
+  ,{"frame":17,"label":"Circle of fifths — A major: three sharps, seven neighboring notes"},
+  {"frame":18,"label":"Circle of fifths — C major: seven neighbors, no sharps"},
+  {"frame":19,"label":"Circle of fifths — D major lands: C out, C♯ in"}
 ]
