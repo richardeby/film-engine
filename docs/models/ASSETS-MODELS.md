@@ -280,8 +280,8 @@ the past tasks to this one.
 
 The task slides to day 0 in both bands from 0.6 to 2 seconds. From 2 to 3.8 the
 lower heap of past tasks opens into a linked row pointing at day 0. Both flags
-travel from 4 to 6.2 and only then show 5.5 and 7.0. From 6.4 to 10.6 both tasks
-move at the same linear speed, their leading edge marking the day, and turn
+travel from 4 to 6.2 and only then show 5.5 and 7.0. From 6.4 to 10.6 the days
+go by at the same rate in both bands, the leading edge marking the day; tasks turn
 teal at 6.8 and 7.0. The upper task passes its flag, leaving the sole coral
 bar, 1.3 days late. In the lower band a short dim about on time marks about
 zero average bias. From 10.7 to 11.6 a dashed line drops from the upper

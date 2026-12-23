@@ -16,7 +16,7 @@
     });
     H.title(ctx,o,'Planning fallacy');
     H.stage(ctx,o,t<2?'1. The same one-hour task':t<4?'2. One links past tasks to it':
-      t<6.4?'3. Each forecasts a finish day':t<10.6?'4. Both work at the same pace':
+      t<6.4?'3. Each forecasts a finish day':t<10.6?'4. The days go by':
       t<11.6?'5. Late on average, or on time':'6. Only the forecast moved');
     text('day-unit','days',1216,316,{align:'right',color:C.textDim});
     M.comparison(ctx,t,{start:.6,end:13.2,steps:1000,ease:'linear',
