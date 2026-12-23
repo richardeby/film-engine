@@ -363,7 +363,7 @@ Source contents were opened on 23 December 2026. The 1965, 1988 and 2007 papers 
 - [T-T65] Tuckman, 1965 paper; authorized reprint in Group Facilitation 3, Spring 2001, with author's note; read 23 December 2026: //ncjtc-static.fvtc.edu/resources/RS02734012.pdf
 - [T-TJ77] Tuckman and Jensen, 1977, abstract only; read 23 December 2026: //doi.org/10.1177/105960117700200404
 - [T-R71] Runkel and colleagues, 1971, abstract only; read 23 December 2026: //doi.org/10.1177/002188637100700204
-- [T-G88] Gersick, Academy of Management Journal 31(1), 9-41, March 1988, full text; read 23 December 2026: //web.mit.edu/curhan/www/docs/Articles/15341_Readings/Group_Dynamics/Gersick_1988_Time_and_transition.pdf
+- [T-G88] Gersick, Academy of Management Journal 31(1), 9-41, March 1988, full text; read 23 December 2026: //doi.org/10.5465/256496
 - [T-K07] Knight, symposium paper, 2007, full text, results section; read 23 December 2026: //dair.nps.edu/bitstream/123456789/158/1/NPS-AM-07-009.pdf
 
 | No. | On screen / claim | Basis / simplification |
