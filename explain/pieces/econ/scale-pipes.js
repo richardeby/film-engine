@@ -1,11 +1,12 @@
 /* Two round pipes, one twice as wide; same length, wall and flow speed.
-   Each wall is laid flat as the floor its tanks stand on, so every length is
-   true: rims 251.3 and 502.7 px, one tank against four, one share 125.7 px.
+   Width is the inside width and the walls count as thin: openings 80 and
+   160 px wide, laid flat 251.3 and 502.7 px, one tank against four, one share
+   125.7 px. Each flat wall is the floor its tanks stand on.
    Schematic water and tanks; ledger E001-E009. */
 (function(){
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
-  const FLOOR=500,THICK=26,TANK=112,HIGH=116,LEFT=64,ALIGN=558,RING=232;
+  const FLOOR=500,THICK=26,TANK=112,HIGH=116,LEFT=64,ALIGN=558,RING=232,WALL=6;
   // One setting differs between the copies: the pipe's width.
   const COPY={
     1:{id:'narrow',x:LEFT,ring:LEFT+63,name:'narrow pipe',nameX:LEFT+126,tanks:1},
@@ -27,8 +28,8 @@
         // The pipe's open end: water inside, a wall of the same thickness on both.
         part(q.id+'-pipe','pipe',hot=>{
           K.marker(c,{x:q.ring,y,rx:r,ry:r,fill:hot||(t>=3.2&&t<6.6?C.teal:C.tealDk)});
-          K.path(c,{points:arc(q.ring,y,r,0,1),stroke:hot||C.blueLt,width:10});
-          if(unroll>0&&unroll<1)K.path(c,{points:arc(q.ring,y,r,0,unroll),stroke:hot||C.amber,width:10});
+          K.path(c,{points:arc(q.ring,y,r+WALL/2,0,1),stroke:hot||C.blueLt,width:WALL});
+          if(unroll>0&&unroll<1)K.path(c,{points:arc(q.ring,y,r+WALL/2,0,unroll),stroke:hot||C.amber,width:WALL});
         });
         part(q.id+'-pipe-name','label',hot=>H.text(c,q.name,q.nameX,RING+12,{color:hot||C.text}));
         // The same wall laid flat: the floor under the tanks.
@@ -77,7 +78,7 @@
     part('one-tank-number','number',hot=>H.text(ctx,gap===1?'1/2':'?',LEFT,ALIGN+THICK+58,
       {size:64,weight:650,color:hot||(gap===1?C.text:C.textDim)}));
     part('one-tank-name','label',hot=>H.text(ctx,'material for one tank, wide pipe',LEFT+124,ALIGN+THICK+52,{color:hot||C.text}));
-    H.note(ctx,o,'Same length, wall thickness and flow speed. Schematic.');
+    H.note(ctx,o,'Same length, thin wall and flow speed. Schematic.');
   });}
   // Clockwise from the top, as points so the sweep and the ring share one shape.
   function arc(x,y,r,a,b){
