@@ -25,7 +25,10 @@
     ['modelsSunkCost',{p:.5,labels:true}],
     ['modelsAttributionError',{p:1,labels:true}], // Landed means and upper references.
     ['modelsAttributionError',{p:0,labels:true}], // Large readers; dim exam-card stamps.
-    ['modelsAttributionError',{p:.5,labels:true}] // Landing reveals fixed means; bracket starts.
+    ['modelsAttributionError',{p:.5,labels:true}], // Landing reveals fixed means; bracket starts.
+    ['modelsPlanningFallacy',{p:1,labels:true}],
+    ['modelsPlanningFallacy',{p:0,labels:true}],
+    ['modelsPlanningFallacy',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

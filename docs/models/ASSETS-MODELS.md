@@ -267,3 +267,40 @@ Stamps travel for 1.3 seconds and reading signals for 1.4; estimate legs take
 1.2, 1.2 and 1.0 seconds. Reference marks travel for 1.2 seconds, then their
 bracket grows for 1.2, leaving a 3.4-second final hold. Stage boundaries,
 shared instruction and study note retain their original wording and timing.
+
+
+## Planning fallacy
+
+`modelsPlanningFallacy` is a sixteen-second Comparison using `EXPLAIN.pageKit`
+and `EXPLAIN.motion.comparison` directly. Two full-width bands share the same
+0-8 day positions. In each band a forecast flag stands above the line and the
+task runs below it. Each has the same neutral student, the same three past
+tasks to the left of day 0 and the same new task. Only the lower student links
+the past tasks to this one.
+
+The task slides to day 0 in both bands from 0.6 to 2 seconds. From 2 to 3.8 the
+lower heap of past tasks opens into a linked row pointing at day 0. Both flags
+travel from 4 to 6.2 and only then show 5.5 and 7.0. From 6.4 to 10.6 both tasks
+move at the same linear speed, their leading edge marking the day, and turn
+teal at 6.8 and 7.0. The upper task passes its flag, leaving the sole coral
+bar, 1.3 days late. In the lower band a short dim about on time marks about
+zero average bias. From 10.7 to 11.6 a dashed line drops from the upper
+5.5 into the lower band, and from 11.6 to 13.2 an amber arrow grows from it to
+the flag at 7.0; the final picture holds for 2.8
+seconds. It is the forecast that shifts later, with no claim of faster work or
+more precise guesses.
+
+Parts: `title`, `stage`, `note`, `day-unit`, `past-link`, `late-gap`,
+`late-gap-name`, `on-time-name`, `first-forecast-line`, `forecast-shift`; each copy `a` and `b` owns
+`setting`, `student`, `past`, `past-name`, `scale`, `forecast`,
+`forecast-name`, `forecast-value`, `task`, `task-name` and `finish-value`.
+Results appear only when reached: finish values, both gap words and the
+forecast arrow are absent before their beats, and forecast values show a
+question mark until the flag lands.
+
+A film scene can seek the linking, forecasting or work beat, or use the final
+comparison with annotations hidden. Keep the student-study scope and group-mean
+qualifier in accompanying text. The linked row, figures and speed are schematic;
+about on time means right on average, not exact individual forecasts. Three
+groups took part and two are shown. Showcase frames 32, 33 and 34 contain the
+finish, opening and halfway state.

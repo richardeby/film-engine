@@ -30,5 +30,8 @@
   {"frame":28,"label":"Sunk cost - first-half bracket grows"},
   {"frame":29,"label":"Attribution error - landed means; wider reference above"},
   {"frame":30,"label":"Attribution error - two lanes; stamps on the exam card"},
-  {"frame":31,"label":"Attribution error - fixed means land; coral bracket starts"}
+  {"frame":31,"label":"Attribution error - fixed means land; coral bracket starts"},
+  {"frame":32,"label":"Planning fallacy - later forecast; nearly aligned finishes"},
+  {"frame":33,"label":"Planning fallacy - same task and two past-task piles"},
+  {"frame":34,"label":"Planning fallacy - both work at the same pace"}
 ]

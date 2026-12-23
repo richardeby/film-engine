@@ -595,6 +595,7 @@
     'explain/pieces/models/dunning-kruger.js',
     'explain/pieces/models/sunk-cost.js',
     'explain/pieces/models/attribution-error.js',
+    'explain/pieces/models/planning-fallacy.js',
     'explain/pieces/algo/_helpers.js',
     'explain/pieces/algo/graph-search.js',
     'explain/pieces/algo/dijkstra.js',

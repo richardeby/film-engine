@@ -348,3 +348,37 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | Dim references and a wider dim bracket | Chosen-side average estimates 59.6 and 17.4, about 42 apart. These separate conditions provide context for partial adjustment; dim marks do not represent additional assigned readers. Reference values are shown only after the marks land. Their dim about 42 bracket and all reference values sit above the scale, clear of the coral comparison and the study note. |
 | Ends only, no middle reference | The original scale has no true neutral point. The drawing shows neither a midpoint nor a known real attitude. |
 | Shared page kit and comparison, sixteen seconds | Calm opening with retained geometry and authored motion, followed by a final hold from 12.6 seconds. Captions retain minute attachment points before their comparison beats, with no placeholder words or reference question marks. Only traveling assigned markers show question marks; fixed means replace them at landing. Title, stage and study note can hide together; depicted words stay. Figures, paths and timing are schematic. |
+
+
+## What is the planning fallacy?
+
+### Bibliography for this page
+
+- [L-BGR] Buehler, Griffin and Ross, Journal of Personality and Social Psychology 67(3), 366-381, 1994; full paper, read 23 December 2026: //bear.warrington.ufl.edu/brenner/mar7588/Papers/buehler-et-al-1994.pdf
+- [L-HJ] Halkjelsvik and Jorgensen, Psychological Bulletin 138(2), 238-271, 2012; PubMed abstract, read 23 December 2026: //pubmed.ncbi.nlm.nih.gov/22061688/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| L001 | The planning fallacy is a sincere belief that one's own project will go to plan despite knowing most similar projects ran late. Kahneman and Tversky named it in 1979. | [L-BGR], introduction, crediting the 1979 work. The naming is attributed through this 1994 paper, not direct access to the original. No deceit or laziness is implied. |
+| L002 | People build forecasts mainly from future plans and rarely from past experience. | [L-BGR], Studies 3 and 4. A proposed explanation, not the sole account of every forecasting error. |
+| L003 | In 1994, 37 thesis students were asked; among the 33 who finished during the study, the average best guess was 33.9 days and the average finish was 55.5 days. Fewer than a third of all 37 met their best guess. | [L-BGR], Study 1 and Table 1. The averages concern the 33 finishers; the fraction uses all 37, not only finishers. |
+| L004 | One 1994 experiment gave psychology students the same computer assignment, about one hour long. Three groups took part; two are shown. Both have past tasks; only one links them to the new task before forecasting. | [L-BGR], Study 4. Students were randomly assigned to control, recall, or recall-relevant conditions. Recall-relevant students described past assignments, said when this task would finish if it went as usual, and described how that could happen. Figures and the linked row are schematic, not literal equipment. |
+| L005 | Asked for a date: average forecast 5.5 days, average finish 6.8 days, 1.3 days late. | [L-BGR], Study 4, Table 4, control group. Day values are measured from forecasting, not hours spent actively working. The coral gap is subtraction of the printed means. |
+| L006 | First linked past tasks: average forecast 7.0 days, average finish 7.0 days, right on average. | [L-BGR], Study 4, Table 4, recall-relevant group. The printed difference is minus 0.1 day because of rounding; on time means about zero average bias, not exact equality or every student meeting a forecast. |
+| L007 | Recalling past assignments without linking them to the new task did not remove the bias. | [L-BGR], Study 4, recall-only group. This third group is omitted from the drawing but its existence is stated on screen. |
+| L008 | Actual finishing times did not differ reliably between groups; only the forecast moved later. | [L-BGR], Study 4. Near-aligned finished tasks at 6.8 and 7.0 days retain the small observed difference. Equal schematic travel speeds express the absence of an established faster-working effect, not a measurement of work speed. |
+| L009 | Right on average is not the same as precise: misses were about as large in every group, around 1.9 days. | [L-BGR], Study 4: mean absolute errors of 1.8, 2.0 and 1.9 days, with no reliable difference. The linked group stopped leaning late; individual errors did not shrink reliably. Students in one experiment do not establish a universal effect. |
+| L010 | A 2012 summary of studies found guessing too short more commonly reported in engineering and management studies, but not in psychology studies. | [L-HJ], abstract only. The finding concerns the balance of reported underestimates and overestimates by literature, not every person, job or task. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two full-width bands; identical neutral students and the same three past tasks to the left of day 0 | Schematic figures represent group means, not two observed individuals. Both students have a past. Only the lower band ties past tasks to this task. Past tasks stand before day 0 because they came first, not at a measured date. |
+| The lower heap of past tasks opens into a linked row that points at day 0 | Linking past assignments to this assignment before forecasting, 2.0-3.8 seconds. The upper student is asked for a date without that linking instruction, and the upper heap stays closed. |
+| Flags above two aligned day scales; the task below them | The same 0-8 day mapping in both bands, 72.5 px per day, days named once. Flags travel at 4.0-6.2 seconds. Question marks remain until landing, then fixed 56 px values replace them. No interpolated numerical claims. |
+| One task box travels in each band on the same clock | The same assignment arrives in 1.4 seconds. Both boxes then move at the same linear speed, the leading edge marking the day; the upper stops at 6.8 and the lower at 7.0. These are authored schematic paths, not recorded behavior or measured working speeds. |
+| Coral bar grows after the upper task passes its flag | The control group average of 1.3 days late. Only this discrepancy is coral. The lower band reads about on time, meaning about zero mean bias. The finished boxes stay almost vertically aligned; the linked student never finishes sooner. |
+| A dashed line drops from the upper 5.5 into the lower band; an amber arrow then runs from it to the flag at 7.0 | The forecast shifted later. The arrow stops at 13.2 seconds, leaving a 2.8-second final hold. It does not depict faster work or smaller individual errors. |
+| Calm opening; results appear only when reached | Both students, heaps, scales, flags and tasks exist from the first frame. Finish values and gap words are absent until reached, so nothing hints at the ending. No global fade, percent scale, personal advice or third band. Title, stage and scope note hide together; depicted words remain. |
+| One 1994 student experiment. Averages; 3 groups, 2 shown. | Study scope stays on screen. Timing, figures and the linked row are schematic. The picture neither depicts the thesis study nor generalizes one student experiment to every workplace. |
