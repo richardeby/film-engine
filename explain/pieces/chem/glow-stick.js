@@ -7,10 +7,10 @@
   const DULL=H.mix(H.mix(C.tealDk,C.textDim,.35),C.navy,.35);
   const TOKEN=H.mix(C.textDim,C.navy,.76);
   const FOCUS={x:578,y:406,w:124,h:124};
-  const stages=[[0,'Two liquids kept apart'],[.6,'1. Bend it: the inner tube breaks'],
-    [2.6,'2. Inside: the liquids mix'],[5.2,'3. They react'],
-    [6.8,'4. The dye takes the energy'],[8.6,'5. The dye gives off light'],
-    [11,'6. The glow spreads']];
+  const stages=[[0,'Two liquids kept apart'],[.6,'1. Bend the stick'],[1.5,'2. The inner tube breaks'],
+    [2.6,'3. Inside: the liquids mix'],[5.2,'4. They react'],
+    [6.8,'5. The dye takes the energy'],[8.6,'6. The dye gives off light'],
+    [11,'7. The glow spreads']];
   function tubePoints(b){
     return Array.from({length:41},(_,i)=>{
       const x=175+930*i/40;
@@ -18,7 +18,7 @@
     });
   }
   function glassPoints(t){
-    const split=F.smooth(F.seg(t,2,2.6)),gap=15*split;
+    const split=F.smooth(F.seg(t,1.5,2.1)),gap=15*split;
     const left=[[230,365-14*split],[640-gap,365+70*split],
       [636-gap,385+70*split],[647-gap,401+70*split],
       [635-gap,420+70*split],[640-gap,435+70*split],[230,435-14*split]];
@@ -45,7 +45,7 @@
     H.part(c,o,'glass-tube','tube',hot=>{
       // One continuous glass sleeve before the snap, two jagged halves after it.
       const intact=[[230,365],[1050,365],[1050,435],[230,435]];
-      const contours=t<2?[intact]:[left,right];
+      const contours=t<1.5?[intact]:[left,right];
       contours.forEach(points=>K.path(c,{points,closed:true,
         fill:t<3.2?BLUE:null,stroke:hot||(lit?C.navy:C.textDim),width:hot?7:4}));
     });
@@ -135,6 +135,7 @@
       const d=F.poly(rim).len,total=a+b+d;
       K.path(c,{points:F.sub(route,hand*(a+b)/total,(a+hand*(b+d))/total),
         stroke:C.amber,width:10});
+      H.text(c,'energy',825,244,{align:'center',color:C.amber});
     });
   }
   function draw(ctx,V,input={}){H.draw(ctx,V,input,o=>{
