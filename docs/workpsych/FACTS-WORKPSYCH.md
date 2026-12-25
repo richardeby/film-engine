@@ -438,7 +438,7 @@ The supplied research record reports the following source contents read on 25 De
 
 | No. | On screen / claim | Basis / simplification |
 |---|---|---|
-| G001 | Usually groups produce fewer different ideas than the same number of people alone, with separate lists combined and repeats removed. | [G-DS87], Experiment 4; [G-MJS91], pooled findings. This is about producing ideas, not all forms of group work. |
+| G001 | On average, groups produce fewer different ideas than the same number of people alone, with separate lists combined and repeats removed. | [G-DS87], Experiment 4; [G-MJS91], pooled findings. This is about producing ideas, not all forms of group work. |
 | G002 | In a 1987 experiment, psychology students had the same 15 minutes to answer a set question, in groups of four or alone. Researchers combined four individual lists and removed repeats. | [G-DS87], Experiment 4 method and Table 5. Both sides always contain four identical neutral figures. |
 | G003 | Groups averaged about 56 different ideas; 106 different ideas, four lists combined, was the average for four people working alone. | [G-DS87], Table 5: group mean 55.67, combined individual mean 106.00. The first is rounded for the drawing and prose; both are averages after repeats were removed. The combined total never means one person's list. |
 | G004 | There were only three groups of four in each condition. | [G-DS87], Experiment 4 method: 60 students, five conditions, hence three groups of four per condition. These means are not precise estimates for other groups. The two conditions depicted use the same group size. |
