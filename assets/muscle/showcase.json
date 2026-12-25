@@ -17,5 +17,8 @@
   {"frame":15,"label":"Repeated-bout effect: two schematic responses aligned to each bout onset"},
   {"frame":16,"label":"Goosebumps: eight upright hairs and broad coral bumps on a deep forearm"},
   {"frame":17,"label":"Goosebumps: eight slanted hairs on a calm curved forearm"},
-  {"frame":18,"label":"Goosebumps: one smooth band pulls the follicle upright and lifts layered skin"}
+  {"frame":18,"label":"Goosebumps: one smooth band pulls the follicle upright and lifts layered skin"},
+  {"frame": 19, "label": "Finger wrinkles: four inward pad folds, small fluid spaces and a narrow vessel"},
+  {"frame": 20, "label": "Finger wrinkles: smooth fingertip in water, a calm nerve and plump fluid spaces"},
+  {"frame": 21, "label": "Finger wrinkles: the vessel is narrow before the fluid spaces shrink"}
 ]

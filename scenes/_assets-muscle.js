@@ -50,3 +50,21 @@
       return {...info,pieces:[...(info.pieces||[]),'muscleGoosebumps']};}
   };
 })();
+
+
+/* Three states of one fingertip's inward skin folds. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:22/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(21,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<19)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.muscleFingerWrinkle.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-19],t:0,labels:true});
+    },
+    info(){const info=typeof previous.info==='function'?previous.info():{};
+      return {...info,pieces:[...(info.pieces||[]),'muscleFingerWrinkle']};}
+  };
+})();
