@@ -34,5 +34,8 @@
   {"frame": 32, "label": "Heat pump: travelling room heat arrow and arrival-driven sum in progress"},
   {"frame":33,"label":"Sky blue: blue arrives from upper left, above, upper right and right; warm sunlight above the viewer; 9-10x with both wavelengths"},
   {"frame":34,"label":"Sky blue: three warm white sunlight rays above the viewer, four sky source dots, outlined patch molecules and fixed 9-10x"},
-  {"frame":35,"label":"Sky blue: straight colour stripes, four outlined molecules, six angled blue arrows each and one red side-arrow; fixed 9-10x"}
+  {"frame":35,"label":"Sky blue: straight colour stripes, four outlined molecules, six angled blue arrows each and one red side-arrow; fixed 9-10x"},
+  {"frame":36,"label":"Doppler: parked listeners count 4 each; moving listeners count 3 behind and 6 ahead, with speed exaggerated"},
+  {"frame":37,"label":"Doppler: both lanes already contain circles centered on their emission spots; all counts start at 0"},
+  {"frame":38,"label":"Doppler: parked lane holds at 4 each while the moving siren shifts the next wave centers to the right"}
 ]
