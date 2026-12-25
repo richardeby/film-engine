@@ -23,5 +23,8 @@
   {"frame": 21, "label": "Snowflake: corners reach moist air and grow into six arms"},
   {"frame":22,"label":"Sleet and freezing rain: attached ice pellet and glaze tags beside ground pellets and two branch coats"},
   {"frame":23,"label":"Sleet and freezing rain: identical branches and snowflakes with attached temperatures above deep and shallow cold layers"},
-  {"frame":24,"label":"Sleet and freezing rain: a solid pellet versus a liquid drop with attached full-size single-line tags"}
+  {"frame":24,"label":"Sleet and freezing rain: a solid pellet versus a liquid drop with attached full-size single-line tags"},
+  {"frame": 25, "label": "Lake-effect snow: bare upwind shore, open lake and snow on the downwind town"},
+  {"frame": 26, "label": "Lake-effect snow: cold dry air waits by bare shore, cloud seed over open water"},
+  {"frame": 27, "label": "Lake-effect snow: warmed moist air rises and cools over the lake"}
 ]

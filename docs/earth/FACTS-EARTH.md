@@ -317,3 +317,40 @@ specific averaging period. Additional data would be needed for those topics.
 | Water shapes and one-line temperature tags | The first flake melts into a drop; the left drop refreezes while falling, the right remains liquid below freezing until contact. Single-line 36-pixel tags use full-width type on dark backings, joined by short touching links to the actual water contours. They follow rebound and coat spreading, becoming ice pellet and glaze at contact. B uses liquid <0°C when it fits, otherwise below 0 °C; stage 3 states that B stays liquid. Dim unbacked cold and warm band captions stay at least 20 design pixels from tag backings. Temperature tags remain entirely in the matching air band. Amber marks temperature changes. All parts are present from the opening in their initial states. |
 | Pale round pellets and continuous branch coats | Matching elevated branches are present in both columns. The first solid pellet rebounds from the left branch and the next from the ground, collecting separately like grit. Liquid spreads around the right branch as a translucent cyan sleeve with an underside bulge; the next drop adds a visible outer layer. The branch remains visible through the ice and the ground has no puddle. Coral outlines only the first coat during contact and spreading. Particle diameters, bounce heights and coat thicknesses are schematic. |
 | Calm opening, causal movement, final hold | Shared comparison timing begins at 0.6 seconds. Bounce and spreading take 1.2 seconds per arrival. The completed pellets and branch coats remain from 13.6 to 16 seconds. Sixteen seconds is teaching time, not a physical fall speed. |
+
+
+## What is lake-effect snow?
+
+### Bibliography for this page
+
+- [L-NWS] National Weather Service, lake effect snow page, undated; read 24 December 2026: //www.weather.gov/safety/winter-lake-effect-snow
+- [L-NESDIS] NOAA satellite service, NESDIS, What Is Lake Effect Snow?, undated; read 24 December 2026: //www.nesdis.noaa.gov/about/k-12-education/ice-snow/what-lake-effect-snow
+- [L-GAYLORD] NWS Gaylord, Snow. Why?, slides, 2015; read 24 December 2026: //www.weather.gov/media/apx/spotter/science2015.pdf
+- [L-DULUTH] NWS Duluth, lake effect resources, undated; read 24 December 2026. Cited by name.
+- [L-ALBANY] University at Albany, lake effect forecasting course page, undated; read 24 December 2026. Cited by name.
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| L001 | Lake-effect snow is snow a lake helps make: cold air well below freezing crosses a large, warmer, unfrozen lake. | [L-NWS], [L-NESDIS]. One side view follows a single batch from the bare upwind shore. |
+| L002 | The water warms the lowest air and adds moisture; warm is relative, and the water can be just above freezing. | [L-NWS], [L-NESDIS], [L-GAYLORD]. Muted amber expresses relative warmth, never hot water; the open lake stays dark blue. Wavy vapor marks are schematic, not visible steam. |
+| L003 | The warmed moist air is lighter than colder air above, so it rises and cools before forming cloud. | [L-GAYLORD]. Warming and moisture pickup precede all upward travel; cooling accompanies the climb and cloud growth follows. |
+| L004 | Cloud builds along the lake; wind carries cloud and snow toward the downwind shore and inland, with some snow over water. | [L-NWS], [L-NESDIS], [L-DULUTH]. Thin wisp begins partway over the lake; the thickest cloud and most snow are downwind. No cloud or snow is drawn over the bare left shore. |
+| L005 | Snow often falls in narrow bands, with air rising inside each band and sinking beside it. | [L-GAYLORD]. This side view cannot depict the plan-view pattern, so bands are explained only in prose. |
+| L006 | One town can get 2 to 3 inches of snow an hour, or more, while sunshine is a mile or two away. | [L-NWS], undated; read 24 December 2026. These are possible band snowfall rates and nearby contrasts, not a forecast or universal rate. No amount is inferred from drawing thickness. |
+| L007 | A longer trip over the water usually means more snow because air has longer to pick up heat and moisture. | [L-ALBANY], [L-GAYLORD]. The long low crossing makes pickup visible without a distance scale. |
+| L008 | Ordinary snowstorms are driven by fronts and low-pressure systems; lake warming supplies the lift here, and the two can combine. | [L-DULUTH]. No front or pressure system is drawn. Land contact is not represented as the cause of cloud or snow. |
+| L009 | When ice covers most of the lake, the supply of heat and moisture is largely cut off. | [L-NESDIS]. Mostly frozen is not a claim that partial ice stops all lake snow. The pictured lake remains open. |
+| L010 | Schematic side view, not to scale: one batch warms, gains moisture, rises, cools, joins cloud and drops snow in that order. | [L001-L004]. Sixteen seconds is teaching time. Parcel size, cloud shape, flake size and deposit thickness are independently enlarged; no measured speed, time or temperature is implied. |
+| L011 | White cover develops on town roofs and ground after snow falls from cloud. | [L-NWS], [L-NESDIS]. Bare roofs begin as retained thin edges; schematic white cover thickens only after first contact. A few falling crystals remain over the water; most are downwind. |
+| L012 | Every moving air, cloud-growth and snow path proceeds to the right. | [L-NWS], [L-DULUTH]. One wind direction keeps cause and result coherent. Repeated crystals are separated schematic marks, not a literal crystal count or band pattern. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Bare shore, open lake and town on one baseline | One side view. The left shore stays bare throughout; no cloud or snow geometry reaches it. Water is dark cool blue and unfrozen, without boiling, ice or steam cloud. |
+| Large rounded air batch with words inside | Shared Flow travel keeps the air low during heat and vapor pickup. Cold blue gains a muted amber mix; warm, moist replaces cold, dry halfway across, and cooler, moist replaces that halfway up the climb. It then enters the cloud. The cloud physically covers the batch as it merges. |
+| Five wavy marks at the water, with copies rising | Schematic vapor transfer, never flakes leaving the surface. The marks at the water stay, because the open lake keeps giving off vapor. One copy after another rises into the one moving air batch. |
+| Thin seed growing thickest downwind | The entire cloud exists initially as a small wisp, starting partway over the lake. Its contour extends along and downwind of the water; it never extends over the upwind shore. |
+| Tiny dim seed crystals becoming large separated flakes | Existing marks grow and fall only inside or below the cloud. All slant down and right. The snow depth is a visual result, without a physical depth or snowfall-rate scale. |
+| Whole picture, sequential cause and final hold | Motion starts at 0.6 seconds and continues through 13.2. Air transfer, ascent, cloud growth and snowfall occupy consecutive beats. Roof and ground cover respond to arriving snow. The finished picture holds until 16 seconds. |
