@@ -908,6 +908,7 @@
     'explain/pieces/hiring/cost-per-hire.js',
     'explain/pieces/hiring/secretary-problem.js',
     'explain/pieces/hiring/inside-outside.js',
+    'explain/pieces/hiring/hard-parts.js',
     // [aihiring pack] AI in hiring
     'explain/pieces/aihiring/_helpers.js',
     'explain/pieces/aihiring/resume-screening.js',

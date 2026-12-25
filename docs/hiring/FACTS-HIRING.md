@@ -499,3 +499,34 @@ The supplied research record records these two sources opened on 23 December 202
 | Solid blue promoted ratings and dashed teal outside ratings draw from year 0 to year 2 at 6.0-9.6 seconds, then advance together to year 3 at 9.6-12.8. | Schematic line heights only. The 11-pixel strokes occupy touching adjacent lanes at year 2 and thereafter, preserving both color and dash; the outside lane never goes above the promoted lane. The heading says that higher is better. |
 | Years 0, 1, 2, 3 share one baseline. Line names sit beside their starts. The bank and years remain in the bottom note. | No numerical rating scale, no measured slope, and no implication that every outside hire performs worse. The final picture holds from 12.8 to 16 seconds. |
 | Shared page kit and motion Comparison; Night lab palette, 44-pixel title, labels at least 36 design pixels, result 56. | Title, stage and note obey labels:false. Long single-line wording fits horizontally at its original text height. Every painted command belongs to a named part. Selecting coral adds thickness or an underline. |
+
+## Does telling applicants the hard parts of a job make them stay longer?
+
+Bibliography for this page. Scope follows the supplied research record.
+
+- [R-E11] Earnest, Allen and Landis, Personnel Psychology 64, 865-897, 2011, full text; read 25 December 2026: //doi.org/10.1111/j.1744-6570.2011.01230.x
+- [R-D84] Dean and Wanous, Journal of Applied Psychology, 1984, abstract only; read 25 December 2026. The study of 249 bank tellers.
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| R001 | Some employers show people the hard parts of a job as well as the good parts, often before they accept it. | [R-E11], definition: balanced positive and negative information about a job. Some studies gave it after hiring. The usual name is the drawing title and the search title. |
+| R002 | A 2011 paper pooled 52 studies; in the 15 samples that tracked quitting by choice, people shown both sides were slightly less likely to quit. | [R-E11], Table 1: 15 samples, 4,924 people, corrected correlation -0.07, interval -0.10 to -0.04. A correlation, never a share of people. For leaving for any reason: 48 samples, -0.04. |
+| R003 | It went with only about one part in 200 of the differences in who quit. | Our arithmetic from R002: 0.07 squared is 0.0049, about one part in 200 of the variance. |
+| R004 | In the authors' analysis, what mattered was that the employer seemed more honest, not lower hopes; that part rests on only a few studies. | [R-E11], path analysis: only perceived honesty carried a significant indirect effect. The honesty-to-quitting link came from two studies, 522 people. A statistical model, not an experiment on honesty. |
+| R005 | In a 1984 study of 249 new bank tellers, it did not change how many stayed; those who left tended to go sooner, during training. | [R-D84], abstract only: overall job survival unaffected; leavers who had been given the booklets tended to leave in the first three weeks, during training. The abstract gives no counts of leavers. |
+| R006 | Nobody has shown whether it lets the wrong people opt out: people who turned a job down could not be counted, because someone who never starts cannot quit. | [R-E11] says acceptance could not be tested as a route to lower quitting, because only people who accept can later quit. Pooled job acceptance hardly moved (0.02). |
+| R007 | The gap in quitting is drawn larger than the studies found. | The drawing shows four of ten against two of ten, a gap of 20 in 100. Our arithmetic from R002: with two equal groups the measured link is a gap of at most about 7 in 100. The label sits beside the rows on screen. |
+| R008 | Hopes shrink a little and the line marked seems honest gets thicker. | [R-E11], Table 1: starting expectations -0.12, seeing the employer as honest +0.11. Both small. Sizes on screen are schematic. |
+| R009 | The booklet pages are examples. | Good team, steady hours, busy Mondays and upset callers are invented for the drawing; no employer is shown. |
+| R010 | Two rows of ten identical people; an empty outline is someone who quit. | Schematic, not a count from any study. The order in which people leave carries no meaning. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | The good page is open and the hard page is folded at the spine; full hopes, a thin line to the employer and two full rows of ten people are already there. |
+| 0.6-3.4 seconds | The folded page opens out from the spine. Nothing on the good page changes. |
+| 3.4-6.2 seconds | One shared mover travels from the new page to the reader (1.2 seconds); then the hopes circle shrinks inside its old outline. |
+| 6.2-8.6 seconds | The line marked seems honest thickens from 4 to 16 pixels and stays amber. |
+| 8.6-12.8 seconds | People leave in steps of 1.05 seconds. The solid figure lifts away and an outline stays. The result caption appears only when the last person has left. |
+| 12.8-16 seconds | The finished picture holds. Text is at least 36 design pixels tall; long lines fit horizontally. Title, stage and note obey labels:false; the label about the gap stays. |
