@@ -53,7 +53,7 @@
       H.stage(c,o,o.clock<2.6?'1. Water probably sets off a nerve':
         o.clock<4.8?'2. The nerve sends a signal':
         o.clock<7.4?'3. The blood vessel tightens':
-        o.clock<10?'4. The pulp loses fluid':
+        o.clock<10?'4. The soft tissue loses fluid':
         o.clock<13?'5. The skin folds':'Less fluid inside, so the skin folds.');
       H.part(c,o,'water','region',hot=>{
         K.box(c,{x:32,y:166,w:1216,h:490,radius:12,fill:hot||WATER,stroke:null});
