@@ -69,6 +69,9 @@
     ctx => EX.chemRust.draw(ctx, full, { p: 1, t: 0, labels: true }),
     ctx => EX.chemRust.draw(ctx, full, { p: 0, t: 0, labels: true }),
     ctx => EX.chemRust.draw(ctx, full, { p: 0.5, t: 0, labels: true }),
+    ctx => EX.chemGlowStick.draw(ctx, full, { p: 1, t: 0, labels: true }),
+    ctx => EX.chemGlowStick.draw(ctx, full, { p: 0, t: 0, labels: true }),
+    ctx => EX.chemGlowStick.draw(ctx, full, { p: 0.5, t: 0, labels: true }),
   ];
   window.SCENE = {
     explain: true, fps: 24, duration: frames.length / 24,

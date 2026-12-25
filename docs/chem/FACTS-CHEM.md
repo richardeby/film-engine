@@ -507,3 +507,41 @@ All sources below were opened on 21 December 2026.
 | Amber marks the current mechanism; coral marks only the rust patch and its name. | Brown is a palette mixture, not a measured shade. Water and air differ in fill and a clear boundary; the electron journey stays below that boundary inside metal. |
 | Not to scale; salt makes water conduct and speeds rusting. | The one-line bottom note is centred at y 694, below the 130-pixel plate spanning y 530-660. It says Not to scale. Salt helps the water carry charge, so iron rusts faster. Its shorter equivalent says Not to scale. Salt water carries charge, so iron rusts faster. Exceptionally wide fonts use Not to scale. Salt water speeds rusting. All use 36 pixels. No physical rusting time, humidity, voltage, volume factor or rate is shown. |
 | Sixteen seconds, followed by a still final result from 13.4 seconds. | Playback is teaching order, not physical time. The final frame retains the drop, bare pit, a single large porous patch and clear outer rim. Ion carriers and their labels are absorbed; rust alone names the product at 40 pixels on a short leader ending inside the upper flake. labels:false hides only title, stage and note. |
+
+
+## How do glow sticks work?
+
+### Bibliography for this page
+
+The supplied research record reports these sources opened on 24 December 2026.
+
+- [G-CI] Ciscato and colleagues, ARKIVOC 2012 (iii), pages 391-430, 2012; read 24 December 2026: //dx.doi.org/10.3998/ark.5550190.0013.328
+- [G-PA] US patent 3,576,987, filed 1968, issued 1971; read 24 December 2026: //patents.google.com/patent/US3576987A/en
+- [G-UW] University of Washington Chemistry, Kinetics of Light Sticks, undated; read 24 December 2026: //chem.washington.edu/lecture-demos/kinetics-light-sticks
+- [G-PU] Purdue University Chemistry, demonstration 5.8, undated; read 24 December 2026, observations only: //chemed.chem.purdue.edu/genchem/demosheets/5.8.html
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| G001 | A glow stick keeps two liquids apart, one inside a thin breakable tube, often glass, inside a bendy plastic tube containing the other. | G-PA describes the flexible outer tube and rigid inner container, such as glass. Two tubes hold two liquids; dye is dissolved in one liquid. |
+| G002 | Bending breaks the inner tube while the outer plastic stays whole, allowing the liquids to mix. Nothing glows until they meet. | G-PA construction and bending description; G-UW reaction. The cut-away outer sleeve bends continuously; only the inner glass gains broken edges. |
+| G003 | In the design drawn here, hydrogen peroxide is in the glass; oxalate ester and dye are together in the outer liquid. | G-UW. G-PA gives an arrangement with the liquids the other way around. The page describes one design, without claiming a universal arrangement. |
+| G004 | Peroxide and oxalate ester react and make a short-lived high-energy substance. | G-CI and G-UW. Large labelled reactant tokens meet, then merge into one plain token with an amber energy edge; no flash or light comes from their meeting. |
+| G005 | The high-energy substance passes energy to the dye. | G-CI. A retained amber edge travels from the new product to the dye; the source turns dull. This is a teaching symbol for energy exchange, not a moving shell or a literal substance structure. |
+| G006 | The dye gives off light and sets its color. | G-CI discusses the dye's excited state and fluorescence. Only the dye lights and emits rays in the close-up, after the amber energy edge has arrived. Teal light is a shared palette convention. |
+| G007 | The glow fades as ingredients are used up. | G-CI and the rate explanation in G-UW. Text only: the finished stick holds its glow through the end of playback instead of showing exhaustion. |
+| G008 | In a classroom demonstration the stick in ice water was faintest but lasted longest. Cold slows the reaction; it does not recharge the stick. | G-PU supplies the observation only; G-UW supplies the collision-energy rate explanation. No measured lifetime or universal temperature multiplier is claimed. Recharging does not follow from slowing consumption. |
+| G009 | In 2012 the exact high-energy substance structure was still not known, although chemists had a likely candidate. | G-CI conclusions. The dated statement does not claim a present-day resolution. All depicted shapes are plain word tokens, not molecular structures. |
+| G010 | The dye appears to give up an electron and get one back during the energy handover. | G-CI. Text qualifies the mechanism with seems; the drawing simplifies electron exchange to one travelling amber energy edge. |
+| G011 | A real stick has a huge number of reactions; the close-up shows one. Light spreads along the mixed liquid. | G-CI reaction and G-PA liquid mixing. One event stands for many. The spreading fill is schematic mixing and emission, not a measured light front or an optical wave travelling along the stick. |
+| G012 | The picture is schematic and not to scale; only the inner container breaks and light leaves the dye rather than burning material. | G-PA, G-CI and G-UW. Geometry, token counts, liquid colors, energy edges and the sixteen-second teaching clock are conventions. No flame, spark, heat symbol or molecular structure is depicted. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| A calm, unlit stick fills the opening, with plastic and thin glass labels beside their tubes. | The outer liquid is dull grey-teal; inner peroxide liquid is muted pale blue. Neither liquid is light teal. The whole plastic sleeve bends as the inner glass splits near the middle. |
+| One direct shared Zoom goes into the crack and returns to the same bent stick. | Both liquids and the peroxide, ester and dye tokens fill the close-up from its first full frame. They exist inside the opening device; zoom exposes them. No extra tube or separate dye liquid is introduced. |
+| The peroxide carrier is 280 by 160 pixels, ester is 200 by 160, and dye is 180 across; words are 36 pixels. | Plain silhouettes distinguish the reacting pair from the round dye. Two touching bodies merge into one 340 by 180 product, marked used up once its energy has left; no atom, bond, ratio or proven intermediate shape is claimed. Transient reactant, product and energy ink is unowned and is not advertised as a permanent selectable part. |
+| Blue liquid carries peroxide to a waiting ester; then the pair merge, then an amber edge reaches dye, then teal light leaves dye. | Fluid motion and its carried token are one mixing event. The amber edge is energy, never light. During transfer the source is dull and unlabelled, then reads used up; the amber edge uncoils above the token words and closes around dye. Dye emission alone creates radial light rays. |
+| The first light teal is drawn only after 8.6 seconds, after the complete amber edge reaches dye at 8.6. | The close-up freezes during the camera return. Only the middle of the outside stick is lit at 10.4-11.0; the filled liquid spreads both ways at 11.0-13.2, then holds through 16.0. No light is drawn before mixing or by the reactant meeting. |
+| Title at the upper left, one current amber stage line, and a one-line schematic note. | Shared annotations alone hide with labels:false. Depicted token words remain. Exceptionally wide font metrics shorten the bottom note to Schematic. Tokens, not real molecules. at the same 36-pixel size. All other colors derive from the shared palette. |
