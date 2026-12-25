@@ -14,7 +14,12 @@
       c.translate(x,y);c.scale(Math.min(1,width/c.measureText(name).width),1);
       H.text(c,name,0,0,extra);c.restore();
     };
-    const words=(id,name,x,y,extra={},width=1152)=>part(id,'label',hot=>fit(ctx,name,x,y,width,{...extra,color:hot||extra.color||C.text}));
+    const words=(id,name,x,y,extra={},width=1152)=>part(id,'label',hot=>{
+      fit(ctx,name,x,y,width,{...extra,color:hot||extra.color||C.text});
+      // Coral is also the highlight color, so a selected coral label gains an underline.
+      if(hot&&extra.color===C.coral){ctx.save();ctx.font=F.font(36,500);const w=Math.min(width,ctx.measureText(name).width);ctx.restore();
+        K.path(ctx,{points:[[x,y+9],[x+w,y+9]],stroke:hot,width:5});}
+    });
     H.title(ctx,o,'Realistic job preview');
     if(o.labels)words('stage',t<3.4?'1. The booklet adds the hard parts':t<6.2?'2. Hopes shrink a little':
       t<8.6?'3. The employer seems more honest':t<12.8?'4. Later, some people quit':'4. Slightly fewer quit with both sides shown',64,124,{color:C.amber});
