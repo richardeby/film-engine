@@ -240,3 +240,38 @@ The sources listed here were opened on 21 December 2026. Undated items are ident
 | The readout is fixed at 9-10x; only its emphasis changes when the first blue spray starts. | Amber identifies that mechanism. Red is a semantic light color, not an extra warning. The 9-10x result is about scattering at 400 nm versus 700 nm, not a universal blue/red factor. |
 | Four blue sky arrows travel one at a time from 8.8 to 13.2 seconds, starting beneath four dim dots spread from near the sun through the patch and high center-right to beyond the viewer on sunlight rays. | Each journey takes 1.1 seconds. The sky tint deepens only when a journey finishes. Each growing arrow reaches the eye from a different part of the sky before the next starts; sunlight passes above the head. Light in reality is continuous. |
 | Labels stay beside the object they name, with short attachments where needed. | Red and blue labels sit at the left ends of their own stripes. The molecular group name sits below the row with a short leader touching the nearest dot. The air label sits outside the patch at its upper-left corner. The bottom schematic note uses two lines so its type stays at least 36 pixels. The completed outside state holds from 13.2 to 16 seconds. |
+
+
+## How does the Doppler effect work?
+
+### Bibliography for this page
+
+The two sections below were opened on 24 December 2026 for the supplied research. Section dates were not stated in that material. Drawing counts and pixel spacings are our own arithmetic, not measured sound data.
+
+- [D-UP] OpenStax, University Physics Volume 1, section 17.7, The Doppler Effect; section date not stated; read 24 December 2026: //openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect
+- [D-CP] OpenStax, College Physics 2e, section 17.4, Doppler Effect and Sonic Booms; section date not stated; read 24 December 2026: //openstax.org/books/college-physics-2e/pages/17-4-doppler-effect-and-sonic-booms
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| D001 | A steady siren sends squeezes of air, called sound waves, at a steady rate; each spreads outward. | D-CP, D-UP. A circle is a two-dimensional section of a spherical compression front. The bottom note defines every arc as one squeeze of air. |
+| D002 | Each circle stays centered on the spot where it was made. | D-UP, D-CP. Its emission position is fixed in still air, including after the source has moved. Circles never slide with the van. |
+| D003 | A parked siren has evenly spaced circles and the same arrival rate on both sides. | D-UP, D-CP. Both listeners are still, with equal ear-to-source distances in the top lane. |
+| D004 | A moving siren starts each new circle farther along; the fronts are closer ahead and farther apart behind. | D-UP, D-CP. Uniform subsonic motion; circles are nested and never touch or cross. The van remains between both listeners throughout the count. |
+| D005 | All sound fronts travel at the same speed through the air. | D-UP, D-CP. Still air is assumed. Both lanes use the identical radius-per-second equation, stroke width and brightness. Higher pitch is never shown as a thicker or brighter wave. |
+| D006 | More waves arriving each second mean higher pitch ahead; fewer mean lower pitch behind. | D-UP, D-CP. The two stationary listeners compare arrival counts over equal time windows. Frequency is waves per second, written Hz. Moving listeners are outside this picture. |
+| D007 | Textbook example: a 150 Hz train horn at 35 meters per second is heard as 167 Hz coming and 136 Hz going. | D-UP, D-CP, opened 24 December 2026. The textbook assumes sound speed 340 meters per second; 150 times 340 divided by 305 is about 167.2, and divided by 375 is 136.0. These are rounded example values, not the drawing's counts or a historical attribution. |
+| D008 | The siren itself never changes its note because of this motion. | D-UP, D-CP. This explanation assumes a steady emitted note rather than a real siren deliberately changing its sound. |
+| D009 | At steady speed, pitch does not keep rising as the siren gets closer; loudness does. Pitch is highest far off on a nearly direct approach, then slides down as it passes. | D-UP supplies the directional Doppler relation and passing-source change; the supplied research distinguishes rising loudness from pitch in the usual unobstructed passing-siren example. The drawing isolates ahead and behind and does not depict a pass or claim every real acoustic environment has the same loudness curve. |
+| D010 | The drawing exaggerates the siren's speed to one third of the speed of its waves, far faster than any fire engine. | Drawing choice identified in the supplied research, using the D-UP and D-CP relation. The depicted words moving, speed exaggerated stay visible with labels off. The exact ratio is stated in the page text and reader note; playback seconds and pixels are schematic. |
+| D011 | The top listeners count 4 and 4; bottom left counts 3 and bottom right counts 6 over equal 5.8-second windows. | Our own arithmetic, not measurements. Period 1.45 seconds with half-period emission phase, wave speed 102/1.45 pixels per second. Parked source x=640; moving source x=538 plus wave speed times elapsed/3, ending at x=674. Ears x=130 and x=1150. Crossings are emitted time plus ear-to-emission distance divided by wave speed. Parked spacing 102 pixels, ahead 68, behind 136. Counts come from those same drawn circles at their exact ear intersections; no interpolated counts. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| Both complete lanes, vans, listeners, wave fields, settings and zero counters exist in the opening. | The sources have emitted for long enough to fill both panels already. Recurrent fronts originate beneath each van's roof light; individual fronts and arrival glows are not advertised parts. Both retained wave fields have persistent geometry. |
+| Shared Comparison uses two copies of the same lane painter and one clock, differing only in source motion. | The requested sequential windows are 0.6-6.4 seconds parked and 6.7-12.5 seconds moving. Before each window its lane is frozen at the start; after it, at the end. Every radius grows linearly at the same speed while its lane runs. Shared arrivals mark analytic ear intersections. |
+| The drawing is a schematic with exaggerated speed, not a real vehicle measurement. | Equal panel sizes, identical vans and listeners, fixed ear positions and one common count scale keep the comparison aligned. The moving lane's short arrow points right. Every label has an opaque local backing clear of its source and ear; waves are clipped behind these backings. |
+| Amber identifies the wave mechanism; the completed right-hand 6 is the sole coral emphasis. | All fronts retain identical line widths and brightness. Counters use 60-pixel type; words use at least 36, title 44. A selected counter gains an underline, including the coral 6. |
+| Pitch words and the hold stage change together at 12.5 seconds. | Both pitch words remain pitch ? during the count, then lower pitch on the left and higher pitch on the right. The last actual crossings occur earlier inside the window. No source, front, glow or counter moves during the 12.5-16-second hold. |
+| The note says Each arc is one squeeze of air, spreading out. | Title, stage and note are annotations; labels off hides only those. Settings, exaggeration wording, counts and pitch words remain depicted content. Only wave counts change numerically during playback, and every value is true at that instant. |
