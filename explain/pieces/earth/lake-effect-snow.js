@@ -4,8 +4,8 @@
 (function(){
   'use strict';
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
-  // Cloud outline from a row of round heads over a flat base; the wisp is the
-  // same outline flattened, so one grows into the other point by point.
+  // Cloud outline from a row of round heads over a flat base. The air batch's
+  // capsule uses the same points in the same order, so it grows into the cloud.
   const HEADS=[[662,270,30],[716,252,43],[786,237,56],[870,217,69],[965,207,78],
     [1058,211,75],[1143,228,63],[1204,250,46]];
   const CLOUD=(()=>{
@@ -19,7 +19,15 @@
     }
     return [...top,...base.slice(1,-1).reverse()];
   })();
-  const WISP=CLOUD.map(([x,y])=>[660+(x-660)*.86,258+(y-258)*.16]);
+  const capsule=(cx,cy,w,h)=>{
+    const top=[],base=[],n=120,r=h/2;
+    for(let i=0;i<=n;i++){
+      const x=-w/2+w*(1-Math.cos(Math.PI*i/n))/2,over=Math.max(0,Math.abs(x)-(w/2-r));
+      const d=Math.sqrt(Math.max(0,r*r-over*over));
+      top.push([cx+x,cy-d]);base.push([cx+x,cy+d]);
+    }
+    return [...top,...base.slice(1,-1).reverse()];
+  };
   const HOUSES=[902,1028,1154];
   // from x in the cloud, to x,y, arrival time. Landed flakes settle into the white cover.
   const SNOW=[
@@ -43,12 +51,11 @@
     ctx.restore();
     const pos=s=>s<2.4?M.moverPoint([[startX,372],[340,372]],F.seg(s,.6,2.4)):
       s<6?M.moverPoint([[340,372],[606,372]],F.seg(s,2.4,6)):
-      s<8.2?M.moverPoint([[606,372],[764,308]],F.seg(s,6,8.2)):
-      M.moverPoint([[764,308],[1000,222]],F.seg(s,8.2,10.2));
+      M.moverPoint([[606,372],[790,290]],F.seg(s,6,8.2));
     H.title(ctx,o,'Lake-effect snow');
-    H.stage(ctx,o,t<2.4?'1. Cold, dry air blows out':t<6?'2. The lake warms and wets it':
+    H.stage(ctx,o,t<2.4?'1. Cold, dry air heads over the lake':t<6?'2. The lake warms and wets it':
       t<8.2?'3. Warmed air rises and cools':t<10.2?'4. It turns into cloud':
-      t<13.2?'5. Snow falls downwind':'The lake makes the snow.');
+      t<13.2?'5. Snow falls downwind':'The lake helps make the snow.');
     H.part(ctx,o,'bare-shore','land',hot=>{
       K.path(ctx,{points:[[0,535],[194,535],[220,540],[220,660],[0,660]],closed:true,
         fill:hot||H.mix(C.navy,C.amber,.16),stroke:null});
@@ -82,19 +89,19 @@
       const to=pos(land),[a,b]=M.moverPoint([[x,534],[to[0]+(i-2)*22,to[1]+17]],F.seg(t,go,land));
       curl(a,b,H.mix(C.blueLt,C.amber,.35));
     }));
-    // This is transient air in flight. Cloud physically covers it at the merge;
-    // it is never offered as a lasting selectable part or faded away.
-    M.mover(ctx,t,{start:0,end:10.2,echoes:0,color:H.mix(H.mix(C.navy,C.blueLt,.66),
+    // One body all the way: the traveling batch, then the cloud it grows into.
+    if(t<8.2)M.mover(ctx,t,{start:0,end:8.2,echoes:0,color:H.mix(H.mix(C.navy,C.blueLt,.66),
       H.mix(C.blueLt,C.amber,.32),warm*(1-cool)),outline:C.blueLt,
       sample:s=>({point:pos(s),label:s<4.2?'cold, dry':s<7.2?'warm, moist':'cooler, moist',width:pw,height:110})});
     H.part(ctx,o,'cloud','cloud',hot=>{
-      M.morph(ctx,F.sample(WISP,true,8),F.sample(CLOUD,true,8),cloud,{ease:'linear',samples:128,
-        fillA:hot||H.mix(C.navy,C.blueLt,.32),fillB:hot||H.mix(C.navy,C.blueLt,.62),
-        strokeA:hot||H.mix(C.navy,C.blueLt,.4),strokeB:hot||C.blueLt,width:1.5});
+      if(t<8.2){if(hot)K.path(ctx,{points:capsule(...pos(t),pw,110),closed:true,stroke:hot,width:7});return;}
+      M.morph(ctx,F.sample(capsule(...pos(8.2),pw,110),true,8),F.sample(CLOUD,true,8),cloud,{ease:'linear',samples:128,
+        fillA:hot||H.mix(C.navy,C.blueLt,.66),fillB:hot||H.mix(C.navy,C.blueLt,.62),
+        strokeA:hot||C.blueLt,strokeB:hot||C.blueLt,width:2});
     });
-    // Each retained crystal begins as a tiny dim cloud seed. Every drift has
+    // Crystals start tiny inside the finished cloud. Every drift has
     // positive x; none originates at the lake surface or the upwind shore.
-    SNOW.forEach(([ax,bx,by,end],i)=>H.part(ctx,o,'snowflake-'+(i+1),'snow',hot=>{
+    if(t>=10.2)SNOW.forEach(([ax,bx,by,end],i)=>H.part(ctx,o,'snowflake-'+(i+1),'snow',hot=>{
       const q=F.seg(t,10.2,end),[x,y]=M.moverPoint([[ax,256],[bx,by]],q);
       const r=1.2+12.8*F.seg(t,10.2,10.65)-(by>400&&by!==436?8*F.seg(t,end-.3,end):0),tone=hot||H.mix(C.blue,C.text,F.seg(t,10.2,10.65));
       for(const a of [0,Math.PI/3,2*Math.PI/3])
