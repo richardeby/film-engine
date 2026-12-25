@@ -358,3 +358,31 @@ they are not anatomical measurements. Hair length stays fixed, bumps occur only
 at hair bases, and the left-to-right order is teaching sequence rather than
 signals travelling between follicles. Raised fur's insulation applies to furry
 animals. No other muscle piece or private page or motion helper is used.
+
+
+## 10. Why do fingers wrinkle in water?
+
+`EXPLAIN.muscleFingerWrinkle.draw(ctx, V, {p:1, labels:true})` supplies a
+16-second Transformation with the shared page kit, transformation and mover.
+The single large side cutaway keeps its bone, nail, upper contour and bounding
+dimensions. Only four valleys in the lower pad sink inward between fixed ridges.
+
+At 0.6-2.6 seconds one drop crosses a short pore beside the nerve ending, with
+probably through a sweat pore always visible. A signal follows the nerve at 2.6-4.8; the vessel
+narrows at 4.8-7.4; seven separate fluid spaces shrink at 7.4-10, keeping their
+centers and reaching half their original area. Skin and its adjoining pulp edge
+fold at 10-13; the result holds to 16. Fluid has no depicted destination.
+All dimensions, counts and time intervals are schematic.
+
+Parts: `water`, `fingertip`, `upper-edge`, `bone`, `nail`, `blood-vessel`,
+`nerve`, `fluid-1` through `fluid-7`, `pad-skin`, `fold-1` through `fold-4`,
+`sweat-pore`, `water-drop`, `probably`, `bone-name`, `nail-name`, `nerve-name`, `vessel-name`,
+`fluid-name`, `skin-name`, `skin-link`, and shared `title`, `stage`, `note`.
+The signal is unowned transient ink and is not offered as a named part.
+Every named part exists in the opening picture. Coral fold edges thicken
+when selected. Depicted names and probably remain with annotations hidden.
+
+Showcase frames 19, 20 and 21 are p=1, p=0 and p=0.5. A film can seek the
+same native draw call at any view, use `phase` to set its normalized clock,
+or isolate and transform the named parts. No other piece or pack helper is
+called. The uncertain pore trigger stays qualified in a reused scene too.

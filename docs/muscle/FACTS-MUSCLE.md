@@ -280,3 +280,44 @@ All sources below were opened on 21 December 2026.
 | The attached muscle shortens and thickens, the follicle and fixed-length hair turn upright, and skin rises at its base in the same beat. | One mechanical assembly explains the pull; a broad coral mound makes the local lift readable. Amber marks contraction; coral marks only raised skin. No hair grows. |
 | The camera returns to the same hair in the row, then one wave lifts the other hairs and their own bumps. | The shown hair is already raised on return. Neighbouring starts are staggered; the travelling wave does not mean follicles transmit signals to one another. |
 | Sixteen seconds with a calm final hold at 13-16 seconds. | Time is compressed for teaching. Shared title, stage and bottom note obey labels:false; depicted names remain visible. The finished picture is the arm with upright hairs and bumps at their bases. |
+
+
+## Why do fingers wrinkle in water?
+
+### Bibliography for this page
+
+Source dates and reading scope below come from the fact sheet checked 24 December 2026.
+
+- [W-WS04] Wilder-Smith, Clinical Autonomic Research, 2004, abstract only; read 24 December 2026: //doi.org/10.1007/s10286-004-0172-4
+- [W-WC03] Wilder-Smith and Chow, Microvascular Research, 2003, abstract only; read 24 December 2026: //doi.org/10.1016/S0026-2862(03)00020-7
+- [W-H07] Hsieh and colleagues, J Surg Res, 2007, abstract only; read 24 December 2026: //doi.org/10.1016/j.jss.2006.07.042
+- [W-U19] Ultrasound study of fingertips and toe tips, Scientific Reports, 2019, full text; read 24 December 2026: //www.ncbi.nlm.nih.gov/pmc/articles/PMC6367415/
+- [W-D21] Davis, PLoS ONE, 2021, full text; read 24 December 2026.
+- [W-H14] Haseleu and colleagues, PLoS ONE, 2014, full text; read 24 December 2026.
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| W001 | Automatic sympathetic nerves signal the fingertip blood vessels to tighten; this is the same nerve system behind goosebumps. | W-WS04; the fact sheet's mechanism. The drawing uses one nerve and one vessel to stand for many. |
+| W002 | Water probably seeps through sweat pores and disturbs the salt balance near nerve endings. | W-WS04, abstract only. Proposed trigger, not proven; probably through a sweat pore stays beside the pore with labels on or off. |
+| W003 | Vessel tightening reduces blood flow; the soft pulp loses fluid, then the skin folds. | W-WC03 and W-U19; the fact sheet's causal synthesis. Nerve, vessel, fluid, skin appear in that order. |
+| W004 | A small 2019 ultrasound study found that fluid-filled spaces in fingertips and toe tips shrank by about half after soaking. | W-U19. No clear change in total area; the authors do not establish where the fluid goes. Spaces shrink in place and never empty into the vessel. |
+| W005 | Folds form on the hairless pad side. | W-WS04 and W-H14 as summarized in the fact sheet. The nail, bone and upper contour stay fixed. |
+| W006 | In a 2007 study, 14 fingers that had been cut off and reattached, with poor nerve supply, stayed smooth after 30 minutes in warm water. | W-H07, abstract only. The fact sheet states this finding; it is a clue to nerve involvement. |
+| W007 | In a 2003 study of 25 volunteers, a cream that narrows blood vessels caused nearly the same wrinkling as water did. | W-WC03, abstract only. Nearly the same is retained; the finding is not an exact equality. |
+| W008 | It is not just skin soaking up water, although the outer skin does absorb some. | The fact sheet's myth distinction. W-WS04 supports the nerve mechanism; no additional finding is assigned to that abstract. No swelling skin is drawn. |
+| W009 | Wrinkles may help grip wet things, but studies disagree. | W-D21 found a grip-force benefit; W-H14 found no handling benefit. Grip is prose only; no settled function is asserted. |
+| W010 | The fingertip keeps its overall size while fluid spaces shrink and the pad dips between fixed ridges. | W-U19 found no clear total-area change. Equal outer boxes are a schematic constraint, not proof of identical biological outlines. Four inward valleys replace a smooth pad; ridges stay on its original contour. |
+| W011 | One fingertip cut open from the side contains a bone, nail, vessel, nerve, fluid spaces and pad skin. | Schematic placement, counts, colors and sizes are teaching choices. All internal structures stay within the finger; the pale ovals denote fluid spaces, not cells or measured anatomy. |
+| W012 | Water reaches a nerve ending, a signal reaches the vessel, the vessel narrows, fluid spaces shrink, then the skin folds. | W002-W005. A single retained drawing through the shared transformation; the final picture holds at 13-16 seconds. Sizes and timing are simplified. |
+| W013 | Real wrinkling takes minutes; its trigger is less certain than the later mechanism. | The fact sheet's short answer and confidence limits, W-WS04 and W-U19. Sixteen seconds is teaching time, not a measured rate. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| A level fingertip fills the water field, with nail above and pad below. | A side cutaway. Bone, nail, upper outline and outer bounding dimensions remain fixed. The pad folds inward, without swelling. |
+| A small drop crosses one short sweat pore beside a nerve branch; probably remains visible. | The proposed first link stays qualified even with annotations hidden. There is no inflow arrow and no bulk water filling the finger. |
+| A signal follows the nerve before the muted rose vessel narrows. | Amber marks the active step. Signal distance and vessel thickness are schematic. No blood-flow count is shown. |
+| Seven separate pale-blue spaces shrink about half in area, each around its own fixed center. | Counts and dimensions are schematic; the area relationship illustrates W004. No route for departing fluid is implied. |
+| Four broad pad valleys form after fluid loss; their edges turn coral. | Coral singles out the result; selected edges also thicken. The adjacent pulp edge moves with the skin band. The back and nail remain smooth. |
+| The whole calm picture exists at the first frame. | Only one causal assembly moves per beat. Depicted names and probably stay with annotations hidden; title, stage and note obey the shared annotation setting. |
