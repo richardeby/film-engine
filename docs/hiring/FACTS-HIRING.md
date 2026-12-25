@@ -500,7 +500,7 @@ The supplied research record records these two sources opened on 23 December 202
 | Years 0, 1, 2, 3 share one baseline. Line names sit beside their starts. The bank and years remain in the bottom note. | No numerical rating scale, no measured slope, and no implication that every outside hire performs worse. The final picture holds from 12.8 to 16 seconds. |
 | Shared page kit and motion Comparison; Night lab palette, 44-pixel title, labels at least 36 design pixels, result 56. | Title, stage and note obey labels:false. Long single-line wording fits horizontally at its original text height. Every painted command belongs to a named part. Selecting coral adds thickness or an underline. |
 
-## Does telling applicants the hard parts of a job make them stay longer?
+## What is a realistic job preview?
 
 Bibliography for this page. Scope follows the supplied research record.
 
@@ -509,7 +509,7 @@ Bibliography for this page. Scope follows the supplied research record.
 
 | No. | On screen / claim | Basis / simplification |
 |---|---|---|
-| R001 | Some employers show people the hard parts of a job as well as the good parts, often before they accept it. | [R-E11], definition: balanced positive and negative information about a job. Some studies gave it after hiring. The usual name is the drawing title and the search title. |
+| R001 | A realistic job preview shows people the hard parts of a job as well as the good parts, often before they accept it. | [R-E11], definition: balanced positive and negative information about a job. Some studies gave it after hiring. |
 | R002 | A 2011 paper pooled 52 studies; in the 15 samples that tracked quitting by choice, people shown both sides were slightly less likely to quit. | [R-E11], Table 1: 15 samples, 4,924 people, corrected correlation -0.07, interval -0.10 to -0.04. A correlation, never a share of people. For leaving for any reason: 48 samples, -0.04. |
 | R003 | It went with only about one part in 200 of the differences in who quit. | Our arithmetic from R002: 0.07 squared is 0.0049, about one part in 200 of the variance. |
 | R004 | In the authors' statistical analysis, a better explanation than lower hopes was that the employer seemed more honest; that part rests on only a few studies. | [R-E11], path analysis: only perceived honesty carried a significant indirect effect. The honesty-to-quitting link came from two studies, 522 people. A statistical model, not an experiment on honesty. |
