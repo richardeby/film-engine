@@ -425,3 +425,36 @@ The supplied research record reports these source contents read on 23 December 2
 | A divider separates the workplace example from 40 small people in two rows of 20. Thirty-four brighten sequentially at 8.6-13.2 seconds. | Exactly 40 distinct people; six remain dim. This separate strip represents the 2003 interview sample. Gradual coloring is a counting aid, not an order of observations or a model of social spread. |
 | The large count stays ? until 13.2 seconds, then becomes 34 of 40 with at least once always beside it. | No intermediate false counts. All 34 highlighted people remain visible; the last 2.8 seconds hold the finished answer. No laboratory seconds, percent bar or duplicated result is drawn. |
 | Shared page glue, shared Flow components, named lasting figures and furniture; the two travelling notes are unowned. | FLAT Night lab colors, 44-pixel title, 36-pixel words and a 64-pixel count. Title, current stage and bottom annotation hide with labels:false. Wider font metrics expand notes and the thought; long annotations shorten while preserving the example and separate study. |
+
+
+## Do groups come up with more ideas than people working alone?
+
+### Bibliography for this page
+
+The supplied research record reports the following source contents read on 25 December 2026. No additional source was opened for this page.
+
+- [G-DS87] Diehl and Stroebe, Journal of Personality and Social Psychology 53(3), 497-509, 1987; Experiments 1 and 4 and discussion read 25 December 2026: //www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarthemenfelderdersozialpsychologie/08_diehl_stoebe_productivityloss-brainstorming_jpsp1987.pdf
+- [G-MJS91] Mullen, Johnson and Salas, Basic and Applied Social Psychology 12(1), 3-23, 1991; abstract, tables and part of the discussion read 25 December 2026: //doi.org/10.1207/s15324834basp1201_1
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| G001 | Usually groups produce fewer different ideas than the same number of people alone, with separate lists combined and repeats removed. | [G-DS87], Experiment 4; [G-MJS91], pooled findings. This is about producing ideas, not all forms of group work. |
+| G002 | In a 1987 experiment, psychology students had the same 15 minutes to answer a set question, in groups of four or alone. Researchers combined four individual lists and removed repeats. | [G-DS87], Experiment 4 method and Table 5. Both sides always contain four identical neutral figures. |
+| G003 | Groups averaged about 56 different ideas; 106 different ideas, four lists combined, was the average for four people working alone. | [G-DS87], Table 5: group mean 55.67, combined individual mean 106.00. The first is rounded for the drawing and prose; both are averages after repeats were removed. The combined total never means one person's list. |
+| G004 | There were only three groups of four in each condition. | [G-DS87], Experiment 4 method: 60 students, five conditions, hence three groups of four per condition. These means are not precise estimates for other groups. The two conditions depicted use the same group size. |
+| G005 | One reason is waiting: only one person can talk at a time in a group; alone, nobody has to wait for another speaker. | [G-DS87], Experiment 4 and discussion. One shared opening versus four separate openings is schematic, not experimental equipment or a claim that waiting is the only cause. |
+| G006 | In separate rooms, four people required to wait averaged about 46 ideas; four allowed to talk at any time averaged about 103. | [G-DS87], Table 5: 45.67 and 102.67, respectively. Neither condition could hear the others, holding that feature constant. These two results stay in prose; no third total or turn-taking apparatus is drawn. |
+| G007 | People said they had enough time; exactly how waiting reduces idea output is not clear. | [G-DS87], discussion. The drawing does not show ideas being forgotten, vanishing, a clock, reduced effort, shyness or boredom. |
+| G008 | A 1991 paper pooling earlier studies also found fewer ideas from groups, but gave more weight to social causes than waiting. | [G-MJS91], abstract, tables and discussion. The relative importance of causes is disputed. No additional magnitude or claim about an unopened reply is made. |
+| G009 | These studies mostly count ideas; they do not establish how well groups select or carry out an idea. The drawing is schematic. | [G-DS87], [G-MJS91], scope and limits in the supplied research record. Moving cards illustrate a pattern only; they never accumulate to the measured totals. Both sides represent the same 15 minutes. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Four identical neutral head-and-shoulder figures on each side, each with a ready card; one shared table versus thin room partitions. | The whole setup is present at zero. The left wall has one opening and the right wall has one per person. The fourth group member stays ready while three example ideas pass; nobody is depicted as trying less. |
+| Three group cards travel separately at 0.6-1.8, 1.8-3.0 and 3.0-4.2 seconds. Four alone cards travel together at 4.2-5.4, 5.4-6.6 and 6.6-7.8. | Shared Flow mover and moverPoint. The simultaneous right-side cards are the essential contrast: separate people need not wait for a shared opening. Times and card counts are illustrative, with no running numerical count. |
+| Each outlined shelf place exists at zero and is filled by its arriving card; three group cards and twelve alone cards remain separate. | Ready cards stay in front of all eight figures. Cards shrink toward the shelf to keep every arrival visible. Shelf outlines and fills are lasting named parts; travelling cards and their two short ink lines are unowned transient ink. |
+| Equal empty 1060-pixel outlines start at x 64. At 7.8-10.2 seconds the upper fill reaches 560 pixels; at 10.2-13.0 the lower reaches 1060 pixels. | Both encode the rounded means on one zero-based scale of 10 pixels per idea. The extra 500 pixels are coral. Each 56-pixel total stays ? until its bar finishes, then changes directly to its true value. No false intermediate value appears. |
+| The lower bar is named alone: different ideas, four lists combined; the large 106 sits over its right end, directly below that qualifier. | With wider font metrics, only the redundant alone: prefix is omitted; the complete qualifier remains at 36 pixels and the right-side panel still says four working alone. The final stage omits the duplicated total so it stays with its full qualifier at the bar. |
+| The finished picture holds at 13.0-16.0 seconds. The bottom note says 1987 student study: three groups of four in each. | Shared page glue, Night lab colors, 44-pixel title, 36-pixel names and 56-pixel totals. No background is painted. Wider metrics shorten the bottom note to 1987 students: three groups per side. Title, stage and bottom note hide with labels:false; figures, result labels and totals remain. Playback illustrates the mechanism, not a measured sequence within the experiment. |
