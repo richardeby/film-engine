@@ -418,3 +418,36 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | The upper bar grows from 9.8-11.4; the lower bar and gap grow together from 11.4-13.2 | The bars use one aligned zero and one full-scale endpoint. Values stay as question marks until landing, then show 50% and 2.5% at 56 pixels. No counting through invented estimates. |
 | A coral bracket joins the two bar endpoints | The discrepancy between guessed chance and songs named, not a count of expected songs. The bracket is present as a small neutral mark at the start; its extent and coral emphasis grow with the lower result. A selected bracket gains thickness. |
 | One unpublished student study, 1990. Example tune. | This scope note stays with the picture. The final outside picture holds from 13.2 to 16.0 seconds. Title, current stage and scope note hide together; the depicted words and numbers stay. |
+
+
+## What is the spotlight effect?
+
+### Bibliography for this page
+
+- [W-GILOVICH] Gilovich, Medvec and Savitsky, 2000, Journal of Personality and Social Psychology 78(2), Studies 1 and 2 and the main parts of Studies 3 to 5; read 25 December 2026: //doi.org/10.1037/0022-3514.78.2.211
+- [W-SCENT] A 2022 preprint on scent and self-awareness; abstract only, read 25 December 2026: //doi.org/10.31234/osf.io/hgaqm
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| W001 | The spotlight effect is thinking that more people notice you than really do. | [W-GILOVICH], the authors' definition and explanation. The picture separates the wearer's feeling from the room and the identification task. |
+| W002 | In a 2000 study, 15 students each wore a T-shirt with a singer's face, selected because most students would be embarrassed to wear it. They briefly entered a room of other students and left again. | [W-GILOVICH], Study 1 method. The people in the room were filling in forms. The guess was collected after leaving the room; the room is a schematic setting, not a claim that guesses were collected at its table. |
+| W003 | On average, wearers guessed that 46% of the people in the room could say who was on the shirt. Only 23% could. | [W-GILOVICH], Study 1 and footnote 3. These are average shares over 15 sessions, with 64 observers in total, not fractions of the four illustrated people. |
+| W004 | In another study, 15 other students wore a shirt they liked. They guessed 48%, and 8% could say who was on it. | [W-GILOVICH], Study 2 and footnote 3. A separate condition, described in the text only. |
+| W005 | The researchers think we start from how strongly we feel it ourselves, then do not adjust enough for what others see. | [W-GILOVICH], proposed explanation, supported but not proved by Studies 4 and 5. The close-up, beam and turning heads show how the moment may feel, not measured attention or brain activity. |
+| W006 | These were small studies, mostly students at one university, and we found no direct repeat of the T-shirt test. | [W-GILOVICH], sample and setting. No direct repeat was found in the supplied research search dated 25 December 2026. This is a search limit, not evidence that none exists. |
+| W007 | A later scent study, shared in 2022 before formal publication, found people underestimated how many others would notice it. | [W-SCENT], abstract only. The abstract states the direction and connects it to self-awareness; no further method, effect size or publication-status claim is made. |
+| W008 | The T-shirt test counted who could say who was on the shirt, not who saw it or what they thought of it. | [W-GILOVICH], Studies 1 and 2 identification task. Seeing, looking and judging are not equivalent to identifying the pictured person. |
+| W009 | Four others fill in forms. The real rooms held two to six people. | [W-GILOVICH], Study 1 method; four was the most common room size. Every illustrated observer has the same neutral pose; no observer is used as a percentage token. |
+| W010 | One scale from 0 to 100%, with the guess above and the real share below. | [W-GILOVICH], Study 1 average shares. The scale is 1000 design pixels; the pins land exactly 460 and 230 pixels from zero. Numbers stay question marks until each pin lands. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| One standing wearer, one long table, four people with forms | Schematic room, neutral figures and featureless pictured head. The wearer slides in with a small step from 0.6 to 2.8 seconds. All lasting outside elements have real starting geometry. No person laughs, points or represents one of the measured percentage shares. |
+| A camera enters the shirt from 2.8 to 3.4 seconds | Shared direct page Zoom. Inside, a large shirt and four heads fill the frame from the first inner shot. The close-up is explicitly labelled how it feels. |
+| Two flat cones swing onto the shirt from 3.4 to 5.6 seconds | The felt spotlight, not a physical light in the room. Cones change from dim blue to amber as they converge. They exist only inside the close-up. |
+| Heads and eyes turn toward the shirt, first one side then the other, from 5.6 to 8.0 seconds | The wearer's felt attention, as a schematic of the authors' explanation. Each side takes 1.2 seconds; the real outside people keep looking down at their forms. |
+| The camera returns from 8.0 to 8.6 seconds; the upper pin then travels until 10.8 | The feeling leads into the average guess, collected after leaving. The retained room supplies context for the result, not the location or time of questioning. The landing shows guessed 46% at 56 pixels. |
+| The lower pin travels from 10.8 to 13.0 seconds, opening the coral bracket | The measured average share could say who was on it: 23%. The bracket connects the two endpoints at the finish. It is a small dim retained mark at the start and gains thickness when selected. No intermediate percentage is printed. |
+| 15 wearers, one 2000 study. Average shares. | The scope note stays with the outside and inside shots. The finished picture holds from 13.0 to 16.0 seconds. Title, stage and scope note hide together; depicted words and numbers stay. Timing, figures and felt attention are schematic. |
