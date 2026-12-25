@@ -199,3 +199,12 @@ Comparison, sixteen seconds, calling EXPLAIN.pageKit and EXPLAIN.motion.comparis
 Named parts: title, stage, note; building, inside-door, outside-door; inside-person, outside-person, inside-desk, outside-desk; inside-pay-name, outside-pay-name, inside-pay, outside-pay, pay-gap; rating-heading; inside-rating, outside-rating, inside-rating-name, outside-rating-name; years-axis, year-0, year-1, year-2, year-3, years-unit. All exist at the opening. Figure travel uses shared moverPoint. Bars begin at x=480 so the 56-pixel result fits beside the outside bar; both retain the specified 480 and 566.4 pixel lengths. Labels remain 36 design pixels tall, with horizontal fitting for longer wording. Coral selections gain thickness or an underline.
 
 Film scenes can scrub p or phase, suppress title, stage and note with labels:false, or select figures, doors, desks, bars and rating lines as native parts. Appended showcase frames 26-28 are p=1, p=0 and p=0.5. Pay and ratings are separate pictures and measures; entry route is an observational comparison, not proof of causation. Basis: H001-H010 in the appended page section.
+
+
+## Does telling applicants the hard parts of a job make them stay longer? hiringHardParts
+
+Shared EXPLAIN.pageKit and EXPLAIN.motion.transformation change one job booklet in place. A folded hard-parts page opens out from the spine at 0.6-3.4 seconds. One unowned shared mover crosses to the reader at 3.4-4.6; the hopes circle shrinks from radius 84 to 64 inside its old outline by 6.2. The line to the employer, marked seems honest, thickens from 4 to 16 pixels at 6.2-8.6. In two rows of ten people, four and then two leave empty outlines at 8.6-12.8. The gap of 20 in 100 is far larger than the studies found, and the coral label beside the rows says so. The picture holds from 12.8.
+
+Parts: title, stage, note; good-page, hard-page, example; hopes, hopes-word, reader; trust-line, trust-word, employer, employer-word; divider; good-name, good-row, both-name, both-row; gap-first, gap-second.
+
+A film can scrub the opening page, the shrinking hopes, the thickening line or the two rows, and select any retained part. labels:false hides title, stage and note; the label about the gap stays. Never reuse the rows as data. Showcase frames 29-31 are p=1, p=0 and p=0.5. Factual basis: R001-R010.
