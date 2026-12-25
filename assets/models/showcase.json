@@ -36,5 +36,8 @@
   {"frame":34,"label":"Planning fallacy - the days go by in both bands"},
   {"frame":35,"label":"Curse of knowledge - same taps; guessed chance and songs named"},
   {"frame":36,"label":"Curse of knowledge - back to back before tapping"},
-  {"frame":37,"label":"Curse of knowledge - partner hears identical knocks alone"}
+  {"frame":37,"label":"Curse of knowledge - partner hears identical knocks alone"},
+  {"frame":38,"label":"Spotlight effect - guessed 46%; could say who was on it: 23%"},
+  {"frame":39,"label":"Spotlight effect - wearer enters; four others fill in forms"},
+  {"frame":40,"label":"Spotlight effect - how it feels; attention turns inward"}
 ]

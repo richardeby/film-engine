@@ -334,3 +334,36 @@ finished picture with annotations hidden. Keep the unpublished student-study
 scope and the distinction between guessed chance and songs named in accompanying
 text. Tune, figures and timing are schematic. Showcase frames 35, 36 and 37
 contain the finish, opening and halfway state.
+
+
+## Spotlight effect
+
+`modelsSpotlight` is a sixteen-second Zoom using `EXPLAIN.pageKit` and
+`EXPLAIN.motion.zoom` with `direct:true`. One standing wearer enters a room
+of four neutral people filling in forms. The shirt carries a featureless head
+shape and simple hair. The camera enters the shirt for a close-up labelled
+how it feels: two cones swing onto the large shirt, then the heads and eyes
+on each side turn toward it. These are felt attention, not measured looking.
+The camera returns to the same people with their heads down over the forms.
+
+One 1000-pixel scale runs from x 140 to x 1140. The upper pin travels from
+zero to x 600 between 8.6 and 10.8 seconds, then the lower travels to x 370
+between 10.8 and 13.0. The coral bracket opens with the lower pin. Numbers
+remain question marks until landing, then read 46% and 23% at 56 pixels.
+They are average shares who could say who was on the shirt, not looking
+counts or fractions of the four drawn people. The final picture holds for
+three seconds. Showcase frames 38, 39 and 40 contain finish, opening and halfway.
+
+Parts: `title`, `stage`, `note`, `wearer`, `shirt`, `wearer-name`,
+`other-1` through `other-4`, `table`, `forms`, `others-name`, `scale`,
+`scale-zero`, `scale-full`, `guess-pin`, `guess-name`, `guess-value`,
+`identified-pin`, `identified-name`, `identified-value`, `result-gap`,
+`felt-light`, `felt-shirt`, `left-head-1`, `left-head-2`, `right-head-1`,
+`right-head-2`, `feeling-name`. Inner parts belong to the inner shot only.
+Every advertised part has real geometry in the shot where it exists.
+
+A film scene can seek the entry, spotlight, turning-head or result beat, or
+use the finished outside picture with annotations hidden. Keep the study
+scope and identification wording alongside it. The guess followed leaving
+the real room; the retained outside drawing is context for the averages.
+The light and staring faces must remain confined to the labelled felt view.

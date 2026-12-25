@@ -31,7 +31,10 @@
     ['modelsPlanningFallacy',{p:.5,labels:true}],
     ['modelsCurseKnowledge',{p:1,labels:true}],
     ['modelsCurseKnowledge',{p:0,labels:true}],
-    ['modelsCurseKnowledge',{p:.5,labels:true}]
+    ['modelsCurseKnowledge',{p:.5,labels:true}],
+    ['modelsSpotlight',{p:1,labels:true}],
+    ['modelsSpotlight',{p:0,labels:true}],
+    ['modelsSpotlight',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,modelsFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),
