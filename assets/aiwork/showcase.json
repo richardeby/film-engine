@@ -25,5 +25,8 @@
   {"frame": 23, "label": "The note has changed the no-AI choice to Brand B; both the spreadsheet and notes now feed the AI. (middle picture, p=0.5)"},
   {"frame": 24, "label": "Ten separate human-written stories keep their own marks and an AI idea strip; a modest inward shift and zero-based novelty bars show the result. (finished picture, p=1)"},
   {"frame": 25, "label": "Ten story cards, a dim AI idea source, the original spread and empty rating tracks are all present. (opening picture, p=0)"},
-  {"frame": 26, "label": "After two waves of offered ideas land, the same separate story cards lean part of the way toward the source. (middle picture, p=0.5)"}
+  {"frame": 26, "label": "After two waves of offered ideas land, the same separate story cards lean part of the way toward the source. (middle picture, p=0.5)"},
+  {"frame": 27, "label": "Birds: people 81%, AI 73%, together 90%. Fake hotel write-ups: people 55%, AI 73%, together 69%. (finished picture, p=1)"},
+  {"frame": 28, "label": "Two tasks with people and AI already on one 50-100% scale; the pair ring starts around the people marker. (opening picture, p=0)"},
+  {"frame": 29, "label": "The bird ring has landed at 90%; the write-up ring is on its way to 69%. (middle picture, p=0.5)"}
 ]

@@ -359,3 +359,34 @@ Bibliography for this page. Source dates and scope follow the supplied research 
 | 6.2-9.4 seconds | All centres slide together to 0.84 of their initial radial distance. Cards keep their size and remain at least 24 pixels apart including their strokes. The old outline stays fixed and stands for stories written without AI, by other people; the second contracts with the centres, preserving padding for the fixed-size cards. |
 | 9.4-12.8 seconds | Both empty tracks are 648 pixels long, so neither hints at the result. The 600-pixel bar fills first over 1.7 seconds; then the 648-pixel bar fills over 1.7 seconds. The extra 48 pixels and the landed 56-pixel +8% are amber. No invented intermediate number is shown. |
 | 12.8-16 seconds | The finished picture holds for 3.2 seconds. The bottom note states the opposing finding. All persistent paint is owned by named parts; annotations honor labels:false. Text uses shared 36-pixel type, title 44 and result 56; long single-line labels can compress horizontally at wider font metrics. |
+
+## Are people and AI better together than alone?
+
+Bibliography for this page. Scope follows the supplied research record.
+
+- [T-V24] Vaccaro, Almaatouq and Malone, Nature Human Behaviour 8, 2293-2303, 2024, full text; read 25 December 2026: //pmc.ncbi.nlm.nih.gov/articles/PMC11659167/
+- [T-C23] Cabrera, Perer and Hong, Proceedings of the ACM on Human-Computer Interaction 7, article 136, 2023, design, results and Figure 4; read 25 December 2026: //arxiv.org/abs/2301.06937
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| T001 | A 2024 paper pooled 106 experiments that tested people alone, AI alone, and both together. | [T-V24], results: 106 experiments, 370 effect sizes, published January 2020 to June 2023. |
+| T002 | On average, the pair beat people alone, but did worse than whichever of the two was better alone. | [T-V24]: standardized gaps of +0.64 against people alone and -0.23 against the better one. The gaps are not printed on the page. Results varied a lot between experiments. |
+| T003 | Naming birds in photos: people alone 81%, AI alone 73%, together 90%. | [T-V24], discussion of [T-C23]. The averages match Figure 4 of [T-C23]. 22 people worked alone and 25 with AI and notes. |
+| T004 | Spotting fake hotel write-ups: people alone 55%, AI alone 73%, together 69%. | [T-V24], discussion of [T-C23]. The averages match Figure 4 of [T-C23]. 24 people worked alone and 23 with AI and notes. The pair is 14 points above people alone and 4 below the AI. |
+| T005 | In both tasks, the people were also given notes on where the AI often fails. | [T-C23], Figure 4: 90% and 69% belong to the group shown the AI's answers plus such notes. With the AI's answers alone the gains over people alone were not statistically reliable in either task. |
+| T006 | The 2024 authors think people who are good at a task can also tell when the AI is wrong. | [T-V24], worded there as a hypothesis. When people were stronger the pair tended to beat both; when the AI was stronger the pair tended to fall below it. |
+| T007 | In a third task, sorting satellite photos, people alone were already right about 90% of the time, and adding the AI made no clear difference. | [T-C23], results: no significant difference between conditions; people alone around 90%. This task is in the text and reader note, not in the drawing. |
+| T008 | The AI's 73% is not a score for AI in general: the researchers mixed in extra cases it got wrong. | [T-C23], design: 20 cases at 95%, 5 at 40% and 5 at 20% give 22 of 30, or 73.3%. People had been told 90%. |
+| T009 | One accuracy scale from 50% to 100% serves both tasks. | 15.2 design pixels per point, so 81, 73 and 90 sit at x=901.2, 779.6 and 1038, and 55, 73 and 69 at 506, 779.6 and 718.8. Positions, not bar lengths, because the scale does not start at zero. Both ends are printed. |
+| T010 | The pair won where people were stronger; both tasks come from one 2023 study. | T003, T004 and T007. A caption for these two tasks only, not a rule. Figures, slips and travel are schematic. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Whole picture at zero | Two tasks, each with an AI panel, a person, the item to judge, two empty slips and a scale carrying the scores of people alone and AI alone. The pair ring starts around the people marker with a question mark. |
+| 0.6-3.6 seconds | In both tasks together, the AI's answer and then the notes travel to the two waiting slips, 1.5 seconds each. |
+| 3.6-6.6 seconds | The bird ring slides from 81% to 90%. The number replaces the question mark only on landing. |
+| 6.6-9.6 seconds | The write-up ring slides from 55% to 69%, stopping short of the AI marker. |
+| 9.8-12.8 seconds | A teal bar joins 81% to 90%; then a coral bar, the one coral emphasis, joins 73% to 69%. |
+| 12.8-16 seconds | The finished picture holds. The bottom note says the pair had notes on where the AI often fails and names one 2023 study. Title, stage and note obey labels:false. Text is at least 36 design pixels, pair results 56. |
