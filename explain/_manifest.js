@@ -966,6 +966,7 @@
     'explain/pieces/aiwork/jagged-frontier.js',
     'explain/pieces/aiwork/idea-spread.js',
     'explain/pieces/aiwork/human-ai.js',
+    'explain/pieces/aiwork/predictive-text.js',
     // [infer pack, 2026-12-16] Running AI models
     'explain/pieces/infer/prompt-cache.js',
     // [signin pack, 2026-12-16] Passwordless sign-in
