@@ -383,4 +383,4 @@ specific averaging period. Additional data would be needed for those topics.
 | Light chevrons | The marks follow the water. They show direction and a change of route without measuring speed or volume. |
 | Pale flood sheet and a narrow blue cut | Water spreads across the neck as the chute forms. When the sheet recedes, the narrow chute and the old loop both carry water. |
 | Two tan crescents growing across the old mouths | The upstream bar closes first in this example. Both leave the new course clear and the middle of the bend wet. |
-| River bend changes to oxbow lake | The name changes as the second connection closes. The river continues past the stationary lake. |
+| River bend changes to oxbow lake | A short pointer runs from the name to the water. The name changes as the second connection closes. The river continues past the stationary lake. |
