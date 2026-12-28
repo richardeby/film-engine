@@ -39,5 +39,8 @@
   {"frame":37,"label":"Curse of knowledge - partner hears identical knocks alone"},
   {"frame":38,"label":"Spotlight effect - guessed 46%; could say who was on it: 23%"},
   {"frame":39,"label":"Spotlight effect - wearer enters; four others fill in forms"},
-  {"frame":40,"label":"Spotlight effect - how it feels; attention turns inward"}
+  {"frame":40,"label":"Spotlight effect - how it feels; attention turns inward"},
+  {"frame":41,"label":"Stroop effect - 47.0 more seconds per 100 colors with the words"},
+  {"frame":42,"label":"Stroop effect - same inks in squares and words"},
+  {"frame":43,"label":"Stroop effect - both sheet averages growing on one scale"}
 ]
