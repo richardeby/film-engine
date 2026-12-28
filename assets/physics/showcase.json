@@ -37,5 +37,8 @@
   {"frame":35,"label":"Sky blue: straight colour stripes, four outlined molecules, six angled blue arrows each and one red side-arrow; fixed 9-10x"},
   {"frame":36,"label":"Doppler: parked listeners count 4 each; moving listeners count 3 behind and 6 ahead, with speed exaggerated"},
   {"frame":37,"label":"Doppler: both lanes already contain circles centered on their emission spots; all counts start at 0"},
-  {"frame":38,"label":"Doppler: parked lane holds at 4 each while the moving siren shifts the next wave centers to the right"}
+  {"frame":38,"label":"Doppler: parked lane holds at 4 each while the moving siren shifts the next wave centers to the right"},
+  {"frame":39,"label":"Pulleys: two lost rope lengths tile the longer pull; identical loads rise equally"},
+  {"frame":40,"label":"Pulleys: one fixed wheel versus a fixed wheel and a wheel attached to the same load"},
+  {"frame":41,"label":"Pulleys: both loads rise together; one supporting length shortens at left and two at right"}
 ]

@@ -223,6 +223,7 @@
     'explain/pieces/physics/heat-pump.js',
     'explain/pieces/physics/sky-blue.js',
     'explain/pieces/physics/doppler.js',
+    'explain/pieces/physics/pulley.js',
     'explain/pieces/cipher/_helpers.js',
     'explain/pieces/cipher/substitution.js',
     'explain/pieces/cipher/transposition.js',
