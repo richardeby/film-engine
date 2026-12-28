@@ -61,3 +61,20 @@
     info(){return {...previous.info(),pieces:[...previous.info().pieces,'aiwHumanAi']};}
   };
 })();
+
+
+/* Three aiwPredictiveText states, retaining frames 0-29. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  window.SCENE={...previous,duration:33/24,
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(32,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<30)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.aiwPredictiveText.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-30],t:0,labels:true});
+    },
+    info(){return {...previous.info(),pieces:[...previous.info().pieces,'aiwPredictiveText']};}
+  };
+})();

@@ -390,3 +390,33 @@ Bibliography for this page. Scope follows the supplied research record.
 | 6.6-9.6 seconds | The write-up ring slides from 55% to 69%, stopping short of the AI marker. |
 | 9.8-12.8 seconds | A teal bar joins 81% to 90%; then a coral bar, the one coral emphasis, joins 73% to 69%. |
 | 12.8-16 seconds | The finished picture holds. The bottom note says the pair had notes on where the AI often fails and names one 2023 study. Title, stage and note obey labels:false. Text is at least 36 design pixels, pair results 56. |
+
+## Does predictive text change the words people write?
+
+Bibliography for this page.
+
+- [P-A20] Arnold, Chauncey and Gajos, Predictive Text Encourages Predictable Writing, 2020. Sections 4 and 5, especially the word definition, keyboard, analysis, Figure 2 and section 5.1. Read 2026-12-28. //kgajos.seas.harvard.edu/papers/arnold20predictive.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| P001 | 109 writers made short picture captions on touchscreens. | [P-A20] sections 4.5 and 5. Of 111 people recruited, two were excluded. The paid online participants used their own touchscreens. |
+| P002 | The keyboard had three guesses before each word began. It used only the text so far. | [P-A20] section 4. The model was trained on captions and had no access to the picture. |
+| P003 | The comparison is between guesses always shown and guesses hidden. | [P-A20] section 4. Writers tried settings in blocks. Keyboard order varied across writers. |
+| P004 | Each finished word was checked against the three guesses before its first letter, even when hidden. | [P-A20] sections 4 and 5.1. A word on the initial list counts inside however it was entered. A later completion cannot put a word on that initial list. |
+| P005 | With guesses hidden the estimated mean was 6.69 outside words per caption. With guesses always shown it was 5.55. | [P-A20] Figure 2, second row, and section 5.1. The difference is 1.14 words per caption, about one. The reported 95% bootstrap interval for that difference is 0.68 to 1.60. |
+| P006 | The count depends on this keyboard and says nothing about which caption is better. | [P-A20] sections 4 and 5.1. The test measures membership in this model's initial three. Another model can put a word on a different list. |
+| P007 | Captions were slightly shorter with guesses always shown. | [P-A20] Figure 2 and section 5.1. Total length also changed. The text and plotted contrast differ in the last decimal, so only the direction is given. |
+| P008 | Nobody captioned the same picture twice. We cannot identify an individual word that would have been used instead or generalize to longer writing. | [P-A20] section 4. A short, paid picture task with a fixed picture order. There is no second caption of that picture by that writer under the other setting. |
+| P009 | Made-up example with the same text and guesses. Three key outlines show through the cover. Only the viewer sees the words when it lifts. | P002-P004 and P008. After "a bus on the", road, street and bridge are invented guesses. Street is on the list even if typed. Avenue is outside it. Neither choice is a participant quote. |
+| P010 | Two bars share a zero line and show the averages from 109 writers. There is no fixed upper limit on the drawing. | P001 and P005. Both start at x=240 with 120 design pixels per word. Shown reaches 666 pixels and hidden 802.8. The final 136.8 pixels show the difference. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| 0-1.2 seconds | A word space separates each caption from its blank. The upper keys show the guesses. Three dim outlines show through the lower cover without words. A single upright line marks zero for both rows. At 0.6 seconds the view moves into the upper gap. |
+| 1.2-3.8 seconds | One amber outline with equal space all around groups the three initial guesses before any letter arrives. |
+| 3.8-5.4 seconds | A copy of street moves down to the line. The original stays linked to it. This illustrates a choice, with no claim about how a participant entered a word. |
+| 5.4-8.8 seconds | The camera slides between two rounded cards, each with one border. Starting at 6.4 seconds six equal steps spell avenue. The cover stays closed through the last letter at 8.5 seconds. |
+| 8.8-11.2 seconds | The cover lifts for the viewer. Dashed edges and dimmer words identify the guesses hidden from the writer through the end. Coral and the underline mark a word outside the list. Both completed captions remain as the view pulls back at 10.6 seconds. |
+| 11.2-16 seconds | Two bars advance from the shared zero at one rate with no enclosing boxes. Each number appears when its bar stops. The longer bar stops at 13.4 seconds and the comparison holds for 2.6 seconds. Only bar lengths encode amounts. |
