@@ -208,3 +208,14 @@ Shared EXPLAIN.pageKit and EXPLAIN.motion.transformation change one job booklet 
 Parts: title, stage, note; good-page, hard-page, example; hopes, hopes-word, reader; trust-line, trust-word, employer, employer-word; divider; good-name, good-row, both-name, both-row; gap-first, gap-second.
 
 A film can scrub the opening page, the shrinking hopes, the thickening line or the two rows, and select any retained part. labels:false hides title, stage and note; the label about the gap stays. Never reuse the rows as data. Showcase frames 29-31 are p=1, p=0 and p=0.5. Factual basis: R001-R010.
+
+
+## Can a choppy video change how a job candidate is rated? hiringVideoQuality
+
+Transformation uses EXPLAIN.pageKit and EXPLAIN.motion.transformation for a 16-second view of one mock interview. The two 440-pixel screens show the same speaker with simple eyes, curved shoulders and a bent sleeve. The left screen keeps the original. On the right, the light shifts at 0.6-2.4 seconds, static crosses the sound line at 2.4-4.4 and the picture holds one gesture at 4.4-7.8. The fixed sound and words labels serve both screens. Both strips carry the same five whole blocks at 20 pixels per second even through the freeze. At 7.8 the poses match, both pictures dim and the people, sound and words stop for the rest of the drawing.
+
+The circle waits under the original and the diamond under the altered recording. EXPLAIN.motion.moverPoint takes the circle to 6.91 at 7.8-9.6 seconds and the diamond past the first label to 6.35 at 9.6-11.4. Each mean appears on arrival. The 36-pixel endpoint labels align with the ends of the line and use a lower row when the type is wide. From 11.4 to 12.4 the scale gains a coral segment from 6.91 back to 6.35, exactly 67.2 pixels. The last 3.6 seconds hold still. Selecting the scale thickens the segment.
+
+The named parts are title, stage, note, original-screen, original-person, original-name, original-sound, original-words, altered-screen, altered-person, altered-name, altered-sound, altered-words, sound-label, words-label, scale, low, high, original-rating and altered-rating.
+
+Film scenes can scrub p or phase, select a screen, a person, either strip, a row label, the scale or a rating, and set labels:false to hide the title, stage and note. The version names, row labels and scale stay visible. Frames 32-34 show p=1, 0 and 0.5. Keep the two views together to explain the edits. Each viewer saw only one version per person. See V001-V010.
