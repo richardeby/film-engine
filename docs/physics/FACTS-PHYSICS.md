@@ -282,7 +282,7 @@ The two sections below were opened on 24 December 2026 for the supplied research
 ### Bibliography for this page
 
 - [P-UCSB] UC Santa Barbara, demonstration 20.09, Small pulleys; source date not stated; read 2026-12-28: //web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html. Read: first two assemblies, balance, travel, work and lower-wheel weight.
-- [P-WES] Wesleyan, demonstration 1M20.11; source date not stated; read 2026-12-28: //physicsdemos.site.wesleyan.edu/home/mechanics/1m/1m20-11-pulley-advantage/. Read: scale and load arrangements; the loop illustrates two supports. The added redirect uses P-UCSB.
+- [P-WES] Wesleyan, demonstration 1M20.11; source date not stated; read 2026-12-28: //physicsdemos.site.wesleyan.edu (Mechanics, 1M20.11 Pulley Advantage). Read: scale and load arrangements; the loop illustrates two supports. The added redirect uses P-UCSB.
 
 | No. | On screen / claim | Basis / simplification |
 | --- | --- | --- |
