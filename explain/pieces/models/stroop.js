@@ -44,11 +44,15 @@
     H.part(c,o,'word-says','label',hot=>{
       const p=F.seg(o.clock,2.4,4.6),open=H.sub(F.seg(p,.32,.74),0,1);
       // The folded tag slips along the foot of the word, clear of the answer.
-      const x=F.lerp(ITEMS[0].x-32,(ITEMS[0].x+ITEMS[1].x)/2-100,F.seg(p,0,.32));
+      const x=F.lerp(ITEMS[0].x-32,ITEMS[0].x+80,F.seg(p,0,.32));
       const y=385+35*open-4*H.sub(F.seg(p,.74,1),0,1);
       const w=64+136*open,h=3+41*open;
       K.box(c,{x,y:y-h/2,w,h,radius:8,fill:C.navy,
         stroke:hot||(p>0&&p<1?C.amber:C.textDim),width:hot?5:2});
+      // A short leader ties the tag to the printed word it reads.
+      const q=F.seg(p,.74,1);
+      if(q>0)K.path(c,{points:[[x+36,y-h/2],[x+36,335],[x-4,335]],trim:true,p:q,
+        stroke:hot||C.textDim,width:hot?5:3});
       if(open===1)line(c,'says red',x+w/2,y+12,w-16,{align:'center',color:hot||C.text});
     });
   }
