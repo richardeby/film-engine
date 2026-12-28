@@ -173,7 +173,7 @@
     const hold=ctx.measureText(final).width<=1152?final:'Half the pull, twice the travel';ctx.restore();
     H.stage(ctx,o,o.clock<3.6?'1. Same load, one rope each':o.clock<6.4?
       '2. One rope length holds it, or two':o.clock<10?'3. Lift both by one step':o.clock<12.8?
-      '4. Lost above, gained below':hold);
+      '4. The lost rope comes out where you pull':hold);
     H.part(ctx,o,'ceiling','structure',hot=>{
       K.box(ctx,{x:40,y:150,w:1200,h:20,radius:3,fill:hot||C.blue});
       K.box(ctx,{x:40,y:150,w:1200,h:13,radius:3,fill:hot||C.blueLt});
