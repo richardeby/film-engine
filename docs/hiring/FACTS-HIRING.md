@@ -530,3 +530,35 @@ Bibliography for this page. Scope follows the supplied research record.
 | 6.2-8.6 seconds | The line marked seems honest thickens from 4 to 16 pixels and stays amber. |
 | 8.6-12.8 seconds | People leave in steps of 1.05 seconds. The solid figure lifts away and an outline stays. The result caption appears only when the last person has left. |
 | 12.8-16 seconds | The finished picture holds. Text is at least 36 design pixels tall; long lines fit horizontally. Title, stage and note obey labels:false; the label about the gap stays. |
+
+
+## Can a choppy video change how a job candidate is rated?
+
+Bibliography for this page.
+
+- [V-F18] Fiechter, Fealing, Gerrard and Kornell, Audiovisual quality impacts assessments of job candidates in video interviews, Cognitive Research: Principles and Implications 3(1), 2018. Full article read 2026-12-28, including Method and Results of Experiments 1 and 2. //doi.org/10.1186/s41235-018-0139-y
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| V001 | In two online tests with mock interviews, altered recordings drew slightly lower average ratings. | [V-F18] Experiments 1 and 2, Results. The direction was the same in both tests. The drawing uses only Experiment 2. |
+| V002 | Four actors each recorded a short interview for the same office job. Each recording had an original and a second version. | [V-F18] Experiments 1 and 2, Method. The performances were the same within each pair. |
+| V003 | The light balance changed, the sound was filtered with static and the picture froze at times. The speech continued and every word remained audible. | [V-F18] Method, recording changes. The three changes went together. |
+| V004 | Each viewer saw all four people, two in each condition, with just one version per person. | [V-F18] Method. Assignment determined which two recordings were altered. |
+| V005 | Only after the last video did viewers rate willingness to hire each person, from 1 (would never hire) to 10 (would certainly hire). | [V-F18] Method, order and endpoints of the rating task. |
+| V006 | The second test warned viewers beforehand to ignore recording quality. The 96 viewers in the analysis still rated originals 6.91 and altered recordings 6.35 on average. | [V-F18] Experiment 2, Method and Results. Both means come from this same group. |
+| V007 | The difference was a little over half a point. | V006 gives 6.91 minus 6.35 = 0.56 on the full scale. At 120 pixels per point this is 67.2 pixels. |
+| V008 | These were short mock recordings. Nobody was actually hired or turned down. The tests cannot separate the three changes or establish what happens on live calls. | [V-F18] Experiments 1 and 2, Method. The outcome was a rating and all changes were bundled. |
+| V009 | The authors suggest that difficulty taking in a recording could affect the impression of a person. | [V-F18] Proposed explanation. Neither test directly measured that process. |
+| V010 | Both screens show the same invented speaker with two simple eyes and a curved sleeve. The edits unfold in sequence. | Schematic view of the edits in V003. Viewers saw the arrangement in V004. Gesture, tint, waveform, word blocks and timing illustrate the changes. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Opening through 0.6 seconds | Both pictures match. The circle waits under the original and the diamond under the altered recording. The shared sound and words labels identify both pairs of rows. The full line runs from 1 never hire to certainly hire 10. |
+| 0.6-2.4 seconds | The right screen takes on an uneven tint while both copies show the same gesture. |
+| 2.4-4.4 seconds | Static spreads across the right sound line. All five word blocks remain whole in both rows. |
+| 4.4-7.8 seconds | A thick frame marks the frozen picture. The original hand continues, both sound lines move and both word rows run at the same pace. |
+| 7.8-11.4 seconds | Both pictures dim and the people, sound lines and words stop. Only then does the circle travel from the original to 6.91, followed by the diamond from the altered recording to 6.35. Ratings followed all four videos. The marks show group means, with no implied order of scoring by version. |
+| 11.4-12.4 seconds | A coral segment spans the difference on the shared 1 to 10 line. The marks point to their exact values from opposite sides. |
+| 12.4-16 seconds | The completed comparison holds still. Hiding the title, stage and sample note leaves the version names, row labels, scale and means visible. |
