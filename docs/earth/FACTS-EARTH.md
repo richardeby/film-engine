@@ -354,3 +354,33 @@ specific averaging period. Additional data would be needed for those topics.
 | Air batch growing into cloud | The sky starts clear, so the picture shows where this cloud comes from. The contour extends along and downwind of the water; it never extends over the upwind shore. |
 | Tiny dim crystals becoming large separated flakes | Marks appear in the finished cloud, then grow and fall only inside or below it. All slant down and right. The snow depth is a visual result, without a physical depth or snowfall-rate scale. |
 | Whole picture, sequential cause and final hold | Motion starts at 0.6 seconds and continues through 13.2. Air transfer, ascent, cloud growth and snowfall occupy consecutive beats. Roof and ground cover respond to arriving snow. The finished picture holds until 16 seconds. |
+
+## How is an oxbow lake formed?
+
+### Bibliography for this page
+
+- [O-ZINGER] Jessica Ann Zinger, From Meander Bend to Oxbow Lake (2016). Sections 2.2.1 and 2.3.1 on the two routes and their sequence, chapter 4 opening, survey account and section 4.3 on developing bars. Read 2026-12-28. //files.core.ac.uk/download/pdf/158313613.pdf
+- [O-NASA] NASA, Changes in the Mamore River, Bolivia. Image comparison text for features c and n. Source date unspecified. Read 2026-12-28. //science.nasa.gov/earth/earth-observatory/changes-in-the-mamore-river-bolivia-3717/
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| O001 | One route starts with a flood spilling across dry land inside a bend. | [O-ZINGER] section 2.2.1. The original river follows the full bend. A broad strip separates its two arms. |
+| O002 | The overflow can cut a shorter channel called a chute. | [O-ZINGER] section 2.2.1. The advancing flood cuts a narrow groove. The groove persists as floodwater recedes. |
+| O003 | For a while water can take both the bend and the chute. | [O-ZINGER] section 2.2.1 and chapter 4 junctions. Both mouths remain open after the flood. |
+| O004 | A growing chute can take most of the flow, leaving less in the bend. | [O-ZINGER] chapter 4. Widening and rerouting share a beat. The drawing gives no discharge fraction. |
+| O005 | Sand and other sediment can build up at the old entrance and exit. | [O-ZINGER] section 2.3.1 and chapter 4 surveys, including section 4.3. The surveys document developing bars. Deposition can overlap the change in flow. |
+| O006 | If both mouths close at ordinary water level and water remains in the curve, the old bend is an oxbow lake. | [O-ZINGER] section 2.3.1, including the discussion of figure 2.13, and [O-NASA] features c and n for an independent comparison. The same bend stays in place as the river leaves it. |
+| O007 | Formation can take much longer than the flood and the river can keep both channels. | [O-ZINGER] sections 2.2.1 and 2.3.1 and chapter 4. The pictured outcome is conditional. The observed bars were still developing. |
+| O008 | A closed bend can reconnect in high water or gradually fill in. | [O-ZINGER] section 2.3.1. The picture ends while the curve still holds water. |
+| O009 | Another route starts when banks on opposite sides of a bend shift until they meet. | [O-ZINGER] section 2.2.1. Only the chute route is drawn. |
+| O010 | Schematic overhead map with compressed time and a fixed bend. | [O-ZINGER] supplies the sequence and field evidence for developing bars. [O-NASA] shows an outcome without identifying the cutoff type. This combines separate evidence. The two bars close in sequence for clarity and either could lead. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Green-grey land with faint tree clusters and an edged blue bend | The trees mark the ground. Both banks of the loop stay fixed. A broad strip of dry land separates the two arms at the start. |
+| Light chevrons | The marks follow the water. They show direction and a change of route without measuring speed or volume. |
+| Pale flood sheet and a narrow blue cut | Water spreads across the neck as the chute forms. When the sheet recedes, the narrow chute and the old loop both carry water. |
+| Two tan crescents growing across the old mouths | The upstream bar closes first in this example. Both leave the new course clear and the middle of the bend wet. |
+| River bend changes to oxbow lake | The name changes as the second connection closes. The river continues past the stationary lake. |

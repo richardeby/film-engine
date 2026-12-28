@@ -32,7 +32,10 @@
     ['earthSleetFreezingRain','',0,null,.5], // Refrozen pellet and liquid with attached full-size tags.
     ['earthLakeEffectSnow','',0,null,1],
     ['earthLakeEffectSnow','',0,null,0],
-    ['earthLakeEffectSnow','',0,null,.5]
+    ['earthLakeEffectSnow','',0,null,.5],
+    ['earthOxbowLake','',0,null,1],
+    ['earthOxbowLake','',0,null,0],
+    ['earthOxbowLake','',0,null,.5]
   ];
   window.SCENE={
     explain:true,fps:24,duration:frames.length/24,
