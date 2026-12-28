@@ -402,6 +402,7 @@
     'explain/pieces/earth/snowflake.js',
     'explain/pieces/earth/sleet-freezing-rain.js',
     'explain/pieces/earth/lake-effect-snow.js',
+    'explain/pieces/earth/oxbow-lake.js',
     'explain/pieces/math/_helpers.js',
     'explain/pieces/math/number-sets.js',
     'explain/pieces/math/number-line.js',
