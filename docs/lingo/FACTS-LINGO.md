@@ -307,3 +307,35 @@ All content above has an explicit basis and simplification record, but the exter
 | Letters follow their signals | A replaces its question mark after the first run and dims while the gap grows. During the longer-gap run, E replaces its question mark after three dark cells and T after the dash ends. The outside rows finish A and E then T. |
 | Shared direct Zoom and serial teaching clock | First signal 0.6-2.6 seconds; entry 2.7-3.3; five-cell run 3.4-5.4; A holds to 6; gap slide 6-7.3; seven-cell run 7.4-10.2; return 10.4-11; second signal 11-13.8; final hold 13.8-16. These are playback times. |
 | Named persistent parts and shared annotations | No entrance fades. Title, current stage and bottom note honor labels:false; depicted counts and letters remain. The piece paints no background. The moving clock edge and temporary cell illumination are unowned transient ink. |
+
+
+## How does braille work?
+
+### Bibliography for this page
+
+- [B-ICEB] International Council on English Braille, Rules of Unified English Braille, third edition (2024), sections 1.1 and 2.5 and the letter list on PDF page 73. Read 2026-12-28. //iceb.org/wp-content/uploads/2025/10/Rules-of-Unified-English-Braille-2024.pdf
+- [B-APH] Quick reference, reading face and Letters (2020-05-20 in the file name). Read 2026-12-28. //sites.aph.org/wp-content/uploads/2020/05/5.20.2020-braillequickreferenceguide.pdf
+- [B-DIRECTION] American Foundation for the Blind, passage on reading direction (date unspecified). Read 2026-12-28. //www.afb.org/blindness-and-low-vision/using-technology/assistive-technology-videos/braille-writing-devices/slate
+- [B-WORDS] American Foundation for the Blind, What Is Braille?, contracted and uncontracted examples (date unspecified). Read 2026-12-28. //afb.org/blindness-and-low-vision/braille/what-braille
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| B001 | A reader feels groups of raised dots with a fingertip, moving from left to right. | [B-DIRECTION] gives the reading direction. [B-ICEB] section 1.1 describes the cell. The finger passes over existing dots. |
+| B002 | Each cell here has six places. Places 1, 2 and 3 run down the left column and 4, 5 and 6 down the right. | [B-ICEB] section 1.1 and [B-APH] reading face. The pattern of raised and flat places distinguishes the cells. |
+| B003 | Each cell in the two examples stands for one lowercase letter. | [B-ICEB] sections 1.1 and 2.5 and the letter list on PDF page 73, with [B-WORDS]. Both words use uncontracted English braille. |
+| B004 | The top strip spells bag. The b has raised dots at the top and middle on the left, places 1 and 2. | [B-ICEB] letter list and [B-APH] Letters. The full sequence is 1-2, 1, 1-2-4-5. |
+| B005 | The bottom strip spells lag. The l has those same two dots plus the bottom left, place 3. | [B-ICEB] letter list and [B-APH] Letters. The full sequence is 1-2-3, 1, 1-2-4-5. |
+| B006 | Both endings have a at place 1 and g at places 1, 2, 4 and 5. Only one place differs across the two words. | [B-ICEB] letter list and [B-APH] Letters. Compare B004 and B005 cell by cell. |
+| B007 | Uncontracted English braille spells out the letters. Contractions can stand for whole words or parts of words, so context can change what a cell means. | [B-WORDS] examples and [B-ICEB] sections 1.1 and 2.5. The two sample words use no contractions. |
+| B008 | Braille can represent other languages too. | [B-ICEB] section 1.1 and [B-WORDS]. The patterns shown here illustrate English. |
+| B009 | The drawing shows the pattern at an enlarged scale. It cannot convey the sensation of touch. | Schematic depiction of B001-B006. A light disc and its shadow represent relief. A thin empty ring in the close-up marks a flat place. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Two strips already present | All six cells keep their raised dots. Only the print to their right lights up as the translucent fingertip crosses the top strip from 0.6 to 4 seconds. |
+| Close-up of b | The camera enters from 4 to 4.6 seconds. The six places and the word scale together. An amber ring traces the places in column order and returns to the flat bottom left by 8 seconds. |
+| One stationary ring | The view slides down to the second word. Each cell travels with its print and the same ending. When the lower dot arrives at 10.8 seconds, the ring thickens and turns coral. |
+| Link between the first cells | The camera returns from 11.2 to 11.8 seconds. A dashed coral circle marks the flat place in b. A line links it to a solid ring around the raised dot in l. The b and l turn coral while both endings share one light tone. The result holds from 13.6 to 16 seconds. |
+| Enlarged example | All dimensions and times belong to the illustration. Hiding annotations leaves the lowercase words in place. |

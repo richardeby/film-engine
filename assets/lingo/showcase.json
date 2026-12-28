@@ -23,5 +23,8 @@
   {"frame":21,"label":"Alphabet origin: selected initial in aleph beside the consonant sound"},
   {"frame":22,"label":"Morse code: same dot and dash, gap 1 reads A, gap 3 reads E then T"},
   {"frame":23,"label":"Morse code: two equal-cell strips and an unlit lamp"},
-  {"frame":24,"label":"Morse code: the lamp crosses three units of silence"}
+  {"frame":24,"label":"Morse code: the lamp crosses three units of silence"},
+  {"frame":25,"label":"Braille: one bottom-left dot distinguishes bag from lag"},
+  {"frame":26,"label":"Braille: a fingertip beside two complete words"},
+  {"frame":27,"label":"Braille: the flat bottom-left place in b"}
 ]
