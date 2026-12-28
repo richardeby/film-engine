@@ -210,3 +210,22 @@ A film scene may seek p or phase, highlight a named shape or sound, or isolate t
 | inside-answer | Question mark, then decoded letters under their marks |
 
 A film scene can seek p or phase, highlight the lamp, marks, gaps or answers, and supply its own ground. Preserve the schematic caveat and 0.4-second teaching-unit explanation when hiding annotations. The seven-unit word gap is named only. No audio is generated. The temporary clock edge and cell light are not advertised parts.
+
+
+## How does braille work?
+
+`EXPLAIN.lingoBraille.draw(ctx, V, options)` uses the shared 16-second page clock and direct Zoom. Showcase frames 25, 26 and 27 show the answer, the opening and the flat place in b. Frames 0 through 24 retain their original commands.
+
+| Parts | Meaning |
+|---|---|
+| title, stage, note | Question topic, current action and enlarged English example |
+| bag-paper, lag-paper | Two strips in reading orientation |
+| finger | Translucent fingertip with a nail and a soft lower edge, behind the dots and print |
+| bag-b, bag-a, bag-g, lag-l, lag-a, lag-g | Fixed raised dots with a shadow on one side |
+| bag-b-print, bag-a-print, bag-g-print, lag-l-print, lag-a-print, lag-g-print | Lowercase print to the right of each cell on a common baseline per strip |
+| inside-bag-paper, inside-lag-paper | Enlarged strips that travel past the stationary ring |
+| inside-bag, inside-lag | First cells with all six places visible throughout each zoom |
+| inside-bag-print, inside-lag-print | Large first letter and smaller ending that scale and travel with the cell |
+| comparison | Moving ring, stationary ring and final link from the dashed flat place to the solid ring around the raised dot |
+
+A film scene can supply its own ground, seek by p or phase and highlight the cells, print or comparison. With labels:false the three annotations are hidden and the depicted letters stay. Keep the enlarged, uncontracted English context and the distinction between relief and flat guides. The ring's tour explains position. The finger only encounters dots already on the paper.
