@@ -275,3 +275,35 @@ The two sections below were opened on 24 December 2026 for the supplied research
 | Amber identifies the wave mechanism; the completed right-hand 6 is the sole coral emphasis. | All fronts retain identical line widths and brightness. Counters use 60-pixel type; words use at least 36, title 44. A selected counter gains an underline, including the coral 6. |
 | Pitch words and the hold stage change together at 12.5 seconds. | Both pitch words remain pitch ? during the count, then lower pitch on the left and higher pitch on the right. The last actual crossings occur earlier inside the window. No source, front, glow or counter moves during the 12.5-16-second hold. |
 | The note says Each arc is one squeeze of air, spreading out. | Title, stage and note are annotations; labels off hides only those. Settings, exaggeration wording, counts and pitch words remain depicted content. Only wave counts change numerically during playback, and every value is true at that instant. |
+
+
+## How do pulleys work?
+
+### Bibliography for this page
+
+- [P-UCSB] UC Santa Barbara, demonstration 20.09, Small pulleys; source date not stated; read 2026-12-28: //web.physics.ucsb.edu/~lecturedemonstrations/Composer/Pages/20.09.html. Read: first two assemblies, balance, travel, work and lower-wheel weight.
+- [P-WES] Wesleyan, demonstration 1M20.11; source date not stated; read 2026-12-28: //physicsdemos.site.wesleyan.edu/home/mechanics/1m/1m20-11-pulley-advantage/. Read: scale and load arrangements; the loop illustrates two supports. The added redirect uses P-UCSB.
+
+| No. | On screen / claim | Basis / simplification |
+| --- | --- | --- |
+| P001 | A fixed overhead wheel turns a downward pull into a lift; one rope length supports the load and the pull equals its weight. | P-UCSB, first assembly; P-WES, scale and load arrangements. Ideal steady motion, negligible rope and wheel weight, no friction or stretch. |
+| P002 | Adding a wheel that rides with the same load gives two upright supporting lengths of the same rope; the pull is half as strong. | P-UCSB, second assembly, balance and lower-wheel weight; P-WES, two supports. Uniform tension makes two equal upward forces balance the same weight. The fixed redirect changes direction only. |
+| P003 | Each supporting length gets one step shorter when the load rises one step; both lost lengths add up to two steps at the hand end. | P-UCSB, travel. Constant rope length requires the free end to gain the total length lost above the moving wheel. One lost length gives one step at left. |
+| P004 | Half the force over twice the distance is the same amount of work. | P-UCSB, work. Ideal steady comparison of equal loads rising equal heights. No energy saving is implied. |
+| P005 | This comparison assumes steady speed and leaves out friction, rope stretch and the weight of the rope and wheels. | P-UCSB, balance and lower-wheel weight; P-WES, scale and load arrangements. These are model assumptions, not readings from a real machine. |
+| P006 | Friction and a moving wheel with appreciable weight require a pull greater than half the load weight; starting from rest takes extra force. | P-UCSB, lower-wheel weight and balance. The supplied research distinguishes steady balance from starting acceleration. Short start and stop ramps are a timing convention; arrows represent the steady segment only. |
+| P007 | Equal sharing depends on both supporting lengths hanging vertically; the free end is not a third support. | P-UCSB, second assembly and added redirect; P-WES, two-support loop. The downward free end leaves the fixed wheel and never contacts the moving load. Slanted spans are outside this drawing. |
+| P008 | Both blocks rise 110 drawing pixels. The left hand moves down 110 and the right 220. | Each 150 by 96 block starts at top y=518 and finishes at y=408. The fixed wheels have radius 56 at y=236. A straight link joins the moving wheel to its block as the center rises from y=438 to 328. Both handles start at y=296. |
+| P009 | Each rope keeps its length. Both weight arrows measure 84 pixels. The left support and pull arrows measure 84 each. Each right support and pull arrow measures 42. | P001-P004 give the steady force ratios. The left runs and semicircle total 342 + 56 pi pixels. The right runs and two semicircles total 530 + 112 pi pixels. Arrow lengths encode relative forces without units. |
+| P010 | Two solid coral pieces of 110 pixels fit end to end beside the right 220-pixel path. One fits the left 110-pixel path. | P003 shown at the heights lost by the supporting runs. The pieces bend under the loads together, keeping their full lengths. Dashed coral outlines remain at the sources. The middle tick divides the right pair at y=406. |
+
+### General visual conventions for this page
+
+| Convention | Meaning / limit |
+| --- | --- |
+| The complete calm comparison is present at zero, with one shared ceiling beam and starting-level line. | The block, word load, downward weight arrow and load rise are identical on each side. The single changed setting is a wheel that rides with the load. Titles, current stage and ideal note are annotations; labels off leaves depicted words and scales. |
+| Both copies share a 16-second Comparison clock. Pulses trace both ropes from 0.6 to 3.6 seconds. | The pulses are transient. Quiet full-size outlines show where the supports grow from 3.6 to 5 seconds and the pulls grow from 5 to 6.4. A light core marks the part of each supporting run that will shorten. |
+| Lift runs from 6.4 to 10 seconds, linearly except for the first and last 0.216 seconds. | The moving wheel and load share exactly one translation. Its rotation keeps the anchored strand stationary; the fixed wheel rotates by the free-end travel divided by radius. Arrows encode steady balance, not the acceleration ramps. |
+| Weight and support arrows become quieter during the lift. Both pull arrows and their names stay amber. | Solid 16-pixel coral strokes grow beside the lost heights. They travel together from 10 to 12.8 seconds, leaving dashed outlines beside the loads through the hold. |
+| Both rulers start at y=296 with a 110-pixel tick interval. The pull names and distances share baselines across the two sides. | The 42-pixel pull names sit above 60-pixel results beside the paths. The question marks change to 1 step and 2 steps at 12.8 seconds. The answer holds through 16 seconds. |
+| The bottom note says Ideal: steady lift, no friction, weightless wheels.; wider fonts use Ideal: steady, frictionless, weightless. | The drawing is schematic, and the text and reader note additionally exclude rope weight and stretch. No real force reading, efficiency or practical procedure is claimed. |

@@ -43,7 +43,10 @@
     ['physicsSkyBlue',{p:0.5}], // Straight stripes; outlined molecules; six angled blue arrows each.
     ['physicsDoppler',{p:1}],
     ['physicsDoppler',{p:0}],
-    ['physicsDoppler',{p:0.5}]
+    ['physicsDoppler',{p:0.5}],
+    ['physicsPulley',{p:1}],
+    ['physicsPulley',{p:0}],
+    ['physicsPulley',{p:0.5}]
   ];
   window.SCENE={
     explain:true,fps:24,duration:cards.length/24,
