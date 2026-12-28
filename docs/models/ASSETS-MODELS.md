@@ -367,3 +367,42 @@ use the finished outside picture with annotations hidden. Keep the study
 scope and identification wording alongside it. The guess followed leaving
 the real room; the retained outside drawing is context for the averages.
 The light and staring faces must remain confined to the labelled felt view.
+
+## Stroop effect
+
+`modelsStroop` uses `EXPLAIN.pageKit` and `EXPLAIN.motion.comparison` for a
+sixteen-second Comparison. The setting switches from solid squares to
+color words in inks that disagree with their meanings. Each column keeps
+the same ink and correct spoken answer across both rows. The three
+columns are centered at x 326, 726 and 1126. Dim ink names stay fixed
+under the items. From 0.6 to 2.4 seconds two amber markers move to
+“blue” together. Each name lights up when its marker arrives and stays
+lit. Both markers wait while the underline on the first word opens
+into a separate “says red” tag.
+
+At 4.6 seconds both markers leave “blue” as the bars start growing at
+the same rate from the shared zero line at x 230. Each marker follows
+its bar's fraction of the adjusted score, pausing at “red” from 47% to
+53% and reaching “green” as the score appears. The squares stop at
+x 736.4 around 8.6 seconds. The words continue to x 1112.4 at 11.6 seconds.
+Both scores include a penalty for uncorrected errors. The coral bracket opens between the
+ends from 11.6 to 13.0 seconds. The last three seconds hold the difference
+of 47.0 seconds per 100 colors. Showcase frames 41, 42 and 43 give the
+finish, opening and halfway state.
+
+The annotation parts are `title`, `stage` and `note`. The specimen rows use
+`squares-name`, `words-name`, `squares-blue`, `squares-red`, `squares-green`,
+`words-blue`, `words-red`, `words-green` and `word-says`. The answer parts are
+`squares-blue-answer`, `squares-red-answer`, `squares-green-answer`,
+`words-blue-answer`, `words-red-answer` and `words-green-answer`.
+The markers are `squares-marker` and `words-marker`. The scale uses
+`average`, `seconds`, `squares-scale`, `words-scale` and `zero`.
+`squares-time` and `words-time` begin with the fills. The `result-gap`
+part begins when the bracket opens.
+
+A film scene can seek the paired answer, the competing word or the
+comparison of totals with `p` or `phase`. With `labels:false` only the
+three annotations hide. Retain the context in narration or a caption.
+Three examples stand for 100 items and the sheets were done separately.
+The bars compare adjusted averages from the 1935 study. The marker
+timing for individual items is schematic.

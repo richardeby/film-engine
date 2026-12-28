@@ -451,3 +451,33 @@ The still scenes are review contact sheets, not narrated or watched videos.
 | The camera returns from 8.0 to 8.6 seconds; the upper pin then travels until 10.8 | The feeling leads into the average guess, collected after leaving. The retained room supplies context for the result, not the location or time of questioning. The landing shows guessed 46% at 56 pixels. |
 | The lower pin travels from 10.8 to 13.0 seconds, opening the coral bracket | The measured average share could say who was on it: 23%. The bracket connects the two endpoints at the finish. It is a small dim retained mark at the start and gains thickness when selected. No intermediate percentage is printed. |
 | 15 wearers, one 2000 study. Average shares. | The scope note stays with the outside and inside shots. The finished picture holds from 13.0 to 16.0 seconds. Title, stage and scope note hide together; depicted words and numbers stay. Timing, figures and felt attention are schematic. |
+
+## What is the Stroop effect?
+
+### Bibliography for this page
+
+- [T-STROOP] J. R. Stroop, 1935, Studies of interference in serial verbal reactions. Experiment I materials and Experiment 2, pp. 649–651 and Table III. Read 2026-12-28. //csusm.diehr.com/psyc362/2016-Spring-20995/readings/CogLab/4-Stroop-Effect-Stroop%281935%29.pdf
+- [T-MACLEOD] C. M. MacLeod, 1998, Training on integrated versus separated Stroop tasks. Color-naming results and general discussion. Read 2026-12-28. //uwaterloo.ca/memory-attention-cognition-lab/sites/default/files/uploads/files/trainstroop.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| T001 | Naming ink colors took longer on average when the ink spelled a different color name than when it filled squares. | [T-STROOP], Experiment 2 and Table III. The delay is a difference between sheet averages. Individual responses could vary. |
+| T002 | For the word “red” in blue ink, the correct response is “blue”, just as for the blue square. | [T-STROOP], materials and color-naming instruction. The first pair illustrates the task. The separate tag identifies what the word says. |
+| T003 | In the 1935 paper the same 100 students named colors aloud on separate sheets of squares and of words in other ink colors. | [T-STROOP], Experiment 2 procedure. Each student did two sheets of each kind. Half began with squares and half with words. |
+| T004 | Both kinds of sheet used the same inks in the same order, so the right answers were the same. | [T-STROOP], materials. The drawing uses an illustrative sequence of three items from a task with 100 colors per sheet. |
+| T005 | The averages per 100 colors were 63.3 seconds for squares and 110.3 for words, including the penalty for uncorrected mistakes. | [T-STROOP], Experiment 2 procedure and Table III, combined row. Each error left standing added twice that sheet's mean time per item. The scores depend on this test and scoring rule. |
+| T006 | A familiar word may offer a competing answer that slows naming the ink. | [T-STROOP], interpretation of the color-naming result. The proposed competition is an explanation of the delay. Timing alone cannot establish its cause. |
+| T007 | A square and a word also differ visually. | [T-STROOP], materials. This comparison alone cannot isolate the share of the delay due to reading. |
+| T008 | In later tests with other materials, practice reduced the delay and some delay remained. | [T-MACLEOD], color-naming results and general discussion. Single items and neutral strings of letters give a separate comparison. Only the direction of the change carries over. |
+| T009 | Three of 100 items. The answers in both rows are blue, red, green. The words say red, green, blue. The words took 47.0 more seconds per 100 colors on average. | [T-STROOP], materials and Table III. The order shown is schematic. The adjusted difference is 110.3 minus 63.3. The two kinds of sheet were done separately and share a scale here. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| Three evenly spaced squares above three words | The ink stays constant down each column. Each word names a different color from its ink. All six ink names are visible in fixed positions from the start. |
+| Two amber markers move to “blue” from 0.6 to 2.4 seconds | Both names light up on arrival and stay lit. This pairs the correct spoken answers across two separate sheets. |
+| The markers wait while the underline opens into “says red” beside “blue” from 2.4 to 4.6 seconds | The tag identifies the printed word. Both ink answers remain blue. |
+| Two bars grow at the same speed from a shared zero line from 4.6 seconds | Each marker follows the fraction of its row's adjusted mean reached so far. It lights “red” and then “green”. Individual response times are schematic. |
+| Each marker reaches “green” as its score appears, at about 8.6 and 11.6 seconds | Eight design pixels per second give lengths of 506.4 and 882.4 pixels. The words marker continues after the squares marker stops. |
+| A coral bracket opens from 11.6 to 13.0 seconds | The extra 376 pixels represent 47.0 seconds for the whole sheet. The result holds for three seconds. Selecting the bracket thickens it and the label. |
