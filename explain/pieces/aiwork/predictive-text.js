@@ -119,8 +119,8 @@
         K.box(c,{x,y:y-17,w:Math.min(common,bar),h:34,radius:0,fill:hot||C.blueLt});
         if(bar>common)K.box(c,{x:x+common,y:y-17,w:bar-common,h:34,radius:0,fill:C.coral,
           stroke:hot,width:hot?7:0});
-        if(bar===limit)fit(c,mean.toFixed(2),x+max+20,y+19,56,154,()=>{
-          H.text(c,mean.toFixed(2),x+max+20,y+19,{size:56,weight:600,color:hot||C.amber});
+        if(bar===limit)fit(c,mean.toFixed(2),x+limit+20,y+19,56,154,()=>{
+          H.text(c,mean.toFixed(2),x+limit+20,y+19,{size:56,weight:600,color:hot||C.amber});
         });
       });
     });
