@@ -335,3 +335,25 @@ or hold the finished picture to explain reuse. The four-letter examples,
 three sheets, front-facing type, visible transfer and single pull are
 schematic, with no measured speed or output implied. The bottom note
 shortens to "Schematic hand press. Example words." only with a wide fallback font.
+
+## How did Roman aqueducts work?
+
+`histkitAqueduct` is a 16-second Flow. It uses `EXPLAIN.pageKit` directly and
+`EXPLAIN.motion.moverPoint` and `mover` for one bright patch of spring water.
+Showcase frames 28, 29 and 30 show p=1, p=0 and p=0.5. The patch crosses
+above three rows of arches. The small arches brighten in sequence. The same
+patch crosses a distance break, runs along the floor of a cutaway tunnel
+and passes behind the near edge of its rounded mouth. At the basin it splits
+three ways. The bracket compares the basin water with the spring level.
+The three marks and bracket stop at 13.7 seconds. The picture holds until 16.
+
+Parts include title, stage, note, terrain, spring, spring-name, channel,
+bottom-arches, middle-arches, top-arches, river, river-name, break, tunnel,
+tunnel-name, basin, basin-name, pipe-1, pipe-2, pipe-3, level, level-name,
+difference and difference-name. Only the moving trace is unowned.
+
+A film scene can play the full cutaway, hold the crossing to contrast the
+two waters, or isolate the level and bracket with the two endpoints.
+Use `labels:false` to hide the title, stage and note. Keep the shortened
+distance and exaggerated slope clear in narration or a caption. The arch
+counts within rows and the three equal outlet marks are illustrative.

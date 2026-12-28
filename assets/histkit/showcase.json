@@ -26,5 +26,8 @@
   {"frame": 24, "label": "Black Death: ships bring plague to European towns"},
   {"frame": 25, "label": "Printing press: the same type makes READ and DEAR"},
   {"frame": 26, "label": "Printing press: four mirrored blocks and blank paper"},
-  {"frame": 27, "label": "Printing press: another copy from the same type"}
+  {"frame": 27, "label": "Printing press: another copy from the same type"},
+  {"frame": 28, "label": "Roman aqueduct: water divides at the lower basin"},
+  {"frame": 29, "label": "Roman aqueduct: the high spring and the whole route"},
+  {"frame": 30, "label": "Roman aqueduct: water crosses above the arches"}
 ]
