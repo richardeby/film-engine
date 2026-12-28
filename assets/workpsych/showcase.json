@@ -38,5 +38,8 @@
   {"frame":36,"label":"Bad news: the worry sends the bad note back toward the employee"},
   {"frame":37,"label":"Group ideas: four people per side; 56 different ideas and 106 different ideas, four lists combined"},
   {"frame":38,"label":"Group ideas: four people per side, one shared opening and four separate openings; empty equal outlines"},
-  {"frame":39,"label":"Group ideas: all cards retained on their shelves; the group result begins to fill"}
+  {"frame":39,"label":"Group ideas: all cards retained on their shelves; the group result begins to fill"},
+  {"frame":40,"label":"Brief interruption: A skipped, 43 versus 20 wrong steps per 1,000 tries on average"},
+  {"frame":41,"label":"Brief interruption: seven steps in a loop, a screen and two empty bars"},
+  {"frame":42,"label":"Brief interruption: both letters copied, the card slides away while the marker waits at R"}
 ]
