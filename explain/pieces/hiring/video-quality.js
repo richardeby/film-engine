@@ -133,7 +133,7 @@
         });
       });
     }});
-    H.note(ctx,o,'Average of 96 viewers. Mock interviews.',700);
+    H.note(ctx,o,'Averages, 96 viewers. Each saw one version per person.',700);
   });}
   K.register('hiringVideoQuality',{draw},{prefix:'hiring'});
 })();
