@@ -5,7 +5,7 @@
   const E=window.EXPLAIN,K=E.kit,H=E.pageKit,M=E.motion,F=window.FLAT,C=F.C;
   const WORDS=['bag','lag'],RAISED={b:[1,2],l:[1,2,3],a:[1],g:[1,2,4,5]};
   const STAGES=[[0,'1. A finger reads left to right'],[4,'2. Six places, two raised'],
-    [8,'3. Second word: this one is raised'],[11.2,'4. One dot tells bag from lag']];
+    [8,'3. Same place, second word'],[11.2,'4. One dot tells bag from lag']];
   const FRAME={x:60,y:148,w:1160,h:506},PAPER=H.mix(C.indigo,C.blue,.28);
   const bottom=FRAME.y+FRAME.h;
   const gap=262,pitch=68,radius=21,scale=2.44,dimPrint=H.mix(C.blueLt,C.blue,.24);
@@ -140,7 +140,7 @@
         if(s.camera>0&&!painted)inset(c,.6);
         H.title(c,o,'How braille works');
         H.stage(c,o,STAGES.filter(([at])=>o.clock>=at).at(-1)[1]);
-        H.note(c,o,'Uncontracted English braille, enlarged.');
+        H.note(c,o,'English braille, letter by letter. Enlarged.');
       }});
   });}
   K.register('lingoBraille',{draw},{prefix:'lingo'});
