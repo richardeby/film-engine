@@ -248,8 +248,13 @@
         const name=lake?'oxbow lake':'river bend',size=lake?56:36,weight=lake?600:500;
         c.save();c.font=F.font(size,weight);
         const w=c.measureText(name).width+26;c.restore();
+        // A short pointer ties the name to the water, below the chevrons.
+        const ink=hot||(lake?C.amber:C.textDim);
+        K.path(c,{points:[[640,328-size*.6],[640,230]],stroke:C.navy,width:12,cap:'round'});
+        K.path(c,{points:[[640,328-size*.6],[640,230]],stroke:ink,width:5,cap:'round'});
+        K.marker(c,{x:640,y:229,rx:8,fill:ink,stroke:C.navy,width:3});
         K.box(c,{x:640-w/2,y:328-size*.65,w,h:size*1.3,radius:14,fill:C.navy});
-        H.text(c,name,640,328+size*.34,{size,weight,align:'center',color:hot||(lake?C.amber:C.textDim)});
+        H.text(c,name,640,328+size*.34,{size,weight,align:'center',color:ink});
       });
     }});
     H.note(ctx,o,'Seen from above. Time compressed.');
