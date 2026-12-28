@@ -458,3 +458,32 @@ The supplied research record reports the following source contents read on 25 De
 | Equal empty 1060-pixel outlines start at x 64. At 7.8-10.2 seconds the upper fill reaches 560 pixels; at 10.2-13.0 the lower reaches 1060 pixels. | Both encode the rounded means on one zero-based scale of 10 pixels per idea. The extra 500 pixels are coral. Each 56-pixel total stays ? until its bar finishes, then changes directly to its true value. No false intermediate value appears. |
 | The lower bar is named alone: different ideas, four lists combined; the large 106 sits over its right end, directly below that qualifier. | With wider font metrics, only the redundant alone: prefix is omitted; the complete qualifier remains at 36 pixels and the right-side panel still says four working alone. The final stage omits the duplicated total so it stays with its full qualifier at the bar. |
 | The finished picture holds at 13.0-16.0 seconds. The bottom note says 1987 student study: three groups of four in each. | Shared page glue, Night lab colors, 44-pixel title, 36-pixel names and 56-pixel totals. No background is painted. Wider metrics shorten the bottom note to 1987 students: three groups per side. Title, stage and bottom note hide with labels:false; figures, result labels and totals remain. Playback illustrates the mechanism, not a measured sequence within the experiment. |
+
+
+## Can a brief interruption make you lose your place?
+
+### Bibliography for this page
+
+- [N-ATH14] Altmann, Trafton and Hambrick (2014), Momentary Interruptions Can Derail the Train of Thought, pp. 215-226. The research record reports reading these pages on 2026-12-28, especially Figure 1, Method, Analysis 1 and its discussion, sequence scoring and the discussion of alternatives. //www.interruptions.net/literature/Altmann-JExpPsycholGen14.pdf
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| N001 | In a lab test, 100 students followed seven rules in order, one rule per turn. The letters spell UNRAVEL. | [N-ATH14] Experiment 2, Method and Figure 1. The analysis included 100 undergraduates. They learned the loop using this word. Each display supported any of the decisions. |
+| N002 | Sometimes a box covered the screen after an answer. Students copied two letters and pressed Return to continue. This took 2.76 seconds on average. | [N-ATH14] Method and Analysis 1 discussion. The task was self-paced. A correct copy and Return brought up a fresh display. The film shows one successful copy at an illustrative speed. |
+| N003 | On the first step back, students used the wrong rule about 43 times per 1,000 tries. | [N-ATH14] Analysis 1 discussion, Experiment 2. Position 1 mean of 4.3 per hundred multiplied by 10. Both bars express average rates per thousand. The paper does not supply counts for a set of 1,000 trials. |
+| N004 | Over the next four steps the average was about 20 per 1,000 tries. The first rate was about twice as high. | [N-ATH14] Analysis 1 discussion. The mean per position for steps 2 through 5 was 2.0 per hundred, or 20 per thousand. The ratio is 43 divided by 20, or 2.15. Both groups of trials followed interruptions. Later positions could come from longer runs. |
+| N005 | The list of rules stayed beside the screen. Students had to remember their place. | [N-ATH14] Figure 1 and Method. A paper list gave the order. Only the viewer sees a moving marker and marks for used steps. |
+| N006 | When students picked the right rule, researchers found no clear rise in wrong answers. | [N-ATH14] Sequence scoring and Analysis 1. Each rule had its own pair of keys. That distinguished a wrong step from a wrong answer within the correct step. The first-step increase was clear for sequence errors. |
+| N007 | Most first steps back were still in sequence. The students had practiced and the interruption required work. | [N-ATH14] Method and Analysis 1 discussion. The mean wrong-step rate of 43 per thousand is well below half. The two-letter task required a response. |
+| N008 | Losing track of the last step is an interpretation of the keys used. The study cannot establish exactly what happened in the mind. | [N-ATH14] Sequence scoring and discussion of alternatives. The next rule was due after the last rule actually used. Passing over A to V is one invented slip among several possible sequence errors. |
+| N009 | The study did not measure workplace messages or daily time loss. | [N-ATH14] Experiment 2, Method and scope. The findings concern trained students, constrained displays and an analyzed sample after performance exclusions. |
+
+### General visual conventions for this page
+
+| Visual | Meaning / simplification |
+|---|---|
+| Seven equal tiles with a return line from L to U. A disc follows U, N and R and then waits above R. | The steps stay visible. Quiet underlines mark completed turns for the viewer. The screen shows simplified example letter and digit pairs without any position cue. |
+| A dim card edge rises to cover the whole display labelled the screen. The tiles stay visible. First v and then y travel down into two places. The card slides away. | The extra task interrupts the sequence. The card withdrawing stands for submission with Return. The example letters, displays and timing illustrate the procedure. |
+| The disc travels from R to V in one move. Only A gains a thick coral border and the word skipped. | A was due. The example identifies which step was missed without judging an answer to V. |
+| Both rows start empty beside one upright zero line. The bars grow without outlines on a shared scale of up to 14 pixels per unit. The first extends 23 units in coral beyond the later average. | The numbers appear at the ends only when each bar reaches its full length. The upper length is 43 units and the lower is 20. Both compare wrong steps per 1,000 tries. |
+| Example slip. Averages from 100 students. | The note separates the invented sequence from the measured rates. The completed result holds from 13.2 to 16 seconds. |

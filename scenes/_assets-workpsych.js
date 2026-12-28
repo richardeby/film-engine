@@ -44,7 +44,10 @@
     ['workpsychBadNews',{p:.5,labels:true}],
     ['workpsychGroupIdeas',{p:1,labels:true}],
     ['workpsychGroupIdeas',{p:0,labels:true}],
-    ['workpsychGroupIdeas',{p:.5,labels:true}]
+    ['workpsychGroupIdeas',{p:.5,labels:true}],
+    ['workpsychInterruptions',{p:1,labels:true}],
+    ['workpsychInterruptions',{p:0,labels:true}],
+    ['workpsychInterruptions',{p:.5,labels:true}]
   ];
   window.SCENE={explain:true,fps:24,duration:frames.length/24,workpsychFrames:frames,
     info:()=>({kind:'asset review stills',visualReview:'pending',frames:frames.length}),

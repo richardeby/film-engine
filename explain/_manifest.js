@@ -637,6 +637,7 @@
     'explain/pieces/workpsych/team-stages.js',
   'explain/pieces/workpsych/bad-news.js',
   'explain/pieces/workpsych/group-ideas.js',
+  'explain/pieces/workpsych/interruptions.js',
     'explain/pieces/survival/_helpers.js',
     'explain/pieces/survival/overview.js',
     'explain/pieces/survival/shelter-desert.js',
