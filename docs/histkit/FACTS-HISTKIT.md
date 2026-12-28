@@ -279,3 +279,37 @@ not a claim that the earlier invention directly caused the next one.
 | Ink at 11.3-12 seconds; press at 12-13; the sheet turns and lands at 13-13.8. | The same four blocks cause a new word that reads normally on paper. |
 | The final picture holds from 13.8 to 16 seconds. | Empty case, mirrored R A E D, two READ sheets, one DEAR sheet. No measurement or historical speed is implied. |
 | Title, current stage and bottom note obey labels:false. | Depicted letters, sheet words, the ink label and the count remain. All lasting paint belongs to persistent named parts. Night lab palette with amber for the current mechanism. |
+
+## How did Roman aqueducts work?
+
+### Bibliography for this page
+
+- [Q-VIT] Vitruvius, On Architecture VIII.6, Gwilt translation, opening on channel fall and pipes and §3 on tunnels. Edition date unspecified. Read 2026-12-28. //lexundria.com/vitr/8.6/gw
+- [Q-WATER] Roman Hydraulic Engineering, Water 13, 54, introduction and figures 1–5 and 7–8 with surrounding text on the spring, crossing, tunnel, basin, grades and exits. Publication date unspecified in the reading record. Read 2026-12-28. //www.mdpi.com/2073-4441/13/1/54
+- [Q-MON] Pont du Gard, Monument, opening description of the rows of arches and the gravity route. Date unspecified. Read 2026-12-28. //pontdugard.fr/en/discover/monument
+- [Q-HIST] Pont du Gard, History, route and alterations. Date unspecified. Read 2026-12-28. //pontdugard.fr/en/discover/history
+
+| No. | On screen / claim | Basis / simplification |
+|---|---|---|
+| Q001 | Gravity carried water from a high spring to a lower basin at Nîmes. | [Q-WATER] describes the spring and receiving basin. [Q-MON] describes gravity flow. |
+| Q002 | The channel ran gently downhill overall for about 50 kilometers. | [Q-WATER] introduction gives two roughly equal stretches. [Q-MON] gives the whole route length. |
+| Q003 | The ground dropped far below the route in the Gardon valley. The Pont du Gard held up the channel on three rows of arches. | [Q-MON] for the tiers and [Q-WATER] for the crossing. Only the row count is literal. |
+| Q004 | Spring water ran across the top, above the arches. The river below was separate. | [Q-WATER], [Q-MON]. The darker stream runs toward the viewer under the bridge. |
+| Q005 | Farther on, the channel went through a tunnel and reached the basin at Nîmes, where the water split into pipes. | [Q-WATER] on the tunnel, basin and exits. Three equal traces illustrate division among several outlets. Their count and shares are schematic. |
+| Q006 | The journey is shortened and the slope exaggerated. The sources differ on the exact slope. | [Q-MON] and [Q-WATER] beside figure 7 imply different averages. Both support a gentle overall fall. The straight descending line shows the direction only. |
+| Q007 | This is one example. Other aqueducts could use pipes along the way. | [Q-VIT] describes options for conduits and tunnels. The specific route comes from [Q-WATER], [Q-MON] and [Q-HIST]. |
+| Q008 | The arches support one piece of the route. The channel carries the water from one end to the other. | [Q-WATER], [Q-HIST]. The bridge is enlarged within the journey to make that distinction visible. |
+| Q009 | A pair of zigzags skips a long stretch. The cutaway shows the channel on the tunnel floor with rock above and below it. | Drawing convention for Q002–Q006. The roof follows the water. The rounded exit and shadow show depth. The opening and rock layers are schematic. |
+| Q010 | The dotted line stays at spring height. The bracket reaches the lower water at the basin. | Drawing convention for Q001 and Q006. These marks compare the two ends without a vertical scale. |
+
+### General visual conventions for this page
+
+| On screen / behavior | Meaning and limit |
+|---|---|
+| The hills, channel, crossing, river, tunnel, spring level, basin and three outlets are present at the start. | The channel already contains water. The bright patch picks out a portion to follow. |
+| From 0.6 to 3.8 seconds the patch travels from the spring to the valley. | The water stays in the descending trough. The dotted guide remains horizontal. |
+| From 3.8 to 8.8 seconds the patch crosses at an even pace. Each upper arch warms as it passes. | The lit arches mark the crossing already made. Water stays above all the openings. |
+| From 8.8 to 12.2 seconds the patch passes the two cuts and travels through the hill to the rounded exit. | The cuts compress the route. The near edge of the opening briefly hides part of the patch. |
+| From 12.2 to 13.7 seconds the patch enters the round basin and divides into three equal marks moving together. The coral bracket opens. | The split illustrates several outlets. The bracket shows why water can reach the far end by gravity. |
+| From 13.7 to 16 seconds the picture holds. | The receiving water is visibly below the spring level. The timing belongs to the illustration. |
+| With labels disabled the title, stage and bottom note are hidden. | The labels on the drawing stay with their features. The moving water marker has no selectable part of its own. |

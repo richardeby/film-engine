@@ -61,3 +61,20 @@
     }
   };
 })();
+
+/* Follow the spring water across the Gardon valley. */
+(function(){
+  'use strict';
+  const previous=window.SCENE;
+  const added=[{"frame": 28, "label": "Roman aqueduct: water divides at the lower basin"}, {"frame": 29, "label": "Roman aqueduct: the high spring and the whole route"}, {"frame": 30, "label": "Roman aqueduct: water crosses above the arches"}];
+  window.SCENE={...previous,duration:31/24,
+    reviewFrames:[...previous.reviewFrames,...added],
+    draw(ctx,t,frame){
+      const i=Math.max(0,Math.min(30,Math.floor(Number.isFinite(frame)?frame:0)));
+      if(i<28)return previous.draw(ctx,t,i);
+      window.FLAT.ground(ctx,1280,720,0);
+      window.EXPLAIN.histkitAqueduct.draw(ctx,{ox:0,oy:0,s:1},
+        {p:[1,0,.5][i-28],t:0,labels:true});
+    }
+  };
+})();

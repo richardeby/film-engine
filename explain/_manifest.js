@@ -431,6 +431,7 @@
     'explain/pieces/histkit/regions.js',
     'explain/pieces/histkit/black-death.js',
     'explain/pieces/histkit/printing-press.js',
+    'explain/pieces/histkit/aqueduct.js',
     'explain/pieces/intel2/_helpers.js',
     'explain/pieces/intel2/timeline.js',
     'explain/pieces/intel2/cambridge-five.js',
